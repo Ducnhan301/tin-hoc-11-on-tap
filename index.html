@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101722">
-  <title>Ôn tập Tin học 11 · Cuối học kì I</title>
+  <title>Ôn tập · Chọn môn</title>
   <style>
     :root {
       color-scheme: dark;
@@ -83,6 +83,25 @@
     .screen { display: none; }
     .screen.active { display: block; animation: appear .28s ease both; }
     @keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .home-title { margin: 0 0 1.25rem; font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -.04em; }
+    .subject-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .subject-card {
+      min-width: 0; min-height: 8rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      gap: .35rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-md);
+      background: var(--surface); color: var(--ink); text-align: left; overflow-wrap: anywhere;
+      font-family: inherit; cursor: pointer;
+    }
+    .subject-card:not(:disabled):hover { border-color: var(--mint); background: var(--surface-raised); }
+    .subject-card:disabled { opacity: .48; cursor: not-allowed; }
+    .subject-name { font-size: 1.05rem; font-weight: 800; }
+    .subject-status { color: var(--faint); font-size: .78rem; }
+    .exam-card { min-height: 7rem; }
+    .exam-detail { color: var(--muted); font-size: .78rem; line-height: 1.4; }
+    .question-context { margin: 0 0 1rem; color: var(--muted); font-size: .88rem; }
+    .question-context p { margin: .35rem 0; }
+    .question-context table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: .5rem 0; color: var(--ink); font-size: .78rem; }
+    .question-context th, .question-context td { padding: .45rem; border: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    .question-context th { background: var(--surface-raised); }
     .welcome-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 1.5rem; align-items: stretch; }
     .welcome-copy {
       min-height: 31rem; padding: clamp(1.5rem, 4vw, 3.25rem);
@@ -157,7 +176,7 @@
       font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
     }
     .topic-tag { border-color: rgba(255,183,94,.25); color: var(--amber); background: rgba(255,183,94,.07); text-transform: none; letter-spacing: 0; }
-    .question-card h2 { margin: 1.25rem 0 1.2rem; font-size: clamp(1.2rem, 2.3vw, 1.7rem); line-height: 1.42; letter-spacing: -.022em; }
+    .question-card h2 { margin: 1.25rem 0 1.2rem; font-size: clamp(1.2rem, 2.3vw, 1.7rem); line-height: 1.42; letter-spacing: -.022em; white-space: pre-line; }
     .question-card h2 code, .answer-panel code { color: #d6f4ec; font: .92em ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
     .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
     .option-card {
@@ -227,7 +246,7 @@
     .essay-notes::placeholder { color: #7d8b9b; }
     .answer-panel { display: none; margin-top: .75rem; padding: .8rem; border: 1px solid rgba(106,215,193,.24); border-radius: var(--radius-sm); background: rgba(106,215,193,.06); color: #dce8ed; }
     .answer-panel.show { display: block; }
-    .answer-panel p { margin: .35rem 0; font-size: .83rem; }
+    .answer-panel p { margin: .35rem 0; font-size: .83rem; white-space: pre-line; }
     .answer-panel pre { margin: .5rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: .78rem/1.55 ui-monospace, Consolas, monospace; color: #d3f0e8; }
     .essay-actions { display: flex; justify-content: space-between; gap: .7rem; flex-wrap: wrap; margin-top: 1rem; }
     .essay-actions-right { display: flex; gap: .55rem; }
@@ -257,6 +276,7 @@
     footer .shell { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
     @media (max-width: 850px) {
+      .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .welcome-grid { grid-template-columns: 1fr; }
       .welcome-copy { min-height: 25rem; }
       .arena-grid { grid-template-columns: 1fr; }
@@ -294,9 +314,9 @@
 </head>
 <body>
   <header class="shell topbar">
-    <div class="brand" aria-label="Ôn tập Tin học 11">
-      <div class="brand-mark" aria-hidden="true">T11</div>
-      <div><div class="brand-name">ÔN TẬP TIN HỌC</div><div class="brand-sub">Kiểm tra cuối học kì I</div></div>
+    <div class="brand" id="brand" aria-label="Ôn tập">
+      <div class="brand-mark" id="brandMark" aria-hidden="true">ÔN</div>
+      <div><div class="brand-name" id="brandName">ÔN TẬP</div><div class="brand-sub" id="brandSub">CHỌN MÔN</div></div>
     </div>
     <div class="top-hud" id="topHud" hidden aria-live="polite">
       <span class="hud-pill">Câu <strong id="hudProgress">0/0</strong></span>
@@ -307,7 +327,26 @@
   </header>
 
   <main class="shell">
-    <section class="screen active" id="startScreen" aria-labelledby="pageTitle">
+    <section class="screen active" id="homeScreen" aria-labelledby="homeTitle">
+      <h1 class="home-title" id="homeTitle">Chọn môn</h1>
+      <div class="subject-grid" aria-label="Danh sách môn học">
+        <button class="subject-card" id="tinHocSubject" type="button"><span class="subject-name">Tin học</span></button>
+        <button class="subject-card" type="button" disabled><span class="subject-name">Toán</span><span class="subject-status">Coming soon</span></button>
+        <button class="subject-card" type="button" disabled><span class="subject-name">Vật lí</span><span class="subject-status">Coming soon</span></button>
+        <button class="subject-card" type="button" disabled><span class="subject-name">Hóa học</span><span class="subject-status">Coming soon</span></button>
+        <button class="subject-card" type="button" disabled><span class="subject-name">Sinh học</span><span class="subject-status">Coming soon</span></button>
+        <button class="subject-card" type="button" disabled><span class="subject-name">Tiếng Anh</span><span class="subject-status">Coming soon</span></button>
+      </div>
+    </section>
+
+    <section class="screen" id="examScreen" aria-labelledby="examTitle">
+      <button class="quiet-button" id="backToHome" type="button">← Chọn môn</button>
+      <h1 class="home-title" id="examTitle">Chọn đề</h1>
+      <div class="subject-grid" id="examList" aria-label="Danh sách đề ôn tập"></div>
+    </section>
+
+    <section class="screen" id="startScreen" aria-labelledby="pageTitle">
+      <button class="quiet-button" id="backToExamList" type="button">← Chọn đề</button>
       <div class="welcome-grid">
         <div class="welcome-copy">
           <div>
@@ -315,12 +354,12 @@
             <h1 id="pageTitle">Nhớ chắc kiến thức, làm chủ bài thi.</h1>
             <p>Bộ câu hỏi cuối học kì I được chuyển từ đề cương của bạn. Chọn đáp án, tự kiểm tra từng nhận định và luyện viết SQL bằng gợi nhớ chủ động.</p>
             <div class="stat-row" aria-label="Cấu trúc bộ câu hỏi">
-              <div class="stat-card"><strong>16</strong><span>Chọn một đáp án</span></div>
-              <div class="stat-card"><strong>3</strong><span>Đúng / Sai</span></div>
-              <div class="stat-card"><strong>3</strong><span>Tự luận</span></div>
+              <div class="stat-card"><strong id="mcqCount">0</strong><span>Chọn một đáp án</span></div>
+              <div class="stat-card"><strong id="tfCount">0</strong><span>Đúng / Sai</span></div>
+              <div class="stat-card"><strong id="essayCount">0</strong><span>Tự luận</span></div>
             </div>
           </div>
-          <div class="copy-note">Nội dung theo file đề luyện tập Tin học 11 cuối học kì I.</div>
+          <div class="copy-note" id="selectedExamTitle"></div>
         </div>
         <form class="setup-card" id="setupForm">
           <h2>Chuẩn bị lượt ôn tập</h2>
@@ -328,12 +367,7 @@
 
           <label class="field-label" for="rangeSelect">Phần muốn ôn</label>
           <div class="select-wrap">
-            <select id="rangeSelect">
-              <option value="all">Trọn bộ · 22 câu</option>
-              <option value="mcq">Phần I · Trắc nghiệm · 16 câu</option>
-              <option value="tf">Phần II · Đúng / Sai · 3 câu</option>
-              <option value="essay">Phần III · Tự luận · 3 câu</option>
-            </select>
+            <select id="rangeSelect"></select>
           </div>
 
           <label class="field-label" for="speedSelect">Tốc độ chuyển câu</label>
@@ -408,265 +442,18 @@
       </div>
     </section>
   </main>
-  <footer><div class="shell"><span>Ôn tập Tin học 11 · Cuối học kì I</span><span>Hãy thử nhớ câu trả lời trước khi mở gợi ý.</span></div></footer>
+  <footer><div class="shell"><span id="footerTitle">Ôn tập</span><span>Hãy thử nhớ câu trả lời trước khi mở gợi ý.</span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="data/tin-hoc.js"></script>
   <script>
-    const questionBank = [
-      {
-        id: 'm1', type: 'mcq', section: 'Phần I', topic: 'Hệ điều hành',
-        prompt: 'Phát biểu nào sau đây đúng khi nói về lịch sử phát triển và đặc điểm của hai hệ điều hành thông dụng cho máy tính cá nhân (PC)?',
-        options: [
-          'Windows là hệ điều hành nguồn mở phát triển từ nhân Linux năm 1991.',
-          'Windows phát triển từ hệ điều hành dòng lệnh MS-DOS sang giao diện đồ họa, là phần mềm thương mại.',
-          'Linux là hệ điều hành thương mại độc quyền do hãng Microsoft phát triển.',
-          'Cả Windows và Linux đều yêu cầu trả phí bản quyền mới được cài đặt và sử dụng.'
-        ], answer: 1,
-        explain: 'Windows phát triển từ MS-DOS sang giao diện đồ họa và là phần mềm thương mại.'
-      },
-      {
-        id: 'm2', type: 'mcq', section: 'Phần I', topic: 'Hệ điều hành di động',
-        prompt: 'Đặc điểm nổi bật nào thuộc về các hệ điều hành thông dụng cho thiết bị di động như Android và iOS?',
-        options: [
-          'Chỉ hỗ trợ thao tác nhập lệnh bằng bàn phím rời, không hỗ trợ màn hình cảm ứng.',
-          'Không có khả năng kết nối mạng không dây như Wi-Fi hay mạng di động.',
-          'Giao diện tối ưu cho màn hình cảm ứng, quản lí tiết kiệm pin và tích hợp kho ứng dụng trực tuyến.',
-          'Chỉ hoạt động trên máy tính để bàn có cấu hình phần cứng cao.'
-        ], answer: 2,
-        explain: 'Android và iOS tối ưu cho cảm ứng, mức tiêu thụ pin và kho ứng dụng.'
-      },
-      {
-        id: 'm3', type: 'mcq', section: 'Phần I', topic: 'Thư điện tử',
-        prompt: 'Hiện nay có hai hình thức sử dụng thư điện tử phổ biến nào?',
-        options: [
-          'Webmail trên trình duyệt web và Email Client cài đặt trên thiết bị.',
-          'Thư nội bộ LAN Mail và thư chuyển phát nhanh Express Mail.',
-          'Thư văn bản thuần túy và thư đa phương tiện.',
-          'Thư miễn phí Free Mail và thư mạng xã hội Social Mail.'
-        ], answer: 0,
-        explain: 'Hai hình thức thông dụng là Webmail và phần mềm Email Client.'
-      },
-      {
-        id: 'm4', type: 'mcq', section: 'Phần I', topic: 'Địa chỉ email',
-        prompt: 'Địa chỉ thư điện tử nào sau đây được viết đúng quy tắc?',
-        options: ['minh.anh11a2@gmail.com', 'minh anh@gmail.com', 'minh.anh@@gmail.com', 'minh.anh@gmailcom'],
-        answer: 0,
-        explain: 'Địa chỉ hợp lệ có một kí tự @, không có khoảng trắng và tên miền có dấu chấm.'
-      },
-      {
-        id: 'm5', type: 'mcq', section: 'Phần I', topic: 'Địa chỉ email',
-        prompt: 'Vì sao địa chỉ thư điện tử hoang_nam@school edu.vn không hợp lệ?',
-        options: [
-          'Vì phần tên đăng nhập có chứa dấu gạch dưới (_).',
-          'Vì phần tên miền sau kí tự @ có chứa khoảng trắng.',
-          'Vì phần tên miền có đuôi .vn thay vì .com.',
-          'Vì tên đăng nhập không viết hoa chữ cái đầu.'
-        ], answer: 1,
-        explain: 'Địa chỉ thư điện tử không được chứa dấu cách.'
-      },
-      {
-        id: 'm6', type: 'mcq', section: 'Phần I', topic: 'Tài khoản email',
-        prompt: 'Khi đăng kí tạo một tài khoản thư điện tử mới, thao tác nào bắt buộc để phân biệt tài khoản của em với người khác?',
-        options: [
-          'Nhập chính xác địa chỉ nhà riêng và số căn cước công dân.',
-          'Chọn một tên đăng nhập duy nhất, chưa trùng với tài khoản đã tồn tại.',
-          'Cài đặt phần mềm Microsoft Outlook trước khi đăng kí.',
-          'Kết nối máy tính với máy in để in phiếu xác nhận tài khoản.'
-        ], answer: 1,
-        explain: 'Tên đăng nhập phải là duy nhất trên hệ thống.'
-      },
-      {
-        id: 'm7', type: 'mcq', section: 'Phần I', topic: 'Phần mềm',
-        prompt: 'Điểm khác biệt cơ bản giữa phần mềm nguồn mở và phần mềm miễn phí (freeware) là gì?',
-        options: [
-          'Phần mềm nguồn mở phải trả phí mua bản quyền, còn phần mềm miễn phí không mất tiền.',
-          'Phần mềm nguồn mở công khai mã nguồn để người dùng xem, sửa đổi và chia sẻ theo giấy phép; freeware miễn phí nhưng đóng mã nguồn.',
-          'Phần mềm nguồn mở chỉ chạy trên Internet, còn phần mềm miễn phí phải cài đặt vào ổ cứng.',
-          'Phần mềm miễn phí có độ bảo mật cao hơn vì không ai được phép sử dụng.'
-        ], answer: 1,
-        explain: 'Nguồn mở cho phép xem và sửa mã nguồn theo giấy phép; freeware thường chỉ miễn phí sử dụng.'
-      },
-      {
-        id: 'm8', type: 'mcq', section: 'Phần I', topic: 'Bảng tính trực tuyến',
-        prompt: 'Để sử dụng Google Sheets soạn bảng điểm nhóm, người dùng cần làm gì?',
-        options: [
-          'Tải bộ cài đặt định dạng .exe về máy tính và cài đặt ngoại tuyến.',
-          'Mua đĩa CD bản quyền và nhập mã kích hoạt trên Windows.',
-          'Mở trình duyệt có kết nối Internet, đăng nhập tài khoản Google và tạo trang tính mới trên Google Drive.',
-          'Cài đặt bộ OpenOffice Calc trên điện thoại thông minh.'
-        ], answer: 2,
-        explain: 'Google Sheets là ứng dụng trực tuyến, sử dụng qua trình duyệt và tài khoản Google.'
-      },
-      {
-        id: 'm9', type: 'mcq', section: 'Phần I', topic: 'Thiết bị phần cứng',
-        prompt: 'Để kết nối màn hình với thân máy và truyền tín hiệu hình ảnh, ta thường dùng cổng và cáp nào?',
-        options: ['HDMI (hoặc VGA).', 'Audio 3.5 mm.', 'Cổng nguồn AC 220V.', 'Cổng thẻ nhớ SD.'],
-        answer: 0,
-        explain: 'HDMI và VGA là các chuẩn kết nối tín hiệu hình ảnh.'
-      },
-      {
-        id: 'm10', type: 'mcq', section: 'Phần I', topic: 'Thông số thiết bị',
-        prompt: 'Điện thoại có màn hình 6.7 inch, CPU 3.2 GHz, RAM 8 GB, bộ nhớ trong 256 GB và camera 50 MP. Giải thích nào sau đây sai?',
-        options: [
-          '6.7 inch là độ dài đường chéo của màn hình.',
-          '3.2 GHz là tốc độ xung nhịp của bộ xử lí CPU.',
-          '8 GB là dung lượng lưu trữ lâu dài toàn bộ ảnh và video của máy.',
-          '50 MP cho biết độ phân giải của camera.'
-        ], answer: 2,
-        explain: 'RAM là bộ nhớ tạm; bộ nhớ trong 256 GB mới dùng để lưu trữ lâu dài.'
-      },
-      {
-        id: 'm11', type: 'mcq', section: 'Phần I', topic: 'SQL · Truy vấn',
-        prompt: 'Trong truy vấn SQL <code>SELECT HoTen, Lop FROM HOC_SINH WHERE GioiTinh = \'Nữ\';</code>, các trường cần lấy và bảng chứa chúng lần lượt là gì?',
-        options: [
-          'Trường GioiTinh; thuộc bảng HOC_SINH.',
-          'Trường HoTen, Lop; thuộc bảng HOC_SINH.',
-          'Trường HoTen, Lop, GioiTinh; thuộc bảng Nữ.',
-          'Tất cả các trường (*); thuộc bảng HOC_SINH.'
-        ], answer: 1,
-        explain: 'SELECT nêu các trường cần lấy; FROM nêu bảng HOC_SINH.'
-      },
-      {
-        id: 'm12', type: 'mcq', section: 'Phần I', topic: 'SQL · Cập nhật',
-        prompt: 'Muốn tăng thêm 2 cuốn vào số lượng hiện có của sách mã SH05 trong bảng SACH, dùng nhóm lệnh nào?',
-        options: [
-          'Tạo lập cấu trúc bảng bằng CREATE TABLE.',
-          'Truy xuất dữ liệu bằng SELECT ... FROM.',
-          'Cập nhật dữ liệu bằng UPDATE ... SET ... WHERE.',
-          'Xóa dữ liệu bằng DELETE FROM ... WHERE.'
-        ], answer: 2,
-        explain: 'UPDATE ... SET ... WHERE sửa giá trị bản ghi thỏa điều kiện.'
-      },
-      {
-        id: 'm13', type: 'mcq', section: 'Phần I', topic: 'SQL · Kiểu dữ liệu',
-        prompt: 'Bảng HOC_SINH cần MaHS đúng 6 kí tự làm khóa chính, HoTen tối đa 50 kí tự và DiemTB có phần thập phân. Khai báo nào phù hợp nhất?',
-        options: [
-          'CREATE TABLE HOC_SINH (MaHS CHAR(6) PRIMARY KEY, HoTen VARCHAR(50), DiemTB REAL);',
-          'CREATE TABLE HOC_SINH (MaHS INT PRIMARY KEY, HoTen CHAR(50), DiemTB INT);',
-          'CREATE DATABASE HOC_SINH (MaHS VARCHAR(6), HoTen DATE, DiemTB BOOLEAN);',
-          'CREATE TABLE HOC_SINH (MaHS CHAR(6), HoTen INT PRIMARY KEY, DiemTB TIME);'
-        ], answer: 0,
-        explain: 'CHAR(6) hợp với mã cố định, VARCHAR(50) với họ tên và REAL với số thập phân.'
-      },
-      {
-        id: 'm14', type: 'mcq', section: 'Phần I', topic: 'SQL · Khóa ngoài',
-        prompt: 'Cho bảng LOP(MaLop, TenLop) có khóa chính MaLop. Cú pháp nào thiết lập MaLop ở bảng HOC_SINH làm khóa ngoài tham chiếu đến bảng LOP?',
-        options: [
-          'PRIMARY KEY (MaLop) REFERENCES LOP(MaLop)',
-          'FOREIGN KEY (MaLop) REFERENCES LOP(MaLop)',
-          'INNER JOIN LOP ON HOC_SINH.MaLop = LOP.MaLop',
-          'ALTER TABLE LOP ADD FOREIGN KEY (MaHS)'
-        ], answer: 1,
-        explain: 'Cú pháp khóa ngoài dùng FOREIGN KEY (...) REFERENCES bảng(khóa chính).'
-      },
-      {
-        id: 'm15', type: 'mcq', section: 'Phần I', topic: 'SQL · Xóa dữ liệu',
-        prompt: 'Câu lệnh nào xóa các bản ghi có năm xuất bản trước năm 2000 khỏi bảng SACH?',
-        options: [
-          'DELETE FROM SACH WHERE NamXB < 2000;',
-          'DELETE SACH SET NamXB < 2000;',
-          'UPDATE SACH DELETE NamXB < 2000;',
-          'REMOVE FROM SACH WHERE NamXB < 2000;'
-        ], answer: 0,
-        explain: 'DELETE FROM tên_bảng WHERE điều_kiện xóa các bản ghi khớp điều kiện.'
-      },
-      {
-        id: 'm16', type: 'mcq', section: 'Phần I', topic: 'SQL · Kết nối bảng',
-        prompt: 'Hai bảng NHAC_SI(Aid, TenNS) và BAN_NHAC(Mid, Aid, TenBN). Câu lệnh nào lấy tên nhạc sĩ và bản nhạc của Trịnh Công Sơn, sắp xếp tên bản nhạc tăng dần?',
-        options: [
-          'SELECT TenNS, TenBN FROM NHAC_SI INNER JOIN BAN_NHAC ON NHAC_SI.Aid = BAN_NHAC.Aid WHERE TenNS = \'Trịnh Công Sơn\' ORDER BY TenBN ASC;',
-          'SELECT TenNS, TenBN FROM NHAC_SI, BAN_NHAC WHERE TenNS = \'Trịnh Công Sơn\' ORDER BY TenBN DESC;',
-          'SELECT * FROM BAN_NHAC WHERE TenNS = \'Trịnh Công Sơn\' ORDER BY TenBN ASC;',
-          'UPDATE BAN_NHAC SET TenNS = \'Trịnh Công Sơn\' ORDER BY TenBN ASC;'
-        ], answer: 0,
-        explain: 'Dùng INNER JOIN để nối Aid, WHERE để lọc nhạc sĩ và ORDER BY TenBN ASC để sắp xếp tăng dần.'
-      },
-      {
-        id: 't1', type: 'tf', section: 'Phần II', topic: 'An toàn số',
-        prompt: 'An nhận tin nhắn từ tài khoản mạng xã hội của bạn thân nhờ chuyển gấp 2 triệu đồng vào số tài khoản lạ, kèm đường link đăng nhập ngân hàng để nhận quà. Tích các nhận định đúng.',
-        statements: [
-          { text: 'Tình huống có dấu hiệu chiếm đoạt tài khoản người quen và tấn công giả mạo (phishing).', correct: true },
-          { text: 'An nên tránh nhấp link lạ, không đưa mật khẩu hay OTP cho ai và bật xác thực hai yếu tố (2FA).', correct: true },
-          { text: 'Thấy bài viết giật gân chưa rõ nguồn gốc thì chia sẻ ngay để cảnh báo là hành vi có trách nhiệm.', correct: false },
-          { text: 'Email công việc có tiêu đề rõ, lời chào lịch sự và chữ kí thể hiện văn hóa giao tiếp số.', correct: true }
-        ],
-        explain: 'Nhận định c sai: chia sẻ thông tin chưa kiểm chứng có thể tiếp tay lan truyền tin giả.'
-      },
-      {
-        id: 't2', type: 'tf', section: 'Phần II', topic: 'Cơ sở dữ liệu',
-        prompt: 'Trường THPT xây dựng hệ thống quản lí thư viện để lưu thông tin người đọc và sách mượn. Tích các nhận định đúng.',
-        statements: [
-          { text: 'Trong bảng CSDL quan hệ, mỗi cột là một thuộc tính (trường), mỗi hàng là một bộ (bản ghi).', correct: true },
-          { text: 'Phân quyền truy cập và sao lưu định kì giúp bảo mật, bảo đảm an toàn cho hệ CSDL.', correct: true },
-          { text: 'Hệ CSDL tập trung lưu dữ liệu phân tán ở nhiều máy chi nhánh nên khó bảo trì và khó nhất quán.', correct: false },
-          { text: 'Có thể thiết kế DOC_GIA, SACH và PHIEU_MUON để quản lí thư viện, hạn chế dư thừa dữ liệu.', correct: true }
-        ],
-        explain: 'Nhận định c mô tả hệ CSDL phân tán. Hệ tập trung lưu dữ liệu ở một máy tính.'
-      },
-      {
-        id: 't3', type: 'tf', section: 'Phần II', topic: 'SQL · Truy vấn dữ liệu',
-        prompt: 'Cho KHACH_HANG(MaKH, TenKH, SoDT) và HOA_DON(MaHD, MaKH, NgayLap, TongTien). Xét truy vấn <code>SELECT TenKH, NgayLap, TongTien FROM KHACH_HANG INNER JOIN HOA_DON ON KHACH_HANG.MaKH = HOA_DON.MaKH WHERE TongTien &gt;= 500000;</code>. Tích các nhận định đúng.',
-        statements: [
-          { text: 'Truy vấn yêu cầu lấy ba trường TenKH, NgayLap và TongTien.', correct: true },
-          { text: 'TenKH thuộc HOA_DON, còn TongTien thuộc KHACH_HANG.', correct: false },
-          { text: 'Đây là lệnh truy xuất dữ liệu, không làm thay đổi dữ liệu trong bảng.', correct: true },
-          { text: 'INSERT INTO KHACH_HANG VALUES (\'KH09\', \'Lê Minh Tâm\', \'0912345678\'); là cách thêm khách hàng mới.', correct: true }
-        ],
-        explain: 'Nhận định b sai: TenKH thuộc KHACH_HANG, TongTien thuộc HOA_DON.'
-      },
-      {
-        id: 'e1', type: 'essay', section: 'Phần III', topic: 'Hệ cơ sở dữ liệu',
-        prompt: 'Trình bày khái niệm Hệ cơ sở dữ liệu, nêu rõ các thành phần cấu thành, rồi kể bốn biện pháp bảo mật và bảo đảm an toàn dữ liệu.',
-        answerParts: [
-          'Hệ CSDL là hệ thống hoàn chỉnh gồm ',
-          { blank: 'cơ sở dữ liệu (CSDL)' }, ', ',
-          { blank: 'hệ quản trị CSDL (HQTCSDL)' }, ' và ',
-          { blank: 'các phần mềm ứng dụng CSDL' }, ' tương tác với hệ quản trị để hỗ trợ người dùng khai thác thông tin. Bốn biện pháp: ',
-          { blank: 'phân quyền truy cập' }, '; ',
-          { blank: 'quy định ý thức, trách nhiệm của người dùng và người vận hành' }, '; ',
-          { blank: 'lưu biên bản hệ thống để giám sát truy cập' }, '; ',
-          { blank: 'đảm bảo an ninh mạng và sao lưu dữ liệu định kì' }, '.'
-        ],
-        notes: 'Tự nhớ đủ ba thành phần của hệ CSDL và bốn biện pháp an toàn dữ liệu trước khi mở các từ khóa.'
-      },
-      {
-        id: 'e2', type: 'essay', section: 'Phần III', topic: 'Bản ghi và khóa',
-        prompt: 'Bảng HOC_SINH có bốn hàng dữ liệu và các cột HoTen, NgaySinh, GioiTinh, Lop, QueQuan. Hãy nêu số bộ, số thuộc tính, một bản ghi mẫu, rồi xác định khóa một trường và khóa chính phù hợp.',
-        answerParts: [
-          'Bảng có ',
-          { blank: '4 bộ (bản ghi)' }, ' và ',
-          { blank: '5 thuộc tính (trường)' }, '. Ví dụ một bản ghi: (Trần Ngọc Hân, 25/08/2009, Nữ, 11A1, Sa Đéc). Trong dữ liệu đã cho, khóa một trường là ',
-          { blank: 'NgaySinh' }, ' vì các giá trị đều khác nhau; chọn ',
-          { blank: 'NgaySinh làm khóa chính' }, ' vì nhận diện được mỗi hàng và dùng một trường.'
-        ],
-        notes: 'Đề có hai học sinh cùng họ tên, cùng giới tính, cùng lớp hoặc cùng quê; NgaySinh là trường duy nhất có giá trị không trùng trong bảng.'
-      },
-      {
-        id: 'e3', type: 'essay', section: 'Phần III', topic: 'SQL · Tạo bảng và truy vấn',
-        prompt: 'CSDL điểm thi có THI_SINH(SBD, HoTen, Lop) với SBD là xâu cố định 6 kí tự, HoTen tối đa 50 kí tự, Lop tối đa 10 kí tự; KET_QUA(SBD, MonThi, DiemThi) với MonThi tối đa 30 kí tự, DiemThi là số thực. Viết lệnh tạo KET_QUA với SBD vừa là khóa chính vừa là khóa ngoài, rồi truy vấn SBD, HoTen, DiemThi của học sinh lớp 11A2 đạt từ 8.0 điểm, sắp xếp điểm giảm dần.',
-        answerParts: [
-          'Lệnh tạo bảng: ',
-          { blank: 'CREATE TABLE KET_QUA' },
-          ' với ',
-          { blank: 'SBD CHAR(6) PRIMARY KEY' },
-          ', MonThi VARCHAR(30), DiemThi REAL và ',
-          { blank: 'FOREIGN KEY (SBD) REFERENCES THI_SINH(SBD)' },
-          '. Lệnh truy vấn cần ',
-          { blank: 'nối hai bảng bằng SBD' },
-          ', lọc ',
-          { blank: "Lop = '11A2' AND DiemThi >= 8.0" },
-          ' và sắp xếp ',
-          { blank: 'ORDER BY DiemThi DESC' },
-          '.'
-        ],
-        sqlAnswer: "CREATE TABLE KET_QUA (\n  SBD CHAR(6) PRIMARY KEY,\n  MonThi VARCHAR(30),\n  DiemThi REAL,\n  FOREIGN KEY (SBD) REFERENCES THI_SINH(SBD)\n);\n\nSELECT THI_SINH.SBD, HoTen, DiemThi\nFROM THI_SINH INNER JOIN KET_QUA ON THI_SINH.SBD = KET_QUA.SBD\nWHERE Lop = '11A2' AND DiemThi >= 8.0\nORDER BY DiemThi DESC;",
-        notes: 'Lệnh đầu dùng CHAR(6), VARCHAR(30), REAL, PRIMARY KEY và FOREIGN KEY. Lệnh truy vấn nối hai bảng theo SBD, lọc lớp và điểm, rồi sắp xếp DESC.'
-      }
-    ];
+    const examSets = window.examData;
 
     const TYPE_LABEL = { mcq: 'Trắc nghiệm', tf: 'Đúng / Sai', essay: 'Tự luận' };
     const LETTERS = ['A', 'B', 'C', 'D'];
     const screens = {
+      home: document.getElementById('homeScreen'),
+      exam: document.getElementById('examScreen'),
       start: document.getElementById('startScreen'),
       quiz: document.getElementById('quizScreen'),
       result: document.getElementById('resultScreen')
@@ -677,6 +464,100 @@
       auto: { correct: 1500, wrong: 2600 }, sound: false, sessionKey: ''
     };
     const $ = id => document.getElementById(id);
+    let selectedSubject = 'Tin học';
+    let activeExam = null;
+
+    function countQuestionTypes(questions) {
+      const counts = { total: questions.length, mcq: 0, tf: 0, essay: 0 };
+      questions.forEach(question => { if (counts[question.type] !== undefined) counts[question.type]++; });
+      return counts;
+    }
+    function formatExamDate(value) {
+      const [year, month, day] = value.split('-');
+      return day + '/' + month + '/' + year;
+    }
+    function latestExamDate(exams) {
+      return exams.reduce((latest, exam) => exam.updatedAt > latest ? exam.updatedAt : latest, '');
+    }
+    function examCountText(counts) {
+      return counts.total + ' câu · ' + counts.mcq + ' trắc nghiệm · ' + counts.tf + ' đúng / sai · ' + counts.essay + ' tự luận';
+    }
+    function prepareExamSettings(exam) {
+      activeExam = exam;
+      const counts = countQuestionTypes(exam.questions);
+      $('mcqCount').textContent = counts.mcq;
+      $('tfCount').textContent = counts.tf;
+      $('essayCount').textContent = counts.essay;
+      $('selectedExamTitle').textContent = exam.title;
+      const options = [
+        ['all', 'Trọn bộ · ' + counts.total + ' câu'],
+        ['mcq', 'Phần I · ' + TYPE_LABEL.mcq + ' · ' + counts.mcq + ' câu'],
+        ['tf', 'Phần II · ' + TYPE_LABEL.tf + ' · ' + counts.tf + ' câu'],
+        ['essay', 'Phần III · ' + TYPE_LABEL.essay + ' · ' + counts.essay + ' câu']
+      ];
+      const select = $('rangeSelect');
+      select.replaceChildren();
+      options.forEach(([value, label]) => {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = label;
+        select.append(option);
+      });
+      select.value = 'all';
+    }
+    function createRandomExam(exams) {
+      const source = exams.flatMap(exam => exam.questions);
+      const standard = countQuestionTypes(exams[0].questions);
+      const questions = ['mcq', 'tf', 'essay'].flatMap(type =>
+        shuffle(source.filter(question => question.type === type)).slice(0, standard[type])
+      );
+      return {
+        id: 'tin-random', subject: selectedSubject, title: 'Ngẫu nhiên trộn đề',
+        updatedAt: latestExamDate(exams), questions: shuffle(questions)
+      };
+    }
+    function addExamCard(exam, onSelect) {
+      const card = document.createElement('button');
+      card.className = 'subject-card exam-card';
+      card.type = 'button';
+      const title = document.createElement('span');
+      title.className = 'subject-name';
+      title.textContent = exam.title;
+      const details = document.createElement('span');
+      details.className = 'exam-detail';
+      details.textContent = examCountText(countQuestionTypes(exam.questions));
+      const date = document.createElement('span');
+      date.className = 'exam-detail';
+      date.textContent = 'Cập nhật ' + formatExamDate(exam.updatedAt);
+      card.append(title, details, date);
+      card.addEventListener('click', onSelect);
+      $('examList').append(card);
+    }
+    function renderExamList() {
+      const exams = examSets.filter(exam => exam.subject === selectedSubject);
+      $('examTitle').textContent = 'Chọn đề ' + selectedSubject;
+      $('examList').replaceChildren();
+      exams.forEach(exam => addExamCard(exam, () => {
+        prepareExamSettings(exam);
+        showScreen('start');
+      }));
+      if (exams.length) {
+        const randomExam = createRandomExam(exams);
+        addExamCard(randomExam, () => {
+          prepareExamSettings(createRandomExam(exams));
+          showScreen('start');
+        });
+      }
+    }
+
+    function setSubjectChrome(isHome) {
+      document.title = isHome ? 'Ôn tập · Chọn môn' : 'Ôn tập Tin học 11 · Cuối học kì I';
+      $('brand').setAttribute('aria-label', isHome ? 'Ôn tập' : 'Ôn tập Tin học 11');
+      $('brandMark').textContent = isHome ? 'ÔN' : 'T11';
+      $('brandName').textContent = isHome ? 'ÔN TẬP' : 'ÔN TẬP TIN HỌC';
+      $('brandSub').textContent = isHome ? 'CHỌN MÔN' : 'Kiểm tra cuối học kì I';
+      $('footerTitle').textContent = isHome ? 'Ôn tập' : 'Ôn tập Tin học 11 · Cuối học kì I';
+    }
 
     function shuffle(items) {
       const copy = items.slice();
@@ -689,7 +570,31 @@
     function escapeHTML(value) {
       return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
     }
+    function safePromptHTML(value) {
+      const allowed = new Set(['<code>', '</code>', '&amp;', '&lt;', '&gt;']);
+      return String(value).split(/(<\/?code>|&(?:amp|lt|gt);)/gi)
+        .map(part => allowed.has(part.toLowerCase()) ? part : escapeHTML(part)).join('');
+    }
+    function renderQuestionContext(question) {
+      const blocks = question.contextBlocks || [];
+      if (!blocks.length) return '';
+      const html = blocks.map(block => {
+        if (block.type !== 'table') return '<p>' + escapeHTML(block.text || '') + '</p>';
+        const rows = (block.rows || []).map((row, rowIndex) => '<tr>' + row.map(cell =>
+          rowIndex === 0 ? '<th scope="col">' + escapeHTML(cell) + '</th>' : '<td>' + escapeHTML(cell) + '</td>'
+        ).join('') + '</tr>').join('');
+        return '<table><tbody>' + rows + '</tbody></table>';
+      }).join('');
+      return '<div class="question-context">' + html + '</div>';
+    }
     function showScreen(name) {
+      if (name === 'home') {
+        clearTimeout(state.timer);
+        state.timer = null;
+        setSubjectChrome(true);
+      } else {
+        setSubjectChrome(false);
+      }
       Object.values(screens).forEach(screen => screen.classList.remove('active'));
       screens[name].classList.add('active');
       $('topHud').hidden = name !== 'quiz';
@@ -731,6 +636,7 @@
       return Math.min(state.streak, 5) * 10 + 100;
     }
     function startSession() {
+      if (!activeExam) return;
       const range = $('rangeSelect').value;
       const speed = $('speedSelect').value;
       state.auto = speed === 'fast' ? { correct: 800, wrong: 1600 }
@@ -740,7 +646,7 @@
       state.sound = $('soundSetting').checked;
       $('soundButton').textContent = state.sound ? '♫' : '♬';
       $('soundButton').setAttribute('aria-label', state.sound ? 'Tắt âm thanh' : 'Bật âm thanh');
-      const filtered = questionBank.filter(question => range === 'all' || question.type === range);
+      const filtered = activeExam.questions.filter(question => range === 'all' || question.type === range);
       state.source = $('shuffleQuestions').checked ? shuffle(filtered) : filtered.slice();
       state.list = state.source.map(question => {
         const copy = { ...question };
@@ -753,7 +659,7 @@
       });
       state.index = 0; state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0;
       state.results = []; state.selected = new Set(); state.answered = false;
-      state.sessionKey = range;
+      state.sessionKey = activeExam.id + ':' + range;
       $('sideBest').textContent = '0';
       showScreen('quiz');
       renderQuestion();
@@ -792,7 +698,7 @@
       $('progressCaption').textContent = 'Câu ' + (state.index + 1) + ' trên ' + total;
       $('progressPercent').textContent = donePercent + '%';
       const base = '<div class="question-meta"><span class="type-tag">' + TYPE_LABEL[question.type] + '</span><span class="topic-tag">' + escapeHTML(question.topic) + '</span></div>' +
-        '<h2 id="currentQuestion">' + question.prompt + '</h2>';
+        renderQuestionContext(question) + '<h2 id="currentQuestion">' + safePromptHTML(question.prompt) + '</h2>';
       if (question.type === 'mcq') renderMCQ(question, base);
       else if (question.type === 'tf') renderTF(question, base);
       else renderEssay(question, base);
@@ -834,19 +740,26 @@
       $('submitTF').addEventListener('click', answerTF);
     }
     function renderEssay(question, base) {
-      const parts = question.answerParts.map(part => typeof part === 'string'
+      const answerParts = question.answerParts || [];
+      const parts = answerParts.map(part => typeof part === 'string'
         ? escapeHTML(part)
         : '<button type="button" class="blank-button" data-answer="' + escapeHTML(part.blank) + '" aria-label="Mở từ khóa">_______</button>'
       ).join('');
+      const recallBox = answerParts.length
+        ? '<div class="recall-box" style="margin-top:.85rem"><div class="recall-title">Gợi nhớ từ khóa · nhấn để mở</div><div class="recall-answer" id="recallAnswer">' + parts + '</div></div>'
+        : '';
+      const essayHelp = answerParts.length
+        ? 'Hãy thử tự trình bày trước. Sau đó mở từng từ khóa để đối chiếu đáp án mẫu.'
+        : 'Hãy thử tự trình bày trước. Sau đó mở đáp án tham khảo để đối chiếu.';
       let extra = '';
       if (question.sqlAnswer) extra = '<pre>' + escapeHTML(question.sqlAnswer) + '</pre>';
       $('questionCard').innerHTML = base +
-        '<p class="essay-help">Hãy thử tự trình bày trước. Sau đó mở từng từ khóa để đối chiếu đáp án mẫu.</p>' +
+        '<p class="essay-help">' + essayHelp + '</p>' +
         '<label class="essay-input-label" for="essayNotes">Ghi nhanh ý trả lời (chỉ dùng trong lượt này)</label>' +
         '<textarea class="essay-notes" id="essayNotes" placeholder="Viết các ý chính hoặc câu lệnh SQL bạn nhớ được…"></textarea>' +
-        '<div class="recall-box" style="margin-top:.85rem"><div class="recall-title">Gợi nhớ từ khóa · nhấn để mở</div><div class="recall-answer" id="recallAnswer">' + parts + '</div></div>' +
+        recallBox +
         '<div class="answer-panel" id="answerPanel"><strong>Đáp án tham khảo</strong><p>' + escapeHTML(question.notes) + '</p>' + extra + '</div>' +
-        '<div class="essay-actions"><button class="quiet-button" type="button" id="showAllBlanks">Mở tất cả từ khóa</button><div class="essay-actions-right">' +
+        '<div class="essay-actions"><button class="quiet-button" type="button" id="showAllBlanks">' + (answerParts.length ? 'Mở tất cả từ khóa' : 'Xem đáp án tham khảo') + '</button><div class="essay-actions-right">' +
         '<button class="secondary-button" type="button" id="essayRetry">Cần ôn lại</button><button class="primary-button" type="button" id="essayRemember">Đã nhớ</button></div></div>' +
         '<div class="feedback" id="feedback" role="status"></div><div class="question-actions" id="afterActions"></div>';
       $('questionCard').querySelectorAll('.blank-button').forEach(button => {
@@ -937,7 +850,9 @@
         state.streak = 0;
         playResult(false);
       }
-      state.results.push({ id: question.id, type: question.type, topic: question.topic, prompt: question.prompt.replace(/<[^>]*>/g, ''), correct: fullyCorrect, units, points });
+      const promptText = String(question.reviewPrompt || question.prompt)
+        .replace(/<\/?code>/gi, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+      state.results.push({ id: question.id, type: question.type, topic: question.topic, prompt: promptText, correct: fullyCorrect, units, points });
       updateHUD();
     }
     function showFeedback(isGood, message) {
@@ -988,6 +903,13 @@
       showScreen('result');
     }
     $('setupForm').addEventListener('submit', event => { event.preventDefault(); startSession(); });
+    $('tinHocSubject').addEventListener('click', () => {
+      selectedSubject = 'Tin học';
+      renderExamList();
+      showScreen('exam');
+    });
+    $('backToHome').addEventListener('click', () => showScreen('home'));
+    $('backToExamList').addEventListener('click', () => showScreen('exam'));
     $('soundButton').addEventListener('click', () => {
       state.sound = !state.sound;
       $('soundButton').textContent = state.sound ? '♫' : '♬';
@@ -1002,6 +924,7 @@
       if (question.type === 'mcq' && /^[1-4]$/.test(event.key)) answerMCQ(Number(event.key) - 1);
       if (question.type === 'mcq' && /^[a-d]$/i.test(event.key)) answerMCQ(event.key.toUpperCase().charCodeAt(0) - 65);
     });
+    showScreen('home');
   </script>
 </body>
 </html>
