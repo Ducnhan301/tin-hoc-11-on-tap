@@ -2,6 +2,8 @@
 
 Quiz chạy trực tiếp trong trình duyệt, không cần cài thêm thư viện hay kết nối mạng.
 
+Mở bản web: https://ducnhan301.github.io/tin-hoc-11-on-tap/
+
 ## Mở quiz
 
 Mở index.html bằng Chrome, Edge hoặc Firefox. Chọn phần muốn ôn rồi bấm **Bắt đầu ôn tập**.
