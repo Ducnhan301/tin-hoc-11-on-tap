@@ -725,6 +725,7 @@
     }
     function renderTF(question, base) {
       state.tfAnswers = new Map();
+      const questionBase = base.replace(/ Tích các nhận định đúng\.(?=<\/h2>)/i, '');
       const statements = question.statements.map((statement, index) => {
         const letter = String.fromCharCode(97 + index);
         return '<div class="tf-item" data-index="' + index + '">' +
@@ -734,7 +735,7 @@
           '<button class="tf-choice" type="button" data-index="' + index + '" data-value="false" aria-pressed="false">Sai</button></div>' +
           '<span class="tf-status">Chưa chọn</span></div>';
       }).join('');
-      $('questionCard').innerHTML = base +
+      $('questionCard').innerHTML = questionBase +
         '<p class="tf-instruction">Chọn Đúng hoặc Sai cho từng nhận định.</p>' +
         '<div class="tf-list" role="group" aria-labelledby="currentQuestion">' + statements + '</div>' +
         '<div class="question-actions"><button class="primary-button" id="submitTF" type="button" disabled>Nộp câu trả lời</button></div>' +
