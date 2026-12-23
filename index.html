@@ -196,18 +196,24 @@
     .tf-instruction { color: var(--muted); margin: -.4rem 0 .85rem; font-size: .86rem; }
     .tf-list { display: grid; gap: .55rem; }
     .tf-item {
-      width: 100%; display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: .7rem;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .55rem .8rem;
       padding: .75rem; border: 1px solid var(--line); border-radius: var(--radius-md);
-      background: #1d2936; color: #dce5ed; text-align: left; cursor: pointer; transition: .18s ease;
+      background: var(--surface); color: var(--ink); transition: border-color .18s;
     }
-    .tf-item:hover:not(:disabled) { background: #243442; border-color: #7895a4; }
-    .tf-item[aria-pressed="true"] { border-color: var(--amber); background: rgba(255,183,94,.09); }
-    .tf-item.correct { border-color: var(--good); background: rgba(58, 129, 91, .2); }
-    .tf-item.incorrect { border-color: var(--bad); background: rgba(145, 60, 57, .2); }
-    .tf-index { width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: .48rem; background: #2a3847; color: #bcc8d3; font-size: .72rem; font-weight: 800; }
-    .tf-copy { font-size: .87rem; line-height: 1.45; }
-    .tf-status { min-width: 5.1rem; color: var(--muted); font-size: .7rem; font-weight: 800; text-align: right; }
-    .tf-item[aria-pressed="true"] .tf-status { color: var(--amber); }
+    .tf-statement { min-width: 0; display: flex; align-items: flex-start; gap: .7rem; }
+    .tf-index { width: 1.75rem; height: 1.75rem; flex: none; display: grid; place-items: center; border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--muted); font-size: .72rem; font-weight: 800; }
+    .tf-copy { min-width: 0; font-size: .87rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .tf-answer-pair { display: grid; grid-template-columns: repeat(2, minmax(5.25rem, 1fr)); gap: .4rem; }
+    .tf-choice { min-width: 0; min-height: 44px; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--ink); font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer; transition: border-color .18s, background .18s; }
+    .tf-choice:hover:not(:disabled) { border-color: var(--mint); }
+    .tf-choice[aria-pressed="true"] { border: 2px solid var(--amber); font-weight: 900; }
+    .tf-choice[aria-pressed="true"]::after { content: " ✓"; }
+    .tf-choice:disabled { cursor: default; }
+    .tf-item.correct { border-color: var(--good); }
+    .tf-item.incorrect { border-color: var(--bad); }
+    .tf-status { grid-column: 1 / -1; min-width: 0; color: var(--muted); font-size: .72rem; font-weight: 800; }
+    .tf-item.correct .tf-status { color: var(--good); }
+    .tf-item.incorrect .tf-status { color: var(--bad); }
     .question-actions { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
     .feedback {
       display: none; margin-top: 1rem; padding: .8rem .9rem; border-radius: var(--radius-md);
@@ -299,8 +305,9 @@
       .question-card { min-height: 0; padding: 1rem; }
       .options-grid { grid-template-columns: 1fr; }
       .option-card { min-height: 3.6rem; }
-      .tf-item { grid-template-columns: 1.75rem 1fr; }
-      .tf-status { grid-column: 2; text-align: left; }
+      .tf-item { grid-template-columns: minmax(0, 1fr); }
+      .tf-answer-pair { grid-column: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+      .tf-status { grid-column: 1; text-align: left; }
       .side-stack { grid-template-columns: 1fr 1fr; }
       .side-card { padding: .75rem; }
       .result-grid { gap: .4rem; }
@@ -460,7 +467,7 @@
     };
     const state = {
       source: [], list: [], index: 0, score: 0, streak: 0, bestStreak: 0, correct: 0,
-      results: [], selected: new Set(), answered: false, timer: null,
+      results: [], selected: new Set(), tfAnswers: new Map(), answered: false, timer: null,
       auto: { correct: 1500, wrong: 2600 }, sound: false, sessionKey: ''
     };
     const $ = id => document.getElementById(id);
@@ -717,24 +724,31 @@
       });
     }
     function renderTF(question, base) {
-      const statements = question.statements.map((statement, index) =>
-        '<button class="tf-item" type="button" aria-pressed="false" data-index="' + index + '">' +
-        '<span class="tf-index">' + String.fromCharCode(97 + index) + ')</span>' +
-        '<span class="tf-copy">' + escapeHTML(statement.text) + '</span>' +
-        '<span class="tf-status">Chưa tích</span></button>'
-      ).join('');
+      state.tfAnswers = new Map();
+      const statements = question.statements.map((statement, index) => {
+        const letter = String.fromCharCode(97 + index);
+        return '<div class="tf-item" data-index="' + index + '">' +
+          '<div class="tf-statement"><span class="tf-index">' + letter + ')</span><span class="tf-copy">' + escapeHTML(statement.text) + '</span></div>' +
+          '<div class="tf-answer-pair" role="group" aria-label="Chọn Đúng hoặc Sai cho ý ' + letter + '">' +
+          '<button class="tf-choice" type="button" data-index="' + index + '" data-value="true" aria-pressed="false">Đúng</button>' +
+          '<button class="tf-choice" type="button" data-index="' + index + '" data-value="false" aria-pressed="false">Sai</button></div>' +
+          '<span class="tf-status">Chưa chọn</span></div>';
+      }).join('');
       $('questionCard').innerHTML = base +
-        '<p class="tf-instruction">Tích những nhận định đúng. Mỗi ý đúng hoặc sai được tính riêng.</p>' +
+        '<p class="tf-instruction">Chọn Đúng hoặc Sai cho từng nhận định.</p>' +
         '<div class="tf-list" role="group" aria-labelledby="currentQuestion">' + statements + '</div>' +
-        '<div class="question-actions"><button class="primary-button" id="submitTF" type="button">Nộp câu trả lời</button></div>' +
+        '<div class="question-actions"><button class="primary-button" id="submitTF" type="button" disabled>Nộp câu trả lời</button></div>' +
         '<div class="feedback" id="feedback" role="status"></div><div class="question-actions" id="afterActions"></div>';
-      $('questionCard').querySelectorAll('.tf-item').forEach(button => {
+      $('questionCard').querySelectorAll('.tf-choice').forEach(button => {
         button.addEventListener('click', () => {
           if (state.answered) return;
           const index = Number(button.dataset.index);
-          if (state.selected.has(index)) state.selected.delete(index); else state.selected.add(index);
-          button.setAttribute('aria-pressed', String(state.selected.has(index)));
-          button.querySelector('.tf-status').textContent = state.selected.has(index) ? 'Đã tích' : 'Chưa tích';
+          state.tfAnswers.set(index, button.dataset.value === 'true');
+          button.parentElement.querySelectorAll('.tf-choice').forEach(choice => {
+            choice.setAttribute('aria-pressed', String(choice === button));
+          });
+          button.closest('.tf-item').querySelector('.tf-status').textContent = 'Đã chọn: ' + (button.dataset.value === 'true' ? 'Đúng' : 'Sai');
+          $('submitTF').disabled = !question.statements.every((_, itemIndex) => state.tfAnswers.has(itemIndex));
         });
       });
       $('submitTF').addEventListener('click', answerTF);
@@ -800,21 +814,23 @@
     }
     function answerTF() {
       if (state.answered) return;
-      state.answered = true;
       const question = state.list[state.index];
+      if (!question.statements.every((_, index) => state.tfAnswers.has(index))) return;
+      state.answered = true;
       let matches = 0;
       const buttons = $('questionCard').querySelectorAll('.tf-item');
       buttons.forEach((button, index) => {
-        const selected = state.selected.has(index);
+        const selected = state.tfAnswers.get(index);
         const expected = question.statements[index].correct;
         const good = selected === expected;
         if (good) matches++;
-        button.disabled = true;
+        button.querySelectorAll('.tf-choice').forEach(choice => { choice.disabled = true; });
         button.classList.add(good ? 'correct' : 'incorrect');
-        button.setAttribute('aria-pressed', String(selected));
+        const selectedText = selected ? 'Đúng' : 'Sai';
+        const expectedText = expected ? 'Đúng' : 'Sai';
         button.querySelector('.tf-status').textContent = good
-          ? (expected ? 'Đúng ý' : 'Đúng · bỏ trống')
-          : (selected ? 'Bỏ tích ý này' : 'Thiếu ý đúng');
+          ? 'Bạn chọn: ' + selectedText + ' · Bạn trả lời đúng'
+          : 'Bạn chọn: ' + selectedText + ' · Bạn trả lời sai · Đáp án: ' + expectedText;
       });
       const partialPoints = [0, 10, 25, 50, 100][matches];
       const perfect = matches === 4;
