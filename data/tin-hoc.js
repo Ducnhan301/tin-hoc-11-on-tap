@@ -1,6 +1,6 @@
 window.examData = [
   {
-    id:"tin-1", subject:"Tin học", title:"Đề 1", updatedAt:"2026-12-23",
+    id:"tin-1", subject:"Tin học", semester:1, title:"Đề 1", updatedAt:"2026-12-23",
     questions: [
       {
         id: 'm1', type: 'mcq', section: 'Phần I', topic: 'Hệ điều hành',
@@ -216,6 +216,7 @@ window.examData = [
           { blank: 'lưu biên bản hệ thống để giám sát truy cập' }, '; ',
           { blank: 'đảm bảo an ninh mạng và sao lưu dữ liệu định kì' }, '.'
         ],
+        review: "Thử kể tên ba thành phần của hệ CSDL và giải thích vai trò của từng thành phần. Sau đó nêu bốn cách bảo vệ dữ liệu, từ phân quyền đến sao lưu.",
         notes: 'Tự nhớ đủ ba thành phần của hệ CSDL và bốn biện pháp an toàn dữ liệu trước khi mở các từ khóa.'
       },
       {
@@ -228,6 +229,7 @@ window.examData = [
           { blank: 'NgaySinh' }, ' vì các giá trị đều khác nhau; chọn ',
           { blank: 'NgaySinh làm khóa chính' }, ' vì nhận diện được mỗi hàng và dùng một trường.'
         ],
+        review: "Đếm số hàng để xác định số bộ và số cột để xác định số thuộc tính. Khi chọn khóa, kiểm tra xem có hai hàng nào cùng giá trị ở trường đó hay không. NgaySinh chỉ duy nhất trong mẫu đã cho.",
         notes: 'Đề có hai học sinh cùng họ tên, cùng giới tính, cùng lớp hoặc cùng quê; NgaySinh là trường duy nhất có giá trị không trùng trong bảng.'
       },
       {
@@ -249,6 +251,7 @@ window.examData = [
           '.'
         ],
         sqlAnswer: "CREATE TABLE KET_QUA (\n  SBD CHAR(6) PRIMARY KEY,\n  MonThi VARCHAR(30),\n  DiemThi REAL,\n  FOREIGN KEY (SBD) REFERENCES THI_SINH(SBD)\n);\n\nSELECT THI_SINH.SBD, HoTen, DiemThi\nFROM THI_SINH INNER JOIN KET_QUA ON THI_SINH.SBD = KET_QUA.SBD\nWHERE Lop = '11A2' AND DiemThi >= 8.0\nORDER BY DiemThi DESC;",
+        review: "Kiểm tra hai vai trò của SBD trong KET_QUA. Khi viết truy vấn, nối hai bảng theo SBD, lọc cả lớp và điểm, rồi dùng DESC để xếp điểm từ cao xuống thấp.",
         notes: 'Lệnh đầu dùng CHAR(6), VARCHAR(30), REAL, PRIMARY KEY và FOREIGN KEY. Lệnh truy vấn nối hai bảng theo SBD, lọc lớp và điểm, rồi sắp xếp DESC.'
       }
 
@@ -257,6 +260,7 @@ window.examData = [
   {
     "id": "tin-2",
     "subject": "Tin học",
+    "semester": 1,
     "title": "Đề 2",
     "updatedAt": "2026-12-23",
     "questions": [
@@ -601,6 +605,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "Nêu khái niệm: quan hệ, thuộc tính, bộ và khóa chính trong CSDL quan hệ.",
         "answerParts": [],
+        "review": "Nhìn vào một bảng và chỉ ra một thuộc tính, một bộ và khóa chính. Giá trị khóa chính phải duy nhất và không được để trống.",
         "notes": "Câu 1 (1,0 điểm) – mỗi khái niệm đúng 0,25 điểm:\n• Quan hệ: một bảng dữ liệu gồm các hàng và các cột.\n• Thuộc tính (trường): một cột của bảng, mô tả một đặc điểm của đối tượng.\n• Bộ (bản ghi): một hàng của bảng, chứa dữ liệu về một đối tượng.\n• Khóa chính: thuộc tính (hoặc tập thuộc tính) được chọn để phân biệt duy nhất mỗi bộ; giá trị không trùng lặp và không được để trống.",
         "reviewPrompt": "Nêu khái niệm: quan hệ, thuộc tính, bộ và khóa chính trong CSDL quan hệ."
       },
@@ -611,6 +616,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "Cho bảng HOCSINH gồm các bản ghi sau (MaHS – HoTen – MaLop):\nHS01 – Nguyễn Văn An – 11A1;   HS02 – Trần Thị Bình – 11A2;   HS03 – Nguyễn Văn An – 11A2.\na) Giải thích vì sao không nên chọn HoTen làm khóa chính của bảng này.\nb) Có thêm bảng LOP(MaLop, TenLop). Dùng hai bảng LOP và HOCSINH để phân biệt khóa chính với khóa ngoài.",
         "answerParts": [],
+        "review": "HS01 và HS03 trùng họ tên nhưng khác MaHS. Hãy chỉ ra vì sao MaLop là khóa chính ở bảng LOP và là khóa ngoài ở bảng HOCSINH.",
         "notes": "Câu 2 (1,0 điểm):\na) (0,5 điểm) Họ tên có thể trùng nhau – ví dụ HS01 và HS03 cùng tên “Nguyễn Văn An” – nên HoTen không phân biệt được mỗi bản ghi (0,25). Nêu được trường thay thế phù hợp là MaHS (0,25).\nb) (0,5 điểm) Khóa chính: MaLop trong LOP và MaHS trong HOCSINH, dùng để phân biệt mỗi bản ghi trong bảng của nó (0,25). Khóa ngoài: MaLop trong HOCSINH, tham chiếu tới khóa chính MaLop của LOP để liên kết học sinh với lớp (0,25).",
         "reviewPrompt": "Cho bảng HOCSINH gồm các bản ghi sau (MaHS – HoTen – MaLop):\nHS01 – Nguyễn Văn An – 11A1;   HS02 – Trần Thị Bình – 11A2;   HS03 – Nguyễn Văn An – 11A2.\na) Giải thích vì sao không nên chọn HoTen làm khóa chính của bảng này.\nb) Có thêm bảng LOP(MaLop, TenLop). Dùng hai bảng LOP và HOCSINH để phân biệt khóa chính với khóa ngoài."
       },
@@ -621,6 +627,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "Một cửa hàng cần quản lí thông tin khách hàng và các đơn hàng của khách.\na) Thiết kế hai bảng KHACHHANG và DONHANG: nêu các trường, chỉ rõ khóa chính của mỗi bảng và khóa ngoài dùng để liên kết.\nb) Viết câu lệnh truy vấn (hoặc mô tả thao tác trên phần mềm đã học) để lấy mã các đơn hàng của khách hàng có mã KH01.",
         "answerParts": [],
+        "review": "Một khách hàng có thể đặt nhiều đơn. Mỗi đơn có MaDH riêng và chứa MaKH để liên kết với khách hàng. Khi lọc theo MaKH, trường cần hiển thị là MaDH.",
         "notes": "Câu 3 (1,0 điểm):\na) (0,5 điểm) KHACHHANG(MaKH, HoTen, SoDienThoai, DiaChi), khóa chính MaKH (0,25). DONHANG(MaDH, MaKH, NgayDat, TongTien), khóa chính MaDH, khóa ngoài MaKH tham chiếu KHACHHANG (0,25). Chấp nhận tên trường khác nếu hợp lí và đủ khóa.\nb) (0,5 điểm) Ví dụ SQL: SELECT MaDH FROM DONHANG WHERE MaKH = 'KH01';  Chọn đúng bảng và trường cần lấy (0,25); điều kiện lọc đúng (0,25). Nếu mô tả thao tác trên giao diện: chọn bảng DONHANG, đặt điều kiện MaKH = KH01, hiển thị MaDH – chấm tương đương.",
         "reviewPrompt": "Một cửa hàng cần quản lí thông tin khách hàng và các đơn hàng của khách.\na) Thiết kế hai bảng KHACHHANG và DONHANG: nêu các trường, chỉ rõ khóa chính của mỗi bảng và khóa ngoài dùng để liên kết.\nb) Viết câu lệnh truy vấn (hoặc mô tả thao tác trên phần mềm đã học) để lấy mã các đơn hàng của khách hàng có mã KH01."
       }
@@ -629,6 +636,7 @@ window.examData = [
   {
     "id": "tin-3",
     "subject": "Tin học",
+    "semester": 1,
     "title": "Đề 3",
     "updatedAt": "2026-12-23",
     "questions": [
@@ -973,6 +981,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "Vì sao cần bảo mật hệ CSDL? Nêu ba biện pháp bảo mật hệ CSDL.",
         "answerParts": [],
+        "review": "Thử ghép mỗi rủi ro với một biện pháp phù hợp. Xác thực giúp kiểm tra danh tính, phân quyền giới hạn thao tác, còn sao lưu giúp khôi phục dữ liệu.",
         "notes": "Câu 1 (1,0 điểm):\n• (0,25) Tầm quan trọng: CSDL thường chứa thông tin quan trọng, riêng tư; cần ngăn truy cập trái phép, tránh lộ lọt, mất mát hoặc bị sửa sai dữ liệu.\n• (0,75) Mỗi biện pháp đúng 0,25, ví dụ: xác thực người dùng (tên đăng nhập, mật khẩu); phân quyền truy cập (ai được xem, ai được sửa); mã hóa dữ liệu; sao lưu định kỳ; ghi nhật ký truy cập. Chấp nhận biện pháp khác đúng theo bài học.",
         "reviewPrompt": "Vì sao cần bảo mật hệ CSDL? Nêu ba biện pháp bảo mật hệ CSDL."
       },
@@ -983,6 +992,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "Lấy ví dụ quản lí thư viện trường học, giải thích các khái niệm: cơ sở dữ liệu, hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu.",
         "answerParts": [],
+        "review": "Trong thư viện, phân biệt dữ liệu sách và phiếu mượn, phần mềm quản trị dữ liệu và ứng dụng mượn trả. Ba thành phần này cùng tạo thành hệ CSDL.",
         "notes": "Câu 2 (1,0 điểm):\n• (0,25) CSDL: tập hợp dữ liệu có liên quan với nhau, được lưu trữ có tổ chức để khai thác thông tin – ví dụ dữ liệu về sách, bạn đọc, phiếu mượn của thư viện.\n• (0,25) Hệ quản trị CSDL: phần mềm giúp tạo lập, cập nhật, lưu trữ và khai thác CSDL – ví dụ MySQL, SQL Server.\n• (0,25) Hệ CSDL: gồm CSDL, hệ quản trị CSDL và (theo SGK) các phần mềm ứng dụng khai thác CSDL – ví dụ toàn bộ hệ thống tra cứu, mượn trả sách của thư viện.\n• (0,25) Ví dụ minh họa nhất quán, đúng với bối cảnh thư viện.",
         "reviewPrompt": "Lấy ví dụ quản lí thư viện trường học, giải thích các khái niệm: cơ sở dữ liệu, hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu."
       },
@@ -993,6 +1003,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "Phòng y tế trường đã có bảng HOCSINH(MaHS, HoTen, MaLop) và cần ghi lại mỗi lượt học sinh đến khám (ngày khám, lí do).\na) Thiết kế bảng LUOTKHAM: nêu các trường, chỉ rõ khóa chính và khóa ngoài.\nb) Viết câu lệnh (hoặc mô tả thao tác) để thêm một lượt khám của học sinh HS03 vào ngày 15/12/2026 với lí do “đau đầu”.",
         "answerParts": [],
+        "review": "Một học sinh có thể đến khám nhiều lần. Mỗi lượt cần MaLK riêng, còn MaHS liên kết lượt khám với học sinh. Đối chiếu thứ tự các giá trị khi dùng INSERT INTO.",
         "notes": "Câu 3 (1,0 điểm):\na) (0,5 điểm) LUOTKHAM(MaLK, MaHS, NgayKham, LyDo) (0,25); khóa chính MaLK, khóa ngoài MaHS tham chiếu HOCSINH (0,25). Chấp nhận thiết kế khác hợp lí và đủ khóa.\nb) (0,5 điểm) Ví dụ SQL: INSERT INTO LUOTKHAM VALUES ('LK001', 'HS03', '2026-12-15', 'Đau đầu');  Dùng đúng loại lệnh thêm dữ liệu vào đúng bảng (0,25); giá trị khớp thứ tự và ý nghĩa các trường (0,25). Mô tả thao tác trên giao diện (mở bảng LUOTKHAM, thêm bản ghi mới, nhập đúng dữ liệu) chấm tương đương. Định dạng ngày theo cách lớp đã học.",
         "reviewPrompt": "Phòng y tế trường đã có bảng HOCSINH(MaHS, HoTen, MaLop) và cần ghi lại mỗi lượt học sinh đến khám (ngày khám, lí do).\na) Thiết kế bảng LUOTKHAM: nêu các trường, chỉ rõ khóa chính và khóa ngoài.\nb) Viết câu lệnh (hoặc mô tả thao tác) để thêm một lượt khám của học sinh HS03 vào ngày 15/12/2026 với lí do “đau đầu”."
       }
@@ -1001,6 +1012,7 @@ window.examData = [
   {
     "id": "tin-4",
     "subject": "Tin học",
+    "semester": 1,
     "title": "Đề 4",
     "updatedAt": "2026-12-23",
     "questions": [
@@ -1345,6 +1357,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "a) Nêu khái niệm khóa và khóa ngoài trong CSDL quan hệ.\nb) Trong bài toán quản lí thư viện, kể hai loại thông tin cần lưu trữ và hai yêu cầu khai thác thông tin.",
         "answerParts": [],
+        "review": "Khóa giúp phân biệt từng bộ. Khóa ngoài liên kết các bảng. Với thư viện, hãy phân biệt dữ liệu cần lưu như tên sách với thao tác khai thác như tìm sách theo tên.",
         "notes": "Câu 1 (1,0 điểm):\na) (0,5 điểm) Khóa: thuộc tính (hoặc tập thuộc tính) có giá trị phân biệt được các bộ trong bảng (0,25). Khóa ngoài: thuộc tính trong bảng này dùng để tham chiếu tới khóa chính của bảng khác, tạo liên kết giữa hai bảng (0,25).\nb) (0,5 điểm) Thông tin cần lưu (0,25 – đủ hai ý): ví dụ thông tin sách, thông tin bạn đọc, thông tin mượn trả. Yêu cầu khai thác (0,25 – đủ hai ý): ví dụ tìm sách theo tên, liệt kê sách quá hạn chưa trả, thống kê sách được mượn nhiều.",
         "reviewPrompt": "a) Nêu khái niệm khóa và khóa ngoài trong CSDL quan hệ.\nb) Trong bài toán quản lí thư viện, kể hai loại thông tin cần lưu trữ và hai yêu cầu khai thác thông tin."
       },
@@ -1355,6 +1368,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "Phân biệt kiến trúc CSDL tập trung và CSDL phân tán. Với mỗi loại, nêu một ví dụ hoặc một ưu điểm.",
         "answerParts": [],
+        "review": "So sánh vị trí lưu dữ liệu trong hai kiến trúc. Thử giải thích vì sao thư viện một trường có thể quản lí tập trung, còn ngân hàng nhiều chi nhánh có thể lưu dữ liệu phân tán.",
         "notes": "Câu 2 (1,0 điểm):\n• (0,25) Tập trung: toàn bộ dữ liệu được lưu tại một nơi (một máy chủ hoặc một địa điểm).\n• (0,25) Phân tán: dữ liệu được lưu ở nhiều địa điểm nối mạng, nhưng người dùng khai thác như một CSDL thống nhất.\n• (0,5) Mỗi ví dụ hoặc ưu điểm hợp lí 0,25. Ví dụ: tập trung – CSDL thư viện của một trường, dễ quản lí và bảo mật; phân tán – CSDL của ngân hàng có nhiều chi nhánh, dữ liệu ở gần nơi sử dụng, một nơi gặp sự cố không làm ngừng toàn hệ thống.",
         "reviewPrompt": "Phân biệt kiến trúc CSDL tập trung và CSDL phân tán. Với mỗi loại, nêu một ví dụ hoặc một ưu điểm."
       },
@@ -1365,6 +1379,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "Trường có nhiều câu lạc bộ (CLB); mỗi học sinh tham gia một CLB.\na) Thiết kế hai bảng CLB và THANHVIEN: nêu các trường, chỉ rõ khóa chính của mỗi bảng và khóa ngoài dùng để liên kết.\nb) Viết câu lệnh tạo bảng CLB với khóa chính (hoặc mô tả các bước tạo bảng và chỉ định khóa chính trên phần mềm đã học).",
         "answerParts": [],
+        "review": "MaCLB xác định câu lạc bộ và MaHS xác định thành viên. Hãy chỉ ra trường liên kết hai bảng và vị trí khai báo PRIMARY KEY khi tạo bảng CLB.",
         "notes": "Câu 3 (1,0 điểm):\na) (0,5 điểm) CLB(MaCLB, TenCLB, ...), khóa chính MaCLB (0,25). THANHVIEN(MaHS, HoTen, MaLop, MaCLB), khóa chính MaHS, khóa ngoài MaCLB tham chiếu CLB (0,25).\nb) (0,5 điểm) Ví dụ SQL: CREATE TABLE CLB (MaCLB VARCHAR(10) PRIMARY KEY, TenCLB VARCHAR(100));  Dùng đúng lệnh tạo bảng với các trường hợp lí (0,25); chỉ định đúng khóa chính (0,25). Mô tả thao tác trên giao diện (tạo bảng, khai báo các trường, đặt MaCLB làm khóa chính) chấm tương đương.",
         "reviewPrompt": "Trường có nhiều câu lạc bộ (CLB); mỗi học sinh tham gia một CLB.\na) Thiết kế hai bảng CLB và THANHVIEN: nêu các trường, chỉ rõ khóa chính của mỗi bảng và khóa ngoài dùng để liên kết.\nb) Viết câu lệnh tạo bảng CLB với khóa chính (hoặc mô tả các bước tạo bảng và chỉ định khóa chính trên phần mềm đã học)."
       }
@@ -1373,6 +1388,7 @@ window.examData = [
   {
     "id": "tin-5",
     "subject": "Tin học",
+    "semester": 1,
     "title": "Đề 5",
     "updatedAt": "2026-12-23",
     "questions": [
@@ -2114,6 +2130,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "a) Nêu khái niệm cơ sở dữ liệu và hệ cơ sở dữ liệu.\nb) Nêu hai biện pháp bảo mật nhằm kiểm soát truy cập của người dùng và một biện pháp giúp khôi phục dữ liệu khi máy chủ gặp sự cố hỏng ổ cứng.",
         "answerParts": [],
+        "review": "Xác thực kiểm tra người đăng nhập là ai. Phân quyền xác định người đó được làm gì. Để khôi phục sau khi hỏng ổ cứng, cần có bản sao lưu ở nơi khác.",
         "notes": "Câu 1 (1,0 điểm):\na) (0,5 điểm) CSDL là tập hợp dữ liệu có liên quan với nhau, được lưu trữ có tổ chức trên hệ thống máy tính để phục vụ khai thác thông tin (0,25). Hệ CSDL gồm CSDL, hệ quản trị CSDL và các phần mềm ứng dụng khai thác CSDL (đối chiếu theo định nghĩa SGK lớp học) (0,25).\nb) (0,5 điểm) Hai biện pháp kiểm soát truy cập người dùng (0,25 – mỗi ý đúng 0,125 hoặc đủ 2 ý được 0,25): xác thực bằng tài khoản/mật khẩu, phân quyền truy cập theo vai trò (hoặc ghi nhật ký truy cập). Một biện pháp khôi phục khi hỏng ổ cứng (0,25): sao lưu dự phòng (backup) định kỳ sang thiết bị lưu trữ khác hoặc đám mây.",
         "reviewPrompt": "a) Nêu khái niệm cơ sở dữ liệu và hệ cơ sở dữ liệu.\nb) Nêu hai biện pháp bảo mật nhằm kiểm soát truy cập của người dùng và một biện pháp giúp khôi phục dữ liệu khi máy chủ gặp sự cố hỏng ổ cứng."
       },
@@ -2124,6 +2141,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "a) Dựa vào bảng trên, hãy chỉ rõ tên quan hệ, liệt kê các thuộc tính, cho biết bảng hiện có bao nhiêu bộ và nêu ý nghĩa của bộ đầu tiên.\nb) Dùng chính dữ liệu trong bảng trên để giải thích vì sao TenChuyenDe không thể chọn làm khóa chính, còn MaLHP phù hợp làm khóa chính.",
         "answerParts": [],
+        "review": "Đối chiếu hai dòng LHP01 và LHP03. Tên chuyên đề giống nhau, còn mã lớp học phần khác nhau. Kiểm tra lại số bộ và các thuộc tính của bảng.",
         "notes": "Câu 2 (1,0 điểm):\na) (0,5 điểm) Tên quan hệ: LOP_HOC_PHAN; các thuộc tính: MaLHP, TenChuyenDe, PhongHoc, SiSo (0,25). Bảng hiện có 3 bộ; bộ đầu tiên cho biết lớp học phần mã LHP01 học chuyên đề Thiết kế Web tại phòng P201 với sĩ số 25 học viên (0,25).\nb) (0,5 điểm) TenChuyenDe bị trùng giá trị 'Thiết kế Web' ở cả dòng LHP01 và LHP03 nên không phân biệt duy nhất được từng bộ (0,25). MaLHP là mã định danh riêng của từng lớp học phần, không trùng lặp và không để trống nên làm khóa chính được (0,25).",
         "reviewPrompt": "Cho bảng dữ liệu LOP_HOC_PHAN tại một trung tâm tin học như sau:\nMaLHP | TenChuyenDe | PhongHoc | SiSo\nLHP01 | Thiết kế Web | P201 | 25\nLHP02 | Cơ sở dữ liệu | P203 | 30\nLHP03 | Thiết kế Web | P205 | 28\na) Dựa vào bảng trên, hãy chỉ rõ tên quan hệ, liệt kê các thuộc tính, cho biết bảng hiện có bao nhiêu bộ và nêu ý nghĩa của bộ đầu tiên.\nb) Dùng chính dữ liệu trong bảng trên để giải thích vì sao TenChuyenDe không thể chọn làm khóa chính, còn MaLHP phù hợp làm khóa chính.",
         "contextBlocks": [
@@ -2169,6 +2187,7 @@ window.examData = [
         "topic": "Phần III",
         "prompt": "Ban tổ chức hội thao học sinh ban đầu lập một bảng gộp duy nhất HOITHAO(MaVDV, HoTen, Lop, MaDoi, TenDoi, GiaoVienPhuTrach). Cách làm này khiến TenDoi và GiaoVienPhuTrach phải nhập lặp lại ở mọi vận động viên cùng đội; khi một đội đổi giáo viên phụ trách phải sửa rất nhiều dòng.\na) Hãy tách bảng trên thành hai bảng (quan hệ) hợp lí để giảm dư thừa dữ liệu; ghi rõ tên từng bảng, các trường, khóa chính của mỗi bảng và khóa ngoài dùng để liên kết.\nb) Dựa trên hai bảng vừa thiết kế, hãy trình bày cách thực hiện hai yêu cầu sau (học sinh được chọn viết câu lệnh SQL hoặc mô tả rõ các bước thao tác và điều kiện trên giao diện phần mềm quản trị CSDL đã học):\n(1) Đổi GiaoVienPhuTrach của đội có mã 'D02' thành 'Cô Lan'.\n(2) Lọc ra danh sách HoTen, Lop của các vận động viên thuộc đội 'D02'.",
         "answerParts": [],
+        "review": "Thông tin giáo viên phụ trách chỉ cần lưu một lần ở bảng DOI. Khi đổi giáo viên, cập nhật bảng DOI. Khi tìm vận động viên, lọc bảng VANDONGVIEN theo cùng MaDoi.",
         "notes": "Câu 3 (1,0 điểm):\na) (0,5 điểm) Tách thành hai bảng:\n• DOI(MaDoi, TenDoi, GiaoVienPhuTrach) – khóa chính: MaDoi (0,25).\n• VANDONGVIEN(MaVDV, HoTen, Lop, MaDoi) – khóa chính: MaVDV, khóa ngoài: MaDoi tham chiếu tới DOI(MaDoi) (0,25).\nb) (0,5 điểm) Chấm trọn điểm theo một trong hai cách trình bày:\n• Cách 1 (SQL): (1) UPDATE DOI SET GiaoVienPhuTrach = 'Cô Lan' WHERE MaDoi = 'D02'; (0,25 – giờ chỉ cần sửa đúng 1 dòng trong bảng DOI). (2) SELECT HoTen, Lop FROM VANDONGVIEN WHERE MaDoi = 'D02'; (0,25).\n• Cách 2 (Mô tả thao tác giao diện): (1) Mở bảng DOI, tìm bản ghi có khóa chính MaDoi = 'D02', sửa ô GiaoVienPhuTrach thành 'Cô Lan' và lưu cập nhật (0,25). (2) Tạo truy vấn/bộ lọc trên bảng VANDONGVIEN, chọn hiển thị hai cột HoTen, Lop và đặt điều kiện lọc tại cột MaDoi bằng 'D02' (0,25).",
         "reviewPrompt": "Ban tổ chức hội thao học sinh ban đầu lập một bảng gộp duy nhất HOITHAO(MaVDV, HoTen, Lop, MaDoi, TenDoi, GiaoVienPhuTrach). Cách làm này khiến TenDoi và GiaoVienPhuTrach phải nhập lặp lại ở mọi vận động viên cùng đội; khi một đội đổi giáo viên phụ trách phải sửa rất nhiều dòng.\na) Hãy tách bảng trên thành hai bảng (quan hệ) hợp lí để giảm dư thừa dữ liệu; ghi rõ tên từng bảng, các trường, khóa chính của mỗi bảng và khóa ngoài dùng để liên kết.\nb) Dựa trên hai bảng vừa thiết kế, hãy trình bày cách thực hiện hai yêu cầu sau (học sinh được chọn viết câu lệnh SQL hoặc mô tả rõ các bước thao tác và điều kiện trên giao diện phần mềm quản trị CSDL đã học):\n(1) Đổi GiaoVienPhuTrach của đội có mã 'D02' thành 'Cô Lan'.\n(2) Lọc ra danh sách HoTen, Lop của các vận động viên thuộc đội 'D02'."
       }
