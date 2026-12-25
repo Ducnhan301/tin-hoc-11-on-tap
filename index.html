@@ -30,6 +30,12 @@
       --coral: #fc795f;
       --figure-paper: #f9fcff;
       --backdrop: rgb(13 25 61 / .53);
+      --gold: #f5be41;
+      --gold-ribbon: #d95d47;
+      --silver: #c9d6e5;
+      --silver-ribbon: #4f77aa;
+      --bronze: #d69463;
+      --bronze-ribbon: #8f5734;
       --radius-sm: 0.5rem;
       --radius-md: 0.875rem;
       --radius-lg: 1.25rem;
@@ -55,6 +61,12 @@
       --on-mark: var(--pen);
       --figure-paper: #e6edff;
       --backdrop: rgb(8 13 43 / .72);
+      --gold: #f8c854;
+      --gold-ribbon: #ef6f59;
+      --silver: #d2deec;
+      --silver-ribbon: #6d96c8;
+      --bronze: #de9e6d;
+      --bronze-ribbon: #a86b45;
     }
 
     * { box-sizing: border-box; }
@@ -519,6 +531,479 @@
       font-weight: 600; pointer-events: none; visibility: hidden;
     }
     .toast.show { visibility: visible; }
+
+    /* Bảng xếp hạng */
+    .lb-entry {
+      margin-top: var(--gap);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.05rem clamp(1rem, 2.4vw, 1.5rem);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      text-align: left;
+      color: var(--ink);
+    }
+    .lb-entry-icon {
+      flex: none;
+      width: 2.75rem;
+      height: 2.75rem;
+      display: grid;
+      place-items: center;
+      border-radius: .75rem;
+      background: var(--surface-raised);
+      color: var(--accent-text);
+    }
+    .lb-entry-copy { min-width: 0; flex: 1; display: grid; gap: .15rem; }
+    .lb-entry-copy strong { font-size: 1.125rem; font-weight: 800; letter-spacing: -.02em; }
+    .lb-entry-copy span { color: var(--muted); font-size: .9rem; font-weight: 400; }
+    .lb-entry-action {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      color: var(--accent-text);
+      font-size: .9375rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .lb-entry-action .icon { transition: transform .16s; }
+    .lb-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .75rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .lb-controls {
+      display: grid;
+      grid-template-columns: auto minmax(14rem, 1fr);
+      gap: .9rem 1.25rem;
+      align-items: end;
+      padding: 1.05rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+    }
+    .lb-control-group { display: grid; gap: .4rem; min-width: 0; }
+    .lb-control-label { font-size: .84rem; font-weight: 700; color: var(--muted); }
+    .lb-segment {
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      padding: 3px;
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      gap: 3px;
+    }
+    .lb-seg-btn {
+      min-height: 44px;
+      padding: .5rem .95rem;
+      border-radius: .55rem;
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .lb-seg-btn[aria-pressed="true"],
+    .lb-seg-btn[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 800;
+    }
+    .lb-controls .select-wrap::after { display: none; }
+    .lb-controls select { appearance: auto; min-height: 50px; padding-right: 1rem; background: var(--canvas); border-color: var(--line); }
+    .lb-tabs .lb-seg-btn { padding-inline: 1.15rem; }
+    @media (min-width: 55rem) {
+      .lb-controls:has(.lb-toolbar:not([hidden])) { grid-template-columns: auto minmax(12rem, 1fr) auto; }
+    }
+    @media (width < 55rem) {
+      .lb-toolbar { grid-column: 1 / -1; }
+      .lb-toolbar .lb-control-label { display: none; }
+    }
+    /* Giới hạn thanh vị trí cá nhân trong danh sách để không che ba hạng đầu. */
+    .lb-rankings { display: flow-root; }
+    @media (min-width: 35.01rem) and (max-height: 57rem) {
+      #backFromLeaderboard { margin-block: .45rem; }
+      #leaderboardTitle { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+      .lb-controls { padding-block: .8rem; }
+      .lb-head { margin-bottom: 1.75rem; }
+      #lbPodium { margin-bottom: .65rem; }
+      .lb-podium .lb-sheet { min-height: 11rem; padding-block: 2.6rem 1rem; }
+      .lb-podium .lb-sheet-rank-1 { min-height: 12.25rem; padding-top: 3rem; }
+      #lbYouDock { padding-block: .65rem; gap: .4rem; }
+    }
+    .lb-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .35rem 1rem;
+      margin: 1rem 0 .85rem;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    .lb-meta strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    /* Top 3: ba tờ bài thi hơi nghiêng, ghim huy chương nét mực */
+    .lb-podium {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr) minmax(0, 1fr);
+      align-items: end;
+      gap: clamp(.5rem, 2vw, 1.35rem);
+      padding: 2.35rem .45rem .65rem;
+      margin: .35rem 0 1.4rem;
+    }
+    .lb-podium:has(> :only-child) { grid-template-columns: minmax(0, 22rem); justify-content: center; }
+    .lb-podium:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 22rem)); justify-content: center; }
+    .lb-sheet {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+      padding: clamp(2.15rem, 4.8vw, 2.85rem) clamp(.45rem, 1.8vw, 1.15rem) clamp(.9rem, 2.2vw, 1.35rem);
+      background: var(--paper);
+      color: var(--pen);
+      border: 1.5px solid color-mix(in srgb, var(--pen) 24%, transparent);
+      border-radius: var(--radius-md);
+      transform: rotate(var(--tilt, 0deg));
+    }
+    .lb-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      border-radius: calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px) 0 0;
+      background: var(--medal-fill);
+    }
+    .lb-sheet-rank-1 {
+      --tilt: 0deg;
+      --medal-fill: var(--gold);
+      --sheet-order: 2;
+      order: 2;
+      z-index: 2;
+      min-height: clamp(12.25rem, 24vw, 15.25rem);
+      margin-bottom: clamp(.65rem, 1.8vw, 1.15rem);
+      padding-top: clamp(2.65rem, 5.8vw, 3.4rem);
+      border-width: 2px;
+      border-color: color-mix(in srgb, var(--pen) 34%, transparent);
+    }
+    .lb-sheet-rank-2 {
+      --tilt: -2deg;
+      --medal-fill: var(--silver);
+      order: 1;
+      z-index: 1;
+      min-height: clamp(10.8rem, 21vw, 13.4rem);
+    }
+    .lb-sheet-rank-3 {
+      --tilt: 2deg;
+      --medal-fill: var(--bronze);
+      order: 3;
+      z-index: 1;
+      min-height: clamp(10.4rem, 20vw, 12.9rem);
+    }
+    .lb-sheet.is-you {
+      border-color: var(--good);
+      border-width: 2px;
+    }
+    .lb-medal {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: clamp(2.6rem, 9vw, 3.6rem);
+      height: auto;
+      transform: translate(-50%, -44%);
+      pointer-events: none;
+    }
+    .lb-sheet-rank-1 .lb-medal {
+      width: clamp(3.25rem, 11vw, 4.45rem);
+      transform: translate(-50%, -46%);
+    }
+    .lb-sheet-name {
+      width: 100%;
+      font-size: clamp(.78rem, 2.3vw, 1.05rem);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -.015em;
+      color: var(--pen);
+      overflow-wrap: anywhere;
+    }
+    .lb-sheet-you-pill {
+      display: inline-block;
+      margin-top: .25rem;
+      padding: .08rem .4rem;
+      border-radius: .35rem;
+      background: var(--good);
+      color: var(--on-mark);
+      font-size: .68rem;
+      font-weight: 800;
+    }
+    .lb-sheet-score-wrap {
+      position: relative;
+      display: inline-block;
+      margin-top: auto;
+      padding-top: .65rem;
+      padding-bottom: .35rem;
+    }
+    .lb-sheet-score {
+      display: block;
+      font-size: clamp(1.08rem, 3.6vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--pen);
+    }
+    .lb-sheet-rank-1 .lb-sheet-score {
+      font-size: clamp(1.25rem, 4.2vw, 2.1rem);
+    }
+    .lb-sheet-swoosh {
+      position: absolute;
+      left: -6%;
+      right: -6%;
+      bottom: 0;
+      width: 112%;
+      height: .34rem;
+      color: var(--coral);
+    }
+    .lb-sheet-meta {
+      margin-top: .45rem;
+      padding-top: .4rem;
+      width: 100%;
+      border-top: 1px dashed color-mix(in srgb, var(--pen) 26%, transparent);
+      font-size: clamp(.68rem, 1.9vw, .84rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: color-mix(in srgb, var(--pen) 72%, transparent);
+      font-variant-numeric: tabular-nums;
+    }
+    .lb-sheet-meta span { display: block; }
+
+    /* Hoạt ảnh vào màn 3 -> 2 -> 1 dưới 1,2 giây, chạy một lần */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes lb-sheet-drop {
+        from { opacity: 0; transform: translateY(-16px) rotate(calc(var(--tilt, 0deg) * 1.4)); }
+        to { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)); }
+      }
+      @keyframes lb-medal-stamp {
+        0% { opacity: 0; transform: translate(-50%, -62%) scale(1.38); }
+        65% { opacity: 1; transform: translate(-50%, -43%) scale(.94); }
+        100% { opacity: 1; transform: translate(-50%, -45%) scale(1); }
+      }
+      @keyframes lb-swoosh-draw {
+        from { clip-path: inset(0 100% 0 0); }
+        to { clip-path: inset(0); }
+      }
+      .lb-podium.lb-intro .lb-sheet-rank-3 { animation: lb-sheet-drop .26s .04s cubic-bezier(.2,.8,.2,1) both; }
+      .lb-podium.lb-intro .lb-sheet-rank-3 .lb-medal { animation: lb-medal-stamp .22s .22s cubic-bezier(.2,.9,.3,1) both; }
+      .lb-podium.lb-intro .lb-sheet-rank-3 .lb-sheet-swoosh { animation: lb-swoosh-draw .22s .32s ease-out both; }
+
+      .lb-podium.lb-intro .lb-sheet-rank-2 { animation: lb-sheet-drop .26s .28s cubic-bezier(.2,.8,.2,1) both; }
+      .lb-podium.lb-intro .lb-sheet-rank-2 .lb-medal { animation: lb-medal-stamp .22s .46s cubic-bezier(.2,.9,.3,1) both; }
+      .lb-podium.lb-intro .lb-sheet-rank-2 .lb-sheet-swoosh { animation: lb-swoosh-draw .22s .56s ease-out both; }
+
+      .lb-podium.lb-intro .lb-sheet-rank-1 { animation: lb-sheet-drop .28s .56s cubic-bezier(.2,.8,.2,1) both; }
+      .lb-podium.lb-intro .lb-sheet-rank-1 .lb-medal { animation: lb-medal-stamp .24s .76s cubic-bezier(.2,.9,.3,1) both; }
+      .lb-podium.lb-intro .lb-sheet-rank-1 .lb-sheet-swoosh { animation: lb-swoosh-draw .24s .88s ease-out both; }
+    }
+
+    /* Từ hạng 4: danh sách gọn + vạch mờ thể hiện điểm so với hạng 1 */
+    .lb-board {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .lb-table-head,
+    .lb-row {
+      display: grid;
+      grid-template-columns: 3.4rem minmax(0, 1fr) 5.5rem 5.4rem;
+      align-items: center;
+      gap: .5rem;
+      padding: .62rem 1.1rem;
+    }
+    .lb-table-head {
+      background: var(--surface-raised);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .lb-table-head span:nth-child(1) { text-align: center; }
+    .lb-table-head span:nth-child(3),
+    .lb-table-head span:nth-child(4) { text-align: right; }
+    .lb-list { list-style: none; margin: 0; padding: 0; }
+    .lb-row {
+      position: relative;
+      isolation: isolate;
+      min-height: 2.95rem;
+      border-top: 1px solid var(--line);
+      font-size: .94rem;
+      scroll-margin-top: 1.5rem;
+      scroll-margin-bottom: 7.5rem;
+    }
+    .lb-row:first-child { border-top: 0; }
+    .lb-row::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--ratio, 0%);
+      background: color-mix(in srgb, var(--accent) 11%, transparent);
+      border-bottom: 2px solid color-mix(in srgb, var(--accent-text) 24%, transparent);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .lb-rank {
+      text-align: center;
+      font-size: .9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    .lb-name {
+      min-width: 0;
+      display: grid;
+      gap: .05rem;
+    }
+    .lb-name-main {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-weight: 600;
+    }
+    .lb-name-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .lb-name-sub {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .lb-score, .lb-time {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .lb-score { font-weight: 700; }
+    .lb-time { color: var(--muted); font-weight: 600; }
+    .lb-board[data-mode="score"] .lb-score { color: var(--ink); font-weight: 800; }
+    .lb-board[data-mode="fast"] .lb-time { color: var(--accent-text); font-weight: 800; }
+    .lb-board[data-mode="fast"] .lb-score { color: var(--muted); font-weight: 600; }
+    .lb-row.is-you {
+      background: color-mix(in srgb, var(--good) 12%, var(--surface));
+      border-left: 4px solid var(--good);
+      padding-left: calc(1.1rem - 4px);
+    }
+    .lb-row.is-you::before {
+      background: color-mix(in srgb, var(--good) 16%, transparent);
+      border-bottom-color: color-mix(in srgb, var(--good) 40%, transparent);
+    }
+    .lb-row.is-you .lb-rank { color: var(--good); font-weight: 800; }
+    .lb-row.is-you .lb-name-main { font-weight: 800; color: var(--ink); }
+    .lb-row-you-pill {
+      flex: none;
+      padding: .1rem .42rem;
+      border-radius: .35rem;
+      background: var(--good);
+      color: var(--on-mark);
+      font-size: .7rem;
+      font-weight: 800;
+    }
+
+    /* Thanh vị trí của "Bạn" dính đáy khi cuộn, nằm sau bảng nên không che dòng cuối */
+    .lb-you-dock {
+      position: sticky;
+      bottom: max(.65rem, env(safe-area-inset-bottom));
+      z-index: 5;
+      margin-top: 1rem;
+      padding: .85rem 1.1rem;
+      background: var(--surface);
+      border: 2px solid var(--accent-text);
+      border-radius: var(--radius-md);
+      box-shadow: 0 -4px 18px rgb(0 0 0 / .16);
+      display: grid;
+      gap: .55rem;
+    }
+    .lb-you-dock.is-ineligible {
+      border-style: dashed;
+      border-color: var(--faint);
+    }
+    .lb-you-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem .85rem;
+    }
+    .lb-you-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .75rem; min-width: 0; }
+    .lb-you-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: .15rem .5rem;
+      border-radius: .4rem;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    .lb-you-dock.is-ineligible .lb-you-tag { background: var(--surface-raised); color: var(--ink); }
+    .lb-you-rank { font-size: 1.08rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .lb-you-stats { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .lb-you-stats b { color: var(--ink); }
+    .lb-jump-you {
+      min-height: 44px;
+      padding: .4rem .8rem;
+      border: 1px solid var(--accent-text);
+      border-radius: .65rem;
+      background: var(--canvas);
+      color: var(--accent-text);
+      font-size: .86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .lb-you-gap { display: grid; gap: .35rem; }
+    .lb-you-gap-text { font-size: .86rem; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+    .lb-you-gap-text b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .lb-you-progress {
+      height: .42rem;
+      background: var(--surface-raised);
+      border-radius: .5rem;
+      overflow: hidden;
+    }
+    .lb-you-progress i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--accent-text);
+      border-radius: inherit;
+    }
+    .lb-empty {
+      display: grid;
+      justify-items: center;
+      gap: .65rem;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-md);
+    }
+    .lb-empty .icon { width: 2.5rem; height: 2.5rem; color: var(--faint); }
+    .lb-empty h2 { font-size: 1.25rem; letter-spacing: -.02em; }
+    .lb-empty p { max-width: 28rem; color: var(--muted); font-size: .94rem; }
+    .lb-empty .secondary-button { margin-top: .5rem; }
     @media (hover: hover) {
       .cover:hover { transform: translateY(-4px); }
       .cover:hover .art { transform: rotate(3deg) scale(1.04); }
@@ -532,6 +1017,9 @@
       .exam-card[data-exam-num]:hover .icon { transform: translateX(3px); color: var(--accent-text); }
       .exam-card[data-exam-num]:hover::after { background: var(--accent); }
       .primary-button:enabled:hover, .exam-card-random:hover { background: color-mix(in srgb, var(--accent) 85%, var(--paper)); }
+      .lb-entry:hover { border-color: var(--accent-text); background: var(--surface-raised); transform: translateY(-2px); }
+      .lb-entry:hover .lb-entry-action .icon { transform: translateX(3px); }
+      .lb-jump-you:hover { background: var(--surface-raised); }
     }
     @keyframes turn { from { opacity: .5; transform: translateY(6px); } }
     .screen.active, .feedback.show, dialog[open], .toast.show { animation: turn .18s ease-out; }
@@ -687,6 +1175,11 @@
       .report-stats > div { font-size: .95rem; }
       #resultMessage { font-size: .9rem; }
       .result-detail-title { font-size: .88rem; }
+      .lb-controls { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); padding: .95rem; gap: .75rem; }
+      .lb-control-exam .select-wrap { min-width: 0; }
+      .lb-tabs { width: 100%; }
+      .lb-table-head, .lb-row { grid-template-columns: 2.75rem minmax(0, 1fr) 4.4rem 4.35rem; padding-inline: .75rem; gap: .4rem; }
+      .lb-row.is-you { padding-left: calc(.75rem - 4px); }
     }
     @media (max-width: 36rem) {
       .report-body { grid-template-columns: 1fr; margin: 2rem 0 1rem; gap: 1.6rem; }
@@ -722,6 +1215,39 @@
       .topbar:has(.top-hud:not([hidden])) #brandName { font-size: 1.05rem; }
       .stat-row > div { font-size: .76rem; }
     }
+    @media (max-width: 35rem) {
+      .lb-entry { padding: .9rem; gap: .75rem; }
+      .lb-entry-icon { width: 2.35rem; height: 2.35rem; }
+      .lb-entry-copy strong { font-size: 1.02rem; }
+      .lb-entry-copy span { font-size: .82rem; }
+      .lb-entry-action span { display: none; }
+      #backFromLeaderboard { margin-block: .35rem; }
+      .lb-head { margin-bottom: 1.25rem; }
+      .lb-controls { padding: .65rem; gap: .55rem; }
+      .lb-control-group { gap: .25rem; }
+      .lb-controls select { padding-inline: .5rem .15rem; min-height: 52px; font-size: .9rem; }
+      .lb-meta { margin: .75rem 0 .45rem; gap: .25rem .75rem; line-height: 1.45; font-size: .84rem; }
+      .lb-tabs .lb-seg-btn { padding-inline: .25rem; }
+      .lb-segment { width: 100%; }
+      .lb-seg-btn { padding: .45rem .18rem; font-size: .87rem; }
+      .lb-podium { gap: .4rem; padding: 2rem .25rem .45rem; }
+      .lb-sheet { min-height: 9.5rem; padding: 1.95rem .35rem .65rem; }
+      .lb-sheet-rank-1 { min-height: 10.85rem; padding-top: 2.35rem; margin-bottom: .5rem; }
+      .lb-sheet-score-wrap { padding-top: .45rem; }
+      .lb-sheet-meta { margin-top: .35rem; padding-top: .3rem; }
+      .lb-you-dock { padding: .65rem .75rem; gap: .4rem; }
+      .lb-you-top { flex-wrap: nowrap; align-items: center; gap: .5rem; }
+      .lb-you-summary { flex: 1; min-width: 0; gap: .2rem .5rem; }
+      .lb-you-rank { font-size: .96rem; }
+      .lb-you-stats { font-size: .79rem; width: 100%; }
+      .lb-jump-you { flex: none; padding: .35rem .65rem; font-size: .8rem; }
+      .lb-you-gap-text { font-size: .8rem; }
+      .lb-table-head { font-size: .78rem; letter-spacing: 0; text-transform: none; }
+      .lb-table-head, .lb-row { grid-template-columns: 2.35rem minmax(0, 1fr) 3.7rem 4.2rem; padding-inline: .55rem; gap: .45rem; }
+      .lb-row { font-size: .86rem; min-height: 2.75rem; }
+      .lb-row.is-you { padding-left: calc(.55rem - 4px); }
+      .lb-name-sub { font-size: .72rem; }
+    }
     @media (max-width: 23rem) {
       .topbar { gap: .35rem; }
       .brand { gap: .3rem; }
@@ -729,6 +1255,7 @@
       .hud-pill strong { font-size: .875rem; }
     }
     @media (max-width: 22rem) {
+      .lb-controls { grid-template-columns: 1fr; }
       .topbar:has(.top-hud:not([hidden])) #brandMark, #brandSub { display: none; }
       .review-head h2 { font-size: 1rem; }
       #errorsOnly { padding-inline: .5rem; }
@@ -921,7 +1448,7 @@
       #homeScreen.active { display: flex; flex-direction: column; }
       .home-intro { display: contents; }
       #homeTitle { order: -2; margin-block: 2rem; }
-      .covers { order: -1; }
+      .covers, .lb-entry { order: -1; }
       .account-entry { margin: 1.4rem auto 0; }
       #homeScreen .section-rule { margin-top: 1.25rem; }
       #myAccount { padding: 1rem; }
@@ -997,6 +1524,34 @@
       <symbol id="sound-off" viewBox="0 0 24 24"><path d="M2 9h4l5-5v16l-5-5H2zm14 0 6 6m0-6-6 6"/></symbol>
       <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 6h2q3 0 5 3l6 8q1 1 3 1h4m-4-4 4 4-4 4M2 18h2q2 0 4-2l1-1.5M14 9l1-1.5Q16 6 18 6h4m-4-4 4 4-4 4"/></symbol>
       <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></symbol>
+      <symbol id="podium" viewBox="0 0 24 24"><path d="M4 20h16M5 20v-7h4v7m1 0V5h4v15m1 0v-10h4v10"/></symbol>
+      <symbol id="medal-1" viewBox="0 0 64 76">
+        <g stroke="var(--pen)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 40 12 71l11-6 8 7 3-32Z" fill="var(--gold-ribbon)"/>
+          <path d="M42 40 52 71l-11-6-8 7-3-32Z" fill="var(--gold-ribbon)"/>
+          <circle cx="32" cy="27" r="22" fill="var(--gold)"/>
+          <circle cx="32" cy="27" r="16.5" fill="none" stroke-width="1.6" opacity=".55"/>
+          <path d="M27.5 21.5 32.5 18v18m-5.5 0h10.5" fill="none" stroke-width="3.6"/>
+        </g>
+      </symbol>
+      <symbol id="medal-2" viewBox="0 0 64 76">
+        <g stroke="var(--pen)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 40 12 71l11-6 8 7 3-32Z" fill="var(--silver-ribbon)"/>
+          <path d="M42 40 52 71l-11-6-8 7-3-32Z" fill="var(--silver-ribbon)"/>
+          <circle cx="32" cy="27" r="22" fill="var(--silver)"/>
+          <circle cx="32" cy="27" r="16.5" fill="none" stroke-width="1.6" opacity=".55"/>
+          <path d="M26 22.5q1-4.5 6.2-4.5t6.3 4.2q0 3.6-4.2 6.8L26 36h13" fill="none" stroke-width="3.4"/>
+        </g>
+      </symbol>
+      <symbol id="medal-3" viewBox="0 0 64 76">
+        <g stroke="var(--pen)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 40 12 71l11-6 8 7 3-32Z" fill="var(--bronze-ribbon)"/>
+          <path d="M42 40 52 71l-11-6-8 7-3-32Z" fill="var(--bronze-ribbon)"/>
+          <circle cx="32" cy="27" r="22" fill="var(--bronze)"/>
+          <circle cx="32" cy="27" r="16.5" fill="none" stroke-width="1.6" opacity=".55"/>
+          <path d="M26.5 21.5q1.2-3.5 5.8-3.5 5.4 0 5.4 4.1 0 3.4-4.7 4.4 5.5.8 5.5 4.8 0 4.7-6.2 4.7-4.8 0-6.1-3.3" fill="none" stroke-width="3.4"/>
+        </g>
+      </symbol>
       <symbol id="atom" viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="18" ry="7"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(-60 20 20)"/><circle cx="20" cy="20" r="1.7" fill="currentColor"/></symbol>
       <symbol id="flask" viewBox="0 0 40 40"><path d="M13 4h14m-11 0v11L5 32q-2 4 3 4h24q5 0 3-4L24 15V4M11 23q5-3 10 0t8 0m-7 7h1m-6-2h.5"/></symbol>
       <symbol id="dna" viewBox="0 0 40 40"><path d="M2 31C21 43 22-9 38 9M9 38C-8 18 44 22 31 2M7 27l6 6m-2-11 7 7m4-18 7 7m-2-11 6 6"/></symbol>
@@ -1137,7 +1692,7 @@
               </span>
               <span class="u401-lb" aria-hidden="true"><span>Tiếp tục với Google</span><span>Đang kết nối…</span><span>Đã đăng nhập</span></span>
             </button>
-            <p id="loginNote" role="status">Đăng nhập để lưu kết quả ôn tập.</p>
+            <p id="loginNote" role="status">Đăng nhập để lưu kết quả và xếp hạng.</p>
           </div>
         </div>
       </div>
@@ -1159,6 +1714,14 @@
           </svg>
         </button>
       </div>
+      <button class="lb-entry" id="openLeaderboard" type="button">
+        <span class="lb-entry-icon" aria-hidden="true"><svg class="icon"><use href="#podium"/></svg></span>
+        <span class="lb-entry-copy">
+          <strong>Bảng xếp hạng</strong>
+          <span>Xem thứ hạng theo môn và đề</span>
+        </span>
+        <span class="lb-entry-action"><span>Xem bảng</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+      </button>
       <h2 class="section-rule">Sắp có</h2>
       <div class="upcoming">
         <div><svg class="icon subject-icon" aria-hidden="true"><use href="#atom"/></svg>Vật lí<svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
@@ -1318,6 +1881,65 @@
         <ol class="result-detail-list" id="resultDetails"></ol>
       </section>
     </section>
+
+    <section class="screen" id="leaderboardScreen" aria-labelledby="leaderboardTitle">
+      <button class="back" id="backFromLeaderboard" type="button"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn môn</button>
+      <div class="lb-head">
+        <h1 class="headline" id="leaderboardTitle">Bảng <span class="underlined">xếp hạng<svg aria-hidden="true"><use href="#swoosh"/></svg></span></h1>
+      </div>
+      <div class="lb-controls" role="group" aria-label="Chọn môn và đề">
+        <div class="lb-control-group">
+          <span class="lb-control-label" id="lbSubjectLabel">Môn học</span>
+          <div class="lb-segment" role="group" aria-labelledby="lbSubjectLabel">
+            <button class="lb-seg-btn" id="lbSubjectTin" type="button" data-lb-subject="Tin học" aria-pressed="false">Tin học</button>
+            <button class="lb-seg-btn" id="lbSubjectToan" type="button" data-lb-subject="Toán" aria-pressed="true">Toán</button>
+          </div>
+        </div>
+        <div class="lb-control-group lb-control-exam">
+          <label class="lb-control-label" for="lbExamSelect">Phạm vi đề</label>
+          <div class="select-wrap">
+            <select id="lbExamSelect"></select>
+          </div>
+        </div>
+        <div class="lb-control-group lb-toolbar" id="lbToolbar" hidden>
+          <span class="lb-control-label" id="lbModeLabel">Xếp theo</span>
+          <div class="lb-segment lb-tabs" role="tablist" aria-labelledby="lbModeLabel">
+            <button class="lb-seg-btn" id="lbModeScore" type="button" role="tab" aria-selected="true" data-lb-mode="score">Điểm cao nhất</button>
+            <button class="lb-seg-btn" id="lbModeFast" type="button" role="tab" aria-selected="false" data-lb-mode="fast">Nhanh nhất</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lb-meta" aria-live="polite">
+        <span id="lbRuleNote"></span>
+        <strong id="lbCountNote"></strong>
+      </div>
+
+      <div class="lb-empty" id="lbEmpty" role="status" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#papers"/></svg>
+        <h2 id="lbEmptyTitle">Chưa có ai làm đề này</h2>
+        <p id="lbEmptyText">Lượt hoàn thành đầu tiên của đề này sẽ hiển thị tại đây.</p>
+        <button class="secondary-button" id="lbRetry" type="button" hidden>Thử lại</button>
+        <button class="secondary-button" id="lbSignIn" type="button" hidden>Về trang đăng nhập</button>
+        <button class="secondary-button" id="lbTryExam" type="button" hidden>Làm thử đề này</button>
+      </div>
+
+      <div class="lb-podium" hidden id="lbPodium" role="group" aria-label="Ba hạng dẫn đầu"></div>
+
+      <div class="lb-rankings">
+        <div class="lb-board" hidden id="lbBoard" data-mode="score">
+          <div class="lb-table-head" aria-hidden="true">
+            <span>Hạng</span>
+            <span>Biệt danh</span>
+            <span>Điểm</span>
+            <span>Thời gian</span>
+          </div>
+          <ol class="lb-list" start="4" id="lbList" aria-label="Danh sách từ hạng 4"></ol>
+        </div>
+
+        <aside class="lb-you-dock" id="lbYouDock" aria-label="Vị trí của bạn" hidden></aside>
+      </div>
+    </section>
   </main>
 
   <dialog id="myAccount" aria-labelledby="accountTitle">
@@ -1329,7 +1951,7 @@
     <form id="nicknameForm" hidden>
       <label class="field-label" for="nickname">Biệt danh của bạn</label>
       <input id="nickname" type="text" autocomplete="nickname" placeholder="Ví dụ: Minh An" maxlength="24" required aria-describedby="nicknameHint" dir="auto">
-      <p id="nicknameHint">Tối đa 24 ký tự. Bạn có thể đổi tên sau.</p>
+      <p id="nicknameHint">Tối đa 24 ký tự. Biệt danh này sẽ hiện trên bảng xếp hạng.</p>
       <button type="submit" id="saveNickname" class="primary-button full-width">Lưu biệt danh</button>
     </form>
     <section id="attemptsPanel" aria-label="Các lượt ôn đã lưu" hidden>
@@ -1360,6 +1982,9 @@
       </div>
       <h3>Lưu kết quả</h3>
       <p>Bạn có thể ôn ngay mà không cần tài khoản. Để lưu kết quả, đăng nhập với Google ở trang chọn môn và đặt biệt danh. Nhấn ảnh đại diện ở góc trên để xem lịch sử trong <b>Hồ sơ</b>, đổi biệt danh trong <b>Cài đặt</b> hoặc đăng xuất.</p>
+      <h3>Bảng xếp hạng</h3>
+      <p>Khi bạn làm trọn một đề sau khi đăng nhập, những người đã đăng nhập khác có thể xem biệt danh và thành tích của bạn. Bảng tổng chỉ cộng lượt tốt nhất của mỗi đề. Đề ngẫu nhiên và lượt ôn từng phần chỉ lưu vào lịch sử cá nhân.</p>
+      <p>Chọn một đề để xem <b>Điểm cao nhất</b> hoặc <b>Nhanh nhất</b>. Bảng tốc độ lấy lượt nhanh nhất đạt từ 80% số câu trắc nghiệm đúng.</p>
       <h3>Chọn đề và phần ôn</h3>
       <p>Bạn có thể ôn trọn đề hoặc chọn từng phần. Đề ngẫu nhiên lấy câu hỏi trong cùng môn và học kỳ.</p>
       <h3>Trả lời câu hỏi</h3>
@@ -1384,7 +2009,8 @@
       exam: document.getElementById('examScreen'),
       start: document.getElementById('startScreen'),
       quiz: document.getElementById('quizScreen'),
-      result: document.getElementById('resultScreen')
+      result: document.getElementById('resultScreen'),
+      leaderboard: document.getElementById('leaderboardScreen')
     };
     const state = {
       list: [], index: 0, score: 0, streak: 0, bestStreak: 0, correct: 0,
@@ -1509,11 +2135,12 @@
 
     function setSubjectChrome(screen) {
       const isHome = screen === 'home';
+      const isLeaderboard = screen === 'leaderboard';
       const quiz = screen === 'quiz';
-      const subject = isHome ? 'Ôn tập' : 'Ôn tập ' + selectedSubject + ' 11';
-      const subtitle = isHome ? 'Chọn môn' : activeExam ? 'HK ' + activeExam.semester + ' · ' + activeExam.title : 'Chọn đề';
+      const subject = isHome ? 'Ôn tập' : isLeaderboard ? 'Bảng xếp hạng' : 'Ôn tập ' + selectedSubject + ' 11';
+      const subtitle = isHome ? 'Chọn môn' : isLeaderboard ? lbState.subject : activeExam ? 'HK ' + activeExam.semester + ' · ' + activeExam.title : 'Chọn đề';
       document.title = subject + ' · ' + subtitle;
-      document.body.dataset.subject = isHome ? '' : selectedSubject;
+      document.body.dataset.subject = isHome ? '' : isLeaderboard ? lbState.subject : selectedSubject;
       $('brandName').textContent = quiz ? selectedSubject : 'Ôn tập';
       $('brandSub').textContent = quiz ? subtitle : 'Lớp 11';
       $('openGuide').hidden = quiz;
@@ -2148,6 +2775,266 @@
     $('toanSubject').addEventListener('click', () => chooseSubject('Toán'));
     $('backToHome').addEventListener('click', () => showScreen('home'));
     $('backToExamList').addEventListener('click', renderExamList);
+
+    /* Bảng xếp hạng dùng các lượt trọn đề được tổng hợp tại Supabase. */
+    const lbState = { subject: 'Toán', examId: 'all', mode: 'score', request: 0 };
+    const lbPercent = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 });
+    function formatDuration(seconds) {
+      const h = Math.floor(seconds / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      const s = seconds % 60;
+      if (h > 0) return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+    function syncLeaderboardControls() {
+      document.querySelectorAll('[data-lb-subject]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.lbSubject === lbState.subject));
+      });
+      const exams = examSets.filter(e => e.subject === lbState.subject);
+      const select = $('lbExamSelect');
+      select.replaceChildren();
+      select.add(new Option('Tất cả đề (' + exams.length + ' đề)', 'all'));
+      exams.forEach(exam => {
+        select.add(new Option('HK ' + exam.semester + ' · ' + exam.title, exam.id));
+      });
+      if (lbState.examId !== 'all' && !exams.some(e => e.id === lbState.examId)) {
+        lbState.examId = 'all';
+      }
+      select.value = lbState.examId;
+
+      const isAll = lbState.examId === 'all';
+      if (isAll) lbState.mode = 'score';
+      $('lbToolbar').hidden = isAll;
+      document.querySelectorAll('[data-lb-mode]').forEach(btn => {
+        const selected = btn.dataset.lbMode === lbState.mode;
+        btn.setAttribute('aria-selected', String(selected));
+        btn.tabIndex = selected ? 0 : -1;
+      });
+      if (screens.leaderboard.classList.contains('active')) {
+        setSubjectChrome('leaderboard');
+      }
+    }
+    function renderPodium(topRows, isAll, isFast, playIntro) {
+      const podium = $('lbPodium');
+      podium.classList.remove('lb-intro');
+      if (!topRows.length) {
+        podium.hidden = true;
+        podium.replaceChildren();
+        return;
+      }
+      podium.hidden = false;
+      podium.innerHTML = topRows.map((row, idx) => {
+        const rank = idx + 1;
+        const primary = isFast ? formatDuration(row.timeSec) : row.score.toLocaleString('vi-VN');
+        const metaLines = isAll
+          ? '<span>' + row.examsDone + '/' + row.totalExams + ' đề</span><span>' + formatDuration(row.timeSec) + '</span>'
+          : isFast
+            ? '<span>' + row.score.toLocaleString('vi-VN') + ' điểm</span><span>' + lbPercent.format(row.mcqPct) + '% TN</span>'
+            : '<span>' + formatDuration(row.timeSec) + '</span>';
+        return '<article class="lb-sheet lb-sheet-rank-' + rank + (row.isYou ? ' is-you' : '') + '" aria-label="Hạng ' + rank + ': ' + escapeHTML(row.name) + '">' +
+          '<svg class="lb-medal" viewBox="0 0 64 76" aria-hidden="true"><use href="#medal-' + rank + '"/></svg>' +
+          '<div class="lb-sheet-name">' + escapeHTML(row.name) + '</div>' +
+          (row.isYou ? '<span class="lb-sheet-you-pill">Bạn</span>' : '') +
+          '<div class="lb-sheet-score-wrap"><strong class="lb-sheet-score">' + primary + '</strong>' +
+            '<svg class="lb-sheet-swoosh" aria-hidden="true"><use href="#swoosh"/></svg></div>' +
+          '<div class="lb-sheet-meta">' + metaLines + '</div></article>';
+      }).join('');
+      if (playIntro) {
+        void podium.offsetWidth;
+        podium.classList.add('lb-intro');
+      }
+    }
+    function renderYouDock(list, raw, isAll, isFast) {
+      const dock = $('lbYouDock');
+      const youIndex = list.findIndex(r => r.isYou);
+      const youRaw = raw.find(r => r.isYou);
+      if (youIndex < 0 && !youRaw) {
+        dock.hidden = true;
+        return;
+      }
+      dock.hidden = false;
+      if (youIndex < 0) {
+        const message = youRaw.mcqPct === null
+          ? 'Lượt cũ chưa ghi tỷ lệ đúng trắc nghiệm. Hãy làm lại trọn đề để xét hạng tốc độ.'
+          : 'Đúng <b>' + lbPercent.format(youRaw.mcqPct) + '%</b> trắc nghiệm · Cần từ <b>80%</b> để vào bảng Nhanh nhất';
+        const progress = youRaw.mcqPct === null ? '' :
+          '<div class="lb-you-progress" aria-hidden="true"><i style="width:' + (youRaw.mcqPct / 80 * 100) + '%"></i></div>';
+        dock.className = 'lb-you-dock is-ineligible';
+        dock.innerHTML = '<div class="lb-you-top"><div class="lb-you-summary"><span class="lb-you-tag">Bạn</span>' +
+          '<span class="lb-you-stats"><b>' + youRaw.score.toLocaleString('vi-VN') + '</b> điểm · <b>' + formatDuration(youRaw.timeSec) + '</b></span></div></div>' +
+          '<div class="lb-you-gap"><span class="lb-you-gap-text">' + message + '</span>' + progress + '</div>';
+        return;
+      }
+
+      const you = list[youIndex];
+      const rank = youIndex + 1;
+      const above = youIndex > 0 ? list[youIndex - 1] : null;
+      let gapText = '';
+      let progressPct = 100;
+
+      if (!above) {
+        gapText = 'Bạn đang dẫn đầu bảng xếp hạng.';
+        progressPct = 100;
+      } else {
+        const person = '<b>' + escapeHTML(above.name) + '</b> (#' + youIndex + ')';
+        if (isFast && you.timeSec > above.timeSec) {
+          gapText = 'Chậm hơn ' + person + ' <b>' + (you.timeSec - above.timeSec) + ' giây</b>.';
+          progressPct = Math.round(above.timeSec / you.timeSec * 100);
+        } else if (above.score > you.score) {
+          gapText = (isFast ? 'Cùng thời gian, bạn' : 'Bạn') + ' kém ' + person +
+            ' <b>' + (above.score - you.score).toLocaleString('vi-VN') + ' điểm</b>.';
+          progressPct = Math.round(you.score / above.score * 100);
+        } else if (you.timeSec > above.timeSec) {
+          gapText = 'Bằng điểm với ' + person + ', chậm hơn <b>' + (you.timeSec - above.timeSec) + ' giây</b>.';
+          progressPct = Math.round(above.timeSec / you.timeSec * 100);
+        } else {
+          gapText = 'Bạn bằng điểm và thời gian với ' + person + '.';
+        }
+      }
+
+      const extraStat = isAll ? ' · <b>' + you.examsDone + '/' + you.totalExams + '</b> đề' : '';
+      dock.className = 'lb-you-dock';
+      dock.innerHTML = '<div class="lb-you-top"><div class="lb-you-summary"><span class="lb-you-tag">Bạn</span>' +
+        '<span class="lb-you-rank">Hạng #' + rank + '/' + list.length + '</span>' +
+        '<span class="lb-you-stats"><b>' + you.score.toLocaleString('vi-VN') + '</b> điểm · <b>' + formatDuration(you.timeSec) + '</b>' + extraStat + '</span></div>' +
+        '<button class="lb-jump-you" id="lbJumpYou" type="button">Xem vị trí</button></div>' +
+        '<div class="lb-you-gap"><span class="lb-you-gap-text">' + gapText + '</span>' +
+        '<div class="lb-you-progress" role="progressbar" aria-label="Tiến độ vượt người xếp ngay trên" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + progressPct + '"><i style="width:' + progressPct + '%"></i></div></div>';
+      $('lbJumpYou').addEventListener('click', () => {
+        const target = $('leaderboardScreen').querySelector('.lb-row.is-you, .lb-sheet.is-you');
+        if (target) target.scrollIntoView({
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center'
+        });
+      });
+    }
+    function leaderboardMessage(title, detail, action) {
+      $('lbEmpty').hidden = false;
+      $('lbEmptyTitle').textContent = title;
+      $('lbEmptyText').textContent = detail;
+      $('lbEmptyText').hidden = !detail;
+      for (const id of ['lbTryExam', 'lbRetry', 'lbSignIn']) $(id).hidden = id !== action;
+    }
+    function clearLeaderboard() {
+      lbState.request++;
+      for (const id of ['lbPodium', 'lbList', 'lbYouDock']) $(id).replaceChildren();
+      for (const id of ['lbPodium', 'lbBoard', 'lbYouDock', 'lbEmpty']) $(id).hidden = true;
+      $('lbCountNote').textContent = '';
+    }
+    function refreshLeaderboard() {
+      if (screens.leaderboard.classList.contains('active')) renderLeaderboard();
+    }
+    async function renderLeaderboard(playIntro = false) {
+      syncLeaderboardControls();
+      clearLeaderboard();
+      // Không để một phản hồi chậm ghi đè lựa chọn hoặc phiên đăng nhập mới.
+      const { request, examId, mode, subject } = lbState;
+      const isAll = examId === 'all';
+      const exam = isAll ? null : examSets.find(e => e.id === examId);
+      const isFast = !isAll && mode === 'fast';
+      $('lbBoard').dataset.mode = mode;
+      $('lbRuleNote').textContent = isAll
+        ? 'Cộng điểm tốt nhất từng đề của cả hai học kỳ. Bằng điểm, ai nhanh hơn xếp trước.'
+        : isFast
+          ? 'Cần đúng từ 80% câu trắc nghiệm. Cùng thời gian, ai cao điểm hơn xếp trước.'
+          : 'Lấy điểm trọn đề cao nhất. Bằng điểm thì thời gian ngắn hơn xếp trước.';
+      leaderboardMessage('Đang tải bảng xếp hạng…', '');
+      let raw;
+      try {
+        raw = await studyHistory.leaderboardRows(subject, examId, isFast);
+      } catch {
+        if (request === lbState.request) {
+          leaderboardMessage('Chưa tải được bảng xếp hạng', 'Kiểm tra kết nối rồi thử lại.', 'lbRetry');
+        }
+        return;
+      }
+      if (request !== lbState.request) return;
+      if (raw === null) {
+        leaderboardMessage('Đăng nhập để xem thứ hạng', 'Bảng chỉ hiển thị biệt danh và thành tích làm trọn đề.', 'lbSignIn');
+        return;
+      }
+      const list = isFast ? raw.filter(row => row.mcqPct >= 80) : raw;
+      $('lbCountNote').textContent = isFast && raw.length ? list.length + '/' + raw.length + ' người đủ điều kiện' : list.length + ' người';
+      if (!list.length) {
+        const noSpeed = isFast && raw.length > 0;
+        leaderboardMessage(noSpeed ? 'Chưa có lượt đủ điều kiện' : exam ? 'Chưa có ai làm ' + exam.title : 'Chưa có lượt trọn đề',
+          noSpeed ? 'Hoàn thành trọn đề với ít nhất 80% câu trắc nghiệm đúng để được xếp hạng.'
+            : 'Hoàn thành trọn đề ' + subject + ' để ghi tên lên bảng xếp hạng.',
+          exam ? 'lbTryExam' : null);
+        if (noSpeed) renderYouDock(list, raw, isAll, isFast);
+        return;
+      }
+      $('lbEmpty').hidden = true;
+      renderPodium(list.slice(0, 3), isAll, isFast, playIntro);
+
+      const rest = list.slice(3);
+      const topScore = list.reduce((best, row) => Math.max(best, row.score), 1);
+      $('lbBoard').hidden = !rest.length;
+      $('lbList').innerHTML = rest.map((row, idx) => {
+        const rank = idx + 4;
+        const ratio = Math.max(8, Math.min(100, Math.round((row.score / topScore) * 100)));
+        const sub = isAll ? '<span class="lb-name-sub">' + row.examsDone + '/' + row.totalExams + ' đề</span>' : '';
+        return '<li class="lb-row' + (row.isYou ? ' is-you' : '') + '" style="--ratio:' + ratio + '%">' +
+          '<span class="lb-rank">' + rank + '</span>' +
+          '<span class="lb-name"><span class="lb-name-main"><span class="lb-name-text">' + escapeHTML(row.name) + '</span>' +
+            (row.isYou ? '<span class="lb-row-you-pill">Bạn</span>' : '') + '</span>' + sub + '</span>' +
+          '<span class="lb-score">' + row.score.toLocaleString('vi-VN') + '</span>' +
+          '<span class="lb-time">' + formatDuration(row.timeSec) + '</span></li>';
+      }).join('');
+
+      renderYouDock(list, raw, isAll, isFast);
+    }
+    function openLeaderboard() {
+      showScreen('leaderboard');
+      renderLeaderboard(true);
+    }
+    $('openLeaderboard').addEventListener('click', openLeaderboard);
+    $('backFromLeaderboard').addEventListener('click', () => {
+      clearLeaderboard();
+      showScreen('home');
+      $('openLeaderboard').focus({ preventScroll: true });
+    });
+    $('lbRetry').addEventListener('click', () => renderLeaderboard());
+    $('lbSignIn').addEventListener('click', () => {
+      clearLeaderboard();
+      showScreen('home');
+      $('googleLogin').focus();
+    });
+    $('lbToolbar').addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const score = event.key === 'Home' || (event.key !== 'End' && lbState.mode === 'fast');
+      const tab = $(score ? 'lbModeScore' : 'lbModeFast');
+      tab.focus();
+      tab.click();
+    });
+    document.querySelectorAll('[data-lb-subject]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (lbState.subject === btn.dataset.lbSubject) return;
+        lbState.subject = btn.dataset.lbSubject;
+        lbState.examId = 'all';
+        lbState.mode = 'score';
+        renderLeaderboard(false);
+      });
+    });
+    $('lbExamSelect').addEventListener('change', event => {
+      lbState.examId = event.target.value;
+      if (lbState.examId === 'all') lbState.mode = 'score';
+      renderLeaderboard(false);
+    });
+    document.querySelectorAll('[data-lb-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (lbState.examId === 'all' || lbState.mode === btn.dataset.lbMode) return;
+        lbState.mode = btn.dataset.lbMode;
+        renderLeaderboard(false);
+      });
+    });
+    $('lbTryExam').addEventListener('click', () => {
+      const exam = examSets.find(e => e.id === lbState.examId);
+      if (!exam) return;
+      clearLeaderboard();
+      selectedSubject = exam.subject;
+      prepareExamSettings(exam);
+    });
     $('resultDetailsToggle').addEventListener('click', () => toggleResults($('reviewList').hidden));
     $('soundButton').addEventListener('click', () => {
       state.sound = !state.sound;
@@ -2275,6 +3162,7 @@
         $('accountNotice').textContent = $('historyNotice').textContent = '';
         $('logout').disabled = $('saveNickname').disabled = false;
         loginState('idle');
+        refreshLeaderboard();
       }
 
       // Không đưa mã chuyển hướng vào lịch sử trình duyệt hay lần tải lại kế tiếp.
@@ -2308,6 +3196,7 @@
         if (owner !== user) return;
         $('googleBox').hidden = true;
         menu.hidden = false;
+        refreshLeaderboard();
         if (!owner.nickname && screens.home.classList.contains('active') && !$('guide').open) openAccount('settings');
       }
 
@@ -2478,6 +3367,7 @@
         displayName(owner, data.nickname);
         dialog.close();
         toast('Đã lưu biệt danh');
+        refreshLeaderboard();
       });
 
       const dateFormat = new Intl.DateTimeFormat('vi-VN', {
@@ -2558,6 +3448,7 @@
           }
           if (owner !== user) return;
           $('saveNotice').textContent = 'Đã lưu vào lịch sử';
+          refreshLeaderboard();
           if (dialog.open && !$('attemptsPanel').hidden) loadAttempts(true);
         } catch {
           if (owner !== user) return;
@@ -2587,7 +3478,10 @@
           return;
         }
         const end = Date.now();
+        const mcq = section === 'all' ? state.results.filter(result => result.type === 'mcq') : [];
+        const mcqPct = mcq.length ? 100 * mcq.filter(result => result.correct).length / mcq.length : null;
         owner.pending.push({
+          mcq_pct: mcqPct,
           user_id: owner.id, attempt_id: crypto.randomUUID(),
           exam_id: exam.id, subject: exam.subject, semester: exam.semester, exam_title: exam.title, section,
           score, correct_count: correct, total_count: total,
@@ -2597,8 +3491,17 @@
         syncPending(owner);
       }
 
+      async function leaderboardRows(subject, examId, fastest) {
+        if (!user) return null;
+        const examIds = examSets.filter(exam => exam.subject === subject).map(exam => exam.id);
+        const { data, error } = await client.rpc('quiz_leaderboard', {
+          p_subject: subject, p_exam_ids: examIds, p_exam_id: examId, p_fastest: fastest
+        });
+        if (error || !Array.isArray(data)) throw error || new Error('Bảng xếp hạng không hợp lệ');
+        return data;
+      }
       loadSDK();
-      return { start, finish };
+      return { start, finish, leaderboardRows };
     })();
   </script>
 </body>
