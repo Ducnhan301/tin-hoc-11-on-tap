@@ -85,6 +85,9 @@
       --gap: clamp(.875rem, 2vw, 1.5rem);
     }
     body[data-subject="Toán"], #toanSubject { --accent: var(--amber); --accent-text: var(--amber-text); }
+    body[data-subject="Lịch sử"], #lichSuSubject { --accent: #ffab91; --accent-text: var(--amber-text); }
+    body[data-subject="Hóa học"], #hoaHocSubject { --accent: #85dfbc; --accent-text: var(--good); }
+    body[data-subject="Tiếng Anh"], #tiengAnhSubject { --accent: #b9bcff; --accent-text: var(--sky-text); }
     h1, h2, h3, p { margin: 0; }
     h1, h2, h3 { font-weight: 800; text-wrap: balance; line-height: 1.25; letter-spacing: -.035em; }
     p + p { margin-top: .6rem; }
@@ -251,7 +254,7 @@
     .section-rule { display: flex; gap: 1rem; align-items: center; font-size: 1.3rem; margin: 2.4rem 0 1.25rem; }
     .section-rule::after { content: ""; height: 1px; flex: 1; background: var(--line); }
     #homeScreen .section-rule { margin-top: 3rem; color: var(--muted); }
-    .upcoming { grid-template-columns: repeat(4, 1fr); }
+    .upcoming { grid-template-columns: 1fr 1fr; }
     .upcoming > div {
       display: flex; align-items: center; gap: .9rem; background: var(--surface); color: var(--muted);
       font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; min-height: 5.75rem;
@@ -259,6 +262,38 @@
     }
     .upcoming .subject-icon { width: 2.2rem; height: 2.2rem; }
     .upcoming .icon:last-child { margin-left: auto; width: 1.05rem; color: var(--faint); }
+
+    .cover-language .art { width: 41%; }
+    .cover-language .subject-name { font-size: clamp(1.75rem, 8.5vw, 2.85rem); }
+    @media (min-width: 49.01rem) {
+      .covers { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .covers .cover { grid-column: span 3; }
+      .covers .cover-small {
+        grid-column: span 2; aspect-ratio: 1.43; min-height: 11rem; --inset: clamp(1.15rem, 2vw, 1.7rem);
+      }
+      .cover-small .subject-name { font-size: clamp(1.5rem, 2.65vw, 2.3rem); }
+      .cover-small .cover-link { font-size: .875rem; padding: .65em 1em; }
+      .cover-small .art { width: 44%; top: 7%; }
+      .cover-language .art { width: 39%; }
+    }
+    .exam-card.topic-card { grid-column: 1 / -1; min-height: 5rem; }
+    .topic-card .exam-number { flex: none; font-size: 1.15rem; letter-spacing: -.03em; }
+    .topic-title { font-size: .9rem; font-weight: 600; text-wrap: pretty; }
+    .topic-card .exam-detail { margin-left: auto; white-space: nowrap; }
+    @media (max-width: 40rem) {
+      .exam-card.topic-card { display: grid; grid-template-columns: 1fr auto; gap: .25rem; padding: .85rem 1.2rem; }
+      .topic-title { grid-area: 2 / 1 / 3 / -1; }
+    }
+    body:is([data-subject="Tiếng Anh"], [data-subject="Hóa học"], [data-subject="Lịch sử"]) :is(#currentQuestion, .result-detail-prompt, .question-context p) {
+      white-space: pre-line; line-height: 1.72;
+    }
+    body[data-subject="Tiếng Anh"] #currentQuestion { font-size: 1.1rem; }
+    body[data-subject="Tiếng Anh"] .question-context { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+    body[data-subject="Hóa học"] .question-context table { table-layout: fixed; font-size: clamp(.8rem, 2vw, .95rem); }
+    body[data-subject="Hóa học"] .question-context th:nth-child(2) { width: 26%; }
+    body[data-subject="Hóa học"] .question-context th:last-child { width: 38%; }
+    body[data-subject="Hóa học"] .question-context table :is(td, th) { overflow-wrap: anywhere; padding: .35rem; }
+    body[data-subject="Hóa học"] :is(sub, sup) { line-height: 0; }
 
     /* Danh mục đề */
     .exam-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.25rem); }
@@ -437,6 +472,13 @@
     .short-answer-form .primary-button { flex: none; }
     .short-answer-input { font-variant-numeric: tabular-nums; font-weight: 600; }
     .short-answer-input:disabled { color: var(--ink); }
+    .short-answer-form.multi-answer { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .multi-answer label { margin: 0; }
+    .multi-answer .question-context { margin: 0; }
+    .multi-answer .question-context a { margin: .5rem 0; }
+    .multi-answer .question-context-image { max-height: 8rem; }
+    .question-card i, .result-detail-item i { font-synthesis: style; }
+    .question-card u, .result-detail-item u { text-underline-offset: .15em; }
     .essay-notes { display: block; min-height: 8.25rem; resize: vertical; line-height: 1.6; }
     .essay-notes::placeholder { color: var(--muted); }
     .recall-box, .review-panel, .answer-panel { padding: 1.1rem; border-radius: .9rem; background: var(--surface); margin-top: 1rem; }
@@ -1562,6 +1604,41 @@
       <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
         <circle cx="2" cy="2" r="1.4" fill="var(--pen)"/>
       </pattern>
+      <symbol id="archive" viewBox="0 0 280 260">
+        <g stroke="var(--pen)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(9 140 130)">
+          <path fill="var(--pen)" d="M50 57h186v141q0 29-25 29H44q18-12 13-39Z"/>
+          <path fill="var(--paper)" d="M30 48q0-21 24-21h164q-17 8-17 32v134H30Z"/>
+          <path fill="var(--amber)" d="M201 66V46a19 19 0 0 1 38 0v20ZM33 174h163a25 25 0 0 0 13 48H33a24 24 0 0 1 0-48Z"/>
+          <path fill="none" d="M58 86l55-32 55 32ZM65 96h96M74 99v35m25-35v35m28-35v35m25-35v35m-87 2h96m-107 11h118M27 192h105M35 204h48"/>
+          <circle cx="191" cy="165" r="29" fill="var(--coral)"/>
+          <path d="m191 148 5 11 12 1-9 9 2 12-10-6-11 6 2-12-8-9 12-1Z" fill="var(--amber)" stroke-width="3"/>
+        </g>
+      </symbol>
+      <symbol id="lab-flask" viewBox="0 0 280 260">
+        <g stroke="var(--pen)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(9 140 130)">
+          <path fill="var(--pen)" d="M123 50h59v60l64 99q8 24-18 24H67q-25-4-20-27l76-96Z"/>
+          <path fill="var(--paper)" d="M112 40h60v65l66 99q6 19-15 19H58q-21 0-14-19l68-99Z"/>
+          <rect x="99" y="31" width="86" height="20" rx="8" fill="var(--sky)"/>
+          <path fill="var(--sky)" d="M95 148q24-13 46 0t48 0l37 61H56Z"/>
+          <path fill="none" d="M112 76h24m-24 17h16m-19 18h25m-36 17h18"/>
+          <circle fill="var(--paper)" cx="120" cy="181" r="12"/><circle fill="var(--paper)" cx="161" cy="166" r="6"/>
+          <circle fill="var(--amber)" cx="211" cy="77" r="17"/><circle fill="var(--paper)" cx="230" cy="33" r="8"/>
+          <path d="M49 62v40M29 82h40m151 43v24m-12-12h24"/>
+        </g>
+      </symbol>
+      <symbol id="speech" viewBox="0 0 280 260">
+        <g stroke="var(--pen)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="rotate(-9 120 100)">
+            <path fill="var(--pen)" d="M43 39h127q26 0 26 26v71q0 23-23 23H91l-48 32v-32q-25 0-25-24V65q0-26 25-26Z"/>
+            <path fill="var(--paper)" d="M40 30h124q25 0 25 25v70q0 24-25 24H81l-45 30v-30q-25 0-25-24V55q0-25 29-25Z"/>
+            <path d="m57 120 30-66h17l30 66h-18l-6-15H81l-6 15Zm30-30h17l-9-22Z" fill="var(--pen)" fill-rule="evenodd" stroke-width="2"/>
+          </g>
+          <g transform="rotate(9 188 165)">
+            <path fill="var(--amber)" d="M135 99h99a27 27 0 0 1 27 27v54q0 26-27 26v31l-46-31h-53q-25 0-25-26v-54q0-27 25-27Z"/>
+            <path fill="none" stroke-width="12" d="M203 132v45m0-23a22 22 0 1 0-.1 1"/>
+          </g>
+        </g>
+      </symbol>
       <symbol id="computer" viewBox="0 0 280 260">
         <g id="computer-base" fill="none" stroke="var(--pen)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 117a106 106 0 1 1 116 116L41 198Z" fill="url(#dots)" opacity=".32" stroke="none"/>
@@ -1713,6 +1790,24 @@
             <use href="#geometry-base"/><use class="cover-pencil" href="#pencil"/>
           </svg>
         </button>
+        <button class="cover cover-small" id="lichSuSubject" type="button">
+          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="lichSuCount"></span></span>
+          <span class="subject-name">Lịch sử</span>
+          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+          <svg class="art" viewBox="0 0 280 260" aria-hidden="true"><use href="#archive"/></svg>
+        </button>
+        <button class="cover cover-small" id="hoaHocSubject" type="button">
+          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="hoaHocCount"></span></span>
+          <span class="subject-name">Hóa học</span>
+          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+          <svg class="art" viewBox="0 0 280 260" aria-hidden="true"><use href="#lab-flask"/></svg>
+        </button>
+        <button class="cover cover-small cover-language" id="tiengAnhSubject" type="button">
+          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="tiengAnhCount"></span></span>
+          <span class="subject-name">Tiếng Anh</span>
+          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+          <svg class="art" viewBox="0 0 280 260" aria-hidden="true"><use href="#speech"/></svg>
+        </button>
       </div>
       <button class="lb-entry" id="openLeaderboard" type="button">
         <span class="lb-entry-icon" aria-hidden="true"><svg class="icon"><use href="#podium"/></svg></span>
@@ -1725,9 +1820,7 @@
       <h2 class="section-rule">Sắp có</h2>
       <div class="upcoming">
         <div><svg class="icon subject-icon" aria-hidden="true"><use href="#atom"/></svg>Vật lí<svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
-        <div><svg class="icon subject-icon" aria-hidden="true"><use href="#flask"/></svg>Hóa học<svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
         <div><svg class="icon subject-icon" aria-hidden="true"><use href="#dna"/></svg>Sinh học<svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
-        <div><svg class="icon subject-icon" aria-hidden="true"><use href="#abc"/></svg>Tiếng Anh<svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
       </div>
     </section>
 
@@ -1889,11 +1982,8 @@
       </div>
       <div class="lb-controls" role="group" aria-label="Chọn môn và đề">
         <div class="lb-control-group">
-          <span class="lb-control-label" id="lbSubjectLabel">Môn học</span>
-          <div class="lb-segment" role="group" aria-labelledby="lbSubjectLabel">
-            <button class="lb-seg-btn" id="lbSubjectTin" type="button" data-lb-subject="Tin học" aria-pressed="false">Tin học</button>
-            <button class="lb-seg-btn" id="lbSubjectToan" type="button" data-lb-subject="Toán" aria-pressed="true">Toán</button>
-          </div>
+          <label class="lb-control-label" for="lbSubject">Môn học</label>
+          <div class="select-wrap"><select id="lbSubject"></select></div>
         </div>
         <div class="lb-control-group lb-control-exam">
           <label class="lb-control-label" for="lbExamSelect">Phạm vi đề</label>
@@ -1998,6 +2088,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="data/tin-hoc.js"></script>
   <script src="data/toan.js"></script>
+  <script src="data/lich-su.js"></script>
+  <script src="data/hoa-hoc.js"></script>
+  <script src="data/tieng-anh.js"></script>
   <script>
     const examSets = window.examData;
 
@@ -2022,8 +2115,14 @@
     let activeExam = null;
 
     $('extras').open = matchMedia('(min-width: 49.01rem)').matches;
-    $('tinHocCount').textContent = examSets.filter(exam => exam.subject === 'Tin học').length + ' đề ôn';
-    $('toanCount').textContent = examSets.filter(exam => exam.subject === 'Toán').length + ' đề ôn';
+    const subjects = {
+      'Tin học': ['tinHoc', '#computer'], 'Toán': ['toan', '#geometry'],
+      'Lịch sử': ['lichSu', '#archive'], 'Hóa học': ['hoaHoc', '#lab-flask'], 'Tiếng Anh': ['tiengAnh', '#speech']
+    };
+    for (const [name, [key]] of Object.entries(subjects)) {
+      $(key + 'Count').textContent = examSets.filter(exam => exam.subject === name).length + ' đề ôn';
+      $(key + 'Subject').addEventListener('click', () => chooseSubject(name));
+    }
 
     function countQuestionTypes(questions) {
       const counts = { total: questions.length, mcq: 0, tf: 0, essay: 0, short: 0 };
@@ -2045,8 +2144,9 @@
     function prepareExamSettings(exam) {
       activeExam = exam;
       const counts = countQuestionTypes(exam.questions);
-      $('bookletArt').setAttribute('href', exam.subject === 'Toán' ? '#geometry' : '#computer');
-      $('pageTitle').classList.toggle('random-title', exam.title === 'Ngẫu nhiên');
+      $('shuffleOptions').closest('label').hidden = !exam.questions.some(q => q.type === 'mcq' && !q.fixedOptions);
+      $('bookletArt').setAttribute('href', subjects[exam.subject][1]);
+      $('pageTitle').classList.toggle('random-title', exam.title === 'Ngẫu nhiên' || !!exam.description);
       $('examSubject').textContent = exam.subject + ' 11 · HK ' + exam.semester;
       $('pageTitle').textContent = exam.title;
       $('selectedExamTitle').textContent = counts.total + ' câu · ' + formatExamDate(exam.updatedAt);
@@ -2059,7 +2159,7 @@
         const number = $(type + 'Count');
         number.textContent = count;
         number.parentElement.hidden = !count;
-        if (!count) return;
+        if (!count || (['Tiếng Anh', 'Lịch sử'].includes(exam.subject) && count === counts.total)) return;
         const part = ['I', 'II', 'III', 'IV'][section++];
         select.add(new Option('Phần ' + part + ' · ' + TYPE_LABEL[type] + ' · ' + count + ' câu', type));
       });
@@ -2070,7 +2170,8 @@
       const first = exams[0];
       const source = exams.flatMap(exam => exam.questions);
       const standard = countQuestionTypes(first.questions);
-      const questions = TYPES.flatMap(type =>
+      // Mỗi chủ đề Sử chỉ có một dạng. Lấy đủ ba chủ đề để không bỏ sót phần đúng/sai.
+      const questions = first.subject === 'Lịch sử' ? source : TYPES.flatMap(type =>
         shuffle(source.filter(question => question.type === type)).slice(0, standard[type])
       );
       return {
@@ -2088,7 +2189,13 @@
       const details = examCountText(counts) + ' · Cập nhật ' + formatExamDate(exam.updatedAt);
       card.setAttribute('aria-label', exam.title + ' · ' + details);
       card.title = details;
-      if (numMatch) {
+      if (exam.description && exam.title !== 'Ngẫu nhiên') {
+        card.classList.add('topic-card');
+        card.setAttribute('aria-label', exam.title + ' · ' + exam.description + ' · ' + details);
+        card.innerHTML = '<span class="exam-number">' + escapeHTML(exam.title) + '</span>' +
+          '<span class="topic-title">' + escapeHTML(exam.description) + '</span>' +
+          '<span class="exam-detail">' + counts.total + ' câu</span>';
+      } else if (numMatch) {
         card.dataset.examNum = numMatch[1].padStart(2, '0');
         card.innerHTML = '<span class="exam-number">' + card.dataset.examNum + '</span>' +
           (list.classList.contains('shared-count') ? '<svg class="icon" aria-hidden="true"><use href="#next"/></svg>' :
@@ -2159,7 +2266,7 @@
     }
     // Chỉ cho phép các thẻ MathML dùng trong đề, không có thuộc tính hay mã HTML tùy ý.
     function safePromptHTML(value) {
-      const tag = /(<\/?(?:code|math|mrow|mi|mn|mo|mfrac|msqrt|msub|msup|msubsup|mover|munder|munderover|mtext|mtable|mtr|mtd)>|&(?:amp|lt|gt);)/gi;
+      const tag = /(<\/?(?:b|i|u|sub|sup|code|math|mrow|mi|mn|mo|mfrac|msqrt|msub|msup|msubsup|mover|munder|munderover|mtext|mtable|mtr|mtd)>|&(?:amp|lt|gt);)/gi;
       return String(value).split(tag).map((part, i) => i % 2 ? part : escapeHTML(part)).join('');
     }
     // Ngắt chuỗi biến đổi dài ở dấu quan hệ. Giữ nguyên phân số, căn và hệ phương trình.
@@ -2221,13 +2328,13 @@
       return '<div class="question-context">' + html + '</div>';
     }
     function questionBody(question, inResults = false) {
-      const context = renderQuestionContext(question);
+      const context = question.fields && !inResults ? '' : renderQuestionContext(question);
       const text = question.type === 'tf' ? question.prompt.replace(/ Tích các nhận định đúng\.$/i, '') : question.prompt;
       const prompt = safePromptHTML(text);
       const title = inResults
         ? '<p class="result-detail-prompt">' + prompt + '</p>'
         : '<h2 id="currentQuestion">' + prompt + '</h2>';
-      return activeExam.subject === 'Toán' ? title + context : context + title;
+      return ['Toán', 'Hóa học', 'Lịch sử'].includes(activeExam.subject) ? title + context : context + title;
     }
     function showScreen(name) {
       if (name !== 'quiz') stopTimers();
@@ -2309,7 +2416,7 @@
         if (question.type === 'mcq') {
           const keys = Array.isArray(question.answer) ? question.answer : [question.answer];
           const options = question.options.map((text, index) => ({ text, index, correct: keys.includes(index) }));
-          copy.options = $('shuffleOptions').checked ? shuffle(options) : options;
+          copy.options = $('shuffleOptions').checked && !question.fixedOptions ? shuffle(options) : options;
         }
         return copy;
       });
@@ -2389,6 +2496,35 @@
     }
     function normalizeNumber(raw, question) {
       let text = String(raw).trim().replace(/−/g, '-');
+      // Hóa học: chuẩn hóa cách nhập, giữ một đáp án duy nhất cho cả câu.
+      if (question.fields) {
+        const parts = text.split(';').map(value => normalizeNumber(value, { answer: '' }));
+        if (parts.length !== question.fields.length || parts.includes(null)) return null;
+        return parts.join(';');
+      }
+      if (question.formula) {
+        const formula = text.replace(/[₀-₉]/g, c => c.charCodeAt(0) - 0x2080)
+          .replace(/[·⋅]/g, '.').replace(/\s*\.\s*/g, '.');
+        if (!/^[A-Za-z0-9().]+$/.test(formula)) return null;
+        return question.alternatives.includes(formula) ? question.answer : formula;
+      }
+      if (question.power) {
+        text = text.replace(/\s*M$/, '').replace(/^10⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/, (_, digits) =>
+          '10^-' + [...digits].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join(''));
+        const power = text.match(/^(?:10\s*\^\s*|1[eE])([+-]?\d{1,3})$/);
+        if (power) {
+          const exponent = Number(power[1]);
+          text = exponent < 0 ? '0.' + '0'.repeat(-exponent - 1) + '1' : '1' + '0'.repeat(exponent);
+        }
+      }
+      if (question.alternatives) {
+        const answers = [question.answer, ...question.alternatives];
+        const format = { answer: answers.find(value => value.includes('/')) || question.answer };
+        const value = normalizeNumber(text, format);
+        if (value === null) return null;
+        const keys = answers.map(answer => normalizeNumber(answer, format));
+        return keys.includes(value) ? keys[0] : value;
+      }
       if (question.answer.startsWith('m = ')) text = text.replace(/^m\s*=\s*/i, '');
       const match = text.match(/^([+-]?\d+)(?:[.,](\d+)|\s*\/\s*([+-]?\d+))?$/);
       if (!match) return null;
@@ -2404,34 +2540,56 @@
       if (question.requireReduced && (!denominator || a !== 1n)) return null;
       return (n / a) + '/' + (d / a);
     }
-    function shortAnswerHTML(answer) {
+    function shortAnswerHTML(question) {
+      const { answer, fields, answerHTML } = question;
+      if (answerHTML) return safePromptHTML(answerHTML);
+      if (fields) {
+        const values = answer.split('; ');
+        return fields.map((field, i) => safePromptHTML(field) + ' <b>' + escapeHTML(values[i]) + '</b>').join('<br>');
+      }
       const prefix = answer.startsWith('m = ') ? '<mi>m</mi><mo>=</mo>' : '';
       const [n, d] = answer.replace(/^m = /, '').split('/');
       const number = '<mn>' + escapeHTML(n) + '</mn>';
       return '<math>' + prefix + (d ? '<mfrac>' + number + '<mn>' + escapeHTML(d) + '</mn></mfrac>' : number) + '</math>';
     }
+    function readShortAnswer() {
+      const parts = [...$('shortForm').querySelectorAll('input')].map(input => input.value.trim());
+      return parts.some(Boolean) ? parts.join('; ') : '';
+    }
     function renderShort(question, base) {
-      const fraction = question.answer.includes('/');
-      const hint = question.requireReduced ? 'Nhập phân số tối giản dạng a/b với mẫu khác 0.' :
+      const fraction = [question.answer, ...(question.alternatives || [])].some(a => a.includes('/'));
+      const hint = question.formula ? 'Nhập công thức bằng chữ và số. Dùng dấu chấm để nối các phần.' :
+        question.power ? 'Nhập số thập phân hoặc lũy thừa dạng 10^n.' :
+        question.fields ? 'Nhập đủ các đáp số theo thứ tự.' :
+        question.requireReduced ? 'Nhập phân số tối giản dạng a/b với mẫu khác 0.' :
         fraction ? 'Nhập phân số dạng a/b hoặc số thập phân chính xác.' :
         'Nhập đáp số, dùng dấu phẩy hoặc dấu chấm cho phần thập phân.';
-      const mode = fraction || /^[-−]/.test(question.answer) ? 'text' : 'decimal';
+      const mode = fraction || question.formula || question.power || /^[-−]/.test(question.answer) ? 'text' : 'decimal';
+      const fields = (question.fields || ['']).map((label, i) => {
+        const id = i ? 'shortAnswer' + i : 'shortAnswer';
+        const picture = question.fields && question.contextBlocks?.[i];
+        return (picture ? renderQuestionContext({ contextBlocks: [picture] }) : '') +
+          (question.fields ? '<label class="field-label" for="' + id + '">' + safePromptHTML(label) + '</label>' : '') +
+          '<input class="short-answer-input" id="' + id + '" type="text" inputmode="' + mode + '" autocomplete="off" required>';
+      }).join('');
       $('questionCard').innerHTML = base +
-        '<label class="field-label" for="shortAnswer">' + hint + '</label>' +
-        '<form class="short-answer-form" id="shortForm">' +
-        '<input class="short-answer-input" id="shortAnswer" type="text" inputmode="' + mode + '" autocomplete="off" required>' +
+        (question.fields ? '<p class="field-label">' + hint + '</p>' : '<label class="field-label" for="shortAnswer">' + hint + '</label>') +
+        '<form class="short-answer-form' + (question.fields ? ' multi-answer' : '') + '" id="shortForm">' +
+        fields +
         '<button class="primary-button" type="submit">Nộp câu trả lời</button></form>' +
         '<div class="feedback" id="feedback" role="status"></div><div class="question-actions" id="afterActions"></div>';
-      const input = $('shortAnswer');
-      input.addEventListener('input', () => input.setCustomValidity(''));
+      const inputs = [...$('shortForm').querySelectorAll('input')];
+      inputs.forEach(input => input.addEventListener('input', () => input.setCustomValidity('')));
       $('shortForm').addEventListener('submit', event => {
         event.preventDefault();
-        if (normalizeNumber(input.value, question) === null) {
-          input.setCustomValidity(hint);
-          input.reportValidity();
+        const format = question.fields ? { answer: '' } : question;
+        const invalid = inputs.find(input => normalizeNumber(input.value, format) === null);
+        if (invalid) {
+          invalid.setCustomValidity(hint);
+          invalid.reportValidity();
           return;
         }
-        submitAnswer(question, input.value.trim());
+        submitAnswer(question, readShortAnswer());
       });
     }
     function renderTF(question, base) {
@@ -2550,7 +2708,7 @@
         result.correct = !timedOut && result.units === question.statements.length;
       } else if (type === 'short') {
         result.correct = !timedOut && normalizeNumber(choice, question) === normalizeNumber(question.answer, question);
-        if (timedOut) result.draft = $('shortAnswer').value.trim();
+        if (timedOut) result.draft = readShortAnswer();
         $('shortForm').querySelectorAll('input, button').forEach(el => { el.disabled = true; });
       } else if (type === 'essay') {
         result.correct = choice === true;
@@ -2619,7 +2777,7 @@
       if (type === 'mcq' && (!correct || Array.isArray(question.answer))) {
         message = 'Đáp án đúng: ' + correctOptionsHTML(question);
       } else if (type === 'short' && !correct) {
-        message = 'Đáp án đúng: ' + shortAnswerHTML(question.answer);
+        message = 'Đáp án đúng: ' + shortAnswerHTML(question);
       } else if (type === 'tf') {
         message = units + '/' + question.statements.length + ' ý đúng';
         if (!correct) message += ' · Đáp án đúng: ' + question.statements.map((item, i) =>
@@ -2686,7 +2844,7 @@
       } else if (type === 'short') {
         const response = timedOut ? 'Chưa nộp' + (result.draft ? ' (đã nhập ' + escapeHTML(result.draft) + ')' : '') : escapeHTML(choice);
         answers = '<p class="result-detail-meta"><b>Bạn trả lời:</b> ' + response + '</p>' +
-          '<p class="result-detail-meta answer-key"><b>Đáp án đúng:</b> ' + shortAnswerHTML(question.answer) + '</p>';
+          '<p class="result-detail-meta answer-key"><b>Đáp án đúng:</b> ' + shortAnswerHTML(question) + '</p>';
       } else if (type === 'tf') {
         answers = question.statements.map((statement, i) =>
           '<div class="tf-detail"><p class="result-detail-prompt"><b>' + String.fromCharCode(97 + i) + ')</b> ' +
@@ -2771,8 +2929,6 @@
       $('resultDetailsToggle').focus({ preventScroll: true });
       window.scrollTo(0, 0);
     });
-    $('tinHocSubject').addEventListener('click', () => chooseSubject('Tin học'));
-    $('toanSubject').addEventListener('click', () => chooseSubject('Toán'));
     $('backToHome').addEventListener('click', () => showScreen('home'));
     $('backToExamList').addEventListener('click', renderExamList);
 
@@ -2787,9 +2943,7 @@
       return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
     }
     function syncLeaderboardControls() {
-      document.querySelectorAll('[data-lb-subject]').forEach(btn => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.lbSubject === lbState.subject));
-      });
+      $('lbSubject').value = lbState.subject;
       const exams = examSets.filter(e => e.subject === lbState.subject);
       const select = $('lbExamSelect');
       select.replaceChildren();
@@ -3007,14 +3161,12 @@
       tab.focus();
       tab.click();
     });
-    document.querySelectorAll('[data-lb-subject]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (lbState.subject === btn.dataset.lbSubject) return;
-        lbState.subject = btn.dataset.lbSubject;
-        lbState.examId = 'all';
-        lbState.mode = 'score';
-        renderLeaderboard(false);
-      });
+    Object.keys(subjects).forEach(name => $('lbSubject').add(new Option(name, name)));
+    $('lbSubject').addEventListener('change', () => {
+      lbState.subject = $('lbSubject').value;
+      lbState.examId = 'all';
+      lbState.mode = 'score';
+      renderLeaderboard(false);
     });
     $('lbExamSelect').addEventListener('change', event => {
       lbState.examId = event.target.value;
