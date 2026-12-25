@@ -768,8 +768,8 @@
             <div class="stat-row" aria-label="Cấu trúc bộ câu hỏi">
               <div><strong id="mcqCount"></strong>Trắc nghiệm</div>
               <div><strong id="tfCount"></strong>Đúng / Sai</div>
-              <div><strong id="essayCount"></strong>Tự luận</div>
               <div><strong id="shortCount"></strong>Trả lời ngắn</div>
+              <div><strong id="essayCount"></strong>Tự luận</div>
             </div>
           </div>
           <p class="copy-note">Khi trả lời sai hoặc hết giờ, bài sẽ dừng để bạn xem đáp án. Bấm <b>Tiếp tục</b> khi đã sẵn sàng.<span id="essayNote"> Với câu tự luận, bạn tự đánh giá sau khi thử trả lời.</span></p>
@@ -838,8 +838,8 @@
             <div class="section-meter">
               <div class="meter-row"><span>Trắc nghiệm</span><div class="meter-bar"><i id="mcqMeter"></i></div><strong id="mcqMeterText">0/0</strong></div>
               <div class="meter-row"><span>Đúng / Sai</span><div class="meter-bar"><i id="tfMeter"></i></div><strong id="tfMeterText">0/0</strong></div>
-              <div class="meter-row"><span>Tự luận</span><div class="meter-bar"><i id="essayMeter"></i></div><strong id="essayMeterText">0/0</strong></div>
               <div class="meter-row"><span>Trả lời ngắn</span><div class="meter-bar"><i id="shortMeter"></i></div><strong id="shortMeterText">0/0</strong></div>
+              <div class="meter-row"><span>Tự luận</span><div class="meter-bar"><i id="essayMeter"></i></div><strong id="essayMeterText">0/0</strong></div>
             </div>
           </section>
         </details>
@@ -910,7 +910,7 @@
   <script>
     const examSets = window.examData;
 
-    const TYPE_LABEL = { mcq: 'Trắc nghiệm', tf: 'Đúng / Sai', essay: 'Tự luận', short: 'Trả lời ngắn' };
+    const TYPE_LABEL = { mcq: 'Trắc nghiệm', tf: 'Đúng / Sai', short: 'Trả lời ngắn', essay: 'Tự luận' };
     const TYPES = Object.keys(TYPE_LABEL);
     const LETTERS = ['A', 'B', 'C', 'D'];
     const screens = {
@@ -1082,7 +1082,7 @@
         const breaks = [...math.children].filter((node, i) =>
           i > 0 && node.localName === 'mo' && ['=', '⇔', '⇒', '≈'].includes(node.textContent)
         );
-        if (breaks.length && parent.classList.contains('solution-copy')) {
+        if (breaks.length && parent.closest('.solution-copy, .answer-panel, .review-panel')) {
           for (const mark of breaks) {
             const part = math.cloneNode(false);
             while (math.firstChild !== mark) part.append(math.firstChild);
@@ -1214,9 +1214,9 @@
       state.list = source.map(question => {
         const copy = { ...question };
         if (question.type === 'mcq') {
-          const options = question.options.map((text, index) => ({ text, correct: index === question.answer }));
+          const keys = Array.isArray(question.answer) ? question.answer : [question.answer];
+          const options = question.options.map((text, index) => ({ text, index, correct: keys.includes(index) }));
           copy.options = $('shuffleOptions').checked ? shuffle(options) : options;
-          copy.answerIndex = copy.options.findIndex(option => option.correct);
         }
         return copy;
       });
@@ -1293,27 +1293,47 @@
         button.addEventListener('click', () => submitAnswer(question, Number(button.dataset.index)));
       });
     }
-    function normalizeNumber(raw) {
-      const match = String(raw).trim().replace(/^−/, '-').match(/^([+-]?)(\d+)(?:[.,](\d+))?$/);
+    function normalizeNumber(raw, question) {
+      let text = String(raw).trim().replace(/−/g, '-');
+      if (question.answer.startsWith('m = ')) text = text.replace(/^m\s*=\s*/i, '');
+      const match = text.match(/^([+-]?\d+)(?:[.,](\d+)|\s*\/\s*([+-]?\d+))?$/);
       if (!match) return null;
-      const whole = match[2].replace(/^0+(?=\d)/, '');
-      const fraction = (match[3] || '').replace(/0+$/, '');
-      const sign = match[1] === '-' && (whole !== '0' || fraction) ? '-' : '';
-      return sign + whole + (fraction ? '.' + fraction : '');
+      const [, whole, decimals = '', denominator] = match;
+      if (denominator && !question.answer.includes('/')) return null;
+      // Đưa cả số thập phân và phân số về cùng một tỉ số chính xác.
+      let n = BigInt(whole + decimals);
+      let d = denominator ? BigInt(denominator) : 10n ** BigInt(decimals.length);
+      if (d === 0n) return null;
+      if (d < 0n) { n = -n; d = -d; }
+      let a = n < 0n ? -n : n, b = d;
+      while (b) [a, b] = [b, a % b];
+      if (question.requireReduced && (!denominator || a !== 1n)) return null;
+      return (n / a) + '/' + (d / a);
+    }
+    function shortAnswerHTML(answer) {
+      const prefix = answer.startsWith('m = ') ? '<mi>m</mi><mo>=</mo>' : '';
+      const [n, d] = answer.replace(/^m = /, '').split('/');
+      const number = '<mn>' + escapeHTML(n) + '</mn>';
+      return '<math>' + prefix + (d ? '<mfrac>' + number + '<mn>' + escapeHTML(d) + '</mn></mfrac>' : number) + '</math>';
     }
     function renderShort(question, base) {
+      const fraction = question.answer.includes('/');
+      const hint = question.requireReduced ? 'Nhập phân số tối giản dạng a/b với mẫu khác 0.' :
+        fraction ? 'Nhập phân số dạng a/b hoặc số thập phân chính xác.' :
+        'Nhập đáp số, dùng dấu phẩy hoặc dấu chấm cho phần thập phân.';
+      const mode = fraction || /^[-−]/.test(question.answer) ? 'text' : 'decimal';
       $('questionCard').innerHTML = base +
-        '<label class="field-label" for="shortAnswer">Nhập đáp số, dùng dấu phẩy hoặc dấu chấm cho phần thập phân.</label>' +
+        '<label class="field-label" for="shortAnswer">' + hint + '</label>' +
         '<form class="short-answer-form" id="shortForm">' +
-        '<input class="short-answer-input" id="shortAnswer" type="text" inputmode="decimal" autocomplete="off" required>' +
+        '<input class="short-answer-input" id="shortAnswer" type="text" inputmode="' + mode + '" autocomplete="off" required>' +
         '<button class="primary-button" type="submit">Nộp câu trả lời</button></form>' +
         '<div class="feedback" id="feedback" role="status"></div><div class="question-actions" id="afterActions"></div>';
       const input = $('shortAnswer');
       input.addEventListener('input', () => input.setCustomValidity(''));
       $('shortForm').addEventListener('submit', event => {
         event.preventDefault();
-        if (normalizeNumber(input.value) === null) {
-          input.setCustomValidity('Hãy nhập một số nguyên hoặc số thập phân.');
+        if (normalizeNumber(input.value, question) === null) {
+          input.setCustomValidity(hint);
           input.reportValidity();
           return;
         }
@@ -1358,7 +1378,7 @@
       const keywords = includeKeywords ? (question.answerParts || []).map(part =>
         typeof part === 'string' ? part : part.blank
       ).join('') : '';
-      const notes = [keywords, question.notes].filter(Boolean).map(text => '<p>' + escapeHTML(text) + '</p>').join('');
+      const notes = [keywords, question.notes].filter(Boolean).map(text => '<p>' + safePromptHTML(text) + '</p>').join('');
       const sql = question.sqlAnswer ? '<pre>' + escapeHTML(question.sqlAnswer) + '</pre>' : '';
       return '<strong>Đáp án tham khảo</strong>' + notes + sql;
     }
@@ -1380,7 +1400,7 @@
         '<textarea class="essay-notes" id="essayNotes" placeholder="Viết các ý chính hoặc câu lệnh SQL bạn nhớ được…"></textarea>' +
         recallBox +
         '<div class="answer-panel" id="answerPanel">' + essayAnswer(question) + '</div>' +
-        '<section class="review-panel" id="reviewPanel"><h3>Nội dung ôn</h3><p>' + escapeHTML(question.review) + '</p></section>' +
+        '<section class="review-panel" id="reviewPanel"><h3>Nội dung ôn</h3><p>' + safePromptHTML(question.review) + '</p></section>' +
         '<div class="essay-actions"><button class="quiet-button" type="button" id="showAllBlanks">' + (answerParts.length ? 'Mở tất cả từ khóa' : 'Xem đáp án tham khảo') + '</button><div class="essay-actions-right">' +
         '<button class="secondary-button" type="button" id="essayRetry">Cần ôn lại</button><button class="primary-button" type="button" id="essayRemember">Đã nhớ</button></div></div>' +
         '<div class="feedback" id="feedback" role="status"></div><div class="question-actions" id="afterActions"></div>';
@@ -1390,6 +1410,7 @@
       $('showAllBlanks').addEventListener('click', () => {
         $('questionCard').querySelectorAll('.blank-button').forEach(revealBlank);
         $('answerPanel').classList.add('show');
+        fitMath($('answerPanel'));
         $('showAllBlanks').hidden = true;
       });
       $('essayRemember').addEventListener('click', () => submitAnswer(question, true));
@@ -1417,10 +1438,10 @@
 
       const result = { question, type, choice, timedOut, correct: false, units: 0, points: 0 };
       if (type === 'mcq') {
-        result.correct = !timedOut && choice === question.answerIndex;
+        result.correct = !timedOut && question.options[choice].correct;
         $('questionCard').querySelectorAll('.option-card').forEach((button, i) => {
           button.disabled = true;
-          button.classList.add(i === question.answerIndex ? 'correct' : i === choice ? 'incorrect' : 'dim');
+          button.classList.add(question.options[i].correct ? 'correct' : i === choice ? 'incorrect' : 'dim');
         });
       } else if (type === 'tf') {
         $('submitTF').disabled = true;
@@ -1434,7 +1455,7 @@
         });
         result.correct = !timedOut && result.units === question.statements.length;
       } else if (type === 'short') {
-        result.correct = !timedOut && normalizeNumber(choice) === normalizeNumber(question.answer);
+        result.correct = !timedOut && normalizeNumber(choice, question) === normalizeNumber(question.answer, question);
         if (timedOut) result.draft = $('shortAnswer').value.trim();
         $('shortForm').querySelectorAll('input, button').forEach(el => { el.disabled = true; });
       } else if (type === 'essay') {
@@ -1445,6 +1466,8 @@
         $('answerPanel').classList.add('show');
         $('essayRemember').disabled = $('essayRetry').disabled = $('showAllBlanks').disabled = true;
         if (!result.correct) $('reviewPanel')?.classList.add('show');
+        fitMath($('answerPanel'));
+        if (!result.correct) fitMath($('reviewPanel'));
       }
       recordResult(result);
       showFeedback(result);
@@ -1482,10 +1505,14 @@
     function optionHTML(question, index) {
       return index == null ? 'Chưa chọn' : LETTERS[index] + '. ' + safePromptHTML(question.options[index].text);
     }
+    function correctOptionsHTML(question) {
+      return question.options.flatMap((option, i) => option.correct ? [optionHTML(question, i)] : []).join(' hoặc ');
+    }
     function solutionHTML(question) {
       if (!question.solution) return '';
-      const changed = question.type === 'mcq' && question.answerIndex !== question.answer;
-      const note = changed ? ' · ' + LETTERS[question.answer] + ' trong đề gốc là ' + LETTERS[question.answerIndex] + ' ở lượt này' : '';
+      const moved = (question.options || []).flatMap((option, i) =>
+        option.correct && option.index !== i ? [LETTERS[option.index] + ' → ' + LETTERS[i]] : []);
+      const note = moved.length ? ' · Từ đề gốc sang lượt này: ' + moved.join(', ') : '';
       return '<details class="solution"><summary>Hướng dẫn giải theo đề gốc' + note + '</summary>' +
         '<div class="solution-copy">' + safePromptHTML(question.solution) + '</div></details>';
     }
@@ -1495,10 +1522,10 @@
       feedback.className = 'feedback show ' + (correct ? 'good' : 'bad');
       let title = timedOut ? 'Hết giờ' : correct ? 'Chính xác!' : 'Chưa đúng';
       let message = '';
-      if (type === 'mcq' && !correct) {
-        message = 'Đáp án đúng: ' + optionHTML(question, question.answerIndex);
+      if (type === 'mcq' && (!correct || Array.isArray(question.answer))) {
+        message = 'Đáp án đúng: ' + correctOptionsHTML(question);
       } else if (type === 'short' && !correct) {
-        message = 'Đáp án đúng: <math><mn>' + escapeHTML(question.answer) + '</mn></math>';
+        message = 'Đáp án đúng: ' + shortAnswerHTML(question.answer);
       } else if (type === 'tf') {
         message = units + '/' + question.statements.length + ' ý đúng';
         if (!correct) message += ' · Đáp án đúng: ' + question.statements.map((item, i) =>
@@ -1561,11 +1588,11 @@
       let answers = '';
       if (type === 'mcq') {
         answers = '<p class="result-detail-meta"><b>Bạn chọn:</b> ' + optionHTML(question, choice) + '</p>' +
-          '<p class="result-detail-meta answer-key"><b>Đáp án đúng:</b> ' + optionHTML(question, question.answerIndex) + '</p>';
+          '<p class="result-detail-meta answer-key"><b>Đáp án đúng:</b> ' + correctOptionsHTML(question) + '</p>';
       } else if (type === 'short') {
         const response = timedOut ? 'Chưa nộp' + (result.draft ? ' (đã nhập ' + escapeHTML(result.draft) + ')' : '') : escapeHTML(choice);
         answers = '<p class="result-detail-meta"><b>Bạn trả lời:</b> ' + response + '</p>' +
-          '<p class="result-detail-meta answer-key"><b>Đáp án đúng:</b> <math><mn>' + escapeHTML(question.answer) + '</mn></math></p>';
+          '<p class="result-detail-meta answer-key"><b>Đáp án đúng:</b> ' + shortAnswerHTML(question.answer) + '</p>';
       } else if (type === 'tf') {
         answers = question.statements.map((statement, i) =>
           '<div class="tf-detail"><p class="result-detail-prompt"><b>' + String.fromCharCode(97 + i) + ')</b> ' +
@@ -1577,7 +1604,7 @@
         answers = '<p class="result-detail-meta"><b>' + (timedOut ? 'Kết quả' : 'Tự đánh giá') + ':</b> ' + rating + '</p>' +
           (result.notes ? '<p class="result-detail-meta"><b>Ghi chú của bạn:</b> ' + escapeHTML(result.notes) + '</p>' : '') +
           '<div class="answer-panel">' + essayAnswer(question, true) + '</div>' +
-          (correct ? '' : '<div class="review-panel show"><h3>Nội dung ôn</h3><p>' + escapeHTML(question.review) + '</p></div>');
+          (correct ? '' : '<div class="review-panel show"><h3>Nội dung ôn</h3><p>' + safePromptHTML(question.review) + '</p></div>');
       }
       return '<li class="result-detail-item"><div class="result-detail-head"><span class="result-detail-title">Câu ' +
         (index + 1) + '/' + state.results.length + ' · ' + TYPE_LABEL[type] + (timedOut ? ' · Hết giờ' : '') + '</span>' + status(correct) + '</div>' +

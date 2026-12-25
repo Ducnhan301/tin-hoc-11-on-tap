@@ -4298,3 +4298,1238 @@ window.examData.push({
     }
   ]
 });
+
+window.examData.push({
+  "id": "toan-hk1-11",
+  "subject": "Toán",
+  "semester": 1,
+  "title": "Đề 11",
+  "updatedAt": "2026-12-25",
+  "questions": [
+    {
+      "id": "toan-11-1-1",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 1. Đổi số đo của góc <math><msup><mrow><mn>210</mn></mrow><mrow><mo>∘</mo></mrow></msup></math> sang đơn vị rađian ta được kết quả là",
+      "options": [
+        "<math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>.",
+        "<math><mfrac><mrow><mn>7</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>.",
+        "<math><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>.",
+        "<math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "toan-11-1-2",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 2. Góc lượng giác có số đo <math><msup><mrow><mn>225</mn></mrow><mrow><mo>∘</mo></mrow></msup></math> đổi sang đơn vị radian là",
+      "options": [
+        "<math><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>.",
+        "<math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>.",
+        "<math><mfrac><mrow><mn>7</mn><mi>π</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>.",
+        "<math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "toan-11-1-3",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 3. Góc lượng giác có số đo <math><msup><mrow><mn>240</mn></mrow><mrow><mo>∘</mo></mrow></msup></math> đổi sang đơn vị radian là",
+      "options": [
+        "<math><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>.",
+        "<math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>.",
+        "<math><mfrac><mrow><mn>7</mn><mi>π</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>.",
+        "<math><mfrac><mrow><mn>3</mn><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "toan-11-1-4",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 4. Với mọi góc lượng giác <math><mi>x</mi><mo>,</mo><mi>y</mi></math>, khẳng định nào sau đây đúng?",
+      "options": [
+        "<math><mo>cos</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo>)</mo></mrow><mo>=</mo><mo>cos</mo><mi>x</mi><mo>cos</mo><mi>y</mi><mo>−</mo><mo>sin</mo><mi>x</mi><mo>sin</mo><mi>y</mi></math>.",
+        "<math><mo>sin</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo>)</mo></mrow><mo>=</mo><mo>sin</mo><mi>x</mi><mo>cos</mo><mi>y</mi><mo>+</mo><mo>cos</mo><mi>x</mi><mo>sin</mo><mi>y</mi></math>.",
+        "<math><mo>cos</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo>)</mo></mrow><mo>=</mo><mo>cos</mo><mi>x</mi><mo>cos</mo><mi>y</mi><mo>+</mo><mo>sin</mo><mi>x</mi><mo>sin</mo><mi>y</mi></math>.",
+        "<math><mo>sin</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>)</mo></mrow><mo>=</mo><mo>sin</mo><mi>x</mi><mo>sin</mo><mi>y</mi><mo>+</mo><mo>cos</mo><mi>x</mi><mo>cos</mo><mi>y</mi></math>."
+      ],
+      "answer": 2
+    },
+    {
+      "id": "toan-11-1-5",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 5. Với mọi góc lượng giác <math><mi>u</mi><mo>,</mo><mi>v</mi></math>, khẳng định nào sau đây đúng?",
+      "options": [
+        "<math><mo>sin</mo><mrow><mo>(</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo>)</mo></mrow><mo>=</mo><mo>sin</mo><mi>u</mi><mo>cos</mo><mi>v</mi><mo>−</mo><mo>cos</mo><mi>u</mi><mo>sin</mo><mi>v</mi></math>.",
+        "<math><mo>cos</mo><mrow><mo>(</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo>)</mo></mrow><mo>=</mo><mo>cos</mo><mi>u</mi><mo>cos</mo><mi>v</mi><mo>+</mo><mo>sin</mo><mi>u</mi><mo>sin</mo><mi>v</mi></math>.",
+        "<math><mo>sin</mo><mrow><mo>(</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo>)</mo></mrow><mo>=</mo><mo>sin</mo><mi>u</mi><mo>cos</mo><mi>v</mi><mo>+</mo><mo>cos</mo><mi>u</mi><mo>sin</mo><mi>v</mi></math>.",
+        "<math><mo>cos</mo><mrow><mo>(</mo><mi>u</mi><mo>−</mo><mi>v</mi><mo>)</mo></mrow><mo>=</mo><mo>cos</mo><mi>u</mi><mo>cos</mo><mi>v</mi><mo>−</mo><mo>sin</mo><mi>u</mi><mo>sin</mo><mi>v</mi></math>."
+      ],
+      "answer": 2
+    },
+    {
+      "id": "toan-11-1-6",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 6. Cho biết <math><mo>tan</mo><mi>φ</mi><mo>=</mo><mo>−</mo><mn>3</mn></math>. Tính giá trị của <math><mo>cot</mo><mi>φ</mi></math>.",
+      "options": [
+        "<math><mo>cot</mo><mi>φ</mi><mo>=</mo><mn>3</mn></math>.",
+        "<math><mo>cot</mo><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>9</mn></mrow></mfrac></math>.",
+        "<math><mo>cot</mo><mi>φ</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>.",
+        "<math><mo>cot</mo><mi>φ</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>."
+      ],
+      "answer": 2
+    },
+    {
+      "id": "toan-11-1-7",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 7. Cho cấp số nhân <math><mrow><mo>(</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>)</mo></mrow></math> có số hạng đầu <math><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>4</mn></math> và công bội <math><mi>q</mi><mo>=</mo><mn>5</mn></math>. Số hạng tổng quát <math><msub><mrow><mi>v</mi></mrow><mrow><mi>n</mi></mrow></msub></math> là",
+      "options": [
+        "<math><msub><mrow><mi>v</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>=</mo><mn>4</mn><mo>⋅</mo><msup><mrow><mn>5</mn></mrow><mrow><mi>n</mi></mrow></msup></math>.",
+        "<math><msub><mrow><mi>v</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>=</mo><mn>4</mn><mo>⋅</mo><msup><mrow><mn>5</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math>.",
+        "<math><msub><mrow><mi>v</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>=</mo><mn>5</mn><mo>⋅</mo><msup><mrow><mn>4</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math>.",
+        "<math><msub><mrow><mi>v</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>=</mo><mn>4</mn><mo>+</mo><mn>5</mn><mrow><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math>."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "toan-11-1-8",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 8. Cho cấp số nhân <math><mrow><mo>(</mo><msub><mrow><mi>a</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>)</mo></mrow></math> có <math><msub><mrow><mi>a</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>5</mn></math> và công bội <math><mi>q</mi><mo>=</mo><mo>−</mo><mn>2</mn></math>. Giá trị của <math><msub><mrow><mi>a</mi></mrow><mrow><mn>4</mn></mrow></msub></math> bằng",
+      "options": [
+        "<math><mo>−</mo><mn>40</mn></math>.",
+        "<math><mn>40</mn></math>.",
+        "<math><mo>−</mo><mn>80</mn></math>.",
+        "<math><mn>80</mn></math>."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "toan-11-1-9",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 9. Cho cấp số nhân <math><mrow><mo>(</mo><msub><mrow><mi>b</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>)</mo></mrow></math> có <math><msub><mrow><mi>b</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>3</mn></math> và công bội <math><mi>q</mi><mo>=</mo><mo>−</mo><mn>3</mn></math>. Giá trị của <math><msub><mrow><mi>b</mi></mrow><mrow><mn>4</mn></mrow></msub></math> bằng",
+      "options": [
+        "<math><mn>81</mn></math>.",
+        "<math><mo>−</mo><mn>81</mn></math>.",
+        "<math><mo>−</mo><mn>27</mn></math>.",
+        "<math><mn>243</mn></math>."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "toan-11-1-10",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 10. Cho tứ diện <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> (như hình vẽ). Hai đường thẳng nào sau đây là chéo nhau?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c10.png",
+          "alt": "Tứ diện MNPQ với cạnh NQ khuất."
+        }
+      ],
+      "options": [
+        "<math><mi>M</mi><mi>N</mi></math> và <math><mi>N</mi><mi>P</mi></math>.",
+        "<math><mi>M</mi><mi>N</mi></math> và <math><mi>N</mi><mi>Q</mi></math>.",
+        "<math><mi>M</mi><mi>N</mi></math> và <math><mi>P</mi><mi>Q</mi></math>.",
+        "<math><mi>N</mi><mi>P</mi></math> và <math><mi>N</mi><mi>Q</mi></math>."
+      ],
+      "answer": 2
+    },
+    {
+      "id": "toan-11-1-11",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 11. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> có đáy <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> là hình bình hành tâm <math><mi>I</mi></math>. Giao tuyến của hai mặt phẳng <math><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>P</mi><mo>)</mo></mrow></math> và <math><mrow><mo>(</mo><mi>S</mi><mi>N</mi><mi>Q</mi><mo>)</mo></mrow></math> là đường thẳng nào sau đây?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c11.png",
+          "alt": "Hình chóp S.MNPQ có hai đường chéo MP và NQ cắt nhau tại I."
+        }
+      ],
+      "options": [
+        "<math><mi>S</mi><mi>M</mi></math>.",
+        "<math><mi>M</mi><mi>P</mi></math>.",
+        "<math><mi>N</mi><mi>Q</mi></math>.",
+        "<math><mi>S</mi><mi>I</mi></math>."
+      ],
+      "answer": 3
+    },
+    {
+      "id": "toan-11-1-12",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 12. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> có đáy <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> là tứ giác lồi, hai đường thẳng <math><mi>M</mi><mi>N</mi></math> và <math><mi>P</mi><mi>Q</mi></math> cắt nhau tại <math><mi>K</mi></math>. Giao tuyến của hai mặt phẳng <math><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>N</mi><mo>)</mo></mrow></math> và <math><mrow><mo>(</mo><mi>S</mi><mi>P</mi><mi>Q</mi><mo>)</mo></mrow></math> là đường thẳng nào sau đây?",
+      "options": [
+        "<math><mi>S</mi><mi>M</mi></math>.",
+        "<math><mi>S</mi><mi>N</mi></math>.",
+        "<math><mi>S</mi><mi>P</mi></math>.",
+        "<math><mi>S</mi><mi>K</mi></math>."
+      ],
+      "answer": 3
+    },
+    {
+      "id": "toan-11-1-13",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 13. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi></math> có đáy <math><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi></math> là hình bình hành. Giao tuyến của hai mặt phẳng <math><mrow><mo>(</mo><mi>S</mi><mi>E</mi><mi>H</mi><mo>)</mo></mrow></math> và <math><mrow><mo>(</mo><mi>S</mi><mi>F</mi><mi>G</mi><mo>)</mo></mrow></math> là đường thẳng:",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c13.png",
+          "alt": "Hình chóp S.EFGH có đáy EFGH là hình bình hành."
+        }
+      ],
+      "options": [
+        "Đi qua <math><mi>S</mi></math> và song song với <math><mi>E</mi><mi>F</mi></math>.",
+        "Đi qua <math><mi>S</mi></math> và song song với <math><mi>E</mi><mi>H</mi></math>.",
+        "Đi qua <math><mi>S</mi></math> và song song với <math><mi>E</mi><mi>G</mi></math>.",
+        "Đi qua <math><mi>S</mi></math> và song song với <math><mi>F</mi><mi>H</mi></math>."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "toan-11-1-14",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 14. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi></math> có đáy là hình bình hành. Gọi <math><mi>I</mi><mo>,</mo><mi>K</mi></math> lần lượt là trung điểm của <math><mi>S</mi><mi>E</mi></math> và <math><mi>S</mi><mi>H</mi></math>. Đường thẳng <math><mi>I</mi><mi>K</mi></math> song song với đường thẳng nào sau đây?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c14.png",
+          "alt": "Hình chóp S.EFGH với đoạn IK nối hai trung điểm trên SE và SH."
+        }
+      ],
+      "options": [
+        "<math><mi>E</mi><mi>F</mi></math>.",
+        "<math><mi>F</mi><mi>G</mi></math>.",
+        "<math><mi>S</mi><mi>G</mi></math>.",
+        "<math><mi>F</mi><mi>H</mi></math>."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "toan-11-1-15",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 15. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> có đáy là hình bình hành. Gọi <math><mi>H</mi><mo>,</mo><mi>K</mi></math> lần lượt là trung điểm của <math><mi>S</mi><mi>N</mi></math> và <math><mi>S</mi><mi>P</mi></math>. Đường thẳng <math><mi>H</mi><mi>K</mi></math> song song với đường thẳng nào sau đây?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c15.png",
+          "alt": "Hình chóp S.MNPQ với đoạn HK nối hai trung điểm trên SN và SP."
+        }
+      ],
+      "options": [
+        "<math><mi>M</mi><mi>N</mi></math>.",
+        "<math><mi>P</mi><mi>Q</mi></math>.",
+        "<math><mi>M</mi><mi>Q</mi></math>.",
+        "<math><mi>N</mi><mi>P</mi></math>."
+      ],
+      "answer": [
+        2,
+        3
+      ],
+      "solution": "* Câu 15 đề lỗi: <math><mi>H</mi><mi>K</mi><mo>∥</mo><mi>N</mi><mi>P</mi></math> và <math><mi>N</mi><mi>P</mi><mo>∥</mo><mi>M</mi><mi>Q</mi></math> nên cả C và D đều đúng."
+    },
+    {
+      "id": "toan-11-1-16",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 16. Cho tứ diện <math><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi></math>. Gọi <math><mi>I</mi><mo>,</mo><mi>K</mi></math> lần lượt là trung điểm của <math><mi>E</mi><mi>F</mi></math> và <math><mi>E</mi><mi>G</mi></math>. Đường thẳng <math><mi>I</mi><mi>K</mi></math> song song với mặt phẳng nào sau đây?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c16.png",
+          "alt": "Tứ diện EFGH có I trên EF và K trên EG."
+        }
+      ],
+      "options": [
+        "<math><mrow><mo>(</mo><mi>E</mi><mi>F</mi><mi>G</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>E</mi><mi>F</mi><mi>H</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>F</mi><mi>G</mi><mi>H</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>E</mi><mi>G</mi><mi>H</mi><mo>)</mo></mrow></math>."
+      ],
+      "answer": 2
+    },
+    {
+      "id": "toan-11-1-17",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 17. Cho tứ diện <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math>. Gọi <math><mi>E</mi><mo>,</mo><mi>F</mi></math> lần lượt là trung điểm của <math><mi>M</mi><mi>P</mi></math> và <math><mi>M</mi><mi>Q</mi></math>. Đường thẳng <math><mi>E</mi><mi>F</mi></math> song song với mặt phẳng nào sau đây?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c17.png",
+          "alt": "Tứ diện MNPQ có E trên MP và F trên MQ."
+        }
+      ],
+      "options": [
+        "<math><mrow><mo>(</mo><mi>N</mi><mi>P</mi><mi>Q</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>M</mi><mi>N</mi><mi>Q</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>M</mi><mi>P</mi><mi>Q</mi><mo>)</mo></mrow></math>."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "toan-11-1-18",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 18. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi></math> có đáy là hình bình hành. Gọi <math><mi>I</mi><mo>,</mo><mi>J</mi><mo>,</mo><mi>K</mi></math> lần lượt là trung điểm của <math><mi>S</mi><mi>E</mi><mo>,</mo><mi>S</mi><mi>F</mi><mo>,</mo><mi>S</mi><mi>H</mi></math>. Mặt phẳng <math><mrow><mo>(</mo><mi>I</mi><mi>J</mi><mi>K</mi><mo>)</mo></mrow></math> song song với mặt phẳng nào sau đây?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c18.png",
+          "alt": "Hình chóp S.EFGH có I, J, K lần lượt trên SE, SF, SH."
+        }
+      ],
+      "options": [
+        "<math><mrow><mo>(</mo><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>S</mi><mi>F</mi><mi>G</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>S</mi><mi>G</mi><mi>H</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>S</mi><mi>E</mi><mi>G</mi><mo>)</mo></mrow></math>."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "toan-11-1-19",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 19. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> có đáy là hình bình hành. Gọi <math><mi>E</mi><mo>,</mo><mi>F</mi><mo>,</mo><mi>G</mi></math> lần lượt là trung điểm của <math><mi>S</mi><mi>N</mi><mo>,</mo><mi>S</mi><mi>P</mi><mo>,</mo><mi>S</mi><mi>Q</mi></math>. Mặt phẳng <math><mrow><mo>(</mo><mi>E</mi><mi>F</mi><mi>G</mi><mo>)</mo></mrow></math> song song với mặt phẳng nào sau đây?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c19.png",
+          "alt": "Hình chóp S.MNPQ có E, F, G lần lượt trên SN, SP, SQ."
+        }
+      ],
+      "options": [
+        "<math><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>N</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>Q</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>S</mi><mi>N</mi><mi>Q</mi><mo>)</mo></mrow></math>."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "toan-11-1-20",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 20. Cho hình hộp <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi><mo>.</mo><mi>M</mi><mo>′</mo><mi>N</mi><mo>′</mo><mi>P</mi><mo>′</mo><mi>Q</mi><mo>′</mo></math>. Mặt phẳng <math><mrow><mo>(</mo><mi>M</mi><mi>N</mi><mo>′</mo><mi>Q</mi><mo>′</mo><mo>)</mo></mrow></math> song song với mặt phẳng nào sau đây?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c20.png",
+          "alt": "Hình hộp MNPQ.M′N′P′Q′ và tam giác MN′Q′."
+        }
+      ],
+      "options": [
+        "<math><mrow><mo>(</mo><mi>N</mi><mi>P</mi><mi>P</mi><mo>′</mo><mi>N</mi><mo>′</mo><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>M</mi><mi>P</mi><mi>P</mi><mo>′</mo><mi>M</mi><mo>′</mo><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>M</mi><mo>′</mo><mi>P</mi><mo>′</mo><mi>Q</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>N</mi><mi>P</mi><mo>′</mo><mi>Q</mi><mo>)</mo></mrow></math>."
+      ],
+      "answer": 3
+    },
+    {
+      "id": "toan-11-1-21",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 21. Cho hình hộp <math><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi><mo>.</mo><mi>E</mi><mo>′</mo><mi>F</mi><mo>′</mo><mi>G</mi><mo>′</mo><mi>H</mi><mo>′</mo></math>. Mặt phẳng <math><mrow><mo>(</mo><mi>E</mi><mo>′</mo><mi>F</mi><mi>H</mi><mo>)</mo></mrow></math> song song với mặt phẳng nào sau đây?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c21.png",
+          "alt": "Hình hộp EFGH.E′F′G′H′ và tam giác E′FH."
+        }
+      ],
+      "options": [
+        "<math><mrow><mo>(</mo><mi>E</mi><mi>H</mi><mi>H</mi><mo>′</mo><mi>E</mi><mo>′</mo><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>F</mi><mi>H</mi><mi>H</mi><mo>′</mo><mi>F</mi><mo>′</mo><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>F</mi><mo>′</mo><mi>H</mi><mo>′</mo><mi>G</mi><mo>)</mo></mrow></math>.",
+        "<math><mrow><mo>(</mo><mi>E</mi><mo>′</mo><mi>F</mi><mo>′</mo><mi>G</mi><mo>)</mo></mrow></math>."
+      ],
+      "answer": 2
+    },
+    {
+      "id": "toan-11-1-22",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 22. Cho hình hộp <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi><mo>.</mo><mi>M</mi><mo>′</mo><mi>N</mi><mo>′</mo><mi>P</mi><mo>′</mo><mi>Q</mi><mo>′</mo></math>. Phép chiếu song song theo phương <math><mi>M</mi><mi>M</mi><mo>′</mo></math> lên <math><mrow><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi><mo>)</mo></mrow></math> biến tam giác <math><mi>M</mi><mo>′</mo><mi>N</mi><mo>′</mo><mi>P</mi><mo>′</mo></math> thành hình nào sau đây?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c22.png",
+          "alt": "Hình hộp MNPQ.M′N′P′Q′ có đường chéo M′P′ trên mặt trên."
+        }
+      ],
+      "options": [
+        "Tam giác <math><mi>M</mi><mi>N</mi><mi>Q</mi></math>.",
+        "Tam giác <math><mi>M</mi><mi>N</mi><mi>P</mi></math>.",
+        "Tam giác <math><mi>N</mi><mi>P</mi><mi>Q</mi></math>.",
+        "Đoạn thẳng <math><mi>M</mi><mi>P</mi></math>."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "toan-11-1-23",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 23. Cho hình hộp <math><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi><mo>.</mo><mi>E</mi><mo>′</mo><mi>F</mi><mo>′</mo><mi>G</mi><mo>′</mo><mi>H</mi><mo>′</mo></math>. Phép chiếu song song theo phương <math><mi>F</mi><mi>F</mi><mo>′</mo></math> lên <math><mrow><mo>(</mo><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi><mo>)</mo></mrow></math> biến tam giác <math><mi>E</mi><mo>′</mo><mi>G</mi><mo>′</mo><mi>H</mi><mo>′</mo></math> thành hình nào sau đây?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c23.png",
+          "alt": "Hình hộp EFGH.E′F′G′H′ có đường chéo E′G′ trên mặt trên."
+        }
+      ],
+      "options": [
+        "Tam giác <math><mi>E</mi><mi>G</mi><mi>H</mi></math>.",
+        "Tam giác <math><mi>E</mi><mi>F</mi><mi>G</mi></math>.",
+        "Tam giác <math><mi>E</mi><mi>F</mi><mi>H</mi></math>.",
+        "Đoạn thẳng <math><mi>F</mi><mi>H</mi></math>."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "toan-11-1-24",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 24. Cho hình lăng trụ tam giác <math><mi>M</mi><mi>N</mi><mi>P</mi><mo>.</mo><mi>M</mi><mo>′</mo><mi>N</mi><mo>′</mo><mi>P</mi><mo>′</mo></math>. Gọi <math><mi>E</mi><mo>,</mo><mi>F</mi></math> lần lượt là trung điểm của <math><mi>M</mi><mo>′</mo><mi>N</mi><mo>′</mo></math> và <math><mi>M</mi><mo>′</mo><mi>P</mi><mo>′</mo></math>. Hình chiếu song song của đoạn <math><mi>E</mi><mi>F</mi></math> lên <math><mrow><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mo>)</mo></mrow></math> theo phương <math><mi>M</mi><mi>M</mi><mo>′</mo></math> là đoạn <math><mi>H</mi><mi>K</mi></math> (với <math><mi>H</mi><mo>∈</mo><mi>M</mi><mi>N</mi><mo>,</mo><mi>K</mi><mo>∈</mo><mi>M</mi><mi>P</mi></math>). Khẳng định nào sau đây đúng?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c24.png",
+          "alt": "Lăng trụ MNP.M′N′P′ với đoạn EF trên mặt trên và các điểm H, K ở đáy."
+        }
+      ],
+      "options": [
+        "<math><mi>H</mi><mi>K</mi><mo>=</mo><mi>N</mi><mi>P</mi></math>.",
+        "<math><mi>H</mi><mi>K</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mi>N</mi><mi>P</mi></math>.",
+        "<math><mi>H</mi><mi>K</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>N</mi><mi>P</mi></math>.",
+        "<math><mi>H</mi><mi>K</mi><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mi>N</mi><mi>P</mi></math>."
+      ],
+      "answer": 2
+    },
+    {
+      "id": "toan-11-1-25",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 25. Cho hình lăng trụ tam giác <math><mi>E</mi><mi>F</mi><mi>G</mi><mo>.</mo><mi>E</mi><mo>′</mo><mi>F</mi><mo>′</mo><mi>G</mi><mo>′</mo></math>. Gọi <math><mi>I</mi><mo>,</mo><mi>J</mi></math> lần lượt là trung điểm của <math><mi>F</mi><mo>′</mo><mi>E</mi><mo>′</mo></math> và <math><mi>F</mi><mo>′</mo><mi>G</mi><mo>′</mo></math>. Hình chiếu song song của đoạn <math><mi>I</mi><mi>J</mi></math> lên <math><mrow><mo>(</mo><mi>E</mi><mi>F</mi><mi>G</mi><mo>)</mo></mrow></math> theo phương <math><mi>F</mi><mi>F</mi><mo>′</mo></math> là đoạn <math><mi>H</mi><mi>K</mi></math> (với <math><mi>H</mi><mo>∈</mo><mi>F</mi><mi>E</mi><mo>,</mo><mi>K</mi><mo>∈</mo><mi>F</mi><mi>G</mi></math>). Khẳng định nào sau đây đúng?",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c25.png",
+          "alt": "Lăng trụ EFG.E′F′G′ với đoạn IJ trên mặt trên và các điểm H, K ở đáy."
+        }
+      ],
+      "options": [
+        "<math><mi>H</mi><mi>K</mi><mo>=</mo><mi>E</mi><mi>G</mi></math>.",
+        "<math><mi>H</mi><mi>K</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mi>E</mi><mi>G</mi></math>.",
+        "<math><mi>H</mi><mi>K</mi><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mi>E</mi><mi>G</mi></math>.",
+        "<math><mi>H</mi><mi>K</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>E</mi><mi>G</mi></math>."
+      ],
+      "answer": 3
+    },
+    {
+      "id": "toan-11-1-26",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 26. Cho hình lăng trụ <math><mi>M</mi><mi>N</mi><mi>P</mi><mo>.</mo><mi>M</mi><mo>′</mo><mi>N</mi><mo>′</mo><mi>P</mi><mo>′</mo></math>. Gọi <math><mi>G</mi></math> là trọng tâm tam giác <math><mi>M</mi><mo>′</mo><mi>N</mi><mo>′</mo><mi>P</mi><mo>′</mo></math>. Phép chiếu song song theo đường thẳng <math><mi>M</mi><mi>M</mi><mo>′</mo></math> lên mặt phẳng <math><mrow><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mo>)</mo></mrow></math> biến <math><mi>G</mi></math> thành <math><mi>G</mi><mo>′</mo></math>. Tìm mệnh đề đúng.",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p1_c26.png",
+          "alt": "Lăng trụ MNP.M′N′P′ với hai điểm G và G′ trên hai mặt đáy."
+        }
+      ],
+      "options": [
+        "<math><mi>G</mi><mo>′</mo></math> là trọng tâm tam giác <math><mi>M</mi><mi>N</mi><mi>P</mi></math>.",
+        "<math><mi>G</mi><mo>′</mo></math> là trung điểm của <math><mi>N</mi><mi>P</mi></math>.",
+        "<math><mi>G</mi><mo>′</mo></math> là trực tâm tam giác <math><mi>M</mi><mi>N</mi><mi>P</mi></math>.",
+        "<math><mi>G</mi><mo>′</mo></math> là trung điểm của <math><mi>M</mi><mi>N</mi></math>."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "toan-11-1-27",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 27. Giới hạn <math><mo>lim</mo><mtext> </mtext><mfrac><mrow><mn>4</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>5</mn></mrow></mfrac></math> bằng",
+      "options": [
+        "<math><mn>4</mn></math>.",
+        "<math><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>.",
+        "<math><mn>1</mn></math>.",
+        "<math><mn>0</mn></math>."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "toan-11-1-28",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 28. Giới hạn <math><mo>lim</mo><mtext> </mtext><mfrac><mrow><mn>6</mn><mi>n</mi><mo>−</mo><mn>5</mn></mrow><mrow><mi>n</mi><mo>+</mo><mn>4</mn></mrow></mfrac></math> bằng",
+      "options": [
+        "<math><mo>−</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>.",
+        "<math><mn>6</mn></math>.",
+        "<math><mn>1</mn></math>.",
+        "<math><mn>0</mn></math>."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "toan-11-1-29",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 29. Hàm số nào sau đây liên tục trên <math><mi>ℝ</mi></math>?",
+      "options": [
+        "<math><mi>y</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>2</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac></math>.",
+        "<math><mi>y</mi><mo>=</mo><mo>tan</mo><mi>x</mi></math>.",
+        "<math><mi>y</mi><mo>=</mo><msqrt><mi>x</mi><mo>−</mo><mn>2</mn></msqrt></math>.",
+        "<math><mi>y</mi><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>5</mn></math>."
+      ],
+      "answer": 3
+    },
+    {
+      "id": "toan-11-1-30",
+      "type": "mcq",
+      "topic": "Phần I",
+      "prompt": "Câu 30. Hàm số nào sau đây liên tục trên <math><mi>ℝ</mi></math>?",
+      "options": [
+        "<math><mi>y</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>4</mn></mrow></mfrac></math>.",
+        "<math><mi>y</mi><mo>=</mo><mo>cot</mo><mi>x</mi></math>.",
+        "<math><mi>y</mi><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msup><mo>−</mo><mn>5</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>3</mn></math>.",
+        "<math><mi>y</mi><mo>=</mo><msqrt><mn>3</mn><mi>x</mi><mo>−</mo><mn>6</mn></msqrt></math>."
+      ],
+      "answer": 2
+    },
+    {
+      "id": "toan-11-2-1",
+      "type": "tf",
+      "topic": "Phần II",
+      "prompt": "Câu 1. Cho hình hộp <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi><mo>.</mo><mi>M</mi><mo>′</mo><mi>N</mi><mo>′</mo><mi>P</mi><mo>′</mo><mi>Q</mi><mo>′</mo></math>. Gọi <math><mi>I</mi></math> và <math><mi>I</mi><mo>′</mo></math> lần lượt là tâm của hai hình bình hành <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> và <math><mi>M</mi><mo>′</mo><mi>N</mi><mo>′</mo><mi>P</mi><mo>′</mo><mi>Q</mi><mo>′</mo></math>. Xét phép chiếu song song theo phương <math><mi>M</mi><mi>M</mi><mo>′</mo></math> lên mặt phẳng <math><mrow><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi><mo>)</mo></mrow></math>.",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p2_c1.png",
+          "alt": "Hình hộp MNPQ.M′N′P′Q′ với các tâm I, I′ và giao điểm E."
+        }
+      ],
+      "statements": [
+        {
+          "text": "Ảnh của điểm <math><mi>N</mi><mo>′</mo></math> qua phép chiếu đã cho là điểm <math><mi>N</mi></math>.",
+          "correct": true
+        },
+        {
+          "text": "Ảnh của đoạn <math><mi>M</mi><mo>′</mo><mi>P</mi><mo>′</mo></math> qua phép chiếu đã cho là đoạn <math><mi>N</mi><mi>Q</mi></math>.",
+          "correct": false
+        },
+        {
+          "text": "Đường thẳng <math><mi>I</mi><mi>I</mi><mo>′</mo></math> song song với mặt phẳng <math><mrow><mo>(</mo><mi>N</mi><mi>P</mi><mi>P</mi><mo>′</mo><mi>N</mi><mo>′</mo><mo>)</mo></mrow></math>.",
+          "correct": true
+        },
+        {
+          "text": "Gọi <math><mi>E</mi></math> là giao điểm của <math><mi>M</mi><mi>P</mi><mo>′</mo></math> và mặt phẳng <math><mrow><mo>(</mo><mi>M</mi><mo>′</mo><mi>N</mi><mi>Q</mi><mo>)</mo></mrow></math>. Khi đó <math><mfrac><mrow><mi>M</mi><mi>E</mi></mrow><mrow><mi>M</mi><mi>P</mi><mo>′</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toan-11-2-2",
+      "type": "tf",
+      "topic": "Phần II",
+      "prompt": "Câu 2. Cho hình hộp <math><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi><mo>.</mo><mi>E</mi><mo>′</mo><mi>F</mi><mo>′</mo><mi>G</mi><mo>′</mo><mi>H</mi><mo>′</mo></math>. Gọi <math><mi>I</mi></math> và <math><mi>I</mi><mo>′</mo></math> lần lượt là tâm của hai hình bình hành <math><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi></math> và <math><mi>E</mi><mo>′</mo><mi>F</mi><mo>′</mo><mi>G</mi><mo>′</mo><mi>H</mi><mo>′</mo></math>. Xét phép chiếu song song theo phương <math><mi>F</mi><mi>F</mi><mo>′</mo></math> lên mặt phẳng <math><mrow><mo>(</mo><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi><mo>)</mo></mrow></math>.",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p2_c2.png",
+          "alt": "Hình hộp EFGH.E′F′G′H′ với các tâm I, I′ và giao điểm K."
+        }
+      ],
+      "statements": [
+        {
+          "text": "Ảnh của điểm <math><mi>H</mi><mo>′</mo></math> qua phép chiếu đã cho là điểm <math><mi>H</mi></math>.",
+          "correct": true
+        },
+        {
+          "text": "Ảnh của đoạn <math><mi>F</mi><mo>′</mo><mi>H</mi><mo>′</mo></math> qua phép chiếu đã cho là đoạn <math><mi>E</mi><mi>G</mi></math>.",
+          "correct": false
+        },
+        {
+          "text": "Đường thẳng <math><mi>I</mi><mi>I</mi><mo>′</mo></math> song song với mặt phẳng <math><mrow><mo>(</mo><mi>E</mi><mi>H</mi><mi>H</mi><mo>′</mo><mi>E</mi><mo>′</mo><mo>)</mo></mrow></math>.",
+          "correct": true
+        },
+        {
+          "text": "Gọi <math><mi>K</mi></math> là giao điểm của <math><mi>F</mi><mi>H</mi><mo>′</mo></math> và mặt phẳng <math><mrow><mo>(</mo><mi>F</mi><mo>′</mo><mi>E</mi><mi>G</mi><mo>)</mo></mrow></math>. Khi đó <math><mfrac><mrow><mi>F</mi><mi>K</mi></mrow><mrow><mi>F</mi><mi>H</mi><mo>′</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toan-11-2-3",
+      "type": "tf",
+      "topic": "Phần II",
+      "prompt": "Câu 3. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> có đáy <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> là hình bình hành tâm <math><mi>I</mi></math>. Gọi <math><mi>E</mi><mo>,</mo><mi>F</mi></math> lần lượt là trung điểm của <math><mi>S</mi><mi>M</mi></math> và <math><mi>S</mi><mi>Q</mi></math>.",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p2_c3.png",
+          "alt": "Hình chóp S.MNPQ với tâm I, hai trung điểm E, F và hai trọng tâm H, G."
+        }
+      ],
+      "statements": [
+        {
+          "text": "Hình chiếu song song của <math><mi>S</mi></math> lên <math><mrow><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi><mo>)</mo></mrow></math> theo phương <math><mi>S</mi><mi>I</mi></math> là điểm <math><mi>I</mi></math>.",
+          "correct": true
+        },
+        {
+          "text": "Hình chiếu song song của đường thẳng <math><mi>E</mi><mi>F</mi></math> lên <math><mrow><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi><mo>)</mo></mrow></math> theo phương <math><mi>S</mi><mi>I</mi></math> là đường thẳng <math><mi>M</mi><mi>N</mi></math>.",
+          "correct": false
+        },
+        {
+          "text": "Đường thẳng <math><mi>E</mi><mi>F</mi></math> song song với mặt phẳng <math><mrow><mo>(</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi><mo>)</mo></mrow></math>.",
+          "correct": true
+        },
+        {
+          "text": "Gọi <math><mi>H</mi><mo>,</mo><mi>G</mi></math> lần lượt là trọng tâm các tam giác <math><mi>M</mi><mi>P</mi><mi>Q</mi></math> và <math><mi>S</mi><mi>P</mi><mi>Q</mi></math>. Khi đó <math><mi>H</mi><mi>G</mi></math> song song với mặt phẳng <math><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>N</mi><mo>)</mo></mrow></math>.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toan-11-2-4",
+      "type": "tf",
+      "topic": "Phần II",
+      "prompt": "Câu 4. Điểm kiểm tra Toán (thang điểm 10) của 40 học sinh lớp 11D:",
+      "contextBlocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Nhóm điểm",
+              "<math><mo>[</mo><mn>5</mn><mo>;</mo><mtext> </mtext><mn>6</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>6</mn><mo>;</mo><mtext> </mtext><mn>7</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>7</mn><mo>;</mo><mtext> </mtext><mn>8</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>8</mn><mo>;</mo><mtext> </mtext><mn>9</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>9</mn><mo>;</mo><mtext> </mtext><mn>10</mn><mo>)</mo></math>"
+            ],
+            [
+              "Số học sinh",
+              "6",
+              "12",
+              "14",
+              "5",
+              "3"
+            ]
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "text": "Giá trị đại diện của nhóm <math><mo>[</mo><mn>7</mn><mo>;</mo><mn>8</mn><mo>)</mo></math> là <math><mn>7,5</mn></math>.",
+          "correct": true
+        },
+        {
+          "text": "Độ dài của mỗi nhóm trong bảng bằng 2.",
+          "correct": false
+        },
+        {
+          "text": "Số trung bình của mẫu số liệu là <math><mover><mrow><mi>x</mi></mrow><mo>‾</mo></mover><mo>=</mo><mn>7,35</mn></math>.",
+          "correct": false
+        },
+        {
+          "text": "Tứ phân vị thứ nhất là <math><msub><mrow><mi>Q</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>6,33</mn></math>.",
+          "correct": true
+        }
+      ],
+      "solution": "4c: <math><mover><mrow><mi>x</mi></mrow><mo>‾</mo></mover><mo>=</mo><mn>7,175</mn></math>."
+    },
+    {
+      "id": "toan-11-2-5",
+      "type": "tf",
+      "topic": "Phần II",
+      "prompt": "Câu 5. Thời gian tự học mỗi tuần (giờ) của 40 học sinh lớp 11E:",
+      "contextBlocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Thời gian (giờ)",
+              "<math><mo>[</mo><mn>4</mn><mo>;</mo><mtext> </mtext><mn>6</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>6</mn><mo>;</mo><mtext> </mtext><mn>8</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>8</mn><mo>;</mo><mtext> </mtext><mn>10</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>10</mn><mo>;</mo><mtext> </mtext><mn>12</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>12</mn><mo>;</mo><mtext> </mtext><mn>14</mn><mo>)</mo></math>"
+            ],
+            [
+              "Số học sinh",
+              "4",
+              "10",
+              "12",
+              "10",
+              "4"
+            ]
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "text": "Giá trị đại diện của nhóm <math><mo>[</mo><mn>8</mn><mo>;</mo><mn>10</mn><mo>)</mo></math> là 9.",
+          "correct": true
+        },
+        {
+          "text": "Độ dài của mỗi nhóm trong bảng bằng 3.",
+          "correct": false
+        },
+        {
+          "text": "Số trung bình của mẫu số liệu là <math><mover><mrow><mi>x</mi></mrow><mo>‾</mo></mover><mo>=</mo><mn>9,0</mn></math>.",
+          "correct": true
+        },
+        {
+          "text": "Tứ phân vị thứ ba là <math><msub><mrow><mi>Q</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>=</mo><mn>10,8</mn></math>.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toan-11-2-6",
+      "type": "tf",
+      "topic": "Phần II",
+      "prompt": "Câu 6. Chiều cao (cm) của 40 học sinh lớp 11G:",
+      "contextBlocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Chiều cao (cm)",
+              "<math><mo>[</mo><mn>150</mn><mo>;</mo><mtext> </mtext><mn>155</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>155</mn><mo>;</mo><mtext> </mtext><mn>160</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>160</mn><mo>;</mo><mtext> </mtext><mn>165</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>165</mn><mo>;</mo><mtext> </mtext><mn>170</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>170</mn><mo>;</mo><mtext> </mtext><mn>175</mn><mo>)</mo></math>"
+            ],
+            [
+              "Số học sinh",
+              "3",
+              "9",
+              "16",
+              "8",
+              "4"
+            ]
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "text": "Độ dài của mỗi nhóm số liệu là 5 cm.",
+          "correct": true
+        },
+        {
+          "text": "Giá trị đại diện của nhóm <math><mo>[</mo><mn>160</mn><mo>;</mo><mn>165</mn><mo>)</mo></math> là 162.",
+          "correct": false
+        },
+        {
+          "text": "Nhóm chứa mốt là <math><mo>[</mo><mn>160</mn><mo>;</mo><mn>165</mn><mo>)</mo></math>.",
+          "correct": true
+        },
+        {
+          "text": "Trung vị (làm tròn đến hàng phần mười) là <math><mn>162,5</mn></math> cm.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toan-11-2-7",
+      "type": "tf",
+      "topic": "Phần II",
+      "prompt": "Câu 7. Kiểm tra điện lượng của một số viên pin tiểu:",
+      "contextBlocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Điện lượng (nghìn mAh)",
+              "<math><mo>[</mo><mn>0,9</mn><mo>;</mo><mtext> </mtext><mn>0,95</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>0,95</mn><mo>;</mo><mtext> </mtext><mn>1,0</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>1,0</mn><mo>;</mo><mtext> </mtext><mn>1,05</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>1,05</mn><mo>;</mo><mtext> </mtext><mn>1,1</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>1,1</mn><mo>;</mo><mtext> </mtext><mn>1,15</mn><mo>)</mo></math>"
+            ],
+            [
+              "Số pin",
+              "12",
+              "24",
+              "40",
+              "16",
+              "8"
+            ]
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "text": "Cỡ mẫu là <math><mi>n</mi><mo>=</mo><mn>100</mn></math>.",
+          "correct": true
+        },
+        {
+          "text": "Giá trị đại diện của nhóm <math><mo>[</mo><mn>0,95</mn><mo>;</mo><mn>1,0</mn><mo>)</mo></math> là <math><mn>0,975</mn></math>.",
+          "correct": true
+        },
+        {
+          "text": "Nhóm chứa mốt là <math><mo>[</mo><mn>1,0</mn><mo>;</mo><mn>1,05</mn><mo>)</mo></math>.",
+          "correct": true
+        },
+        {
+          "text": "Tích của tứ phân vị thứ nhất và thứ hai là <math><mn>1,2</mn></math> (làm tròn đến một chữ số thập phân).",
+          "correct": false
+        }
+      ],
+      "solution": "7d: <math><msub><mrow><mi>Q</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>≈</mo><mn>0,977</mn></math>; <math><msub><mrow><mi>Q</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>1,0175</mn></math>; tích <math><mo>≈</mo><mn>0,99</mn></math>, làm tròn <math><mn>1,0</mn></math>."
+    },
+    {
+      "id": "toan-11-3-1",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 1. Tính <math><mo>sin</mo><msup><mrow><mn>210</mn></mrow><mrow><mo>∘</mo></mrow></msup></math> (viết kết quả dưới dạng số thập phân).",
+      "answer": "−0,5"
+    },
+    {
+      "id": "toan-11-3-2",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 2. Tính <math><mo>cos</mo><msup><mrow><mn>240</mn></mrow><mrow><mo>∘</mo></mrow></msup></math> (viết kết quả dưới dạng số thập phân).",
+      "answer": "−0,5"
+    },
+    {
+      "id": "toan-11-3-3",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 3. Cho dãy số <math><mrow><mo>(</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>)</mo></mrow></math> với <math><msub><mrow><mi>v</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow></mfrac></math>. Tính số hạng thứ 7 (phân số tối giản).",
+      "answer": "15/23",
+      "requireReduced": true
+    },
+    {
+      "id": "toan-11-3-4",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 4. Cho cấp số cộng <math><mrow><mo>(</mo><msub><mrow><mi>a</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>)</mo></mrow></math> thỏa mãn <math><msub><mrow><mi>a</mi></mrow><mrow><mn>4</mn></mrow></msub><mo>+</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>12</mn></mrow></msub><mo>=</mo><mn>48</mn></math>. Tính <math><msub><mrow><mi>a</mi></mrow><mrow><mn>8</mn></mrow></msub></math>.",
+      "answer": "24"
+    },
+    {
+      "id": "toan-11-3-5",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 5. Cho cấp số cộng <math><mrow><mo>(</mo><msub><mrow><mi>b</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>)</mo></mrow></math> thỏa mãn <math><msub><mrow><mi>b</mi></mrow><mrow><mn>5</mn></mrow></msub><mo>+</mo><msub><mrow><mi>b</mi></mrow><mrow><mn>15</mn></mrow></msub><mo>=</mo><mn>64</mn></math>. Tính <math><msub><mrow><mi>b</mi></mrow><mrow><mn>10</mn></mrow></msub></math>.",
+      "answer": "32"
+    },
+    {
+      "id": "toan-11-3-6",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 6. Một rạp chiếu phim có 18 hàng ghế, hàng đầu tiên có 14 ghế và mỗi hàng sau nhiều hơn hàng ngay trước đó 2 ghế. Hỏi rạp có tất cả bao nhiêu ghế?",
+      "answer": "558"
+    },
+    {
+      "id": "toan-11-3-7",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 7. Tính <math><mi>I</mi><mo>=</mo><munder><mrow><mo>lim</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math>.",
+      "answer": "7"
+    },
+    {
+      "id": "toan-11-3-8",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 8. Tính <math><mi>I</mi><mo>=</mo><munder><mrow><mo>lim</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>3</mn></mrow></munder><mfrac><mrow><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>8</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac></math>.",
+      "answer": "10"
+    },
+    {
+      "id": "toan-11-3-9",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 9. Kết quả của <math><munder><mrow><mo>lim</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></math> bằng bao nhiêu?",
+      "answer": "−1"
+    },
+    {
+      "id": "toan-11-3-10",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 10. Cho <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>7</mn><mi>x</mi><mo>+</mo><mn>10</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>≠</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>2</mn><mi>m</mi><mo>−</mo><mn>7</mn></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>=</mo><mn>2</mn></mtd></mtr></mtable></mrow></math>. Tìm <math><mi>m</mi></math> để hàm số liên tục tại <math><msub><mrow><mi>x</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>2</mn></math>.",
+      "answer": "m = 2"
+    },
+    {
+      "id": "toan-11-3-11",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 11. Cho <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mfrac><mrow><mn>2</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>&gt;</mo><mn>3</mn></mtd></mtr><mtr><mtd><mn>3</mn><mi>m</mi><mo>+</mo><mn>1</mn></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>≤</mo><mn>3</mn></mtd></mtr></mtable></mrow></math>. Tìm <math><mi>m</mi></math> để hàm số liên tục tại <math><msub><mrow><mi>x</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>3</mn></math>.",
+      "answer": "m = 2"
+    },
+    {
+      "id": "toan-11-3-12",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 12. Cho <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mfrac><mrow><msqrt><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></msqrt><mo>−</mo><mn>3</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>2</mn></mrow></mfrac></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>≠</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>3</mn><mi>m</mi><mo>−</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>=</mo><mn>2</mn></mtd></mtr></mtable></mrow></math>. Tìm <math><mi>m</mi></math> để hàm số liên tục tại <math><msub><mrow><mi>x</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>=</mo><mn>2</mn></math>.",
+      "answer": "m = 1/3"
+    },
+    {
+      "id": "toan-11-3-13",
+      "type": "short",
+      "topic": "Phần III",
+      "prompt": "Câu 13. Cho <math><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mfrac><mrow><msqrt><mi>x</mi><mo>+</mo><mn>5</mn></msqrt><mo>−</mo><mn>2</mn></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>&gt;</mo><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>4</mn><mi>m</mi><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>≤</mo><mo>−</mo><mn>1</mn></mtd></mtr></mtable></mrow></math>. Tìm <math><mi>m</mi></math> để hàm số liên tục tại <math><msub><mrow><mi>x</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>1</mn></math>.",
+      "answer": "m = 1/4"
+    },
+    {
+      "id": "toan-11-4-1",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 1. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> có đáy là hình bình hành, <math><mi>I</mi></math> là giao điểm hai đường chéo. Gọi <math><mi>E</mi><mo>,</mo><mi>F</mi></math> lần lượt là trung điểm của <math><mi>S</mi><mi>M</mi></math> và <math><mi>S</mi><mi>Q</mi></math>.",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p4_c1.png",
+          "alt": "Hình chóp S.MNPQ có E trên SM, F trên SQ và I ở tâm đáy."
+        },
+        {
+          "type": "paragraph",
+          "text": "a) Chứng minh <math><mi>I</mi><mi>F</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>N</mi><mo>)</mo></mrow></math>."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) Chứng minh <math><mrow><mo>(</mo><mi>I</mi><mi>E</mi><mi>F</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>N</mi><mi>P</mi><mo>)</mo></mrow></math>."
+        }
+      ],
+      "notes": "Câu 1. a) <math><mi>I</mi><mi>F</mi></math> là đường trung bình <math><mo>△</mo><mi>S</mi><mi>N</mi><mi>Q</mi></math> nên <math><mi>I</mi><mi>F</mi><mo>∥</mo><mi>S</mi><mi>N</mi><mo>⊂</mo><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>N</mi><mo>)</mo></mrow></math>; <math><mi>I</mi><mi>F</mi><mo>⊄</mo><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>N</mi><mo>)</mo></mrow></math>. Suy ra <math><mi>I</mi><mi>F</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>N</mi><mo>)</mo></mrow></math>.\nb) <math><mi>I</mi><mi>F</mi><mo>∥</mo><mi>S</mi><mi>N</mi></math>; <math><mi>I</mi><mi>E</mi><mo>∥</mo><mi>S</mi><mi>P</mi></math> (đường trung bình <math><mo>△</mo><mi>S</mi><mi>M</mi><mi>P</mi></math>); <math><mi>I</mi><mi>E</mi><mo>,</mo><mi>I</mi><mi>F</mi></math> cắt nhau tại <math><mi>I</mi></math>. Suy ra <math><mrow><mo>(</mo><mi>I</mi><mi>E</mi><mi>F</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>N</mi><mi>P</mi><mo>)</mo></mrow></math>.",
+      "review": "a) Chứng minh <math><mi>I</mi><mi>F</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>N</mi><mo>)</mo></mrow></math>.\nb) Chứng minh <math><mrow><mo>(</mo><mi>I</mi><mi>E</mi><mi>F</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>N</mi><mi>P</mi><mo>)</mo></mrow></math>."
+    },
+    {
+      "id": "toan-11-4-2",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 2. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi></math> có đáy là hình bình hành. Gọi <math><mi>M</mi><mo>,</mo><mi>N</mi><mo>,</mo><mi>P</mi><mo>,</mo><mi>Q</mi></math> lần lượt là trung điểm của <math><mi>S</mi><mi>F</mi><mo>,</mo><mi>F</mi><mi>G</mi><mo>,</mo><mi>S</mi><mi>G</mi><mo>,</mo><mi>E</mi><mi>H</mi></math>.",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p4_c2.png",
+          "alt": "Hình chóp S.EFGH có các trung điểm M, N, P, Q."
+        },
+        {
+          "type": "paragraph",
+          "text": "a) Chứng minh <math><mi>M</mi><mi>P</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>E</mi><mi>H</mi><mo>)</mo></mrow></math>."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) Chứng minh <math><mrow><mo>(</mo><mi>F</mi><mi>M</mi><mi>Q</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>N</mi><mi>P</mi><mi>H</mi><mo>)</mo></mrow></math>."
+        }
+      ],
+      "notes": "Câu 2. a) <math><mi>M</mi><mi>P</mi><mo>∥</mo><mi>F</mi><mi>G</mi><mo>∥</mo><mi>E</mi><mi>H</mi><mo>⊂</mo><mrow><mo>(</mo><mi>S</mi><mi>E</mi><mi>H</mi><mo>)</mo></mrow></math>; <math><mi>M</mi><mi>P</mi><mo>⊄</mo><mrow><mo>(</mo><mi>S</mi><mi>E</mi><mi>H</mi><mo>)</mo></mrow></math>. Suy ra <math><mi>M</mi><mi>P</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>E</mi><mi>H</mi><mo>)</mo></mrow></math>.\nb) <math><mi>F</mi><mi>N</mi><mo>∥</mo><mi>Q</mi><mi>H</mi></math>, <math><mi>F</mi><mi>N</mi><mo>=</mo><mi>Q</mi><mi>H</mi></math> nên <math><mi>F</mi><mi>N</mi><mi>H</mi><mi>Q</mi></math> là hình bình hành <math><mo>⇒</mo><mi>F</mi><mi>Q</mi><mo>∥</mo><mi>N</mi><mi>H</mi></math>. Lại có <math><mi>F</mi><mi>M</mi><mo>∥</mo><mi>N</mi><mi>P</mi></math> (vì <math><mi>N</mi><mi>P</mi><mo>∥</mo><mi>S</mi><mi>F</mi></math>). Suy ra <math><mrow><mo>(</mo><mi>F</mi><mi>M</mi><mi>Q</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>N</mi><mi>P</mi><mi>H</mi><mo>)</mo></mrow></math>.",
+      "review": "a) Chứng minh <math><mi>M</mi><mi>P</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>E</mi><mi>H</mi><mo>)</mo></mrow></math>.\nb) Chứng minh <math><mrow><mo>(</mo><mi>F</mi><mi>M</mi><mi>Q</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>N</mi><mi>P</mi><mi>H</mi><mo>)</mo></mrow></math>."
+    },
+    {
+      "id": "toan-11-4-3",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 3. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> có đáy là hình thang với <math><mi>M</mi><mi>Q</mi><mo>∥</mo><mi>N</mi><mi>P</mi></math> và <math><mi>M</mi><mi>Q</mi><mo>=</mo><mn>2</mn><mi>N</mi><mi>P</mi></math>. Gọi <math><mi>E</mi><mo>,</mo><mi>F</mi><mo>,</mo><mi>K</mi></math> lần lượt là trung điểm của <math><mi>S</mi><mi>M</mi><mo>,</mo><mi>S</mi><mi>Q</mi><mo>,</mo><mi>M</mi><mi>Q</mi></math>.",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p4_c3.png",
+          "alt": "Hình chóp S.MNPQ có đáy là hình thang với ba trung điểm E, F, K."
+        },
+        {
+          "type": "paragraph",
+          "text": "a) Chứng minh <math><mi>E</mi><mi>F</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>N</mi><mi>P</mi><mo>)</mo></mrow></math>."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) Chứng minh <math><mrow><mo>(</mo><mi>P</mi><mi>K</mi><mi>F</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>N</mi><mo>)</mo></mrow></math>."
+        }
+      ],
+      "notes": "Câu 3. a) <math><mi>E</mi><mi>F</mi><mo>∥</mo><mi>M</mi><mi>Q</mi><mo>∥</mo><mi>N</mi><mi>P</mi><mo>⊂</mo><mrow><mo>(</mo><mi>S</mi><mi>N</mi><mi>P</mi><mo>)</mo></mrow></math>; <math><mi>E</mi><mi>F</mi><mo>⊄</mo><mrow><mo>(</mo><mi>S</mi><mi>N</mi><mi>P</mi><mo>)</mo></mrow></math>. Suy ra <math><mi>E</mi><mi>F</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>N</mi><mi>P</mi><mo>)</mo></mrow></math>.\nb) <math><mi>F</mi><mi>K</mi><mo>∥</mo><mi>S</mi><mi>M</mi></math>. <math><mi>M</mi><mi>K</mi><mo>=</mo><mi>N</mi><mi>P</mi></math>, <math><mi>M</mi><mi>K</mi><mo>∥</mo><mi>N</mi><mi>P</mi></math> nên <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>K</mi></math> là hình bình hành <math><mo>⇒</mo><mi>P</mi><mi>K</mi><mo>∥</mo><mi>M</mi><mi>N</mi></math>. Suy ra <math><mrow><mo>(</mo><mi>P</mi><mi>K</mi><mi>F</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>N</mi><mo>)</mo></mrow></math>.",
+      "review": "a) Chứng minh <math><mi>E</mi><mi>F</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>N</mi><mi>P</mi><mo>)</mo></mrow></math>.\nb) Chứng minh <math><mrow><mo>(</mo><mi>P</mi><mi>K</mi><mi>F</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>M</mi><mi>N</mi><mo>)</mo></mrow></math>."
+    },
+    {
+      "id": "toan-11-4-4",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 4. Cho hình chóp <math><mi>S</mi><mo>.</mo><mi>E</mi><mi>F</mi><mi>G</mi><mi>H</mi></math> có đáy là hình bình hành tâm <math><mi>I</mi></math>. Gọi <math><mi>M</mi><mo>,</mo><mi>N</mi><mo>,</mo><mi>K</mi></math> lần lượt là trung điểm của <math><mi>S</mi><mi>E</mi><mo>,</mo><mi>S</mi><mi>H</mi><mo>,</mo><mi>F</mi><mi>G</mi></math>.",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p4_c4.png",
+          "alt": "Hình chóp S.EFGH có tâm đáy I và các trung điểm M, N, K."
+        },
+        {
+          "type": "paragraph",
+          "text": "a) Chứng minh <math><mi>M</mi><mi>N</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>F</mi><mi>G</mi><mo>)</mo></mrow></math>."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) Chứng minh <math><mrow><mo>(</mo><mi>I</mi><mi>M</mi><mi>K</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>G</mi><mi>H</mi><mo>)</mo></mrow></math>."
+        }
+      ],
+      "notes": "Câu 4. a) <math><mi>M</mi><mi>N</mi><mo>∥</mo><mi>E</mi><mi>H</mi><mo>∥</mo><mi>F</mi><mi>G</mi><mo>⊂</mo><mrow><mo>(</mo><mi>S</mi><mi>F</mi><mi>G</mi><mo>)</mo></mrow></math>; <math><mi>M</mi><mi>N</mi><mo>⊄</mo><mrow><mo>(</mo><mi>S</mi><mi>F</mi><mi>G</mi><mo>)</mo></mrow></math>. Suy ra <math><mi>M</mi><mi>N</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>F</mi><mi>G</mi><mo>)</mo></mrow></math>.\nb) <math><mi>M</mi><mi>I</mi><mo>∥</mo><mi>S</mi><mi>G</mi></math>; <math><mi>I</mi><mi>K</mi><mo>∥</mo><mi>G</mi><mi>H</mi></math>; <math><mi>M</mi><mi>I</mi><mo>,</mo><mi>I</mi><mi>K</mi></math> cắt nhau tại <math><mi>I</mi></math>. Suy ra <math><mrow><mo>(</mo><mi>I</mi><mi>M</mi><mi>K</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>G</mi><mi>H</mi><mo>)</mo></mrow></math>.",
+      "review": "a) Chứng minh <math><mi>M</mi><mi>N</mi><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>F</mi><mi>G</mi><mo>)</mo></mrow></math>.\nb) Chứng minh <math><mrow><mo>(</mo><mi>I</mi><mi>M</mi><mi>K</mi><mo>)</mo></mrow><mo>∥</mo><mrow><mo>(</mo><mi>S</mi><mi>G</mi><mi>H</mi><mo>)</mo></mrow></math>."
+    },
+    {
+      "id": "toan-11-4-5",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 5. Tính <math><mi>K</mi><mo>=</mo><mo>lim</mo><mtext> </mtext><mfrac><mrow><mn>6</mn><mi>n</mi><mo>−</mo><mn>5</mn></mrow><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>4</mn></mrow></mfrac></math>.",
+      "notes": "Câu 5. <math><mi>K</mi><mo>=</mo><mo>lim</mo><mtext> </mtext><mfrac><mrow><mn>6</mn><mo>−</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow><mrow><mn>3</mn><mo>+</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></mfrac><mo>=</mo><mn>2</mn></math>.",
+      "review": "Tính <math><mi>K</mi><mo>=</mo><mo>lim</mo><mtext> </mtext><mfrac><mrow><mn>6</mn><mi>n</mi><mo>−</mo><mn>5</mn></mrow><mrow><mn>3</mn><mi>n</mi><mo>+</mo><mn>4</mn></mrow></mfrac></math>."
+    },
+    {
+      "id": "toan-11-4-6",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 6. Tính <math><mi>K</mi><mo>=</mo><mo>lim</mo><mtext> </mtext><mfrac><mrow><mn>8</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow><mrow><mn>4</mn><mi>n</mi><mo>−</mo><mn>9</mn></mrow></mfrac></math>.",
+      "notes": "Câu 6. <math><mi>K</mi><mo>=</mo><mo>lim</mo><mtext> </mtext><mfrac><mrow><mn>8</mn><mo>+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow><mrow><mn>4</mn><mo>−</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></mfrac><mo>=</mo><mn>2</mn></math>.",
+      "review": "Tính <math><mi>K</mi><mo>=</mo><mo>lim</mo><mtext> </mtext><mfrac><mrow><mn>8</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow><mrow><mn>4</mn><mi>n</mi><mo>−</mo><mn>9</mn></mrow></mfrac></math>."
+    },
+    {
+      "id": "toan-11-4-7",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 7. Tính <math><mi>L</mi><mo>=</mo><munder><mrow><mo>lim</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><msqrt><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>2</mn></msqrt><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn></mrow></mfrac></math>.",
+      "notes": "Câu 7. <math><mi>L</mi><mo>=</mo><munder><mrow><mo>lim</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><msqrt><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>2</mn></msqrt><mo>+</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>32</mn></mrow></mfrac></math>.",
+      "review": "Tính <math><mi>L</mi><mo>=</mo><munder><mrow><mo>lim</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><msqrt><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>2</mn></msqrt><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>4</mn></mrow></mfrac></math>."
+    },
+    {
+      "id": "toan-11-4-8",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 8. Tính <math><mi>L</mi><mo>=</mo><munder><mrow><mo>lim</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>3</mn></mrow></munder><mfrac><mrow><msqrt><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></msqrt><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>9</mn></mrow></mfrac></math>.",
+      "notes": "Câu 8. <math><mi>L</mi><mo>=</mo><munder><mrow><mo>lim</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>3</mn></mrow></munder><mfrac><mrow><mo>−</mo><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>(</mo><msqrt><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></msqrt><mo>+</mo><mn>2</mn><mi>x</mi><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>18</mn></mrow></mfrac></math>.",
+      "review": "Tính <math><mi>L</mi><mo>=</mo><munder><mrow><mo>lim</mo></mrow><mrow><mi>x</mi><mo>→</mo><mn>3</mn></mrow></munder><mfrac><mrow><msqrt><mn>3</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn></msqrt><mo>−</mo><mn>2</mn><mi>x</mi></mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><mn>9</mn></mrow></mfrac></math>."
+    },
+    {
+      "id": "toan-11-4-9",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 9. Cho tam giác đều <math><msub><mrow><mi>M</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>P</mi></mrow><mrow><mn>1</mn></mrow></msub></math> cạnh <math><mi>a</mi><mo>=</mo><mn>6</mn></math> cm. Dựng tam giác <math><msub><mrow><mi>M</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>P</mi></mrow><mrow><mn>2</mn></mrow></msub></math> có các đỉnh là trung điểm các cạnh của <math><msub><mrow><mi>M</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>P</mi></mrow><mrow><mn>1</mn></mrow></msub></math>; tiếp tục dựng <math><msub><mrow><mi>M</mi></mrow><mrow><mn>3</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>3</mn></mrow></msub><msub><mrow><mi>P</mi></mrow><mrow><mn>3</mn></mrow></msub></math> từ <math><msub><mrow><mi>M</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>P</mi></mrow><mrow><mn>2</mn></mrow></msub></math>, và cứ thế mãi.",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p4_c9.png",
+          "alt": "Các tam giác đều lồng nhau trong tam giác M₁N₁P₁."
+        },
+        {
+          "type": "paragraph",
+          "text": "a) Tính tổng chu vi của tất cả các tam giác đều được tạo thành."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) Tính tổng diện tích của tất cả các tam giác đều được tạo thành."
+        }
+      ],
+      "notes": "Câu 9. a) Chu vi lập cấp số nhân <math><msub><mrow><mi>u</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>18</mn></math>, <math><mi>q</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>: Tổng là <math><mn>36</mn></math> cm.\nb) <math><msub><mrow><mi>S</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>9</mn><msqrt><mn>3</mn></msqrt></math>, <math><mi>q</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>: Tổng là <math><mn>12</mn><msqrt><mn>3</mn></msqrt></math> cm².",
+      "review": "a) Tính tổng chu vi của tất cả các tam giác đều được tạo thành.\nb) Tính tổng diện tích của tất cả các tam giác đều được tạo thành."
+    },
+    {
+      "id": "toan-11-4-10",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 10. Một nhà thiết kế vẽ hình vuông <math><msub><mrow><mi>T</mi></mrow><mrow><mn>1</mn></mrow></msub></math> cạnh 10 dm, nối trung điểm bốn cạnh của <math><msub><mrow><mi>T</mi></mrow><mrow><mn>1</mn></mrow></msub></math> được <math><msub><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msub></math>; tiếp tục nối trung điểm bốn cạnh của <math><msub><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msub></math> được <math><msub><mrow><mi>T</mi></mrow><mrow><mn>3</mn></mrow></msub></math>, lặp lại vô hạn lần.",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p4_c10.png",
+          "alt": "Các hình vuông T₁, T₂, T₃ và các hình tiếp theo nối trung điểm bốn cạnh."
+        },
+        {
+          "type": "paragraph",
+          "text": "a) Tìm công thức tính diện tích <math><msub><mrow><mi>S</mi></mrow><mrow><mi>n</mi></mrow></msub></math> của hình vuông thứ <math><mi>n</mi></math>."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) Tính tổng diện tích của tất cả các hình vuông."
+        }
+      ],
+      "notes": "Câu 10. a) <math><msub><mrow><mi>S</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>=</mo><mn>100</mn><msup><mrow><mrow><mo>(</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math> (dm²). b) Tổng là <math><mn>200</mn></math> dm².",
+      "review": "a) Tìm công thức tính diện tích <math><msub><mrow><mi>S</mi></mrow><mrow><mi>n</mi></mrow></msub></math> của hình vuông thứ <math><mi>n</mi></math>.\nb) Tính tổng diện tích của tất cả các hình vuông."
+    },
+    {
+      "id": "toan-11-4-11",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 11. Để trang trí một bức tường hình vuông <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math> cạnh 3 m, người ta tô màu hình vuông <math><msub><mrow><mi>M</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>P</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>Q</mi></mrow><mrow><mn>1</mn></mrow></msub></math> có đỉnh trên các cạnh <math><mi>M</mi><mi>N</mi><mo>,</mo><mi>N</mi><mi>P</mi><mo>,</mo><mi>P</mi><mi>Q</mi><mo>,</mo><mi>Q</mi><mi>M</mi></math> sao cho <math><mi>M</mi><msub><mrow><mi>M</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>N</mi><msub><mrow><mi>N</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>P</mi><msub><mrow><mi>P</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mi>Q</mi><msub><mrow><mi>Q</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mi>M</mi><mi>N</mi></math>. Tiếp tục tô <math><msub><mrow><mi>M</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>P</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>Q</mi></mrow><mrow><mn>2</mn></mrow></msub></math> theo cùng tỉ lệ <math><mfrac><mrow><mn>1</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>, vô hạn lần. Tính tổng diện tích tất cả các hình vuông được tạo thành (kể từ <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math>).",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p4_c11.png",
+          "alt": "Các hình vuông lồng nhau trong hình vuông MNPQ."
+        }
+      ],
+      "notes": "Câu 11. <math><mi>S</mi><mo>=</mo><mn>9</mn></math>; cạnh hình kế tiếp <math><msqrt><msup><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msup></msqrt><mo>=</mo><msqrt><mn>5</mn></msqrt></math> nên <math><mi>q</mi><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>9</mn></mrow></mfrac></math>. Tổng là <math><mfrac><mrow><mn>9</mn></mrow><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>9</mn></mrow></mfrac></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>81</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>20,25</mn></math> m².",
+      "review": "Tính tổng diện tích tất cả các hình vuông được tạo thành (kể từ <math><mi>M</mi><mi>N</mi><mi>P</mi><mi>Q</mi></math>)."
+    },
+    {
+      "id": "toan-11-4-12",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 12. Trên biển quảng cáo hình tam giác vuông cân <math><mi>A</mi><mi>B</mi><mi>C</mi></math> tại <math><mi>A</mi></math>, <math><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>C</mi><mo>=</mo><mn>2</mn></math> m, người ta gắn dải đèn LED theo đường gấp khúc vô hạn <math><mi>B</mi><msub><mrow><mi>M</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>M</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>…</mo></math>, trong đó <math><msub><mrow><mi>M</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>≡</mo><mi>A</mi></math>, <math><msub><mrow><mi>M</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>⊥</mo><mi>B</mi><mi>C</mi></math> (<math><msub><mrow><mi>N</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>∈</mo><mi>B</mi><mi>C</mi></math>), <math><msub><mrow><mi>N</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>M</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>⊥</mo><mi>A</mi><mi>C</mi></math> (<math><msub><mrow><mi>M</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>∈</mo><mi>A</mi><mi>C</mi></math>), <math><msub><mrow><mi>M</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>⊥</mo><mi>B</mi><mi>C</mi></math>, và cứ tiếp tục. Tính tổng chiều dài dải đèn LED.",
+      "contextBlocks": [
+        {
+          "type": "image",
+          "src": "data/img/de11_p4_c12.png",
+          "alt": "Đường gấp khúc từ B qua A và các điểm trên BC, AC của tam giác vuông cân ABC."
+        }
+      ],
+      "notes": "Câu 12. <math><mi>B</mi><mi>A</mi><mo>=</mo><mn>2</mn></math>, <math><msub><mrow><mi>M</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>N</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><msqrt><mn>2</mn></msqrt></math>, các đoạn sau có <math><mi>q</mi><mo>=</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Tổng là <math><mn>2</mn><mo>+</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><msqrt><mn>2</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></mfrac><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mo>≈</mo><mn>6,83</mn></math> m.",
+      "review": "Tính tổng chiều dài dải đèn LED."
+    },
+    {
+      "id": "toan-11-4-14",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 14. Thời gian hoàn thành một bài kiểm tra (phút) của 50 học sinh lớp 11D:",
+      "contextBlocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Thời gian (phút)",
+              "<math><mo>[</mo><mn>30</mn><mo>;</mo><mtext> </mtext><mn>35</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>35</mn><mo>;</mo><mtext> </mtext><mn>40</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>40</mn><mo>;</mo><mtext> </mtext><mn>45</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>45</mn><mo>;</mo><mtext> </mtext><mn>50</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>50</mn><mo>;</mo><mtext> </mtext><mn>55</mn><mo>)</mo></math>"
+            ],
+            [
+              "Số học sinh",
+              "6",
+              "14",
+              "20",
+              "8",
+              "2"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hãy tìm mốt <math><msub><mrow><mi>M</mi></mrow><mrow><mi>o</mi></mrow></msub></math> của mẫu số liệu."
+        }
+      ],
+      "notes": "Câu 14. <math><msub><mrow><mi>M</mi></mrow><mrow><mi>o</mi></mrow></msub><mo>=</mo><mn>40</mn><mo>+</mo><mfrac><mrow><mn>20</mn><mo>−</mo><mn>14</mn></mrow><mrow><mrow><mo>(</mo><mn>20</mn><mo>−</mo><mn>14</mn><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mn>20</mn><mo>−</mo><mn>8</mn><mo>)</mo></mrow></mrow></mfrac><mo>⋅</mo><mn>5</mn><mo>=</mo><mfrac><mrow><mn>125</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>≈</mo><mn>41,67</mn></math>.",
+      "review": "Hãy tìm mốt <math><msub><mrow><mi>M</mi></mrow><mrow><mi>o</mi></mrow></msub></math> của mẫu số liệu."
+    },
+    {
+      "id": "toan-11-4-15",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 15. Chiều cao (cm) của 60 cây giống trong một vườn ươm:",
+      "contextBlocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Chiều cao (cm)",
+              "<math><mo>[</mo><mn>10</mn><mo>;</mo><mtext> </mtext><mn>20</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>20</mn><mo>;</mo><mtext> </mtext><mn>30</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>30</mn><mo>;</mo><mtext> </mtext><mn>40</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>40</mn><mo>;</mo><mtext> </mtext><mn>50</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>50</mn><mo>;</mo><mtext> </mtext><mn>60</mn><mo>)</mo></math>"
+            ],
+            [
+              "Số cây",
+              "8",
+              "14",
+              "24",
+              "10",
+              "4"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hãy tìm mốt <math><msub><mrow><mi>M</mi></mrow><mrow><mi>o</mi></mrow></msub></math> của mẫu số liệu."
+        }
+      ],
+      "notes": "Câu 15. <math><msub><mrow><mi>M</mi></mrow><mrow><mi>o</mi></mrow></msub><mo>=</mo><mn>30</mn><mo>+</mo><mfrac><mrow><mn>24</mn><mo>−</mo><mn>14</mn></mrow><mrow><mrow><mo>(</mo><mn>24</mn><mo>−</mo><mn>14</mn><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mn>24</mn><mo>−</mo><mn>10</mn><mo>)</mo></mrow></mrow></mfrac><mo>⋅</mo><mn>10</mn><mo>=</mo><mfrac><mrow><mn>205</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mo>≈</mo><mn>34,17</mn></math>.",
+      "review": "Hãy tìm mốt <math><msub><mrow><mi>M</mi></mrow><mrow><mi>o</mi></mrow></msub></math> của mẫu số liệu."
+    },
+    {
+      "id": "toan-11-4-16",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 16. Điểm trung bình môn Toán của một số học sinh lớp 11:",
+      "contextBlocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Khoảng điểm",
+              "<math><mo>[</mo><mn>6,5</mn><mo>;</mo><mtext> </mtext><mn>7,0</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>7,0</mn><mo>;</mo><mtext> </mtext><mn>7,5</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>7,5</mn><mo>;</mo><mtext> </mtext><mn>8,0</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>8,0</mn><mo>;</mo><mtext> </mtext><mn>8,5</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>8,5</mn><mo>;</mo><mtext> </mtext><mn>9,0</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>9,0</mn><mo>;</mo><mtext> </mtext><mn>9,5</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>9,5</mn><mo>;</mo><mtext> </mtext><mn>10,0</mn><mo>)</mo></math>"
+            ],
+            [
+              "Tần số",
+              "6",
+              "12",
+              "18",
+              "28",
+              "16",
+              "10",
+              "6"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Hãy tìm tứ phân vị thứ hai (làm tròn đến hàng phần trăm)."
+        }
+      ],
+      "notes": "Câu 16. <math><mi>n</mi><mo>=</mo><mn>96</mn></math>; <math><msub><mrow><mi>Q</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>8</mn><mo>+</mo><mfrac><mrow><mn>48</mn><mo>−</mo><mn>36</mn></mrow><mrow><mn>28</mn></mrow></mfrac><mo>⋅</mo><mn>0,5</mn><mo>≈</mo><mn>8,21</mn></math>.",
+      "review": "Hãy tìm tứ phân vị thứ hai (làm tròn đến hàng phần trăm)."
+    },
+    {
+      "id": "toan-11-4-17",
+      "type": "essay",
+      "topic": "Phần IV",
+      "prompt": "Câu 17. Thời gian hoàn thành bài kiểm tra (phút) của 60 học sinh:",
+      "contextBlocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Thời gian (phút)",
+              "<math><mo>[</mo><mn>15</mn><mo>;</mo><mtext> </mtext><mn>20</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>20</mn><mo>;</mo><mtext> </mtext><mn>25</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>25</mn><mo>;</mo><mtext> </mtext><mn>30</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>30</mn><mo>;</mo><mtext> </mtext><mn>35</mn><mo>)</mo></math>",
+              "<math><mo>[</mo><mn>35</mn><mo>;</mo><mtext> </mtext><mn>40</mn><mo>)</mo></math>"
+            ],
+            [
+              "Số học sinh",
+              "6",
+              "15",
+              "21",
+              "12",
+              "6"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Có khoảng 25% học sinh có thời gian hoàn thành bài kiểm tra nhiều nhất là bao nhiêu phút?"
+        }
+      ],
+      "notes": "Câu 17. <math><mi>n</mi><mo>=</mo><mn>60</mn></math>; <math><msub><mrow><mi>Q</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><mn>20</mn><mo>+</mo><mfrac><mrow><mn>15</mn><mo>−</mo><mn>6</mn></mrow><mrow><mn>15</mn></mrow></mfrac><mo>⋅</mo><mn>5</mn><mo>=</mo><mn>23</mn></math> (phút).",
+      "review": "Có khoảng 25% học sinh có thời gian hoàn thành bài kiểm tra nhiều nhất là bao nhiêu phút?"
+    }
+  ]
+});
