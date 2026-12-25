@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color">
+  <meta name="referrer" content="strict-origin">
   <title>Ôn tập · Chọn môn</title>
   <link rel="icon" type="image/svg+xml">
   <style>
@@ -208,7 +209,10 @@
 
     /* Bìa môn học */
     .headline { font-size: clamp(2.4rem, 6.1vw, 4.75rem); line-height: 1.18; letter-spacing: -.06em; }
-    #homeTitle { margin: clamp(2rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem); }
+    .home-intro {
+      display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+      margin: clamp(2rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem);
+    }
     .underlined { position: relative; display: inline-block; }
     .underlined svg { position: absolute; inset: 107% 0 auto -5%; color: var(--accent); width: 110%; height: .25em; }
     .covers, .upcoming, .exam-grid, .welcome-grid, .arena-grid { display: grid; gap: var(--gap); }
@@ -291,7 +295,7 @@
     .field-label, .essay-input-label { font-size: .9375rem; font-weight: 600; display: block; margin: 1.05rem 0 .45rem; }
     .select-wrap { position: relative; }
     .select-wrap::after { content: ""; width: .48rem; height: .48rem; position: absolute; right: 1.35rem; top: 39%; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
-    select, textarea, .short-answer-input {
+    select, textarea, .short-answer-input, #nickname {
       background: var(--surface); border: 1px solid var(--faint); border-radius: .7rem; width: 100%;
       min-width: 0; padding: .8rem 1rem; font-size: 1rem; min-height: 3.25rem;
     }
@@ -729,6 +733,123 @@
       .review-head h2 { font-size: 1rem; }
       #errorsOnly { padding-inline: .5rem; }
     }
+    /* Tài khoản cá nhân và nút Google #401 */
+    .account-entry { flex: none; width: min(100%, 18rem); }
+    .u401 {
+      --ux-ease: cubic-bezier(.2,.8,.2,1);
+      --ux-spring: cubic-bezier(.34,1.45,.64,1);
+      --google-bg: #fff; --google-border: #747775; --google-text: #1f1f1f;
+      --google-shadow: rgb(60 64 67 / .32); --google-green: #34a853;
+      display: grid; justify-items: center; gap: .5rem; text-align: center;
+    }
+    [data-theme="dark"] .u401 {
+      --google-bg: #131314; --google-border: #8e918f; --google-text: #e3e3e3;
+      --google-shadow: rgb(0 0 0 / .75);
+    }
+    .u401-b {
+      position: relative; isolation: isolate; height: 44px; display: flex; align-items: center;
+      padding: 0 16px 0 12px; border: 1px solid var(--google-border); border-radius: 22px;
+      background: var(--google-bg); color: var(--google-text); font-family: Roboto, "Google Sans", sans-serif;
+      font-size: 14px; font-weight: 500; letter-spacing: .25px; white-space: nowrap;
+      box-shadow: 0 0 0 0 transparent; transition: transform .5s var(--ux-spring), box-shadow .3s var(--ux-ease);
+    }
+    .u401-b::after {
+      content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+      background: var(--google-text); opacity: 0; transition: opacity .2s;
+    }
+    @media (hover: hover) {
+      .u401-b:enabled:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 1px 2px var(--google-shadow), 0 8px 18px -8px var(--google-shadow);
+      }
+      .u401-b:enabled:hover::after { opacity: .06; }
+      #openAccount:hover { border-color: var(--accent-text); }
+      #logout:hover { text-decoration: underline; }
+    }
+    .u401-b:enabled:active {
+      transform: translateY(0) scale(.95,.92); transition-duration: .12s,.2s;
+      box-shadow: 0 1px 2px var(--google-shadow);
+    }
+    .u401-b:enabled:active::after { opacity: .1; }
+    .u401-ic { position: relative; width: 20px; height: 20px; flex: none; margin-right: 10px; }
+    .u401-ic svg { position: absolute; inset: 0; width: 20px; height: 20px; overflow: visible; }
+    .u401-g { transition: transform .5s var(--ux-spring), opacity .25s; }
+    .u401-arc { opacity: 0; transform: scale(.35) rotate(-120deg); transition: transform .55s var(--ux-spring), opacity .2s; }
+    .u401-arc g { transform-origin: 10px 10px; }
+    .u401-b.is-busy .u401-arc g { animation: u401-spin .9s linear infinite; }
+    @keyframes u401-spin { to { transform: rotate(360deg); } }
+    .u401-arc circle {
+      fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 8.6 41.7;
+      transition: stroke-dasharray .35s var(--ux-ease);
+    }
+    .u401-ck { opacity: 0; transform: scale(.4); transition: transform .5s var(--ux-spring), opacity .2s; }
+    .u401-ck path {
+      fill: none; stroke: var(--google-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 18; stroke-dashoffset: 18; transition: stroke-dashoffset .4s var(--ux-ease) .08s;
+    }
+    .u401-b:is(.is-busy, .is-ok) .u401-g { opacity: 0; transform: scale(.3) rotate(90deg); }
+    .u401-b.is-busy .u401-arc { opacity: 1; transform: none; }
+    .u401-b.is-ok .u401-arc { opacity: 0; transform: scale(1.5); }
+    .u401-b.is-ok .u401-arc circle { stroke-dasharray: 0 50.3; }
+    .u401-b.is-ok .u401-ck { opacity: 1; transform: none; }
+    .u401-b.is-ok .u401-ck path { stroke-dashoffset: 0; }
+    .u401-lb {
+      position: relative; display: grid; grid-template-columns: minmax(0,1fr); overflow-x: clip;
+      transition: width .55s var(--ux-spring);
+    }
+    .u401-lb span { grid-area: 1/1; justify-self: center; transition: opacity .22s, transform .45s var(--ux-spring), filter .3s; }
+    .u401-lb span:not(:first-child) { opacity: 0; transform: translateY(9px); filter: blur(2px); }
+    .u401-b:is(.is-busy,.is-ok) .u401-lb span:first-child,
+    .u401-b.is-ok .u401-lb span:nth-child(2) { opacity: 0; transform: translateY(-9px); filter: blur(2px); }
+    .u401-b.is-busy .u401-lb span:nth-child(2), .u401-b.is-ok .u401-lb span:last-child {
+      opacity: 1; transform: none; filter: none;
+    }
+    #loginNote, #nicknameHint, #accountAction, .attempt-meta { font-size: .84rem; color: var(--muted); }
+    #loginNote.error, #accountNotice, #logout, #saveNotice.error { color: var(--bad); }
+    #openAccount, .profile-strip, .account-footer, #logout, .attempt-top, .attempt-meta, #saveRow {
+      display: flex; align-items: center; gap: .7rem;
+    }
+    #openAccount {
+      text-align: left; width: 100%; padding: .7rem 1rem; border-radius: var(--radius-md);
+      border: 1px solid var(--line); background: var(--surface); line-height: 1.45;
+    }
+    .profile-initial {
+      display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+      font-weight: 800; font-size: 1.2rem; background: var(--accent); color: var(--on-accent);
+    }
+    #openAccount > span:nth-child(2), #profileName, #historyName { min-width: 0; overflow-wrap: anywhere; }
+    #profileName, #accountAction { display: block; }
+    #accountAction { font-weight: 500; }
+    #openAccount .icon, #editNickname, #logout { margin-left: auto; }
+    #myAccount { max-height: min(88dvh, 48rem); overscroll-behavior: contain; }
+    #myAccount h2 { font-size: clamp(1.35rem, 5vw, 1.9rem); }
+    #nicknameHint, #accountNotice:not(:empty), .profile-strip { margin-top: .75rem; }
+    #myAccount button { flex: none; font-size: .92rem; }
+    .account-footer { margin-top: 1.1rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+    #myAttempts { padding: 0; margin: 1rem 0 0; list-style: none; }
+    .saved-attempt { border-top: 1px solid var(--line); padding-block: .95rem; font-variant-numeric: tabular-nums; }
+    .attempt-top, .attempt-meta, #saveRow { flex-wrap: wrap; justify-content: space-between; row-gap: .25rem; }
+    .attempt-top strong { overflow-wrap: anywhere; }
+    .attempt-top b { font-size: 1.05rem; color: var(--sky-text); }
+    .attempt-part { display: block; font-size: .9rem; margin-block: .25rem; }
+    #historyNotice:not(:empty) { padding-block: .8rem; color: var(--muted); }
+    #saveRow { margin-top: .75rem; color: var(--muted); font-size: .93rem; }
+    #saveRow .quiet-button { min-height: 44px; padding: 0; font-size: inherit; }
+    @media (max-width: 49rem) {
+      #homeScreen.active { display: flex; flex-direction: column; }
+      .home-intro { display: contents; }
+      #homeTitle { order: -2; margin-block: 2rem; }
+      .covers { order: -1; }
+      .account-entry { margin: 1.4rem auto 0; }
+      #homeScreen .section-rule { margin-top: 1.25rem; }
+      #myAccount { padding: 1rem; }
+      .attempt-meta { font-size: .8rem; }
+      #saveRow { font-size: .86rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .u401-b:enabled:is(:hover,:active) { transform: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
       button:enabled:active, .cover:hover, .cover:hover .art, .cover:hover .cover-link .icon, .exam-card:hover, .primary-button:enabled:hover { transform: none; }
@@ -775,7 +896,7 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Roboto:wght@500&amp;display=swap">
 </head>
 <body>
 
@@ -899,7 +1020,28 @@
 
   <main class="shell">
     <section class="screen active" id="homeScreen" aria-labelledby="homeTitle">
-      <h1 class="headline" id="homeTitle">Chọn môn <span class="underlined">học<svg aria-hidden="true"><use href="#swoosh"/></svg></span></h1>
+      <div class="home-intro">
+        <h1 class="headline" id="homeTitle">Chọn môn <span class="underlined">học<svg aria-hidden="true"><use href="#swoosh"/></svg></span></h1>
+        <div class="account-entry">
+          <!-- Lucian UX/UI Prompt #401 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#401 -->
+          <div class="u401" id="googleBox">
+            <button type="button" id="googleLogin" class="u401-b" aria-label="Tiếp tục với Google" aria-describedby="loginNote">
+              <span class="u401-ic" aria-hidden="true">
+                <svg class="u401-g" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                <svg class="u401-arc" viewBox="0 0 20 20"><g><circle cx="10" cy="10" r="8" stroke="#EA4335" stroke-dashoffset="0"/><circle cx="10" cy="10" r="8" stroke="#4285F4" stroke-dashoffset="-12.57"/><circle cx="10" cy="10" r="8" stroke="#34A853" stroke-dashoffset="-25.13"/><circle cx="10" cy="10" r="8" stroke="#FBBC05" stroke-dashoffset="-37.7"/></g></svg>
+                <svg class="u401-ck" viewBox="0 0 20 20"><path d="M4.8 10.4l3.4 3.4 7-7.4"/></svg>
+              </span>
+              <span class="u401-lb" aria-hidden="true"><span>Tiếp tục với Google</span><span>Đang kết nối…</span><span>Đã đăng nhập</span></span>
+            </button>
+            <p id="loginNote" role="status">Đăng nhập để lưu kết quả ôn tập.</p>
+          </div>
+          <button type="button" id="openAccount" aria-haspopup="dialog" hidden>
+            <span class="profile-initial" aria-hidden="true"></span>
+            <span><b id="profileName" dir="auto"></b><span id="accountAction">Lịch sử của tôi</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#next"/></svg>
+          </button>
+        </div>
+      </div>
       <div class="covers">
         <button class="cover" id="tinHocSubject" type="button">
           <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="tinHocCount"></span></span>
@@ -1056,6 +1198,11 @@
           </div>
           <p id="resultMessage"></p>
         </div>
+        <div id="saveRow" hidden>
+          <span id="saveNotice" role="status"></span>
+          <button id="retryAttempt" type="button" class="quiet-button" hidden>Thử lưu lại</button>
+          <button id="openHistory" type="button" class="quiet-button" aria-haspopup="dialog">Xem lịch sử</button>
+        </div>
         <div class="result-actions">
           <button class="primary-button" id="resultDetailsToggle" type="button" aria-expanded="false" aria-controls="reviewList">Xem kết quả</button>
           <button class="secondary-button" id="restartButton" type="button">Ôn lại lượt này</button>
@@ -1074,12 +1221,52 @@
     </section>
   </main>
 
+  <dialog id="myAccount" aria-labelledby="accountTitle">
+    <div class="guide-head">
+      <h2 id="accountTitle">Lịch sử của tôi</h2>
+      <button class="icon-button" type="button" id="closeAccount" aria-label="Đóng" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <p id="accountNotice" role="status"></p>
+    <form id="nicknameForm" hidden>
+      <label class="field-label" for="nickname">Biệt danh của bạn</label>
+      <input id="nickname" type="text" autocomplete="nickname" placeholder="Ví dụ: Minh An" maxlength="24" required aria-describedby="nicknameHint" dir="auto">
+      <p id="nicknameHint">Tối đa 24 ký tự. Bạn có thể đổi tên sau.</p>
+      <button type="submit" id="saveNickname" class="primary-button full-width">Lưu biệt danh</button>
+    </form>
+    <section id="attemptsPanel" aria-label="Các lượt ôn đã lưu" hidden>
+      <div class="profile-strip">
+        <span class="profile-initial" aria-hidden="true"></span>
+        <strong id="historyName" dir="auto"></strong>
+        <button id="editNickname" class="quiet-button" type="button">Đổi tên</button>
+      </div>
+      <ol id="myAttempts"></ol>
+      <p id="historyNotice" role="status"></p>
+      <button class="secondary-button full-width" id="moreAttempts" type="button" hidden>Xem thêm</button>
+    </section>
+    <div class="account-footer">
+      <button id="retryProfile" class="quiet-button" type="button" hidden>Thử lại</button>
+      <button id="logout" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6m5-13 5 5-5 5m-6-5h11"/></svg>
+        Đăng xuất
+      </button>
+    </div>
+  </dialog>
+  <template id="attemptTemplate">
+    <li class="saved-attempt">
+      <div class="attempt-top"><strong></strong><b></b></div>
+      <span class="attempt-part"></span>
+      <div class="attempt-meta"><time></time><span></span></div>
+    </li>
+  </template>
+
   <dialog id="guide" aria-labelledby="guideTitle">
     <form method="dialog">
       <div class="guide-head">
         <h2 id="guideTitle">Hướng dẫn ôn tập</h2>
         <button class="icon-button" aria-label="Đóng" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
       </div>
+      <h3>Lưu kết quả</h3>
+      <p>Bạn có thể ôn ngay mà không cần tài khoản. Để lưu kết quả, đăng nhập với Google ở trang chọn môn và đặt biệt danh. Chọn biệt danh để xem lịch sử riêng hoặc đăng xuất.</p>
       <h3>Chọn đề và phần ôn</h3>
       <p>Bạn có thể ôn trọn đề hoặc chọn từng phần. Đề ngẫu nhiên lấy câu hỏi trong cùng môn và học kỳ.</p>
       <h3>Trả lời câu hỏi</h3>
@@ -1415,6 +1602,7 @@
       $('jumpList').replaceChildren();
       $('sideBest').textContent = '0';
       showScreen('quiz');
+      studyHistory.start(activeExam, range);
       renderQuestion();
     }
     function updateHUD() {
@@ -1849,6 +2037,7 @@
         : 'Mở “Xem kết quả” để đối chiếu đáp án' + (state.correct ? ' hoặc chỉ xem những câu sai.' : '.');
       toggleResults(false);
       showScreen('result');
+      studyHistory.finish(state.score, state.correct, total);
     }
     $('setupForm').addEventListener('submit', event => { event.preventDefault(); startSession(); });
     function chooseSubject(subject) {
@@ -1882,6 +2071,377 @@
       if (question.type === 'mcq' && /^[a-d]$/i.test(event.key)) submitAnswer(question, event.key.toUpperCase().charCodeAt(0) - 65);
     });
     showScreen('home');
+  </script>
+  <script>
+    // Chỉ hai giá trị công khai của dự án Supabase được dùng trên trình duyệt.
+    const studyHistory = (() => {
+      const projectUrl = 'https://nbuwolquqmylzrawamqr.supabase.co';
+      const publishableKey = 'sb_publishable_qVaOK13Y4k7etDdUOdpKyg_Bx8-4_so';
+      const button = $('googleLogin');
+      const label = button.querySelector('.u401-lb');
+      const note = $('loginNote');
+      const defaultNote = note.textContent;
+      const dialog = $('myAccount');
+      const cancelled = 'Đăng nhập chưa hoàn tất. Bạn có thể thử lại.';
+      let client, user, run, checkingUser;
+      let authRevision = 0;
+      let historyRevision = 0;
+
+      function loginState(mode, message = '') {
+        const busy = mode === 'busy', ok = mode === 'ok';
+        const text = label.children[busy ? 1 : ok ? 2 : 0];
+        if (!label.style.width) label.style.width = label.offsetWidth + 'px';
+        button.classList.toggle('is-busy', busy);
+        button.classList.toggle('is-ok', ok);
+        button.setAttribute('aria-busy', String(busy));
+        button.setAttribute('aria-label', text.textContent);
+        button.disabled = busy || ok;
+        label.style.width = text.offsetWidth ? text.offsetWidth + 'px' : '';
+        note.textContent = message || (busy ? 'Đang kết nối với Google…' : ok ? 'Đang tải hồ sơ…' : defaultNote);
+        note.classList.toggle('error', mode === 'error');
+      }
+      label.addEventListener('transitionend', event => {
+        if (event.target === label && !button.disabled) label.style.width = '';
+      });
+
+      function resetAccount() {
+        authRevision++;
+        historyRevision++;
+        user = checkingUser = null;
+        dialog.close();
+        $('openAccount').hidden = $('saveRow').hidden = true;
+        $('googleBox').hidden = false;
+        $('nicknameForm').reset();
+        $('myAttempts').replaceChildren();
+        $('profileName').textContent = $('historyName').textContent = '';
+        document.querySelectorAll('.profile-initial').forEach(el => el.textContent = '');
+        $('accountNotice').textContent = $('historyNotice').textContent = '';
+        $('logout').disabled = $('saveNickname').disabled = false;
+        loginState('idle');
+      }
+
+      // Không đưa mã chuyển hướng vào lịch sử trình duyệt hay lần tải lại kế tiếp.
+      const url = new URL(location.href);
+      const code = url.searchParams.get('code');
+      const failed = url.searchParams.has('error') || new URLSearchParams(url.hash.slice(1)).has('error');
+      if (code || failed) history.replaceState(history.state, '', url.pathname);
+
+      async function acceptSession(session) {
+        // Lúc tải lại, SDK có thể báo cả SIGNED_IN và INITIAL_SESSION cho cùng một phiên.
+        if (user?.id === session.user.id || checkingUser === session.user.id) return;
+        resetAccount();
+        const revision = authRevision;
+        checkingUser = session.user.id;
+        loginState('busy', 'Đang kiểm tra tài khoản…');
+        // Xác nhận phiên với Auth trước khi hiện dấu tích hoặc đọc dữ liệu cá nhân.
+        const { data, error } = await client.auth.getUser(session.access_token);
+        if (revision !== authRevision) return;
+        checkingUser = null;
+        if (error || data.user?.id !== session.user.id) {
+          loginState('error', 'Không xác nhận được phiên đăng nhập. Hãy thử lại.');
+          return;
+        }
+        const owner = user = { id: data.user.id, nickname: '', pending: [], saving: false };
+        loginState('ok');
+        restorePending(owner);
+        const checkmark = button.querySelector('.u401-ck path');
+        const motion = checkmark.getAnimations().map(animation => animation.finished);
+        await Promise.allSettled([loadProfile(owner), ...motion]);
+        if (owner !== user) return;
+        $('googleBox').hidden = true;
+        $('openAccount').hidden = false;
+        if (!owner.nickname && screens.home.classList.contains('active') && !$('guide').open) openAccount();
+      }
+
+      async function initializeAuth() {
+        client = window.supabase.createClient(projectUrl, publishableKey, {
+          auth: { flowType: 'pkce', detectSessionInUrl: false, persistSession: true, autoRefreshToken: true },
+          // Cho phép gửi nốt hai yêu cầu nhỏ này nếu người dùng tải lại hoặc đóng trang ngay.
+          global: {
+            fetch(url, options) {
+              const path = new URL(url).pathname;
+              const keepalive = options?.method === 'POST' &&
+                (path === '/auth/v1/logout' || path === '/rest/v1/quiz_attempts');
+              return fetch(url, { ...options, keepalive });
+            }
+          }
+        });
+        let callbackFailed = failed;
+        if (code && !failed) {
+          loginState('busy');
+          const { error } = await client.auth.exchangeCodeForSession(code);
+          callbackFailed = !!error;
+        }
+        client.auth.onAuthStateChange((event, session) => {
+          if (!session) {
+            resetAccount();
+            if (event === 'INITIAL_SESSION' && callbackFailed) loginState('error', cancelled);
+            return;
+          }
+          // Chờ SDK trả khóa trước khi gọi tiếp Auth.
+          queueMicrotask(() => acceptSession(session).catch(() => {
+            if (!user) {
+              checkingUser = null;
+              loginState('error', cancelled);
+            }
+          }));
+        });
+      }
+
+      function loadSDK() {
+        const sdk = document.createElement('script');
+        sdk.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
+        sdk.integrity = 'sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';
+        sdk.crossOrigin = 'anonymous';
+        const unavailable = () => loginState('error', 'Không kết nối được. Bạn vẫn có thể ôn như khách.');
+        sdk.onerror = unavailable;
+        sdk.onload = () => initializeAuth().catch(unavailable);
+        loginState('busy', 'Đang kiểm tra phiên đăng nhập…');
+        document.head.append(sdk);
+      }
+      button.addEventListener('click', async () => {
+        if (!client) { loadSDK(); return; }
+        loginState('busy');
+        const revision = authRevision;
+        try {
+          // Supabase trả về trang lỗi JSON nếu nhà cung cấp chưa được bật.
+          const response = await fetch(projectUrl + '/auth/v1/settings', {
+            headers: { apikey: publishableKey }, cache: 'no-store', signal: AbortSignal.timeout(10000)
+          });
+          if (!response.ok) throw new Error('Không tải được cấu hình đăng nhập');
+          const settings = await response.json();
+          if (revision !== authRevision) return;
+          if (!settings.external?.google) {
+            loginState('error', 'Google chưa được bật. Bạn vẫn có thể ôn như khách.');
+            return;
+          }
+          const { data, error } = await client.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo: new URL('./', location.href).href,
+              queryParams: { prompt: 'select_account' },
+              skipBrowserRedirect: true
+            }
+          });
+          if (revision !== authRevision) return;
+          if (!screens.home.classList.contains('active')) { loginState('idle'); return; }
+          if (error || !data.url) throw error;
+          location.assign(data.url);
+        } catch {
+          if (revision === authRevision) loginState('error', cancelled);
+        }
+      });
+      window.addEventListener('pageshow', event => {
+        if (event.persisted && !user) loginState('idle');
+      });
+      $('logout').addEventListener('click', async () => {
+        const owner = user;
+        $('logout').disabled = true;
+        try {
+          const { error } = await client.auth.signOut({ scope: 'local' });
+          if (error) throw error;
+          if (owner === user) resetAccount();
+        } catch {
+          if (owner === user) {
+            $('accountNotice').textContent = 'Chưa đăng xuất được. Kiểm tra mạng rồi thử lại.';
+            $('logout').disabled = false;
+          }
+        }
+      });
+
+      function displayName(owner, name) {
+        owner.nickname = name;
+        $('profileName').textContent = name || 'Tài khoản của tôi';
+        $('historyName').textContent = name;
+        $('accountAction').textContent = name ? 'Lịch sử của tôi' : 'Chọn biệt danh';
+        document.querySelectorAll('.profile-initial').forEach(el => {
+          el.textContent = Array.from(name || 'Ô')[0].toLocaleUpperCase('vi');
+        });
+      }
+      async function loadProfile(owner) {
+        $('retryProfile').hidden = true;
+        $('accountNotice').textContent = 'Đang tải tài khoản…';
+        const { data, error } = await client.from('quiz_profiles').select('nickname')
+          .eq('user_id', owner.id).maybeSingle();
+        if (user !== owner) return;
+        displayName(owner, data?.nickname || '');
+        $('accountNotice').textContent = error ? 'Chưa tải được biệt danh. Hãy thử lại.' : '';
+        $('retryProfile').hidden = !error;
+      }
+      function showNickname() {
+        $('attemptsPanel').hidden = true;
+        $('nicknameForm').hidden = false;
+        $('accountTitle').textContent = user.nickname ? 'Đổi biệt danh' : 'Chọn biệt danh';
+        $('nickname').value = user.nickname;
+        $('nickname').focus();
+      }
+      function openAccount() {
+        if (!user) return;
+        if (!dialog.open) dialog.showModal();
+        dialog.scrollTop = 0;
+        $('nicknameForm').hidden = $('attemptsPanel').hidden = true;
+        $('accountTitle').textContent = 'Tài khoản của tôi';
+        if (!$('retryProfile').hidden) return;
+        $('accountNotice').textContent = '';
+        if (!user.nickname) { showNickname(); return; }
+        $('accountTitle').textContent = 'Lịch sử của tôi';
+        $('attemptsPanel').hidden = false;
+        loadAttempts(true);
+      }
+      $('openAccount').addEventListener('click', openAccount);
+      $('openHistory').addEventListener('click', openAccount);
+      $('closeAccount').addEventListener('click', () => dialog.close());
+      $('editNickname').addEventListener('click', showNickname);
+      $('retryProfile').addEventListener('click', async () => {
+        const owner = user;
+        await loadProfile(owner);
+        if (user === owner && dialog.open) openAccount();
+      });
+      $('nicknameForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const owner = user;
+        const nickname = $('nickname').value.trim();
+        if (!nickname || Array.from(nickname).length > 24) {
+          $('accountNotice').textContent = 'Nhập biệt danh từ 1 đến 24 ký tự.';
+          $('nickname').focus();
+          return;
+        }
+        $('saveNickname').disabled = true;
+        $('accountNotice').textContent = 'Đang lưu…';
+        const table = client.from('quiz_profiles');
+        const query = owner.nickname
+          ? table.update({ nickname }).eq('user_id', owner.id)
+          : table.insert({ user_id: owner.id, nickname });
+        const { data, error } = await query.select('nickname').single();
+        if (owner !== user) return;
+        $('saveNickname').disabled = false;
+        $('accountNotice').textContent = error ? 'Chưa lưu được biệt danh. Hãy thử lại.' : '';
+        if (error) return;
+        displayName(owner, data.nickname);
+        dialog.close();
+        toast('Đã lưu biệt danh');
+      });
+
+      const dateFormat = new Intl.DateTimeFormat('vi-VN', {
+        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+      function renderAttempt(row) {
+        const item = $('attemptTemplate').content.firstElementChild.cloneNode(true);
+        item.querySelector('strong').textContent = row.subject + ' · ' + row.exam_title;
+        item.querySelector('b').textContent = row.score.toLocaleString('vi-VN') + ' điểm';
+        const section = TYPE_LABEL[row.section] || 'Trọn bộ';
+        item.querySelector('.attempt-part').textContent = 'HK ' + row.semester + ' · ' + section +
+          ' · Đúng ' + row.correct_count + '/' + row.total_count;
+        const time = item.querySelector('time');
+        time.dateTime = row.completed_at;
+        time.textContent = dateFormat.format(new Date(row.completed_at));
+        const seconds = row.duration_seconds;
+        item.querySelector('.attempt-meta span').textContent =
+          (seconds >= 60 ? Math.floor(seconds / 60) + ' phút ' : '') + seconds % 60 + ' giây';
+        return item;
+      }
+      async function loadAttempts(reset) {
+        const revision = ++historyRevision;
+        const list = $('myAttempts');
+        const next = $('moreAttempts');
+        next.hidden = true;
+        if (reset) list.replaceChildren();
+        const start = list.childElementCount;
+        const size = 10;
+        $('historyNotice').textContent = 'Đang tải lịch sử…';
+        const { data, error } = await client.from('quiz_attempts')
+          .select('subject,semester,exam_title,section,score,correct_count,total_count,duration_seconds,completed_at')
+          .eq('user_id', user.id).order('completed_at', { ascending: false })
+          .order('attempt_id', { ascending: false }).range(start, start + size);
+        if (revision !== historyRevision) return;
+        if (error) {
+          $('historyNotice').textContent = 'Chưa tải được lịch sử.';
+          next.textContent = 'Thử lại';
+          next.hidden = false;
+          return;
+        }
+        list.append(...data.slice(0, size).map(renderAttempt));
+        $('historyNotice').textContent = list.childElementCount ? '' : 'Bạn chưa có lượt ôn nào được lưu.';
+        next.textContent = 'Xem thêm';
+        next.hidden = data.length <= size;
+      }
+      $('moreAttempts').addEventListener('click', () => loadAttempts(false));
+
+      // Chỉ giữ các lượt chưa đồng bộ trong thẻ này, tách theo tài khoản.
+      const pendingKey = owner => 'on-tap-11.pending.' + owner.id;
+      function cachePending(owner) {
+        try {
+          if (owner.pending.length) sessionStorage.setItem(pendingKey(owner), JSON.stringify(owner.pending));
+          else sessionStorage.removeItem(pendingKey(owner));
+        } catch {}
+      }
+      function restorePending(owner) {
+        try {
+          const rows = JSON.parse(sessionStorage.getItem(pendingKey(owner)) || '[]');
+          owner.pending = rows.filter(row => row.user_id === owner.id);
+        } catch {}
+        syncPending(owner);
+      }
+      async function syncPending(owner) {
+        if (!owner || owner !== user || owner.saving || !owner.pending.length) return;
+        owner.saving = true;
+        $('retryAttempt').hidden = true;
+        $('saveNotice').classList.remove('error');
+        $('saveNotice').textContent = 'Đang lưu kết quả…';
+        try {
+          while (owner.pending.length && owner === user) {
+            // Khóa của mỗi lượt giữ nguyên khi thử lại sau khi mất kết nối.
+            const { error } = await client.from('quiz_attempts').upsert(owner.pending[0], {
+              onConflict: 'user_id,attempt_id', ignoreDuplicates: true
+            });
+            if (error) throw error;
+            owner.pending.shift();
+            cachePending(owner);
+          }
+          if (owner !== user) return;
+          $('saveNotice').textContent = 'Đã lưu vào lịch sử';
+          if (dialog.open && !$('attemptsPanel').hidden) loadAttempts(true);
+        } catch {
+          if (owner !== user) return;
+          $('saveNotice').textContent = 'Chưa lưu được kết quả.';
+          $('saveNotice').classList.add('error');
+          $('retryAttempt').hidden = false;
+        } finally {
+          owner.saving = false;
+        }
+      }
+      $('retryAttempt').addEventListener('click', () => syncPending(user));
+      window.addEventListener('online', () => syncPending(user));
+
+      function start(exam, section) {
+        $('saveRow').hidden = true;
+        run = user ? { owner: user, exam, section, started: Date.now() } : null;
+      }
+      function finish(score, correct, total) {
+        if (!run) return;
+        const { owner, exam, section, started } = run;
+        run = null;
+        $('saveRow').hidden = false;
+        $('openHistory').hidden = owner !== user;
+        if (owner !== user) {
+          $('saveNotice').textContent = 'Phiên đã thay đổi. Lượt này chưa được lưu.';
+          $('retryAttempt').hidden = true;
+          return;
+        }
+        const end = Date.now();
+        owner.pending.push({
+          user_id: owner.id, attempt_id: crypto.randomUUID(),
+          exam_id: exam.id, subject: exam.subject, semester: exam.semester, exam_title: exam.title, section,
+          score, correct_count: correct, total_count: total,
+          duration_seconds: Math.max(0, Math.round((end - started) / 1000)), completed_at: new Date(end).toISOString()
+        });
+        cachePending(owner);
+        syncPending(owner);
+      }
+
+      loadSDK();
+      return { start, finish };
+    })();
   </script>
 </body>
 </html>
