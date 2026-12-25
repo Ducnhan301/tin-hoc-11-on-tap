@@ -763,8 +763,6 @@
         box-shadow: 0 1px 2px var(--google-shadow), 0 8px 18px -8px var(--google-shadow);
       }
       .u401-b:enabled:hover::after { opacity: .06; }
-      #openAccount:hover { border-color: var(--accent-text); }
-      #logout:hover { text-decoration: underline; }
     }
     .u401-b:enabled:active {
       transform: translateY(0) scale(.95,.92); transition-duration: .12s,.2s;
@@ -804,28 +802,112 @@
     .u401-b.is-busy .u401-lb span:nth-child(2), .u401-b.is-ok .u401-lb span:last-child {
       opacity: 1; transform: none; filter: none;
     }
-    #loginNote, #nicknameHint, #accountAction, .attempt-meta { font-size: .84rem; color: var(--muted); }
-    #loginNote.error, #accountNotice, #logout, #saveNotice.error { color: var(--bad); }
-    #openAccount, .profile-strip, .account-footer, #logout, .attempt-top, .attempt-meta, #saveRow {
+    /* Menu tài khoản #408. Mũi tên và tâm chuyển động thẳng với ảnh ở cuối thanh trên. */
+    .u408 {
+      --ux-ease: cubic-bezier(.2,.8,.2,1);
+      --ux-spring: cubic-bezier(.34,1.45,.64,1);
+      --ux-shadow: color-mix(in srgb, var(--backdrop) 40%, transparent);
+      --ux-shadow-strong: color-mix(in srgb, var(--backdrop) 75%, transparent);
+      --avatar-center: 23px;
+      position: relative; flex: none; z-index: 3;
+    }
+    .u408 .u408-av {
+      position: relative; display: grid; place-items: center; overflow: hidden;
+      width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: var(--on-accent);
+      font-size: 1.2rem; font-weight: 800; box-shadow: 0 0 0 0 transparent;
+      transition: box-shadow .3s, transform .45s var(--ux-spring);
+    }
+    .u408-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--accent); }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .u408 .u408-av:hover { transform: scale(1.05); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .u408 .u408-av:active { transform: scale(.94); transition-duration: .3s,.1s; }
+    }
+    .u408-av[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--canvas), 0 0 0 5px var(--accent-text); }
+    .u408 .u408-av:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+    .u408-m {
+      position: absolute; right: 0; top: 58px; width: min(232px, 100vw - 2 * var(--edge));
+      padding: 6px; border-radius: 16px; background: var(--surface);
+      box-shadow: inset 0 0 0 1px var(--line), 0 22px 44px -18px var(--ux-shadow-strong), 0 4px 12px -6px var(--ux-shadow);
+      transform-origin: calc(100% - var(--avatar-center)) -35px; transform: scale(.16);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: transform .28s var(--ux-ease), opacity .2s, visibility 0s .28s;
+    }
+    .u408-m::before {
+      content: ""; position: absolute; right: calc(var(--avatar-center) - 5px); top: -5px;
+      width: 10px; height: 10px; border-radius: 2px; background: var(--surface);
+      box-shadow: -1px -1px 0 0 var(--line); transform: rotate(45deg);
+    }
+    .u408.is-open .u408-m {
+      transform: none; opacity: 1; visibility: visible; pointer-events: auto;
+      transition: transform .55s var(--ux-spring), opacity .15s, visibility 0s;
+    }
+    .u408-m > * {
+      position: relative; opacity: 0; transform: translateY(-6px);
+      transition: opacity .15s, transform .35s var(--ux-spring);
+    }
+    .u408.is-open .u408-m > * { opacity: 1; transform: none; transition-delay: calc(70ms + var(--i) * 35ms); }
+    .u408-hd { padding: 8px 10px 10px; font-size: 14px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+    .u408-it {
+      display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px;
+      border-radius: 10px; font-size: 13.5px; font-weight: 500; text-align: left;
+    }
+    .u408-it:is(:hover,:focus-visible) { outline: none; background: var(--surface-raised); }
+    .u408-it svg {
+      width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 1.6;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .u408-it.is-out { color: var(--bad); }
+    .u408-it.is-out svg { stroke: currentColor; }
+    .u408-it.is-out:is(:hover,:focus-visible) { background: color-mix(in srgb, var(--bad) 10%, transparent); }
+    .u408-hr { height: 1px; margin: 5px 4px; background: var(--line); }
+    @media (max-height: 21rem) {
+      .u408-m { max-height: calc(100dvh - 5.5rem); overflow-y: auto; overscroll-behavior: contain; }
+    }
+    @media (max-width: 62rem) {
+      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) #brandSub { display: none; }
+    }
+    @media (max-width: 35rem) {
+      .topbar:has(.u408:not([hidden])) #brandSub { display: none; }
+      .topbar:has(.u408:not([hidden])) .hud-pill { display: grid; line-height: 1.35; text-align: center; }
+    }
+    @media (max-width: 32rem) {
+      .topbar:has(.u408:not([hidden])) .help-trigger span { display: none; }
+      .top-hud[hidden] ~ .u408 { margin-left: .25rem; }
+      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) #brandMark { display: none; }
+    }
+    @media (max-width: 26rem) {
+      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) { gap: .35rem; }
+      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) .u447 { --sky-scale: .39; }
+      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) #brandName { font-size: 1rem; }
+      .topbar:has(.u408:not([hidden])) .top-hud { gap: .45rem; }
+      .topbar:has(.u408:not([hidden])) .hud-pill strong { font-size: .875rem; }
+    }
+    @media (max-width: 23.5rem) {
+      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) .u447 { --sky-scale: .35; }
+      .topbar:has(.u408:not([hidden])) .top-hud { gap: .35rem; }
+    }
+    @media (max-width: 22.4rem) {
+      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) .brand { display: none; }
+      .topbar:has(.u408:not([hidden])) .u447 { --sky-scale: .4; }
+    }
+
+    #loginNote, #nicknameHint, .attempt-meta { font-size: .84rem; color: var(--muted); }
+    #loginNote.error, #accountNotice, #saveNotice.error { color: var(--bad); }
+    .profile-strip, .attempt-top, .attempt-meta, #saveRow {
       display: flex; align-items: center; gap: .7rem;
     }
-    #openAccount {
-      text-align: left; width: 100%; padding: .7rem 1rem; border-radius: var(--radius-md);
-      border: 1px solid var(--line); background: var(--surface); line-height: 1.45;
-    }
-    .profile-initial {
+    .profile-strip .profile-initial {
       display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%;
       font-weight: 800; font-size: 1.2rem; background: var(--accent); color: var(--on-accent);
     }
-    #openAccount > span:nth-child(2), #profileName, #historyName { min-width: 0; overflow-wrap: anywhere; }
-    #profileName, #accountAction { display: block; }
-    #accountAction { font-weight: 500; }
-    #openAccount .icon, #editNickname, #logout { margin-left: auto; }
+    #historyName { min-width: 0; overflow-wrap: anywhere; }
+    #editNickname { margin-left: auto; }
     #myAccount { max-height: min(88dvh, 48rem); overscroll-behavior: contain; }
     #myAccount h2 { font-size: clamp(1.35rem, 5vw, 1.9rem); }
     #nicknameHint, #accountNotice:not(:empty), .profile-strip { margin-top: .75rem; }
     #myAccount button { flex: none; font-size: .92rem; }
-    .account-footer { margin-top: 1.1rem; padding-top: .5rem; border-top: 1px solid var(--line); }
     #myAttempts { padding: 0; margin: 1rem 0 0; list-style: none; }
     .saved-attempt { border-top: 1px solid var(--line); padding-block: .95rem; font-variant-numeric: tabular-nums; }
     .attempt-top, .attempt-meta, #saveRow { flex-wrap: wrap; justify-content: space-between; row-gap: .25rem; }
@@ -1016,15 +1098,37 @@
         <span class="u447-th"><svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="22" cy="24" r="6.5"/><circle cx="40" cy="38" r="8"/><circle cx="39" cy="18" r="3.6"/></svg></span>
       </span>
     </button>
+    <!-- Lucian UX/UI Prompt #408 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#408 -->
+    <div class="u408" id="accountMenu" hidden>
+      <button type="button" class="u408-av" id="accountAvatar" aria-label="Menu tài khoản" aria-haspopup="menu" aria-controls="accountItems" aria-expanded="false">
+        <span class="profile-initial" aria-hidden="true"></span>
+      </button>
+      <div class="u408-m" id="accountItems" role="menu" aria-labelledby="profileName" inert>
+        <div class="u408-hd" style="--i:0" role="presentation"><b id="profileName" dir="auto"></b></div>
+        <button type="button" class="u408-it" id="openAccount" role="menuitem" aria-haspopup="dialog" tabindex="-1" style="--i:1">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6.2" r="3.2"/><path d="M3 16c.6-3.2 3-5 6-5s5.4 1.8 6 5"/></svg>
+          <span>Hồ sơ</span>
+        </button>
+        <button type="button" class="u408-it" id="accountSettings" role="menuitem" aria-haspopup="dialog" tabindex="-1" style="--i:2">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="2.4"/><path d="M9 1.8v2M9 14.2v2M1.8 9h2M14.2 9h2M3.9 3.9l1.4 1.4M12.7 12.7l1.4 1.4M3.9 14.1l1.4-1.4M12.7 5.3l1.4-1.4"/></svg>
+          <span>Cài đặt</span>
+        </button>
+        <div class="u408-hr" role="separator" style="--i:3"></div>
+        <button type="button" class="u408-it is-out" id="logout" role="menuitem" tabindex="-1" style="--i:4">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"/><path d="M11.5 12.5 15 9l-3.5-3.5M15 9H7.5"/></svg>
+          <span>Đăng xuất</span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main class="shell">
     <section class="screen active" id="homeScreen" aria-labelledby="homeTitle">
       <div class="home-intro">
         <h1 class="headline" id="homeTitle">Chọn môn <span class="underlined">học<svg aria-hidden="true"><use href="#swoosh"/></svg></span></h1>
-        <div class="account-entry">
+        <div class="account-entry" id="googleBox">
           <!-- Lucian UX/UI Prompt #401 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#401 -->
-          <div class="u401" id="googleBox">
+          <div class="u401">
             <button type="button" id="googleLogin" class="u401-b" aria-label="Tiếp tục với Google" aria-describedby="loginNote">
               <span class="u401-ic" aria-hidden="true">
                 <svg class="u401-g" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
@@ -1035,11 +1139,6 @@
             </button>
             <p id="loginNote" role="status">Đăng nhập để lưu kết quả ôn tập.</p>
           </div>
-          <button type="button" id="openAccount" aria-haspopup="dialog" hidden>
-            <span class="profile-initial" aria-hidden="true"></span>
-            <span><b id="profileName" dir="auto"></b><span id="accountAction">Lịch sử của tôi</span></span>
-            <svg class="icon" aria-hidden="true"><use href="#next"/></svg>
-          </button>
         </div>
       </div>
       <div class="covers">
@@ -1243,13 +1342,7 @@
       <p id="historyNotice" role="status"></p>
       <button class="secondary-button full-width" id="moreAttempts" type="button" hidden>Xem thêm</button>
     </section>
-    <div class="account-footer">
-      <button id="retryProfile" class="quiet-button" type="button" hidden>Thử lại</button>
-      <button id="logout" type="button">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6m5-13 5 5-5 5m-6-5h11"/></svg>
-        Đăng xuất
-      </button>
-    </div>
+    <button id="retryProfile" class="quiet-button" type="button" hidden>Thử lại</button>
   </dialog>
   <template id="attemptTemplate">
     <li class="saved-attempt">
@@ -1266,7 +1359,7 @@
         <button class="icon-button" aria-label="Đóng" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
       </div>
       <h3>Lưu kết quả</h3>
-      <p>Bạn có thể ôn ngay mà không cần tài khoản. Để lưu kết quả, đăng nhập với Google ở trang chọn môn và đặt biệt danh. Chọn biệt danh để xem lịch sử riêng hoặc đăng xuất.</p>
+      <p>Bạn có thể ôn ngay mà không cần tài khoản. Để lưu kết quả, đăng nhập với Google ở trang chọn môn và đặt biệt danh. Nhấn ảnh đại diện ở góc trên để xem lịch sử trong <b>Hồ sơ</b>, đổi biệt danh trong <b>Cài đặt</b> hoặc đăng xuất.</p>
       <h3>Chọn đề và phần ôn</h3>
       <p>Bạn có thể ôn trọn đề hoặc chọn từng phần. Đề ngẫu nhiên lấy câu hỏi trong cùng môn và học kỳ.</p>
       <h3>Trả lời câu hỏi</h3>
@@ -2065,6 +2158,7 @@
     $('restartButton').addEventListener('click', startSession);
     $('settingsButton').addEventListener('click', () => showScreen('start'));
     document.addEventListener('keydown', event => {
+      if ($('accountMenu').classList.contains('is-open') || $('myAccount').open) return;
       if (!screens.quiz.classList.contains('active') || state.answered) return;
       const question = state.list[state.index];
       if (question.type === 'mcq' && /^[1-4]$/.test(event.key)) submitAnswer(question, Number(event.key) - 1);
@@ -2082,10 +2176,71 @@
       const note = $('loginNote');
       const defaultNote = note.textContent;
       const dialog = $('myAccount');
+      const menu = $('accountMenu');
+      const avatar = $('accountAvatar');
+      const items = [...menu.querySelectorAll('[role="menuitem"]')];
       const cancelled = 'Đăng nhập chưa hoàn tất. Bạn có thể thử lại.';
       let client, user, run, checkingUser;
       let authRevision = 0;
       let historyRevision = 0;
+
+      function openMenu(index) {
+        if (!user || menu.hidden) return;
+        menu.classList.add('is-open');
+        $('accountItems').inert = false;
+        avatar.setAttribute('aria-expanded', 'true');
+        if (index !== undefined) items.at(index).focus({ preventScroll: true });
+      }
+      function closeMenu(restoreFocus = false) {
+        if (!menu.classList.contains('is-open')) return;
+        menu.classList.remove('is-open');
+        avatar.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) avatar.focus({ preventScroll: true });
+        $('accountItems').inert = true;
+      }
+      avatar.addEventListener('click', event => {
+        if (menu.classList.contains('is-open')) closeMenu();
+        else openMenu(event.detail === 0 ? 0 : undefined);
+      });
+      document.addEventListener('keydown', event => {
+        const open = menu.classList.contains('is-open');
+        if (!open && event.target !== avatar) return;
+        const i = items.indexOf(document.activeElement);
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          const next = event.key === 'ArrowDown' ? (i + 1) % items.length : i <= 0 ? items.length - 1 : i - 1;
+          openMenu(next);
+        } else if (open && (event.key === 'Home' || event.key === 'End')) {
+          event.preventDefault();
+          openMenu(event.key === 'Home' ? 0 : -1);
+        } else if (open && event.key === 'Escape') {
+          event.preventDefault();
+          closeMenu(true);
+        } else if (open && event.key === 'Tab') {
+          closeMenu(true);
+        }
+      });
+      document.addEventListener('pointerdown', event => {
+        if (!menu.contains(event.target)) closeMenu();
+      }, true);
+      items.forEach(item => item.addEventListener('click', () => closeMenu(true)));
+
+      // Giữ chữ đầu biệt danh cho đến khi ảnh Google tải thành công.
+      function loadAvatar(owner, account) {
+        const google = account.identities?.find(identity => identity.provider === 'google')?.identity_data;
+        const source = google?.picture || google?.avatar_url ||
+          account.user_metadata?.avatar_url || account.user_metadata?.picture;
+        if (!source) return;
+        let url;
+        try { url = new URL(source); } catch { return; }
+        if (url.protocol !== 'https:' || !url.hostname.endsWith('.googleusercontent.com')) return;
+        const image = new Image();
+        image.alt = '';
+        image.referrerPolicy = 'no-referrer';
+        image.onload = () => { if (owner === user) avatar.append(image); };
+        image.onerror = () => image.remove();
+        image.src = url.href;
+      }
 
       function loginState(mode, message = '') {
         const busy = mode === 'busy', ok = mode === 'ok';
@@ -2108,8 +2263,10 @@
         authRevision++;
         historyRevision++;
         user = checkingUser = null;
+        closeMenu();
         dialog.close();
-        $('openAccount').hidden = $('saveRow').hidden = true;
+        menu.hidden = $('saveRow').hidden = true;
+        avatar.querySelector('img')?.remove();
         $('googleBox').hidden = false;
         $('nicknameForm').reset();
         $('myAttempts').replaceChildren();
@@ -2143,14 +2300,15 @@
         }
         const owner = user = { id: data.user.id, nickname: '', pending: [], saving: false };
         loginState('ok');
+        loadAvatar(owner, data.user);
         restorePending(owner);
         const checkmark = button.querySelector('.u401-ck path');
         const motion = checkmark.getAnimations().map(animation => animation.finished);
         await Promise.allSettled([loadProfile(owner), ...motion]);
         if (owner !== user) return;
         $('googleBox').hidden = true;
-        $('openAccount').hidden = false;
-        if (!owner.nickname && screens.home.classList.contains('active') && !$('guide').open) openAccount();
+        menu.hidden = false;
+        if (!owner.nickname && screens.home.classList.contains('active') && !$('guide').open) openAccount('settings');
       }
 
       async function initializeAuth() {
@@ -2243,7 +2401,7 @@
           if (owner === user) resetAccount();
         } catch {
           if (owner === user) {
-            $('accountNotice').textContent = 'Chưa đăng xuất được. Kiểm tra mạng rồi thử lại.';
+            toast('Chưa đăng xuất được. Kiểm tra mạng rồi thử lại.');
             $('logout').disabled = false;
           }
         }
@@ -2251,9 +2409,7 @@
 
       function displayName(owner, name) {
         owner.nickname = name;
-        $('profileName').textContent = name || 'Tài khoản của tôi';
-        $('historyName').textContent = name;
-        $('accountAction').textContent = name ? 'Lịch sử của tôi' : 'Chọn biệt danh';
+        $('profileName').textContent = $('historyName').textContent = name || 'Tài khoản của tôi';
         document.querySelectorAll('.profile-initial').forEach(el => {
           el.textContent = Array.from(name || 'Ô')[0].toLocaleUpperCase('vi');
         });
@@ -2275,27 +2431,29 @@
         $('nickname').value = user.nickname;
         $('nickname').focus();
       }
-      function openAccount() {
+      function openAccount(view = 'history') {
         if (!user) return;
+        dialog.dataset.view = view;
         if (!dialog.open) dialog.showModal();
         dialog.scrollTop = 0;
         $('nicknameForm').hidden = $('attemptsPanel').hidden = true;
         $('accountTitle').textContent = 'Tài khoản của tôi';
         if (!$('retryProfile').hidden) return;
         $('accountNotice').textContent = '';
-        if (!user.nickname) { showNickname(); return; }
+        if (view === 'settings') { showNickname(); return; }
         $('accountTitle').textContent = 'Lịch sử của tôi';
         $('attemptsPanel').hidden = false;
         loadAttempts(true);
       }
-      $('openAccount').addEventListener('click', openAccount);
-      $('openHistory').addEventListener('click', openAccount);
+      $('openAccount').addEventListener('click', () => openAccount());
+      $('accountSettings').addEventListener('click', () => openAccount('settings'));
+      $('openHistory').addEventListener('click', () => openAccount());
       $('closeAccount').addEventListener('click', () => dialog.close());
       $('editNickname').addEventListener('click', showNickname);
       $('retryProfile').addEventListener('click', async () => {
         const owner = user;
         await loadProfile(owner);
-        if (user === owner && dialog.open) openAccount();
+        if (user === owner && dialog.open) openAccount(dialog.dataset.view);
       });
       $('nicknameForm').addEventListener('submit', async event => {
         event.preventDefault();
