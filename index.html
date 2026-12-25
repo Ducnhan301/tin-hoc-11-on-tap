@@ -267,9 +267,10 @@
     .option-card.correct::after { content: "✓  Đáp án đúng"; }
     .option-card.incorrect::after { content: "×  Bạn chọn"; }
     .option-card:is(.correct, .incorrect) .option-letter { color: var(--canvas); background: var(--mark); border-color: var(--mark); }
-    .option-card.correct .option-letter::before {
-      content: ""; position: absolute; inset: -5px -4px -5px -6px; border: 2px solid var(--mark);
-      border-radius: 57% 42% 50% 42%; transform: rotate(20deg); border-left-color: transparent;
+    .answer-ring { display: none; }
+    .option-card.correct .answer-ring {
+      display: block; position: absolute; inset: -24%; width: 148%; height: 148%;
+      fill: none; stroke: var(--mark); stroke-width: 2; stroke-linecap: round; pointer-events: none;
     }
     .option-card.dim { color: var(--muted); background: transparent; }
 
@@ -408,11 +409,65 @@
       .primary-button:enabled:hover, .exam-card-random:hover { background: color-mix(in srgb, var(--accent) 85%, var(--ink)); }
     }
     @keyframes turn { from { opacity: .5; transform: translateY(6px); } }
-    @keyframes stamp { from { opacity: 0; transform: scale(1.12) rotate(-7deg); } }
     .screen.active, .feedback.show, dialog[open], .toast.show { animation: turn .18s ease-out; }
-    .option-card.correct .option-letter { animation: stamp .22s ease-out; }
-    @keyframes circle-score { from { stroke-dashoffset: 1; } }
-    .marked-score path { stroke-dasharray: 1; animation: circle-score .46s ease-out; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* Mỗi hình trên bìa chuyển động một lần khi chọn môn. */
+      @keyframes underline {
+        from { clip-path: inset(0 100% 0 0); }
+        to { clip-path: inset(0); }
+      }
+      @keyframes cursor-click {
+        0% { transform: translate(20px, 26px); }
+        44% { transform: translate(-21px, -17px); }
+        55% { transform: translate(-21px, -17px) scale(.82); }
+        70% { transform: translate(-21px, -17px); }
+      }
+      @keyframes pencil-stroke {
+        0% { transform: translate(-42px, -5px) rotate(-9deg); }
+        20% { transform: translate(-42px, 8px) rotate(-6deg); }
+        70% { transform: translate(6px, -1px) rotate(2deg); }
+      }
+      .underlined svg { animation: underline .34s .1s ease-out backwards; }
+      .cover-cursor { transform-origin: 186px 115px; animation: cursor-click .8s .1s ease-in-out backwards; }
+      .cover-pencil { transform-origin: 144px 218px; animation: pencil-stroke .72s .22s ease-in-out backwards; }
+
+      /* Gấp góc theo từng cặp đề. Vùng chạm luôn ở nguyên vị trí. */
+      @keyframes fold-page {
+        from { transform: scale(.05); }
+        75% { transform: scale(1.12); }
+      }
+      .exam-card:nth-child(n+3) { --fold-delay: 40ms; }
+      .exam-card:nth-child(n+5) { --fold-delay: 80ms; }
+      .exam-card:nth-child(n+7) { --fold-delay: 120ms; }
+      .exam-card:nth-child(n+9) { --fold-delay: 160ms; }
+      .exam-number { animation: turn .24s var(--fold-delay, 0ms) ease-out backwards; }
+      .exam-card[data-exam-num]::after {
+        transform-origin: top right;
+        animation: fold-page .22s var(--fold-delay, 0ms) ease-out backwards;
+      }
+
+      /* Chỉ nhấn vào dấu chọn và nét bút khi chấm bài. */
+      @keyframes mark-answer {
+        from { transform: scale(.68); }
+        60% { transform: scale(1.12); }
+      }
+      @keyframes trace-ink { from { stroke-dashoffset: 1; } }
+      .tf-choice[aria-pressed="true"]::before, .feedback.show > span,
+      .option-card.correct .option-letter { animation: mark-answer .2s ease-out; }
+      .option-card.correct .answer-ring path, .marked-score path {
+        stroke-dasharray: 1;
+        animation: trace-ink .32s .07s ease-out backwards;
+      }
+      .revealed, .solution[open] .solution-copy { animation: turn .18s ease-out; }
+
+      @keyframes stamp-score {
+        from { transform: rotate(-5deg) scale(1.18); }
+        65% { transform: rotate(1deg) scale(.96); }
+      }
+      #finalScore { animation: stamp-score .28s ease-out; }
+      .marked-score path { animation-duration: .55s; animation-delay: .18s; }
+    }
 
     @media (max-width: 62rem) {
       .exam-card { padding: .85rem; gap: .6rem; min-height: 6rem; }
@@ -575,7 +630,7 @@
         <circle cx="2" cy="2" r="1.4" fill="var(--canvas)"/>
       </pattern>
       <symbol id="computer" viewBox="0 0 280 260">
-        <g fill="none" stroke="var(--canvas)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <g id="computer-base" fill="none" stroke="var(--canvas)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 117a106 106 0 1 1 116 116L41 198Z" fill="url(#dots)" opacity=".32" stroke="none"/>
           <g transform="rotate(-9 140 130)">
             <!-- Máy tính và bàn phím -->
@@ -600,13 +655,13 @@
             <path d="m194 212 38 2m-9-18-10 16" stroke-width="3"/>
             <path d="M240 201q7 15-11 29l-9 4h-28l24-5Z" fill="var(--canvas)" stroke-width="2"/>
           </g>
-          <path d="m186 115 65 39-28 5-12 26Z" fill="var(--coral)"/>
           <path d="M23 22v22M12 33h22m199-17v18m-9-9h18m1 75h20m-10-10v20" stroke-width="3.5"/>
           <path d="m21 125 10 8m-19 12 13 3m-9 21 11-5"/>
         </g>
+        <path id="cursor" d="m186 115 65 39-28 5-12 26Z" fill="var(--coral)" stroke="var(--canvas)" stroke-width="4" stroke-linejoin="round"/>
       </symbol>
       <symbol id="geometry" viewBox="0 0 280 260">
-        <g fill="none" stroke="var(--canvas)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <g id="geometry-base" fill="none" stroke="var(--canvas)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="148" cy="135" r="107" fill="url(#dots)" opacity=".32" stroke="none"/>
           <g transform="rotate(10 138 117)">
             <path d="m48 64 78-43 81 43v88l-81 42-78-42Z" fill="var(--ink)"/>
@@ -630,14 +685,14 @@
             <path d="M40 225v-15m10 15v-8m10 8v-8m10 8v-8m10 8v-8m10 8v-15m10 15v-8m10 8v-8m10 8v-8m10 8v-8m10 8v-15m10 15v-8m10 8v-8m10 8v-8m10 8v-8m10 8v-15" stroke-width="2.5"/>
             <path d="M39 139v73" stroke-width="2.5"/>
           </g>
-          <g transform="translate(-17 -3) rotate(33 218 132)">
-            <path fill="var(--coral)" d="M204 35q0-6 7-6h16q6 0 6 6v167l-14 36-15-36Z"/>
-            <path d="M211 63v138m12-138v138" stroke-width="2.5"/>
-            <path d="M204 197q7-9 14 0 7-9 15 0v5l-14 36-15-36Zm0-150h29v14h-29Z" fill="var(--ink)"/>
-            <path d="m213 222 6 16 6-16Z" fill="var(--canvas)"/>
-          </g>
           <path d="M28 31v26M15 44h26m153-24v15m-7-7h14M244 169v25m-12-13h24" stroke-width="3.5"/>
           <path d="M39 72Q16 84 11 111l-5-12m5 12 12-6" stroke-width="3"/>
+        </g>
+        <g id="pencil" transform="translate(-17 -3) rotate(33 218 132)" fill="none" stroke="var(--canvas)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path fill="var(--coral)" d="M204 35q0-6 7-6h16q6 0 6 6v167l-14 36-15-36Z"/>
+          <path d="M211 63v138m12-138v138" stroke-width="2.5"/>
+          <path d="M204 197q7-9 14 0 7-9 15 0v5l-14 36-15-36Zm0-150h29v14h-29Z" fill="var(--ink)"/>
+          <path d="m213 222 6 16 6-16Z" fill="var(--canvas)"/>
         </g>
       </symbol>
     </defs>
@@ -664,13 +719,17 @@
           <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="tinHocCount"></span></span>
           <span class="subject-name">Tin học</span>
           <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-          <svg class="art" aria-hidden="true"><use href="#computer"/></svg>
+          <svg class="art" viewBox="0 0 280 260" aria-hidden="true">
+            <use href="#computer-base"/><use class="cover-cursor" href="#cursor"/>
+          </svg>
         </button>
         <button class="cover" id="toanSubject" type="button">
           <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="toanCount"></span></span>
           <span class="subject-name">Toán</span>
           <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-          <svg class="art" aria-hidden="true"><use href="#geometry"/></svg>
+          <svg class="art" viewBox="0 0 280 260" aria-hidden="true">
+            <use href="#geometry-base"/><use class="cover-pencil" href="#pencil"/>
+          </svg>
         </button>
       </div>
       <h2 class="section-rule">Sắp có</h2>
@@ -1223,7 +1282,10 @@
     function renderMCQ(question, base) {
       const options = question.options.map((option, index) =>
         '<button class="option-card" type="button" data-index="' + index + '">' +
-        '<span class="option-letter">' + LETTERS[index] + '</span><span class="option-copy">' + safePromptHTML(option.text) + '</span></button>'
+        '<span class="option-letter">' + LETTERS[index] +
+        '<svg class="answer-ring" aria-hidden="true" viewBox="0 0 48 48">' +
+        '<path pathLength="1" d="M10 12C23-3 48 5 44 27S5 53 3 28C2 17 10 7 23 4"/></svg></span>' +
+        '<span class="option-copy">' + safePromptHTML(option.text) + '</span></button>'
       ).join('');
       $('questionCard').innerHTML = base + '<div class="options-grid" role="group" aria-labelledby="currentQuestion">' + options + '</div>' +
         '<div class="feedback" id="feedback" role="status"></div><div class="question-actions" id="questionActions"></div>';
