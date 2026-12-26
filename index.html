@@ -3583,23 +3583,35 @@
         syncPending(owner);
       }
       async function syncPending(owner) {
-        if (!owner || owner !== user || owner.saving || !owner.pending.length) return;
+        if (!owner || owner !== user || owner.saving || !owner.pending.some(row => !row.rejected)) return;
         owner.saving = true;
         $('retryAttempt').hidden = true;
         $('saveNotice').classList.remove('error');
         $('saveNotice').textContent = 'Đang lưu kết quả…';
         try {
-          while (owner.pending.length && owner === user) {
+          let invalid = false;
+          // Lượt bị DB từ chối vẫn nằm trong thẻ, không chặn các lượt hợp lệ kế tiếp.
+          while (owner === user) {
+            const index = owner.pending.findIndex(row => !row.rejected);
+            if (index < 0) break;
             // Khóa của mỗi lượt giữ nguyên khi thử lại sau khi mất kết nối.
-            const { error } = await client.from('quiz_attempts').upsert(owner.pending[0], {
+            const { error } = await client.from('quiz_attempts').upsert(owner.pending[index], {
               onConflict: 'user_id,attempt_id', ignoreDuplicates: true
             });
-            if (error) throw error;
-            owner.pending.shift();
+            if (error?.code === 'PT422' && error.message === 'quiz_attempt_invalid') {
+              owner.pending[index].rejected = true;
+              invalid = true;
+            } else {
+              if (error) throw error;
+              owner.pending.splice(index, 1);
+            }
             cachePending(owner);
           }
           if (owner !== user) return;
-          $('saveNotice').textContent = 'Đã lưu vào lịch sử';
+          $('saveNotice').classList.toggle('error', invalid);
+          $('saveNotice').textContent = invalid
+            ? 'Có lượt không được lưu vì quá nhanh hoặc kết quả không hợp lệ.'
+            : 'Đã lưu vào lịch sử';
           refreshLeaderboard();
           if (dialog.open && !$('attemptsPanel').hidden) loadAttempts(true);
         } catch {
@@ -3637,7 +3649,7 @@
           user_id: owner.id, attempt_id: crypto.randomUUID(),
           exam_id: exam.id, subject: exam.subject, semester: exam.semester, exam_title: exam.title, section,
           score, correct_count: correct, total_count: total,
-          duration_seconds: Math.max(0, Math.round((end - started) / 1000)), completed_at: new Date(end).toISOString()
+          duration_seconds: Math.max(0, Math.round((end - started) / 1000))
         });
         cachePending(owner);
         syncPending(owner);
