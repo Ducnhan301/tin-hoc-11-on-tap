@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color">
   <meta name="referrer" content="strict-origin">
   <title>Ôn tập · Chọn môn</title>
@@ -1548,6 +1548,7 @@
     })();
   </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Roboto:wght@500&amp;display=swap">
+  <link rel="stylesheet" href="acrux.css">
 </head>
 <body>
 
@@ -1557,6 +1558,10 @@
       <symbol id="book" viewBox="0 0 40 40">
         <path fill="currentColor" d="M2 8q9-2 16 3v24q-7-5-16-3zM21 11q8-5 17-3v24q-10-2-17 3z"/>
         <path d="m24 19 3 3 7-8" stroke="var(--canvas)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="acruxMark" viewBox="0 0 36 36">
+        <path d="M16 3Q19 16 31 19Q19 22 16 35Q13 22 1 19Q13 16 16 3Z" fill="currentColor"/>
+        <path d="M28 1v10m-5-5h10" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
       </symbol>
       <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
       <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2m0 3h.01"/></symbol>
@@ -1713,6 +1718,9 @@
       <span id="brandName">Ôn tập</span>
       <span id="brandSub">Lớp 11</span>
     </div>
+    <button id="askAcrux" class="ask-link" type="button" aria-haspopup="dialog" hidden>
+      <svg width="22" height="22" aria-hidden="true"><use href="#acruxMark"/></svg>Hỏi Acrux
+    </button>
     <button class="help-trigger" id="openGuide" aria-label="Hướng dẫn" aria-haspopup="dialog" type="button"><svg class="icon" aria-hidden="true"><use href="#help"/></svg><span>Hướng dẫn</span></button>
     <div class="top-hud" id="topHud" hidden>
       <span class="hud-pill streak">Chuỗi <strong id="hudStreak"></strong></span>
@@ -2032,6 +2040,55 @@
     </section>
   </main>
 
+  <dialog id="acruxChat" aria-labelledby="acruxTitle">
+    <header class="ac-head">
+      <svg class="ac-mark" width="36" height="36" aria-hidden="true"><use href="#acruxMark"/></svg>
+      <h2 id="acruxTitle">Hỏi Acrux</h2>
+      <button type="button" id="acruxReset" title="Cuộc trò chuyện mới" aria-label="Cuộc trò chuyện mới" hidden>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4H6a3 3 0 0 0-3 3v11q0 3 3 3h11q3 0 3-3v-6M9 15l1-4 9-9 3 3-9 9-4 1Z"/></svg>
+      </button>
+      <button id="acruxClose" type="button" aria-label="Đóng" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </header>
+    <div id="acruxScroll" tabindex="0" aria-label="Nội dung trò chuyện">
+      <details id="acruxContext" hidden>
+        <summary><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="acruxSource"></span></summary>
+        <div id="acruxExcerpt"></div>
+      </details>
+      <section id="acruxWelcome">
+        <svg class="ac-art" viewBox="0 0 196 122" aria-hidden="true">
+          <g stroke="var(--pen)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="rotate(-8 102 92)">
+              <path d="M33 65q33-7 67 8 34-15 68-7l2 39q-32-5-65 10H95q-32-15-65-10Z" fill="var(--sky)"/>
+              <path d="M38 58q37-4 62 14 25-18 62-14l2 40q-32-3-64 12-30-16-65-12Z" fill="var(--paper)"/>
+              <path d="M100 72v37m-50-37q22 0 36 9M50 81q22 1 36 9m29-9q14-9 35-9m-35 18q14-9 35-9" fill="none" stroke-width="2"/>
+              <path d="M130 90v20l6-6 6 3V87Z" fill="var(--coral)" stroke-width="2"/>
+            </g>
+            <g class="ac-star">
+              <path d="M93 6Q100 34 125 40Q99 47 93 75Q86 47 60 40Q86 34 93 6Z" fill="var(--amber)"/>
+              <path d="M86 41v-4m13 4v-4m-10 9q4 4 8 0M40 30l8 8m0-8-8 8m98-17v13m-6-7h12M21 82H9m9-15-8-5m161-21 6-8m0 17 10-2" fill="none"/>
+            </g>
+          </g>
+        </svg>
+        <h3 id="acruxGreeting"></h3>
+        <div id="acruxPrompts"></div>
+      </section>
+      <div id="acruxMessages" role="log" aria-label="Tin nhắn" aria-live="polite"></div>
+      <div id="acruxStatus" role="status"></div>
+      <div id="acruxVerification" hidden></div>
+      <button type="button" id="acruxRetry" hidden>Thử lại</button>
+    </div>
+    <footer class="ac-bottom">
+      <form id="acruxForm">
+        <textarea id="acruxInput" aria-label="Câu hỏi gửi Acrux" placeholder="Nhập câu hỏi…" rows="1" maxlength="1200"></textarea>
+        <button id="acruxSend" type="submit" aria-label="Gửi câu hỏi" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#next"/></svg>
+        </button>
+        <button id="acruxStop" type="button" aria-label="Dừng" hidden><svg width="16" height="16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="currentColor"/></svg></button>
+      </form>
+      <div class="ac-note"><span>AI có thể sai · Không gửi thông tin riêng tư</span><span id="acruxLength" hidden></span></div>
+    </footer>
+  </dialog>
+
   <dialog id="myAccount" aria-labelledby="accountTitle">
     <div class="guide-head">
       <h2 id="accountTitle">Lịch sử của tôi</h2>
@@ -2251,6 +2308,7 @@
       $('brandName').textContent = quiz ? selectedSubject : 'Ôn tập';
       $('brandSub').textContent = quiz ? subtitle : 'Lớp 11';
       $('openGuide').hidden = quiz;
+      $('askAcrux').hidden = quiz || !window.acrux;
     }
 
     function shuffle(items) {
@@ -2811,6 +2869,13 @@
       next.id = 'nextNow';
       next.textContent = result.correct ? 'Câu tiếp theo' : 'Tiếp tục';
       actions.replaceChildren(next);
+      window.acrux?.attach(actions, result, state.index, () => {
+        clearTimeout(state.timer);
+        state.timer = null;
+        if (result.correct && state.autoDelay) {
+          return () => { state.timer = setTimeout(goNext, state.autoDelay); };
+        }
+      });
       fitMath($('feedback'));
       // Nút và bộ hẹn giờ chỉ có hiệu lực cho đúng lượt trả lời này.
       function goNext(event) {
@@ -2877,6 +2942,7 @@
           link.textContent = index + 1;
           link.setAttribute('aria-label', 'Xem câu ' + (index + 1) + ' · ' + tfLabel(result.correct));
           const item = $('resultDetails').children[index];
+          window.acrux?.attach(item, result, index);
           item.tabIndex = -1;
           link.addEventListener('click', () => {
             item.focus({ preventScroll: true });
@@ -3197,6 +3263,7 @@
     $('restartButton').addEventListener('click', startSession);
     $('settingsButton').addEventListener('click', () => showScreen('start'));
     document.addEventListener('keydown', event => {
+      if ($('acruxChat').open) return;
       if ($('accountMenu').classList.contains('is-open') || $('myAccount').open) return;
       if (!screens.quiz.classList.contains('active') || state.answered) return;
       const question = state.list[state.index];
@@ -3656,5 +3723,6 @@
       return { start, finish, leaderboardRows };
     })();
   </script>
+  <script src="acrux.js"></script>
 </body>
 </html>
