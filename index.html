@@ -426,10 +426,45 @@
     .question-context :is(td, th) { padding: .45rem .4rem; text-align: left; border: 1px solid var(--line); }
     .question-context th { background: var(--surface-raised); }
     .question-context table:not(.grouped-data) :is(th, td) { overflow-wrap: normal; }
-    .question-context .grouped-data { table-layout: fixed; }
-    .question-context .grouped-data :is(td, th) { text-align: center; vertical-align: middle; }
-    math { font-family: "Cambria Math", "Latin Modern Math", "DejaVu Math TeX Gyre", math; font-weight: normal; font-size: 1.08em; letter-spacing: normal; math-style: normal; margin-block: .12em; }
+    .question-context .grouped-data :is(td, th) { text-align: center; vertical-align: middle; overflow-wrap: normal; }
+    .question-context .grouped-data.stacked { table-layout: fixed; }
+    .question-context .grouped-data.stacked tbody {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(var(--columns), auto);
+    }
+    .grouped-data.stacked tr { display: contents; }
+    .question-context .grouped-data.stacked :is(th, td) { display: grid; place-items: center; overflow-wrap: anywhere; padding: .3rem; min-height: 2.2rem; }
+    .grouped-data.stacked tr > :first-child { font-weight: 700; min-height: 3rem; }
+    math { font-family: "Cambria Math", "Latin Modern Math", "DejaVu Math TeX Gyre", "Noto Sans Math", math; font-weight: normal; font-size: 1.08em; letter-spacing: normal; math-style: normal; margin-block: .12em; }
     math mtd { text-align: left; math-style: normal; }
+
+    body[data-subject="Toán"].large-math math { font-size: 1.36em; }
+    .math-pan { display: inline-block; vertical-align: middle; max-width: 100%; }
+    .math-pan.can-scroll::after {
+      content: "↔  Cuộn ngang để xem hết"; display: block; color: var(--muted);
+      margin-block-start: .3rem; font-size: .8rem; font-weight: 600; line-height: 1.6; text-align: center;
+    }
+    .math-scroll {
+      display: block; max-width: 100%; overflow-x: auto;
+      padding-block: .5rem; overscroll-behavior-x: contain;
+      scrollbar-width: thin; scrollbar-color: var(--accent-text) var(--surface);
+    }
+    .math-scroll:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; border-radius: .3rem; }
+    .math-scroll > math { white-space: nowrap; }
+    .option-copy:has(.math-scroll) { grid-column: 1 / -1; }
+    .math-size {
+      display: none; min-width: 44px; min-height: 44px; padding: .35rem .55rem;
+      color: var(--accent-text); background: var(--surface); border: 1px solid var(--line);
+      border-radius: .75rem; font-size: 1rem; font-weight: 700; line-height: 1;
+    }
+    body[data-subject="Toán"] .math-size { display: block; }
+    .question-meta .math-size { margin-left: auto; }
+    .math-size::before { content: "A⁺"; }
+    .math-size[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+    .math-size[aria-pressed="true"]::before { content: "A⁻"; }
+    body[data-subject="Toán"] .review-head { flex-wrap: wrap; }
+    .review-head .math-size { margin-left: auto; }
+    body[data-subject="Toán"] .review-head #errorsOnly { margin-left: 0; }
 
     /* Trắc nghiệm: đánh dấu ngay trên phương án đã chọn. */
     .options-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin-top: 1.5rem; }
@@ -1240,14 +1275,6 @@
       .report-stats strong { font-size: 1.12rem; }
       .report-stats > div { padding-block: .4rem; }
       .question-context-image { max-height: 14rem; }
-      /* Chuyển từng hàng thành cột để đọc các bảng số liệu ghép nhóm trên điện thoại. */
-      .question-context .grouped-data tbody {
-        display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
-        grid-template-rows: repeat(var(--columns), auto);
-      }
-      .grouped-data tr { display: contents; }
-      .question-context .grouped-data :is(th, td) { display: grid; place-items: center; padding: .3rem; min-height: 2.2rem; }
-      .grouped-data tr > :first-child { font-weight: 700; min-height: 3rem; }
     }
     @media (max-width: 29rem) {
       .topbar { gap: .45rem; }
@@ -1558,7 +1585,7 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Roboto:wght@500&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Noto+Sans+Math&amp;family=Roboto:wght@500&amp;display=swap">
   <link rel="stylesheet" href="acrux.css">
 </head>
 <body>
@@ -2028,6 +2055,7 @@
       <section class="result-list" id="reviewList" aria-label="Kết quả từng câu" hidden>
         <div class="review-head">
           <h2>Chữa bài</h2>
+          <button type="button" class="math-size" aria-label="Phóng to công thức" title="Phóng to công thức" aria-pressed="false"></button>
           <button type="button" class="secondary-button" id="errorsOnly" aria-pressed="false" aria-controls="resultDetails">Chỉ câu sai</button>
           <button class="icon-button" id="toReport" type="button" aria-label="Về đầu trang"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
         </div>
@@ -2422,41 +2450,112 @@
       const tag = /(<\/?(?:b|i|u|sub|sup|code|math|mrow|mi|mn|mo|mfrac|msqrt|msub|msup|msubsup|mover|munder|munderover|mtext|mtable|mtr|mtd)>|&(?:amp|lt|gt);)/gi;
       return String(value).split(tag).map((part, i) => i % 2 ? part : escapeHTML(part)).join('');
     }
-    // Ngắt chuỗi biến đổi dài ở dấu quan hệ. Giữ nguyên phân số, căn và hệ phương trình.
+    // Mỗi lần đo lại đều bắt đầu từ MathML gốc, kể cả khi xoay máy hoặc phông tải muộn.
+    const mathOriginal = new WeakMap();
     function fitMath(container) {
-      const formulas = [...container.querySelectorAll('math')];
-      formulas.forEach(math => { math.style.fontSize = ''; });
-      const rescale = [];
-      for (const math of formulas) {
-        const parent = math.parentElement;
-        const available = parent.clientWidth - 10;
-        const width = math.getBoundingClientRect().width;
-        if (available <= 0 || width <= available) continue;
-        const breaks = [...math.children].filter((node, i) =>
-          i > 0 && node.localName === 'mo' && ['=', '⇔', '⇒', '≈'].includes(node.textContent)
-        );
-        if (breaks.length && parent.closest('.solution-copy, .answer-panel, .review-panel')) {
-          for (const mark of breaks) {
-            const part = math.cloneNode(false);
-            while (math.firstChild !== mark) part.append(math.firstChild);
-            math.before(part, document.createElement('wbr'));
-          }
-          rescale.push(parent);
-        } else {
-          let size = Math.floor(parseFloat(getComputedStyle(math).fontSize) * available / width);
-          do {
-            math.style.fontSize = size-- + 'px';
-          } while (size > 0 && math.getBoundingClientRect().width > available);
+      for (const flow of container.querySelectorAll('.math-flow')) {
+        const original = mathOriginal.get(flow);
+        if (original) flow.replaceWith(original);
+      }
+      // Ưu tiên độ rộng tự nhiên của cả bảng. Tránh thêm thanh cuộn trong từng ô.
+      for (const table of container.querySelectorAll('table.grouped-data')) {
+        table.classList.remove('stacked');
+        if (matchMedia('(max-width: 36rem)').matches || table.scrollWidth > table.parentElement.clientWidth) {
+          table.classList.add('stacked');
         }
       }
-      for (const parent of new Set(rescale)) fitMath(parent);
+      const formulas = [...container.querySelectorAll('math')];
+      for (const math of formulas) math.style.removeProperty('font-size');
+      const large = document.body.matches('[data-subject="Toán"].large-math');
+      for (const math of formulas) {
+        if (math.closest('table.grouped-data:not(.stacked)')) continue;
+        const width = math.getBoundingClientRect().width;
+        if (!width) continue;
+        let parent = math.parentElement;
+        while (parent && getComputedStyle(parent).display === 'inline') parent = parent.parentElement;
+        if (!parent?.clientWidth) continue;
+        const style = getComputedStyle(parent);
+        const available = parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 8;
+        if (available <= 0 || width <= available) continue;
+
+        // Ngắt ở dấu quan hệ ngoài cùng, giữ liền phân số, căn, ngoặc và hệ phương trình.
+        const flow = document.createElement('span');
+        flow.className = 'math-flow';
+        let part = math.cloneNode(false);
+        flow.append(part);
+        let depth = 0;
+        for (const node of math.children) {
+          const op = node.localName === 'mo' ? node.textContent : '';
+          const relation = ['=', '⇔', '⇒', '≈'].includes(op) && node !== math.lastElementChild;
+          const condition = node === math.lastElementChild && node.localName === 'mrow' &&
+            /^\(.*[≠∈].*\)$/.test(node.textContent);
+          if (!depth && part.childElementCount && (relation || condition)) {
+            part = math.cloneNode(false);
+            flow.append(document.createElement('wbr'), part);
+          }
+          if (['(', '[', '{'].includes(op)) depth++;
+          if ([')', ']', '}'].includes(op)) depth = Math.max(0, depth - 1);
+          part.append(node.cloneNode(true));
+        }
+        mathOriginal.set(flow, math);
+        math.replaceWith(flow);
+        for (const piece of flow.querySelectorAll('math')) {
+          const length = piece.getBoundingClientRect().width;
+          if (length <= available) continue;
+          const normal = parseFloat(getComputedStyle(piece).fontSize);
+          const minimum = Math.min(normal, large ? 19 : 16);
+          let size = Math.max(minimum, Math.floor(normal * available / length));
+          piece.style.fontSize = size + 'px';
+          while (size > minimum && piece.getBoundingClientRect().width > available) {
+            size = Math.max(minimum, size - 1);
+            piece.style.fontSize = size + 'px';
+          }
+          if (piece.getBoundingClientRect().width <= available) continue;
+          // Biểu thức không có điểm ngắt an toàn vẫn đọc được ở cỡ chữ đã chọn.
+          piece.style.removeProperty('font-size');
+          const scroller = document.createElement('span');
+          scroller.className = 'math-scroll';
+          const pan = document.createElement('span');
+          pan.className = 'math-pan';
+          piece.replaceWith(pan);
+          pan.append(scroller);
+          scroller.append(piece);
+          if (scroller.scrollWidth <= scroller.clientWidth) continue;
+          pan.classList.add('can-scroll');
+          if (!piece.closest('button')) {
+            scroller.tabIndex = 0;
+            scroller.setAttribute('role', 'region');
+            scroller.setAttribute('aria-label', 'Công thức dài, cuộn ngang để xem hết');
+          }
+        }
+      }
     }
     document.addEventListener('toggle', event => {
       if (event.target.matches('details.solution[open]')) fitMath(event.target);
     }, true);
+    let mathFrame;
+    function refreshMath() {
+      cancelAnimationFrame(mathFrame);
+      mathFrame = requestAnimationFrame(() => {
+        const screen = document.querySelector('#quizScreen.active, #resultScreen.active');
+        if (screen) fitMath(screen);
+      });
+    }
+    // Thanh địa chỉ và bàn phím điện thoại thường chỉ làm thay đổi chiều cao.
+    let layoutWidth = window.innerWidth;
     window.addEventListener('resize', () => {
-      const screen = document.querySelector('.screen.active');
-      if (screen) fitMath(screen);
+      if (window.innerWidth === layoutWidth) return;
+      layoutWidth = window.innerWidth;
+      refreshMath();
+    });
+    document.fonts?.addEventListener('loadingdone', refreshMath);
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.math-size')) return;
+      const large = document.body.classList.toggle('large-math');
+      for (const button of document.querySelectorAll('.math-size')) {
+        button.setAttribute('aria-pressed', String(large));
+      }
+      refreshMath();
     });
 
     function renderQuestionContext(question) {
@@ -2627,6 +2726,9 @@
       else if (question.type === 'tf') renderTF(question, base);
       else if (question.type === 'essay') renderEssay(question, base);
       else if (question.type === 'short') renderShort(question, base);
+      if (card.classList.contains('has-math')) {
+        card.querySelector('.question-meta').append(document.querySelector('.review-head .math-size').cloneNode(true));
+      }
       updateHUD();
       fitMath(card);
       card.focus({ preventScroll: true });
