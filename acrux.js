@@ -92,19 +92,78 @@ window.acrux = (() => {
     return { label, images, text: lines.join('\n') };
   }
 
-  function showMessage(role, text) {
-    const bubble = element('div', null, role === 'user' ? 'ac-user' : 'ac-reply');
+  // Lucian UX/UI Prompt #453 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#453
+  let panelNumber = 0;
+  function finishThinking(line, { elapsed, summary }) {
+    const star = line.querySelector('.u453-ic svg');
+    const spin = star.getAnimations?.()[0];
+    const phase = spin?.effect.getComputedTiming().progress;
+    line.classList.add('is-done');
+    const done = line.querySelector('.u453-b');
+    done.title = 'Thời gian từ lúc gửi đến khi nhận được câu trả lời, kể cả thời gian xác minh';
+    done.textContent = 'Đã nghĩ trong ' + (elapsed / 1000).toLocaleString('vi-VN', {
+      maximumFractionDigits: elapsed < 100 ? 3 : 1
+    }) + 's';
+    line.querySelector('.u453-a').setAttribute('aria-hidden', 'true');
+    done.removeAttribute('aria-hidden');
+    if (phase != null && !reduced.matches) {
+      const deg = phase * 360;
+      const scale = .78 + .44 * Math.abs(.5 - phase);
+      star.animate([
+        { transform: 'rotate(' + deg + 'deg) scale(' + scale + ')' },
+        { transform: 'rotate(' + Math.ceil((deg + 25) / 90) * 90 + 'deg)' }
+      ], { duration: 750, easing: 'cubic-bezier(.3,1.45,.5,1)' });
+    }
+    // Only a public summary supplied with this reply can be expanded.
+    if (!summary) return;
+    const label = line.querySelector('.u453-h');
+    const button = element('button', null, 'u453-h');
+    button.type = 'button';
+    label.querySelector('.u453-cv').removeAttribute('hidden');
+    button.append(...label.childNodes);
+    label.replaceWith(button);
+    const panel = element('div', null, 'u453-pn');
+    panel.id = 'acrux-summary-' + (++panelNumber);
+    const inner = element('div', null, 'u453-in');
+    inner.append(element('div', summary, 'u453-ls'));
+    panel.append(inner);
+    line.append(panel);
+    button.setAttribute('aria-controls', panel.id);
+    function expand(open) {
+      button.setAttribute('aria-expanded', String(open));
+      panel.setAttribute('aria-hidden', String(!open));
+    }
+    expand(false);
+    button.onclick = () => expand(button.getAttribute('aria-expanded') !== 'true');
+    button.onkeydown = event => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        event.preventDefault();
+        event.stopPropagation();
+        expand(false);
+      }
+    };
+  }
+
+  function appendReply(bubble, text) {
     // Chỉ tạo nút văn bản và ba kiểu định dạng tĩnh, không nhận HTML hay URL từ mô hình.
+    let offset = 0;
+    for (const m of text.matchAll(/```(?:[\w+-]*\n)?([\s\S]*?)```|\*\*([^*\n]+)\*\*|`([^`\n]+)`/g)) {
+      bubble.append(text.slice(offset,m.index), element(m[1] != null ? 'pre' : m[2] ? 'strong' : 'code', m[1] ?? m[2] ?? m[3]));
+      offset = m.index + m[0].length;
+    }
+    bubble.append(text.slice(offset));
+  }
+  function showMessage(role, text, timing) {
+    const bubble = element('div', null, role === 'user' ? 'ac-user' : 'ac-reply');
     if (role === 'user') bubble.textContent = text;
     else {
-      let offset = 0;
-      for (const m of text.matchAll(/```(?:[\w+-]*\n)?([\s\S]*?)```|\*\*([^*\n]+)\*\*|`([^`\n]+)`/g)) {
-        bubble.append(text.slice(offset,m.index), element(m[1] != null ? 'pre' : m[2] ? 'strong' : 'code', m[1] ?? m[2] ?? m[3]));
-        offset = m.index + m[0].length;
-      }
-      bubble.append(text.slice(offset));
+      const line = $('acruxThinking').content.firstElementChild.cloneNode(true);
+      if (timing) finishThinking(line, timing);
+      bubble.append(line);
+      if (text) appendReply(bubble, text);
     }
     feed.append(bubble);
+    return bubble;
   }
 
   // Lucian UX/UI Prompt #452 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#452
@@ -154,7 +213,7 @@ window.acrux = (() => {
   function draw() {
     const { context, turns, draft } = thread;
     feed.replaceChildren();
-    for (const { role, content } of turns) showMessage(role, content);
+    for (const { role, content, timing } of turns) showMessage(role, content, timing);
     $('acruxWelcome').hidden = !!turns.length;
     $('acruxReset').hidden = !turns.length;
     $('acruxGreeting').textContent = context ? 'Bạn muốn hiểu rõ phần nào?' : 'Bạn đang ôn gì hôm nay?';
@@ -324,19 +383,21 @@ window.acrux = (() => {
   }
   async function callQuiz(question, session, signal) {
     const { context, turns } = session;
-    const history = turns.slice(-8);
+    const history = turns.slice(-8).map(({ role, content }) => ({ role, content }));
     while (history.reduce((n,m) => n + m.content.length,0) > 10000) history.splice(0,2);
     const images = await Promise.all((context?.images || []).map(b => imageData(b, signal)));
     const payload = { question, context: context?.text || '', images, history };
     if (session.photo) payload.photo = session.photo.url;
     for (let attempt = 0; attempt < 2; attempt++) {
       const token = await ensureProof(signal);
-      notify('Acrux đang trả lời…');
+      notify();
       try {
         const data = await request('/chat/completions', signal, payload, token);
-        const text = data.choices?.[0]?.message?.content;
+        const message = data.choices?.[0]?.message;
+        const text = message?.content;
         if (typeof text !== 'string' || !text.trim()) throw new Error('Phản hồi trống. Hãy thử lại.');
-        return text.trim();
+        const summary = message.reasoning_summary;
+        return { text: text.trim(), summary: typeof summary === 'string' ? summary.trim() : '' };
       } catch (error) {
         if (error.status !== 401) throw error;
         proof = null;
@@ -364,6 +425,7 @@ window.acrux = (() => {
     if (pending) { cancel(); return; }
     const text = input.value.trim() || (thread.photo ? 'Giúp mình giải thích nội dung trong ảnh.' : '');
     if (!text || !chat.open) return;
+    const sentAt = performance.now();
     fly(input.value);
     const operation = new AbortController();
     pending = operation;
@@ -374,23 +436,28 @@ window.acrux = (() => {
     $('acruxWelcome').hidden = true;
     $('acruxContext').open = false;
     const sent = thread.photo ? '[Ảnh đính kèm]\n' + text : text;
-    showMessage('user', sent);
-    notify('Đang gửi…');
+    const userMessage = showMessage('user', sent);
+    const answer = showMessage('assistant');
+    notify();
+    scroll.scrollTop = scroll.scrollHeight;
     const timer = setTimeout(() => operation.abort(), 165000);
     try {
       const reply = await callQuiz(text, thread, operation.signal);
       if (operation !== pending) return;
       operation.signal.throwIfAborted();
-      thread.turns.push({ role: 'user', content: sent }, { role: 'assistant', content: reply });
+      const timing = { elapsed: performance.now() - sentAt, summary: reply.summary };
+      finishThinking(answer.firstElementChild, timing);
+      appendReply(answer, reply.text);
+      thread.turns.push({ role: 'user', content: sent }, { role: 'assistant', content: reply.text, timing });
       thread.draft = '';
       thread.photo = null;
-      showMessage('assistant', reply);
       notify();
       $('acruxReset').hidden = false;
-      feed.lastElementChild.scrollIntoView({ block: 'start' });
+      answer.scrollIntoView({ block: 'start' });
     } catch (error) {
       if (operation !== pending) return;
-      feed.lastElementChild?.remove();
+      answer.remove();
+      userMessage.remove();
       input.value = text;
       updateInput();
       notify(operation.signal.aborted ? 'Đã hết thời gian chờ.' : error.message, true);
