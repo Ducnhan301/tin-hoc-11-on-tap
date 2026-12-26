@@ -102,6 +102,53 @@ html:has(#acruxChat[open]) { overflow: hidden; }
   .ac-reply, .ac-user { animation: turn .18s ease-out; }
 }
 
+/* Lucian UX/UI Prompt #453 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#453 */
+.u453 {
+  --ux-ink: var(--ink);
+  --ux-ink-2: var(--muted);
+  --ux-ink-3: var(--muted);
+  --ux-accent: var(--accent-text);
+  --ux-line-2: var(--line);
+  --ux-ease: cubic-bezier(.2,.8,.2,1);
+  margin: .125rem 0 .375rem;
+  white-space: normal;
+}
+.u453-h{display:inline-flex;align-items:center;gap:8px;min-height:34px;margin-left:-9px;padding:0 9px;border:0;border-radius:11px;background:none;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ux-ink-2);transition:background-color .2s var(--ux-ease),color .2s var(--ux-ease)}
+button.u453-h:hover{background:color-mix(in srgb,var(--ux-ink) 6%,transparent);color:var(--ux-ink)}
+.u453 .u453-h:focus-visible{outline:2px solid var(--ux-accent);outline-offset:1px}
+.u453-ic{flex:none;width:18px;height:18px;color:var(--ux-accent);transition:color .5s var(--ux-ease)}
+.u453-ic svg{display:block;width:18px;height:18px;fill:currentColor}
+.u453.is-done .u453-ic{color:var(--ux-ink-3)}
+.u453-tx{display:grid}
+.u453-tx>span{grid-area:1/1;white-space:nowrap;transition:opacity .4s var(--ux-ease),transform .5s var(--ux-ease),filter .4s var(--ux-ease)}
+.u453-a{color:var(--ux-ink-3);background:linear-gradient(100deg,var(--ux-ink-3) 0 36%,var(--ux-ink) 50%,var(--ux-ink-3) 64% 100%);background-size:280% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:u453-sh 1.9s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes u453-sh{to{background-position:0 0}}
+.u453-b{opacity:0;transform:translateY(7px);filter:blur(3px)}
+.u453.is-done .u453-a{opacity:0;transform:translateY(-7px);filter:blur(3px)}
+.u453.is-done .u453-b{opacity:1;transform:none;filter:none}
+.u453-cv{flex:none;width:15px;height:15px;margin-left:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.75;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.u453-h[aria-expanded="true"] .u453-cv{transform:rotate(90deg)}
+.u453-pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,.9,.3,1)}
+.u453-h[aria-expanded="true"]+.u453-pn{grid-template-rows:1fr}
+.u453-in{min-height:0;overflow:hidden}
+.u453-ls{margin:6px 0 2px 8px;padding:1px 0 1px 17px;border-left:1.5px solid var(--ux-line-2);opacity:0;transform:translateY(-4px);transition:opacity .3s var(--ux-ease),transform .45s var(--ux-ease)}
+.u453-h[aria-expanded="true"]+.u453-pn .u453-ls{opacity:1;transform:none;transition-delay:.06s}
+.u453 button.u453-h { min-height: 44px; }
+.u453-ls { white-space: pre-wrap; font-size: .9rem; line-height: 1.55; color: var(--ux-ink-3); }
+.u453.is-done .u453-a { animation: none; }
+@keyframes u453-spin {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg) scale(.78); }
+  100% { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .u453:not(.is-done) .u453-ic svg { animation: u453-spin 2.4s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .u453 .u453-a { background: none; -webkit-text-fill-color: currentColor; animation: none; }
+  .u453 *, .u453-tx > span, .u453-h[aria-expanded="true"] + .u453-pn .u453-ls { transition: none; }
+}
+
 /* Lucian UX/UI Prompt #452 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#452 */
 /* Lucian UX/UI Prompt #432 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#432 */
 .u452, .u432 {
