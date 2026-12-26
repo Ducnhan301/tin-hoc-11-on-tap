@@ -7,6 +7,12 @@ window.acrux = (() => {
   const general = {};
   let thread, pending, resume, proof, turnstileReady;
 
+  const form = $('acruxForm'), send = $('acruxSend');
+  const photos = setupAcruxPhoto(photo => { thread.photo = photo; syncPhoto(); updateInput(); });
+  const syncPhoto = () => photos.display(thread?.photo, !!pending);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let ready = false;
+
   function element(tag, text, className) {
     const node = document.createElement(tag);
     if (text != null) node.textContent = text;
@@ -101,12 +107,43 @@ window.acrux = (() => {
     feed.append(bubble);
   }
 
+  // Lucian UX/UI Prompt #452 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#452
+  function bump(scale) {
+    if (reduced.matches || !send.animate) return;
+    send.animate([1,scale,1.06,1].map(n => ({ transform: 'scale(' + n + ')' })),
+      { duration: 460, easing: 'ease-out' });
+  }
+  function fly(text) {
+    if (reduced.matches || !input.animate || !text) return;
+    const copy = element('div',text,'u452-fly');
+    copy.setAttribute('aria-hidden','true');
+    const box = form.querySelector('.u452-box');
+    copy.style.left = box.offsetLeft + input.offsetLeft + 'px';
+    copy.style.top = box.offsetTop + input.offsetTop + 'px';
+    copy.style.width = input.clientWidth + 'px';
+    form.append(copy);
+    const anim = copy.animate([{ opacity: 1, transform: 'none' },
+      { opacity: 0, transform: 'translateY(-22px) scale(.97)', filter: 'blur(3px)' }],
+      { duration: 420, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'forwards' });
+    anim.oncancel = anim.onfinish = () => copy.remove();
+  }
   function updateInput() {
-    input.style.height = 'auto';
-    input.style.height = input.scrollHeight + 'px';
+    const prev = input.offsetHeight;
+    input.style.transition = 'none';
+    input.style.height = '0px';
+    const height = input.scrollHeight;
+    input.style.height = prev + 'px';
+    void input.offsetHeight;
+    input.style.transition = '';
+    input.style.height = Math.max(24,Math.min(96,height)) + 'px';
+    input.style.overflowY = height > 96 ? 'auto' : 'hidden';
     $('acruxLength').hidden = input.value.length < 1000;
     $('acruxLength').textContent = input.value.length + '/1200';
-    $('acruxSend').disabled = !input.value.trim() || !!pending;
+    const canSend = !!(input.value.trim() || thread?.photo);
+    if (!ready && canSend && !pending) bump(.86);
+    ready = canSend;
+    send.disabled = !pending && !canSend;
+    send.setAttribute('aria-disabled', String(send.disabled));
     $('acruxRetry').hidden = true;
   }
   function notify(message = '', error = false) {
@@ -122,12 +159,12 @@ window.acrux = (() => {
     $('acruxReset').hidden = !turns.length;
     $('acruxGreeting').textContent = context ? 'Bạn muốn hiểu rõ phần nào?' : 'Bạn đang ôn gì hôm nay?';
     const prompts = context
-      ? ['Giải thích đáp án từng bước', 'Chỉ ra chỗ dễ nhầm trong câu này', 'Cho mình một câu tương tự để luyện']
-      : ['Cách phân biệt cấp số cộng và cấp số nhân', 'Giúp mình ôn câu lệnh SQL', 'Đố mình 3 câu về khoảng cách thế hệ'];
+      ? ['Giải thích đáp án từng bước', 'Chỉ mình chỗ dễ nhầm', 'Cho mình một câu tương tự']
+      : ['Khi nào dùng cấp số nhân?', 'Giúp mình ôn câu lệnh SQL', 'Đố mình 3 câu tiếng Anh'];
     $('acruxPrompts').replaceChildren(...prompts.map(prompt => {
       const button = element('button', prompt);
       button.type = 'button';
-      const arrow = document.querySelector('#acruxSend svg').cloneNode(true);
+      const arrow = document.querySelector('.cover-link svg').cloneNode(true);
       button.append(arrow);
       button.onclick = () => { input.value = prompt; input.focus(); updateInput(); };
       return button;
@@ -146,6 +183,7 @@ window.acrux = (() => {
         excerpt.append(pic);
       }
     }
+    syncPhoto();
     input.value = draft;
     updateInput();
     notify();
@@ -244,6 +282,7 @@ window.acrux = (() => {
     const data = await response.json().catch(() => null);
     if (!response.ok || !data) {
       const message = {
+        400: 'Nội dung hoặc ảnh không hợp lệ. Kiểm tra lại rồi gửi.',
         401: 'Phiên xác minh đã hết hạn. Hãy thử lại.',
         403: 'Chưa xác minh được trang này với Cloudflare.',
         413: 'Nội dung quá dài. Hãy rút gọn hoặc mở cuộc trò chuyện mới.',
@@ -289,6 +328,7 @@ window.acrux = (() => {
     while (history.reduce((n,m) => n + m.content.length,0) > 10000) history.splice(0,2);
     const images = await Promise.all((context?.images || []).map(b => imageData(b, signal)));
     const payload = { question, context: context?.text || '', images, history };
+    if (session.photo) payload.photo = session.photo.url;
     for (let attempt = 0; attempt < 2; attempt++) {
       const token = await ensureProof(signal);
       notify('Acrux đang trả lời…');
@@ -306,8 +346,10 @@ window.acrux = (() => {
   }
   function busy(value) {
     input.readOnly = value;
-    $('acruxSend').hidden = value;
-    $('acruxStop').hidden = !value;
+    form.classList.toggle('is-gen', value);
+    send.setAttribute('aria-label', value ? 'Dừng trả lời' : 'Gửi câu hỏi');
+    bump(value ? .82 : .9);
+    syncPhoto();
     $('acruxReset').disabled = value;
   }
   function cancel() {
@@ -319,8 +361,10 @@ window.acrux = (() => {
   }
   async function submit(event) {
     event.preventDefault();
-    const text = input.value.trim();
-    if (!text || pending || !chat.open) return;
+    if (pending) { cancel(); return; }
+    const text = input.value.trim() || (thread.photo ? 'Giúp mình giải thích nội dung trong ảnh.' : '');
+    if (!text || !chat.open) return;
+    fly(input.value);
     const operation = new AbortController();
     pending = operation;
     thread.draft = text;
@@ -329,15 +373,17 @@ window.acrux = (() => {
     updateInput();
     $('acruxWelcome').hidden = true;
     $('acruxContext').open = false;
-    showMessage('user', text);
+    const sent = thread.photo ? '[Ảnh đính kèm]\n' + text : text;
+    showMessage('user', sent);
     notify('Đang gửi…');
     const timer = setTimeout(() => operation.abort(), 165000);
     try {
       const reply = await callQuiz(text, thread, operation.signal);
       if (operation !== pending) return;
       operation.signal.throwIfAborted();
-      thread.turns.push({ role: 'user', content: text }, { role: 'assistant', content: reply });
+      thread.turns.push({ role: 'user', content: sent }, { role: 'assistant', content: reply });
       thread.draft = '';
+      thread.photo = null;
       showMessage('assistant', reply);
       notify();
       $('acruxReset').hidden = false;
@@ -355,7 +401,9 @@ window.acrux = (() => {
       if (operation === pending) {
         pending = null;
         busy(false);
-        $('acruxSend').disabled = !input.value.trim();
+        const retry = !$('acruxRetry').hidden;
+        updateInput();
+        $('acruxRetry').hidden = !retry;
       }
     }
   }
@@ -368,13 +416,19 @@ window.acrux = (() => {
   };
   $('acruxForm').onsubmit = submit;
   $('acruxRetry').onclick = () => $('acruxForm').requestSubmit();
-  $('acruxStop').onclick = cancel;
-  $('acruxReset').onclick = () => { thread.turns = []; thread.draft = ''; draw(); input.focus(); };
+  chat.addEventListener('cancel', event => {
+    if (pending) { event.preventDefault(); cancel(); }
+  });
+  form.querySelector('.u452-box').addEventListener('mousedown', event => {
+    if (event.target === event.currentTarget) { event.preventDefault(); input.focus(); }
+  });
+  $('acruxReset').onclick = () => { thread.turns = []; thread.draft = ''; thread.photo = null; draw(); input.focus(); };
   $('acruxClose').onclick = () => chat.close();
   chat.addEventListener('close', () => {
     cancel();
     thread.draft = input.value;
     thread = null;
+    syncPhoto();
     feed.replaceChildren();
     $('acruxExcerpt').replaceChildren();
     input.value = '';

@@ -38,22 +38,65 @@ async function reserveDaily(env) {
   return !!row;
 }
 
-function validDiagram(url) {
-  if (typeof url !== 'string' || !/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(url)) return false;
-  try {
-    const bytes = atob(url.slice(22));
-    return bytes.length <= 300 * 1024 && bytes.startsWith('\x89PNG\r\n\x1a\n')
-      && bytes.slice(12,16) === 'IHDR' && bytes.slice(-8) === 'IEND\xaeB`\x82';
-  } catch { return false; }
+// Only the exact sets of diagrams bundled with a quiz may use the diagram slots.
+// The builder pins their digests. User input has a single, separate photo slot.
+const diagrams = new Set(/* DIAGRAMS */ []);
+async function knownDiagrams(images) {
+  if (!images.length) return true;
+  const bytes = new TextEncoder().encode(images.join('|'));
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return diagrams.has(btoa(String.fromCharCode(...new Uint8Array(digest))));
 }
 
-function buildMessages(body) {
+function validPhoto(url) {
+  if (typeof url !== 'string' || url.length > 438000 ||
+      !/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(url)) return false;
+  let data;
+  try { data = atob(url.slice(url.indexOf(',') + 1)); } catch { return false; }
+  if (data.length > 320 * 1024 || data.length < 40) return false;
+  const view = new DataView(Uint8Array.from(data, ch => ch.charCodeAt(0)).buffer);
+  const fits = (w, h) => w > 0 && h > 0 && w <= 1600 && h <= 1600;
+  if (url.startsWith('data:image/png;')) {
+    if (!data.startsWith('\x89PNG\r\n\x1a\n') || view.getUint32(8) !== 13 ||
+        data.slice(12,16) !== 'IHDR' || !fits(view.getUint32(16),view.getUint32(20))) return false;
+    let hasPixels = false;
+    for (let i = 8; i+12 <= data.length;) {
+      const type = data.slice(i+4,i+8), length = view.getUint32(i);
+      if (type === 'IDAT' && length > 0) hasPixels = true;
+      if (type === 'acTL') return false;
+      i += length + 12;
+      if (type === 'IEND') return hasPixels && !length && i === data.length && data.endsWith('IEND\xaeB`\x82');
+    }
+    return false;
+  }
+  if (!data.startsWith('\xff\xd8\xff') || !data.endsWith('\xff\xd9')) return false;
+  let dimensions = false;
+  for (let i = 2; i + 4 <= data.length;) {
+    if (view.getUint8(i) !== 255) return false;
+    const tag = view.getUint8(i+1), length = view.getUint16(i+2);
+    if (length < 2 || i + 2 + length > data.length) return false;
+    if (tag === 0xc0 || tag === 0xc1 || tag === 0xc2) {
+      if (length < 11 || !fits(view.getUint16(i+7),view.getUint16(i+5))) return false;
+      dimensions = true;
+    }
+    if (tag === 0xda) return dimensions && i + length + 4 < data.length;
+    i += 2 + length;
+  }
+  return false;
+}
+
+async function buildMessages(body) {
   const { question, context = '', history = [], images = [] } = body;
-  if (Object.keys(body).some(k => !['question','context','history','images'].includes(k))) return;
+  if (Object.keys(body).some(k => !['question','context','history','images','photo'].includes(k))) return;
   if (typeof question !== 'string' || !question.trim() || question.length > 1200 ||
       typeof context !== 'string' || context.length > 16000 ||
       !Array.isArray(history) || history.length > 8 || history.length % 2 ||
-      !Array.isArray(images) || images.length > 6 || !images.every(validDiagram)) return;
+      !Array.isArray(images) || images.length > 6 || !images.every(url => typeof url === 'string') ||
+      !await knownDiagrams(images)) return;
+  if (body.photo !== undefined) {
+    if (!validPhoto(body.photo)) return;
+    images.push(body.photo);
+  }
   const messages = [{ role: 'system', content: SYSTEM }];
   let length = 0;
   for (const item of history) {
@@ -106,7 +149,7 @@ export async function handleQuiz(request, env, origin, cors, helpers) {
     const body = await readBody(request, BODY_LIMIT);
     if (body === undefined) return fail(413, 'size');
     if (!body || typeof body !== 'object' || Array.isArray(body)) return fail(400, 'input');
-    const messages = buildMessages(body);
+    const messages = await buildMessages(body);
     if (!messages) return fail(400, 'input');
     const target = upstreamConfig('openrouter', 'chat', MODEL, env);
     if (!await reserveDaily(env)) return fail(429, 'daily');

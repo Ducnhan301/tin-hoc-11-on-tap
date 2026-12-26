@@ -2065,7 +2065,8 @@
             </g>
             <g class="ac-star">
               <path d="M93 6Q100 34 125 40Q99 47 93 75Q86 47 60 40Q86 34 93 6Z" fill="var(--amber)"/>
-              <path d="M86 41v-4m13 4v-4m-10 9q4 4 8 0M40 30l8 8m0-8-8 8m98-17v13m-6-7h12M21 82H9m9-15-8-5m161-21 6-8m0 17 10-2" fill="none"/>
+              <path d="M86 41v-4m13 4v-4m-10 9q4 4 8 0" fill="none"/>
+              <path stroke="var(--accent-text)" d="M40 30l8 8m0-8-8 8m98-17v13m-6-7h12M21 82H9m9-15-8-5m161-21 6-8m0 17 10-2" fill="none"/>
             </g>
           </g>
         </svg>
@@ -2078,15 +2079,53 @@
       <button type="button" id="acruxRetry" hidden>Thử lại</button>
     </div>
     <footer class="ac-bottom">
-      <form id="acruxForm">
-        <textarea id="acruxInput" aria-label="Câu hỏi gửi Acrux" placeholder="Nhập câu hỏi…" rows="1" maxlength="1200"></textarea>
-        <button id="acruxSend" type="submit" aria-label="Gửi câu hỏi" disabled>
-          <svg class="icon" aria-hidden="true"><use href="#next"/></svg>
-        </button>
-        <button id="acruxStop" type="button" aria-label="Dừng" hidden><svg width="16" height="16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="currentColor"/></svg></button>
+      <!-- Lucian UX/UI Prompt #452 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#452 -->
+      <form id="acruxForm" class="u452">
+        <div class="u452-box">
+          <i class="u452-glow" aria-hidden="true"></i>
+          <div class="u452-preview" hidden>
+            <img alt="Ảnh đính kèm">
+            <span></span>
+            <button type="button" aria-label="Bỏ ảnh"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+          </div>
+          <textarea class="u452-ta" id="acruxInput" aria-label="Câu hỏi gửi Acrux" placeholder="Hỏi Acrux..." rows="1" maxlength="1200"></textarea>
+          <div class="u452-bar">
+            <button type="button" class="u452-add" id="acruxAdd" aria-label="Đính kèm ảnh" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button id="acruxSend" type="submit" class="u452-send" aria-label="Gửi câu hỏi" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6 11l6-6 6 6"/></svg><i class="u452-sq" aria-hidden="true"></i></button>
+          </div>
+        </div>
       </form>
       <div class="ac-note"><span>AI có thể sai · Không gửi thông tin riêng tư</span><span id="acruxLength" hidden></span></div>
     </footer>
+  </dialog>
+
+  <!-- Lucian UX/UI Prompt #432 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#432 -->
+  <dialog class="u432" id="acruxUpload" aria-labelledby="uploadTitle">
+    <header class="ac-head">
+      <h2 id="uploadTitle">Đính kèm ảnh</h2>
+      <button type="button" aria-label="Đóng khung chọn ảnh" id="uploadClose"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </header>
+  <div class="u432-dz" tabindex="0" role="button" aria-label="Chọn một ảnh JPG hoặc PNG, tối đa 4 MB">
+    <div class="u432-idle">
+      <span class="u432-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9.5 12 4.5l5 5"/><path d="M5 15v2.5A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5V15"/></svg></span>
+      <b>Kéo thả ảnh vào đây</b><b aria-hidden="true">Thả để chọn ảnh</b>
+      <small>hoặc <span class="u432-br">chọn ảnh</span> · JPG, PNG · Tối đa 4 MB</small>
+    </div>
+    <div class="u432-up" aria-hidden="true">
+      <div class="u432-st">
+        <svg class="u432-ring" viewBox="0 0 100 100"><circle class="tk" cx="50" cy="50" r="46"/><circle class="pg" cx="50" cy="50" r="46"/></svg>
+        <svg class="u432-doc" viewBox="0 0 50 62"><path class="pp" d="M6 1h26l15 15v39a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6z"/><path class="fd" d="M32 1v10a5 5 0 0 0 5 5h10z"/><rect class="ln" x="9" y="22" width="24" height="3" rx="1.5"/><rect class="ln" x="9" y="29" width="30" height="3" rx="1.5"/><rect class="tg" x="-4" y="40" width="28" height="14" rx="3.5"/><text x="10" y="50" text-anchor="middle">JPG</text></svg>
+        <span class="u432-ok"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+      </div>
+      <p class="u432-nm"></p>
+    </div>
+    <input class="u432-file" type="file" accept="image/jpeg,image/png" tabindex="-1" aria-hidden="true">
+  </div>
+    <div class="u432-live" role="status"></div>
+    <div class="u432-actions">
+      <button id="uploadDiscard" type="button" hidden>Bỏ ảnh</button>
+      <button id="uploadAccept" type="button" disabled>Đính kèm</button>
+    </div>
   </dialog>
 
   <dialog id="myAccount" aria-labelledby="accountTitle">
@@ -3723,6 +3762,7 @@
       return { start, finish, leaderboardRows };
     })();
   </script>
+  <script src="acrux-photo.js"></script>
   <script src="acrux.js"></script>
 </body>
 </html>
