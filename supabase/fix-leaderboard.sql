@@ -30,6 +30,8 @@ begin
     when a.subject = 'Lịch sử' and a.exam_id = 'lich-su-hk1-01-random' then array[35,6,0,0]
     when a.subject = 'Hóa học' and a.exam_id in ('hoa-hoc-hk1-01','hoa-hoc-hk1-01-random') then array[58,5,22,0]
     when a.subject = 'Tiếng Anh' and a.exam_id in ('tieng-anh-hk1-01','tieng-anh-hk1-01-random') then array[36,0,0,0]
+    when a.subject = 'Địa lí' and a.exam_id in ('dia-li-hk1-01','dia-li-hk1-01-random') then array[60,10,1,0]
+    when a.subject = 'GDKT&PL' and a.exam_id in ('gdktpl-hk1-01','gdktpl-hk1-01-random') then array[62,13,0,0]
   end;
   if counts is null then return false; end if;
   n := case a.section

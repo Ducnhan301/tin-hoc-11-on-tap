@@ -88,6 +88,8 @@
     body[data-subject="Lịch sử"], #lichSuSubject { --accent: #ffab91; --accent-text: var(--amber-text); }
     body[data-subject="Hóa học"], #hoaHocSubject { --accent: #85dfbc; --accent-text: var(--good); }
     body[data-subject="Tiếng Anh"], #tiengAnhSubject { --accent: #b9bcff; --accent-text: var(--sky-text); }
+    body[data-subject="Địa lí"], #diaLiSubject { --accent: #a8e09b; --accent-text: var(--good); }
+    body[data-subject="GDKT&PL"], #gdktplSubject { --accent: #e3b5f7; --accent-text: var(--sky-text); }
     h1, h2, h3, p { margin: 0; }
     h1, h2, h3 { font-weight: 800; text-wrap: balance; line-height: 1.25; letter-spacing: -.035em; }
     p + p { margin-top: .6rem; }
@@ -275,6 +277,8 @@
       .cover-small .cover-link { font-size: .875rem; padding: .65em 1em; }
       .cover-small .art { width: 44%; top: 7%; }
       .cover-language .art { width: 39%; }
+      .covers .cover-pair { grid-column: span 3; aspect-ratio: 2.15; }
+      .cover-pair .art { width: 40%; top: 5%; }
     }
     .exam-card.topic-card { grid-column: 1 / -1; min-height: 5rem; }
     .topic-card .exam-number { flex: none; font-size: 1.15rem; letter-spacing: -.03em; }
@@ -284,8 +288,15 @@
       .exam-card.topic-card { display: grid; grid-template-columns: 1fr auto; gap: .25rem; padding: .85rem 1.2rem; }
       .topic-title { grid-area: 2 / 1 / 3 / -1; }
     }
-    body:is([data-subject="Tiếng Anh"], [data-subject="Hóa học"], [data-subject="Lịch sử"]) :is(#currentQuestion, .result-detail-prompt, .question-context p) {
+    body:is([data-subject="Tiếng Anh"], [data-subject="Hóa học"], [data-subject="Lịch sử"], [data-subject="Địa lí"], [data-subject="GDKT&PL"]) :is(#currentQuestion, .result-detail-prompt, .question-context p) {
       white-space: pre-line; line-height: 1.72;
+    }
+    body[data-subject="Địa lí"] .question-context table { min-width: max-content; }
+    body[data-subject="Địa lí"] .question-context :is(td, th) { white-space: nowrap; padding: .45rem .65rem; }
+    body[data-subject="Địa lí"] .question-context th:not(:first-child) { text-align: center; }
+    body[data-subject="Địa lí"] .question-context td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+    @media (max-width: 25rem) {
+      body[data-subject="GDKT&PL"] .topbar:has(.top-hud:not([hidden])) #brandName { font-size: .92rem; }
     }
     body[data-subject="Tiếng Anh"] #currentQuestion { font-size: 1.1rem; }
     body[data-subject="Tiếng Anh"] .question-context { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
@@ -1644,6 +1655,36 @@
           </g>
         </g>
       </symbol>
+      <symbol id="globe" viewBox="0 0 280 260">
+        <g stroke="var(--pen)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="144" cy="226" rx="58" ry="12" fill="var(--pen)"/>
+          <path fill="var(--paper)" d="M92 220q10-18 52-18t52 18Z"/>
+          <path fill="none" stroke-width="8" d="M144 188v16"/>
+          <path fill="none" stroke-width="7" d="M193 40a90 90 0 0 1-94 146"/>
+          <g transform="rotate(-14 140 112)">
+            <circle cx="144" cy="116" r="72" fill="var(--pen)"/>
+            <circle cx="138" cy="110" r="72" fill="var(--sky)"/>
+            <path fill="var(--paper)" d="M92 78q18-12 34 2 10 9 4 23-8 14 6 23 16 10 10 29-7 16-24 12-16-4-20-23-4-17-16-24-11-8 6-42Zm73-14q19 6 25 25-4 15-17 16-14 2-14-14 0-15 6-27Z"/>
+            <ellipse cx="138" cy="110" rx="34" ry="72" fill="none" stroke-width="3.2" opacity=".75"/>
+            <path fill="none" stroke-width="3.2" opacity=".75" d="M67 110h142M77 76h122M77 144h122"/>
+          </g>
+          <circle cx="216" cy="64" r="21" fill="var(--coral)"/>
+          <path fill="var(--amber)" stroke-width="2.6" d="m216 49 4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/>
+        </g>
+      </symbol>
+      <symbol id="scales" viewBox="0 0 280 260">
+        <g stroke="var(--pen)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(6 140 130)">
+          <rect x="82" y="208" width="124" height="20" rx="8" fill="var(--pen)"/>
+          <rect x="76" y="201" width="124" height="20" rx="8" fill="var(--paper)"/>
+          <rect x="130" y="64" width="16" height="137" fill="var(--paper)"/>
+          <path fill="var(--amber)" d="M56 72h164a8 8 0 0 1 0 16H56a8 8 0 0 1 0-16Z"/>
+          <circle cx="138" cy="58" r="15" fill="var(--coral)"/>
+          <path fill="none" stroke-width="4" d="M68 88 44 148m24-60 24 60m120-60-24 60m24-60 24 60"/>
+          <path fill="var(--amber)" d="M36 148h64a32 24 0 0 1-64 0Zm140 0h64a32 24 0 0 1-64 0Z"/>
+          <circle cx="214" cy="136" r="13" fill="var(--paper)"/>
+          <rect x="52" y="128" width="32" height="20" rx="4" fill="var(--paper)"/>
+        </g>
+      </symbol>
       <symbol id="computer" viewBox="0 0 280 260">
         <g id="computer-base" fill="none" stroke="var(--pen)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 117a106 106 0 1 1 116 116L41 198Z" fill="url(#dots)" opacity=".32" stroke="none"/>
@@ -1815,6 +1856,18 @@
           <span class="subject-name">Tiếng Anh</span>
           <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
           <svg class="art" viewBox="0 0 280 260" aria-hidden="true"><use href="#speech"/></svg>
+        </button>
+        <button class="cover cover-small cover-pair" id="diaLiSubject" type="button">
+          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="diaLiCount"></span></span>
+          <span class="subject-name">Địa lí</span>
+          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+          <svg class="art" viewBox="0 0 280 260" aria-hidden="true"><use href="#globe"/></svg>
+        </button>
+        <button class="cover cover-small cover-pair cover-language" id="gdktplSubject" type="button" title="Giáo dục kinh tế và pháp luật">
+          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="gdktplCount"></span></span>
+          <span class="subject-name">GDKT&amp;PL</span>
+          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+          <svg class="art" viewBox="0 0 280 260" aria-hidden="true"><use href="#scales"/></svg>
         </button>
       </div>
       <button class="lb-entry" id="openLeaderboard" type="button">
@@ -2187,6 +2240,8 @@
   <script src="data/lich-su.js"></script>
   <script src="data/hoa-hoc.js"></script>
   <script src="data/tieng-anh.js"></script>
+  <script src="data/dia-li.js"></script>
+  <script src="data/gdktpl.js"></script>
   <script>
     const examSets = window.examData;
 
@@ -2213,7 +2268,8 @@
     $('extras').open = matchMedia('(min-width: 49.01rem)').matches;
     const subjects = {
       'Tin học': ['tinHoc', '#computer'], 'Toán': ['toan', '#geometry'],
-      'Lịch sử': ['lichSu', '#archive'], 'Hóa học': ['hoaHoc', '#lab-flask'], 'Tiếng Anh': ['tiengAnh', '#speech']
+      'Lịch sử': ['lichSu', '#archive'], 'Hóa học': ['hoaHoc', '#lab-flask'], 'Tiếng Anh': ['tiengAnh', '#speech'],
+      'Địa lí': ['diaLi', '#globe'], 'GDKT&PL': ['gdktpl', '#scales']
     };
     for (const [name, [key]] of Object.entries(subjects)) {
       $(key + 'Count').textContent = examSets.filter(exam => exam.subject === name).length + ' đề ôn';
@@ -2431,7 +2487,7 @@
       const title = inResults
         ? '<p class="result-detail-prompt">' + prompt + '</p>'
         : '<h2 id="currentQuestion">' + prompt + '</h2>';
-      return ['Toán', 'Hóa học', 'Lịch sử'].includes(activeExam.subject) ? title + context : context + title;
+      return ['Toán', 'Hóa học', 'Lịch sử', 'Địa lí', 'GDKT&PL'].includes(activeExam.subject) ? title + context : context + title;
     }
     function showScreen(name) {
       if (name !== 'quiz') stopTimers();
