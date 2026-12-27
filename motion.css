@@ -329,6 +329,161 @@
     transform-origin: left center;
     transition: transform 240ms var(--m-out), opacity 180ms var(--m-out);
   }
+
+  /* 4. Mở menu, khung Hỏi Acrux, tin nhắn (không đè u408 / u452 / u453 / u432 / ac-pop) */
+  @keyframes m-expand-in {
+    from { opacity: 0; transform: translate3d(0, -6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-msg-user {
+    from { opacity: 0; transform: translate3d(8px, 8px, 0) scale(0.98); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes m-msg-reply {
+    from { opacity: 0; transform: translate3d(-6px, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  /* Mục con trong menu tài khoản u408 (giữ nguyên spring gốc của .u408-m và .u408-av) */
+  .u408-it svg {
+    transition: transform 170ms var(--m-out), opacity 170ms var(--m-out);
+  }
+  @media (hover: hover) {
+    .u408-it:hover svg {
+      transform: translateX(2px) scale(1.06);
+    }
+  }
+  .u408-it:active svg {
+    transform: scale(0.92);
+    transition-duration: 150ms;
+  }
+
+  /* Các khung xổ xuống (<details>: thiết lập thêm, phiếu làm bài, ngữ cảnh Acrux) */
+  #extras[open] .toggle-row,
+  #sheet[open] > :not(summary),
+  #acruxContext[open] #acruxExcerpt {
+    animation: m-expand-in 190ms var(--m-out);
+  }
+  #acruxContext summary::after {
+    transition: transform 190ms var(--m-out);
+  }
+
+  /* Hộp thoại top-layer (#acruxChat, #acruxUpload, #guide, #myAccount, #trackNotice) */
+  dialog {
+    animation: none;
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.975);
+    transition-property: opacity, transform, overlay, display;
+    transition-duration: 170ms, 190ms, 190ms, 190ms;
+    transition-timing-function: var(--m-out);
+    transition-behavior: allow-discrete;
+  }
+  dialog:not([open]),
+  dialog:not([open])::backdrop {
+    pointer-events: none;
+  }
+  dialog[open] {
+    animation: none;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition-duration: 200ms, 230ms, 230ms, 230ms;
+    @starting-style {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.97);
+    }
+  }
+  dialog::backdrop {
+    opacity: 0;
+    transition-property: opacity, overlay, display;
+    transition-duration: 170ms;
+    transition-timing-function: var(--m-out);
+    transition-behavior: allow-discrete;
+  }
+  dialog[open]::backdrop {
+    opacity: 1;
+    transition-duration: 220ms;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    #acruxChat {
+      transform: translate3d(0, 18px, 0);
+    }
+    #acruxChat[open] {
+      transform: translate3d(0, 0, 0);
+      @starting-style {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0);
+      }
+    }
+  }
+
+  /* Toast thông báo mượt cả chiều hiện lẫn chiều ẩn */
+  .toast {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.97);
+    transition: opacity 180ms var(--m-out), transform 200ms var(--m-out), visibility 0s 200ms;
+  }
+  .toast.show {
+    animation: none;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition: opacity 180ms var(--m-out), transform 200ms var(--m-out), visibility 0s;
+  }
+
+  /* Gợi ý mở đầu & nút điều khiển trong Hỏi Acrux */
+  #acruxPrompts button,
+  .ac-head button {
+    transition: transform 180ms var(--m-out), opacity 180ms var(--m-out);
+  }
+  #acruxPrompts .icon {
+    transition: transform 180ms var(--m-out);
+  }
+  @media (hover: hover) {
+    #acruxPrompts button:enabled:hover {
+      transform: translateX(3px);
+    }
+    #acruxPrompts button:enabled:hover .icon {
+      transform: rotate(-40deg) translateX(3px);
+    }
+    .ac-head button:enabled:hover {
+      transform: scale(1.06);
+    }
+  }
+  #acruxPrompts button:enabled:active {
+    transform: scale(0.98);
+    transition-duration: 150ms;
+  }
+  .ac-head button:enabled:active {
+    transform: scale(0.92);
+    transition-duration: 150ms;
+  }
+
+  #acruxPrompts button:nth-child(1) {
+    animation: m-rise-soft 190ms var(--m-out) both;
+  }
+  #acruxPrompts button:nth-child(2) {
+    animation: m-rise-soft 190ms 35ms var(--m-out) both;
+  }
+  #acruxPrompts button:nth-child(3) {
+    animation: m-rise-soft 190ms 70ms var(--m-out) both;
+  }
+
+  .u452-preview:not([hidden]),
+  #acruxStatus:not(:empty),
+  #acruxRetry:not([hidden]) {
+    animation: m-rise-soft 180ms var(--m-out);
+  }
+
+  /* Tin nhắn người dùng và phản hồi từ Acrux */
+  .ac-user {
+    animation: m-msg-user 200ms var(--m-out);
+  }
+  .ac-reply {
+    animation: m-msg-reply 210ms var(--m-out);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -354,7 +509,23 @@
     #answerSheet li,
     .progress-track i::after,
     .progress-fill,
-    .meter-bar i
+    .meter-bar i,
+    dialog,
+    dialog::backdrop,
+    .toast,
+    #extras[open] .toggle-row,
+    #sheet[open] > :not(summary),
+    #acruxContext[open] #acruxExcerpt,
+    #acruxContext summary::after,
+    #acruxPrompts button,
+    #acruxPrompts .icon,
+    .ac-head button,
+    .u452-preview,
+    #acruxStatus,
+    #acruxRetry,
+    .ac-user,
+    .ac-reply,
+    .u408-it svg
   ) {
     transition: none !important;
     animation: none !important;

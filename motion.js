@@ -191,5 +191,48 @@
     }).observe(hudStreak, { childList: true, characterData: true, subtree: true });
   }
 
+  /* 4. Hỏi Acrux: hiện mượt nội dung trả lời khi dòng suy nghĩ (.u453) chuyển sang .is-done */
+  const acruxMessages = document.getElementById('acruxMessages');
+  const revealedThinking = new WeakSet();
+
+  if (acruxMessages) {
+    new MutationObserver(mutations => {
+      if (reduced.matches) return;
+      for (const m of mutations) {
+        if (m.type !== 'attributes') continue;
+        const thinking = m.target;
+        if (!thinking.classList?.contains('u453') || !thinking.classList.contains('is-done')) continue;
+        if (revealedThinking.has(thinking)) continue;
+        revealedThinking.add(thinking);
+        const reply = thinking.closest('.ac-reply');
+        if (!reply) continue;
+        requestAnimationFrame(() => {
+          runAnim(
+            reply,
+            [
+              { opacity: 0.45, transform: 'translate3d(0, 6px, 0)' },
+              { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+            ],
+            { duration: 210, easing: EASE_OUT }
+          );
+          reply.querySelectorAll('pre').forEach((pre, idx) => {
+            runAnim(
+              pre,
+              [
+                { opacity: 0, transform: 'translate3d(0, 6px, 0)' },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+              ],
+              { duration: 190, delay: Math.min((idx + 1) * 30, 90), easing: EASE_OUT, fill: 'backwards' }
+            );
+          });
+        });
+      }
+    }).observe(acruxMessages, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class']
+    });
+  }
+
   window.motionUI = { reduced, EASE_OUT, runAnim, cancelGroup, observeMeter };
 })();
