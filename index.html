@@ -4,13 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Ôn tập 11">
+  <meta property="og:title" content="Thách đấu cùng bạn · Ôn tập 11">
+  <meta property="og:description" content="Nhận lời thách, làm cùng một đề và so điểm, số câu đúng, thời gian với bạn bè.">
+  <meta property="og:url" content="https://ducnhan301.github.io/tin-hoc-11-on-tap/">
+  <meta property="og:image" content="https://ducnhan301.github.io/tin-hoc-11-on-tap/matches/thach-dau.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ôn tập 11 · Thách đấu cùng bạn">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="strict-origin">
   <title>Ôn tập · Chọn môn</title>
   <link rel="icon" type="image/svg+xml">
   <style>
     :root {
       color-scheme: light;
-      --canvas: #e7f3ff;
+      --canvas: #f3f5fa;
       --surface: #f7fbff;
       --surface-raised: #d9ebff;
       --line: #b9d0e7;
@@ -45,7 +57,7 @@
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --canvas: #141a3b;
+      --canvas: #0d1427;
       --surface: #20294f;
       --surface-raised: #2c3866;
       --line: #41547e;
@@ -84,12 +96,6 @@
       --edge: clamp(1rem, 4.4vw, 2.75rem);
       --gap: clamp(.875rem, 2vw, 1.5rem);
     }
-    body[data-subject="Toán"], #toanSubject { --accent: var(--amber); --accent-text: var(--amber-text); }
-    body[data-subject="Lịch sử"], #lichSuSubject { --accent: #ffab91; --accent-text: var(--amber-text); }
-    body[data-subject="Hóa học"], #hoaHocSubject { --accent: #85dfbc; --accent-text: var(--good); }
-    body[data-subject="Tiếng Anh"], #tiengAnhSubject { --accent: #b9bcff; --accent-text: var(--sky-text); }
-    body[data-subject="Địa lí"], #diaLiSubject { --accent: #a8e09b; --accent-text: var(--good); }
-    body[data-subject="GDKT&PL"], #gdktplSubject { --accent: #e3b5f7; --accent-text: var(--sky-text); }
     h1, h2, h3, p { margin: 0; }
     h1, h2, h3 { font-weight: 800; text-wrap: balance; line-height: 1.25; letter-spacing: -.035em; }
     p + p { margin-top: .6rem; }
@@ -110,12 +116,10 @@
     :focus:not(:focus-visible), #questionCard:focus { outline: 0; }
     .shell { width: min(100% - 2 * var(--edge), 69rem); margin-inline: auto; }
     main { padding-bottom: max(3rem, env(safe-area-inset-bottom)); }
-    .topbar, .brand, .help-trigger, .back, .top-hud, .cover-label, .cover-link, .icon-button,
+    .topbar, .help-trigger, .back, .top-hud, .icon-button,
     .primary-button, .secondary-button, .quiet-button { display: flex; align-items: center; gap: .65rem; }
     .topbar { min-height: 5.25rem; gap: 1.5rem; border-bottom: 1px solid var(--line); }
-    .brand { margin-right: auto; white-space: nowrap; }
     .help-trigger { justify-content: center; }
-    #brandMark { width: 2.45rem; height: 2.45rem; color: var(--accent-text); }
     #brandName { font-size: 1.5rem; font-weight: 800; letter-spacing: -.05em; }
     #brandSub { margin-left: .45rem; padding-left: 1.1rem; border-left: 1px solid var(--line); color: var(--muted); font-weight: 600; }
     .back, .help-trigger, .quiet-button { font-size: .9375rem; color: var(--muted); font-weight: 600; gap: .5rem; }
@@ -226,32 +230,14 @@
 
     /* Bìa môn học */
     .headline { font-size: clamp(2.4rem, 6.1vw, 4.75rem); line-height: 1.18; letter-spacing: -.06em; }
-    .home-intro {
-      display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
-      margin: clamp(2rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem);
-    }
     .underlined { position: relative; display: inline-block; }
     .underlined svg { position: absolute; inset: 107% 0 auto -5%; color: var(--accent); width: 110%; height: .25em; }
-    .covers, .upcoming, .exam-grid, .welcome-grid, .arena-grid { display: grid; gap: var(--gap); }
-    .covers { grid-template-columns: 1fr 1fr; }
-    .cover, .booklet {
+    .upcoming, .exam-grid, .welcome-grid, .arena-grid { display: grid; gap: var(--gap); }
+    .booklet {
       --inset: clamp(1.8rem, 3.4vw, 2.7rem);
       position: relative; isolation: isolate; background: var(--accent); color: var(--on-accent);
       overflow: hidden; border-radius: var(--radius-lg); text-align: left;
     }
-    .cover {
-      display: flex; align-items: flex-start; flex-direction: column; padding: 7% var(--inset);
-      aspect-ratio: 1.8; justify-content: center; transition: transform .2s;
-    }
-    .cover::before, .booklet::before {
-      content: ""; position: absolute; inset: 0 auto 0 calc(var(--inset) * .35);
-      border-left: 1px solid currentColor; opacity: .35;
-    }
-    .cover-label { font-size: clamp(.875rem, 1.4vw, 1.0625rem); font-weight: 600; gap: .4em; }
-    .cover-label .icon { width: 1.25em; height: 1.25em; }
-    .subject-name { margin-top: .14em; font-size: clamp(2rem, 4.55vw, 3.75rem); font-weight: 800; letter-spacing: -.065em; line-height: 1.2; }
-    .cover-link { margin-top: auto; padding: .8em 1.25em; background: var(--pen); color: var(--paper); border-radius: 2em; font-size: 1rem; }
-    .cover-link .icon { width: 1.3em; height: 1.3em; transition: transform .2s; }
     .art { position: absolute; pointer-events: none; z-index: -1; width: 50.5%; height: 92%; right: 2%; top: 4%; transition: transform .25s ease-out; }
     .section-rule { display: flex; gap: 1rem; align-items: center; font-size: 1.3rem; margin: 2.4rem 0 1.25rem; }
     .section-rule::after { content: ""; height: 1px; flex: 1; background: var(--line); }
@@ -265,21 +251,6 @@
     .upcoming .subject-icon { width: 2.2rem; height: 2.2rem; }
     .upcoming .icon:last-child { margin-left: auto; width: 1.05rem; color: var(--faint); }
 
-    .cover-language .art { width: 41%; }
-    .cover-language .subject-name { font-size: clamp(1.75rem, 8.5vw, 2.85rem); }
-    @media (min-width: 49.01rem) {
-      .covers { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-      .covers .cover { grid-column: span 3; }
-      .covers .cover-small {
-        grid-column: span 2; aspect-ratio: 1.43; min-height: 11rem; --inset: clamp(1.15rem, 2vw, 1.7rem);
-      }
-      .cover-small .subject-name { font-size: clamp(1.5rem, 2.65vw, 2.3rem); }
-      .cover-small .cover-link { font-size: .875rem; padding: .65em 1em; }
-      .cover-small .art { width: 44%; top: 7%; }
-      .cover-language .art { width: 39%; }
-      .covers .cover-pair { grid-column: span 3; aspect-ratio: 2.15; }
-      .cover-pair .art { width: 40%; top: 5%; }
-    }
     .exam-card.topic-card { grid-column: 1 / -1; min-height: 5rem; }
     .topic-card .exam-number { flex: none; font-size: 1.15rem; letter-spacing: -.03em; }
     .topic-title { font-size: .9rem; font-weight: 600; text-wrap: pretty; }
@@ -295,9 +266,6 @@
     body[data-subject="Địa lí"] .question-context :is(td, th) { white-space: nowrap; padding: .45rem .65rem; }
     body[data-subject="Địa lí"] .question-context th:not(:first-child) { text-align: center; }
     body[data-subject="Địa lí"] .question-context td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
-    @media (max-width: 25rem) {
-      body[data-subject="GDKT&PL"] .topbar:has(.top-hud:not([hidden])) #brandName { font-size: .92rem; }
-    }
     body[data-subject="Tiếng Anh"] #currentQuestion { font-size: 1.1rem; }
     body[data-subject="Tiếng Anh"] .question-context { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
     body[data-subject="Hóa học"] .question-context table { table-layout: fixed; font-size: clamp(.8rem, 2vw, .95rem); }
@@ -313,11 +281,6 @@
       position: relative; display: flex; gap: 1rem; align-items: center; text-align: left;
       border-radius: var(--radius-md); background: var(--surface); padding: 1rem 1.4rem;
       min-height: 7.25rem; border: 1px solid var(--line);
-    }
-    .exam-card[data-exam-num] { border-top-right-radius: 0; clip-path: polygon(0 0, calc(100% - 1.2rem) 0, 100% 1.2rem, 100% 100%, 0 100%); }
-    .exam-card[data-exam-num]::after {
-      content: ""; position: absolute; right: -1px; top: -1px; width: 1.2rem; height: 1.2rem;
-      background: var(--line); border-bottom-left-radius: .35rem;
     }
     .exam-card:focus-visible { outline-offset: -4px; }
     .exam-number { font-variant-numeric: tabular-nums; color: var(--accent-text); font-size: clamp(2.2rem, 4vw, 3.2rem); letter-spacing: -.06em; font-weight: 800; }
@@ -560,8 +523,6 @@
     .report-head h1 { font-size: 2.2rem; letter-spacing: -.055em; }
     #resultSubject { font-weight: 600; }
     .report-body { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; margin: 2rem 0; }
-    .marked-score { position: relative; display: grid; align-content: center; justify-items: center; font-weight: 700; font-size: 1.1rem; }
-    .marked-score svg { position: absolute; inset: -16% 0; margin: auto; width: 100%; height: 145%; stroke: var(--coral); stroke-width: 4; stroke-linecap: round; fill: none; }
     #finalScore { font-size: clamp(3.1rem, 7.4vw, 4.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -.07em; }
     .report-stats > div { display: flex; justify-content: space-between; align-items: center; gap: .4rem; font-weight: 600; padding: .45rem 0; }
     .report-stats > div + div { border-top: 1px solid var(--muted); }
@@ -1093,9 +1054,6 @@
     .lb-empty p { max-width: 28rem; color: var(--muted); font-size: .94rem; }
     .lb-empty .secondary-button { margin-top: .5rem; }
     @media (hover: hover) {
-      .cover:hover { transform: translateY(-4px); }
-      .cover:hover .art { transform: rotate(3deg) scale(1.04); }
-      .cover:hover .cover-link .icon { transform: translateX(4px); }
       .exam-card:hover, .primary-button:enabled:hover { transform: translateY(-2px); }
       .back:hover, .help-trigger:hover, .quiet-button:hover, .solution summary:hover { color: var(--ink); }
       .icon-button:hover { color: var(--accent-text); }
@@ -1103,7 +1061,6 @@
         border-color: var(--accent-text); background: var(--surface-raised);
       }
       .exam-card[data-exam-num]:hover .icon { transform: translateX(3px); color: var(--accent-text); }
-      .exam-card[data-exam-num]:hover::after { background: var(--accent); }
       .primary-button:enabled:hover, .exam-card-random:hover { background: color-mix(in srgb, var(--accent) 85%, var(--paper)); }
       .lb-entry:hover { border-color: var(--accent-text); background: var(--surface-raised); transform: translateY(-2px); }
       .lb-entry:hover .lb-entry-action .icon { transform: translateX(3px); }
@@ -1113,41 +1070,12 @@
     .screen.active, .feedback.show, dialog[open], .toast.show { animation: turn .18s ease-out; }
 
     @media (prefers-reduced-motion: no-preference) {
-      /* Mỗi hình trên bìa chuyển động một lần khi chọn môn. */
-      @keyframes underline {
-        from { clip-path: inset(0 100% 0 0); }
-        to { clip-path: inset(0); }
-      }
-      @keyframes cursor-click {
-        0% { transform: translate(20px, 26px); }
-        44% { transform: translate(-21px, -17px); }
-        55% { transform: translate(-21px, -17px) scale(.82); }
-        70% { transform: translate(-21px, -17px); }
-      }
-      @keyframes pencil-stroke {
-        0% { transform: translate(-42px, -5px) rotate(-9deg); }
-        20% { transform: translate(-42px, 8px) rotate(-6deg); }
-        70% { transform: translate(6px, -1px) rotate(2deg); }
-      }
-      .underlined svg { animation: underline .34s .1s ease-out backwards; }
-      .cover-cursor { transform-origin: 186px 115px; animation: cursor-click .8s .1s ease-in-out backwards; }
-      .cover-pencil { transform-origin: 144px 218px; animation: pencil-stroke .72s .22s ease-in-out backwards; }
-
-      /* Gấp góc theo từng cặp đề. Vùng chạm luôn ở nguyên vị trí. */
-      @keyframes fold-page {
-        from { transform: scale(.05); }
-        75% { transform: scale(1.12); }
-      }
+      /* Các số đề hiện lần lượt, vùng chạm giữ nguyên vị trí. */
       .exam-card:nth-child(n+3) { --fold-delay: 40ms; }
       .exam-card:nth-child(n+5) { --fold-delay: 80ms; }
       .exam-card:nth-child(n+7) { --fold-delay: 120ms; }
       .exam-card:nth-child(n+9) { --fold-delay: 160ms; }
       .exam-number { animation: turn .24s var(--fold-delay, 0ms) ease-out backwards; }
-      .exam-card[data-exam-num]::after {
-        transform-origin: top right;
-        animation: fold-page .22s var(--fold-delay, 0ms) ease-out backwards;
-      }
-
       /* Chỉ nhấn vào dấu chọn và nét bút khi chấm bài. */
       @keyframes mark-answer {
         from { transform: scale(.68); }
@@ -1156,7 +1084,7 @@
       @keyframes trace-ink { from { stroke-dashoffset: 1; } }
       .tf-choice[aria-pressed="true"]::before, .feedback.show > span,
       .option-card.correct .option-letter { animation: mark-answer .2s ease-out; }
-      .option-card.correct .answer-ring path, .marked-score path {
+      .option-card.correct .answer-ring path {
         stroke-dasharray: 1;
         animation: trace-ink .32s .07s ease-out backwards;
       }
@@ -1167,7 +1095,6 @@
         65% { transform: rotate(1deg) scale(.96); }
       }
       #finalScore { animation: stamp-score .28s ease-out; }
-      .marked-score path { animation-duration: .55s; animation-delay: .18s; }
     }
 
     @media (max-width: 62rem) {
@@ -1186,16 +1113,9 @@
     @media (max-width: 49rem) {
       .topbar { min-height: 4.3rem; gap: .75rem; }
       .u447 { --sky-scale: .5; }
-      .brand { gap: .5rem; }
-      #brandMark { width: 2.1rem; height: 2.1rem; }
       #brandName { font-size: 1.25rem; }
       #brandSub { padding-left: .75rem; margin-left: .25rem; font-size: .875rem; }
       .help-trigger { font-size: .875rem; }
-      .covers { grid-template-columns: minmax(0, 1fr); }
-      .cover { aspect-ratio: 2.15; width: 100%; max-height: 16rem; --inset: clamp(1.65rem, 7vw, 2.65rem); padding-block: min(5.4vw, 1.9rem); border-radius: 1rem; }
-      .subject-name { font-size: clamp(2.1rem, 9.25vw, 3.15rem); }
-      .cover-label { font-size: .85rem; }
-      .cover-link { font-size: .88rem; gap: .5rem; padding: .65em 1.05em; }
       .art { width: 49%; right: 2%; }
       .section-rule { margin: 1.6rem 0 .9rem; font-size: 1.1rem; }
       #homeScreen .section-rule { margin-top: 1.8rem; }
@@ -1233,7 +1153,6 @@
       .setup-card h2 { font-size: 1.4rem; margin-bottom: .8rem; }
       .toggle-row { font-size: .94rem; }
       .top-hud { gap: .85rem; margin-left: auto; }
-      .topbar:has(.top-hud:not([hidden])) #brandSub { display: none; }
       .hud-pill { font-size: .84rem; }
       .hud-pill strong { margin-left: 0; }
       .arena-top { padding: 1.05rem 0 1.45rem; }
@@ -1271,14 +1190,12 @@
     }
     @media (max-width: 36rem) {
       .report-body { grid-template-columns: 1fr; margin: 2rem 0 1rem; gap: 1.6rem; }
-      .marked-score { font-size: 1rem; }
       .report-stats strong { font-size: 1.12rem; }
       .report-stats > div { padding-block: .4rem; }
       .question-context-image { max-height: 14rem; }
     }
     @media (max-width: 29rem) {
       .topbar { gap: .45rem; }
-      .topbar:has(.top-hud:not([hidden])) .u447 { --sky-scale: .43; }
       .help-trigger span { display: none; }
       .help-trigger .icon { width: 1.5rem; height: 1.5rem; }
       .hud-pill { display: grid; text-align: center; line-height: 1.35; font-size: .8rem; }
@@ -1290,9 +1207,7 @@
       .jump-list { gap: .55rem .6rem; }
       .upcoming > div { font-size: .87rem; padding-inline: .7rem; gap: .45rem; }
       .upcoming .subject-icon { width: 1.45rem; height: 1.45rem; }
-      .topbar:has(.top-hud:not([hidden])) #brandMark { width: 1.75rem; height: 1.75rem; }
       .top-hud { gap: .65rem; }
-      .topbar:has(.top-hud:not([hidden])) #brandName { font-size: 1.05rem; }
       .stat-row > div { font-size: .76rem; }
     }
     @media (max-width: 35rem) {
@@ -1330,13 +1245,11 @@
     }
     @media (max-width: 23rem) {
       .topbar { gap: .35rem; }
-      .brand { gap: .3rem; }
       .top-hud { gap: .45rem; }
       .hud-pill strong { font-size: .875rem; }
     }
     @media (max-width: 22rem) {
       .lb-controls { grid-template-columns: 1fr; }
-      .topbar:has(.top-hud:not([hidden])) #brandMark, #brandSub { display: none; }
       .review-head h2 { font-size: 1rem; }
       #errorsOnly { padding-inline: .5rem; }
     }
@@ -1472,34 +1385,6 @@
     @media (max-height: 21rem) {
       .u408-m { max-height: calc(100dvh - 5.5rem); overflow-y: auto; overscroll-behavior: contain; }
     }
-    @media (max-width: 62rem) {
-      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) #brandSub { display: none; }
-    }
-    @media (max-width: 35rem) {
-      .topbar:has(.u408:not([hidden])) #brandSub { display: none; }
-      .topbar:has(.u408:not([hidden])) .hud-pill { display: grid; line-height: 1.35; text-align: center; }
-    }
-    @media (max-width: 32rem) {
-      .topbar:has(.u408:not([hidden])) .help-trigger span { display: none; }
-      .top-hud[hidden] ~ .u408 { margin-left: .25rem; }
-      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) #brandMark { display: none; }
-    }
-    @media (max-width: 26rem) {
-      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) { gap: .35rem; }
-      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) .u447 { --sky-scale: .39; }
-      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) #brandName { font-size: 1rem; }
-      .topbar:has(.u408:not([hidden])) .top-hud { gap: .45rem; }
-      .topbar:has(.u408:not([hidden])) .hud-pill strong { font-size: .875rem; }
-    }
-    @media (max-width: 23.5rem) {
-      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) .u447 { --sky-scale: .35; }
-      .topbar:has(.u408:not([hidden])) .top-hud { gap: .35rem; }
-    }
-    @media (max-width: 22.4rem) {
-      .topbar:has(.top-hud:not([hidden]) ~ .u408:not([hidden])) .brand { display: none; }
-      .topbar:has(.u408:not([hidden])) .u447 { --sky-scale: .4; }
-    }
-
     #loginNote, #nicknameHint, .attempt-meta { font-size: .84rem; color: var(--muted); }
     #loginNote.error, #accountNotice, #saveNotice.error { color: var(--bad); }
     .profile-strip, .attempt-top, .attempt-meta, #saveRow {
@@ -1525,10 +1410,6 @@
     #saveRow { margin-top: .75rem; color: var(--muted); font-size: .93rem; }
     #saveRow .quiet-button { min-height: 44px; padding: 0; font-size: inherit; }
     @media (max-width: 49rem) {
-      #homeScreen.active { display: flex; flex-direction: column; }
-      .home-intro { display: contents; }
-      #homeTitle { order: -2; margin-block: 2rem; }
-      .covers, .lb-entry { order: -1; }
       .account-entry { margin: 1.4rem auto 0; }
       #homeScreen .section-rule { margin-top: 1.25rem; }
       #myAccount { padding: 1rem; }
@@ -1541,7 +1422,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-      button:enabled:active, .cover:hover, .cover:hover .art, .cover:hover .cover-link .icon, .exam-card:hover, .primary-button:enabled:hover { transform: none; }
+      button:enabled:active, .exam-card:hover, .primary-button:enabled:hover { transform: none; }
     }
   </style>
   <script>
@@ -1588,10 +1469,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Noto+Sans+Math&amp;family=Roboto:wght@500&amp;display=swap">
   <link rel="stylesheet" href="acrux.css">
   <link rel="stylesheet" href="weekly/challenge.css">
+  <link rel="stylesheet" href="track.css">
+  <link rel="stylesheet" href="matches/play.css">
 </head>
 <body>
 
-  <!-- Hình bìa vẽ theo cùng nét mực. Dùng lại ở trang chọn môn và thiết lập. -->
+  <!-- Biểu tượng và huy hiệu dùng chung của Đường đua. -->
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <symbol id="book" viewBox="0 0 40 40">
@@ -1648,154 +1531,69 @@
       <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
         <circle cx="2" cy="2" r="1.4" fill="var(--pen)"/>
       </pattern>
-      <symbol id="archive" viewBox="0 0 280 260">
-        <g stroke="var(--pen)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(9 140 130)">
-          <path fill="var(--pen)" d="M50 57h186v141q0 29-25 29H44q18-12 13-39Z"/>
-          <path fill="var(--paper)" d="M30 48q0-21 24-21h164q-17 8-17 32v134H30Z"/>
-          <path fill="var(--amber)" d="M201 66V46a19 19 0 0 1 38 0v20ZM33 174h163a25 25 0 0 0 13 48H33a24 24 0 0 1 0-48Z"/>
-          <path fill="none" d="M58 86l55-32 55 32ZM65 96h96M74 99v35m25-35v35m28-35v35m25-35v35m-87 2h96m-107 11h118M27 192h105M35 204h48"/>
-          <circle cx="191" cy="165" r="29" fill="var(--coral)"/>
-          <path d="m191 148 5 11 12 1-9 9 2 12-10-6-11 6 2-12-8-9 12-1Z" fill="var(--amber)" stroke-width="3"/>
-        </g>
-      </symbol>
-      <symbol id="lab-flask" viewBox="0 0 280 260">
-        <g stroke="var(--pen)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(9 140 130)">
-          <path fill="var(--pen)" d="M123 50h59v60l64 99q8 24-18 24H67q-25-4-20-27l76-96Z"/>
-          <path fill="var(--paper)" d="M112 40h60v65l66 99q6 19-15 19H58q-21 0-14-19l68-99Z"/>
-          <rect x="99" y="31" width="86" height="20" rx="8" fill="var(--sky)"/>
-          <path fill="var(--sky)" d="M95 148q24-13 46 0t48 0l37 61H56Z"/>
-          <path fill="none" d="M112 76h24m-24 17h16m-19 18h25m-36 17h18"/>
-          <circle fill="var(--paper)" cx="120" cy="181" r="12"/><circle fill="var(--paper)" cx="161" cy="166" r="6"/>
-          <circle fill="var(--amber)" cx="211" cy="77" r="17"/><circle fill="var(--paper)" cx="230" cy="33" r="8"/>
-          <path d="M49 62v40M29 82h40m151 43v24m-12-12h24"/>
-        </g>
-      </symbol>
-      <symbol id="speech" viewBox="0 0 280 260">
-        <g stroke="var(--pen)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-          <g transform="rotate(-9 120 100)">
-            <path fill="var(--pen)" d="M43 39h127q26 0 26 26v71q0 23-23 23H91l-48 32v-32q-25 0-25-24V65q0-26 25-26Z"/>
-            <path fill="var(--paper)" d="M40 30h124q25 0 25 25v70q0 24-25 24H81l-45 30v-30q-25 0-25-24V55q0-25 29-25Z"/>
-            <path d="m57 120 30-66h17l30 66h-18l-6-15H81l-6 15Zm30-30h17l-9-22Z" fill="var(--pen)" fill-rule="evenodd" stroke-width="2"/>
-          </g>
-          <g transform="rotate(9 188 165)">
-            <path fill="var(--amber)" d="M135 99h99a27 27 0 0 1 27 27v54q0 26-27 26v31l-46-31h-53q-25 0-25-26v-54q0-27 25-27Z"/>
-            <path fill="none" stroke-width="12" d="M203 132v45m0-23a22 22 0 1 0-.1 1"/>
-          </g>
-        </g>
-      </symbol>
-      <symbol id="globe" viewBox="0 0 280 260">
-        <g stroke="var(--pen)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-          <ellipse cx="144" cy="226" rx="58" ry="12" fill="var(--pen)"/>
-          <path fill="var(--paper)" d="M92 220q10-18 52-18t52 18Z"/>
-          <path fill="none" stroke-width="8" d="M144 188v16"/>
-          <path fill="none" stroke-width="7" d="M193 40a90 90 0 0 1-94 146"/>
-          <g transform="rotate(-14 140 112)">
-            <circle cx="144" cy="116" r="72" fill="var(--pen)"/>
-            <circle cx="138" cy="110" r="72" fill="var(--sky)"/>
-            <path fill="var(--paper)" d="M92 78q18-12 34 2 10 9 4 23-8 14 6 23 16 10 10 29-7 16-24 12-16-4-20-23-4-17-16-24-11-8 6-42Zm73-14q19 6 25 25-4 15-17 16-14 2-14-14 0-15 6-27Z"/>
-            <ellipse cx="138" cy="110" rx="34" ry="72" fill="none" stroke-width="3.2" opacity=".75"/>
-            <path fill="none" stroke-width="3.2" opacity=".75" d="M67 110h142M77 76h122M77 144h122"/>
-          </g>
-          <circle cx="216" cy="64" r="21" fill="var(--coral)"/>
-          <path fill="var(--amber)" stroke-width="2.6" d="m216 49 4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/>
-        </g>
-      </symbol>
-      <symbol id="scales" viewBox="0 0 280 260">
-        <g stroke="var(--pen)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(6 140 130)">
-          <rect x="82" y="208" width="124" height="20" rx="8" fill="var(--pen)"/>
-          <rect x="76" y="201" width="124" height="20" rx="8" fill="var(--paper)"/>
-          <rect x="130" y="64" width="16" height="137" fill="var(--paper)"/>
-          <path fill="var(--amber)" d="M56 72h164a8 8 0 0 1 0 16H56a8 8 0 0 1 0-16Z"/>
-          <circle cx="138" cy="58" r="15" fill="var(--coral)"/>
-          <path fill="none" stroke-width="4" d="M68 88 44 148m24-60 24 60m120-60-24 60m24-60 24 60"/>
-          <path fill="var(--amber)" d="M36 148h64a32 24 0 0 1-64 0Zm140 0h64a32 24 0 0 1-64 0Z"/>
-          <circle cx="214" cy="136" r="13" fill="var(--paper)"/>
-          <rect x="52" y="128" width="32" height="20" rx="4" fill="var(--paper)"/>
-        </g>
-      </symbol>
-      <symbol id="computer" viewBox="0 0 280 260">
-        <g id="computer-base" fill="none" stroke="var(--pen)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 117a106 106 0 1 1 116 116L41 198Z" fill="url(#dots)" opacity=".32" stroke="none"/>
-          <g transform="rotate(-9 140 130)">
-            <!-- Máy tính và bàn phím -->
-            <path d="M36 168h143l49 17-32 9-121 9Z" fill="var(--pen)" stroke="none"/>
-            <path d="m197 152 22 1c52 1 46 47 18 51" stroke-width="3"/>
-            <path d="m64 160 132 3v18l-10 6H64Z" fill="var(--sky)"/>
-            <path d="m186 187 10-6v-18h-10Z" fill="var(--pen)"/>
-            <path d="M53 31h139q8 0 14 6l22 23q5 5 4 12l-9 85q-1 9-9 11l-33 5Z" fill="var(--sky)"/>
-            <path d="m203 160 2-104 26 10-9 91-21 11-19 4Z" fill="var(--pen)"/>
-            <rect x="44" y="31" width="157" height="142" rx="13" fill="var(--paper)"/>
-            <rect x="56" y="43" width="133" height="101" rx="15" fill="var(--sky)" stroke-width="3"/>
-            <rect x="62" y="49" width="126" height="94" rx="13" fill="var(--pen)"/>
-            <path d="M70 115V69q0-12 13-12h55" stroke="var(--screen-shine)" stroke-width="4"/>
-            <path d="m99 79-20 16 20 16m47-32 20 16-20 16m-15-44-18 56" stroke-width="8" stroke="var(--sky)"/>
-            <path d="M58 157h19m65 0h42" stroke-width="5"/>
-            <circle cx="88" cy="157" r="3.5" fill="var(--coral)" stroke-width="2"/>
-            <path d="M50 188h135l-21 34H15v-8Z" fill="var(--paper)"/>
-            <path d="m185 188 1 10-22 26H16l-2-9h149Z" fill="var(--pen)"/>
-            <path d="M49 195h121m-130 7h123" stroke-width="4.4" stroke-dasharray="6 6"/>
-            <path d="M32 209h14m12 0h69m11 0h15" stroke-width="4"/>
-            <path d="M202 202q18-14 36-3 11 11-8 27l-9 6h-28q-15-3 9-30Z" fill="var(--paper)"/>
-            <path d="m194 212 38 2m-9-18-10 16" stroke-width="3"/>
-            <path d="M240 201q7 15-11 29l-9 4h-28l24-5Z" fill="var(--pen)" stroke-width="2"/>
-          </g>
-          <path d="M23 22v22M12 33h22m199-17v18m-9-9h18m1 75h20m-10-10v20" stroke-width="3.5"/>
-          <path d="m21 125 10 8m-19 12 13 3m-9 21 11-5"/>
-        </g>
-        <path id="cursor" d="m186 115 65 39-28 5-12 26Z" fill="var(--coral)" stroke="var(--pen)" stroke-width="4" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="geometry" viewBox="0 0 280 260">
-        <g id="geometry-base" fill="none" stroke="var(--pen)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="148" cy="135" r="107" fill="url(#dots)" opacity=".32" stroke="none"/>
-          <g transform="rotate(10 138 117)">
-            <path d="m48 64 78-43 81 43v88l-81 42-78-42Z" fill="var(--paper)"/>
-            <path d="m48 64 78 42 81-42v88l-81 42-78-42Z" fill="var(--amber)"/>
-            <path d="m126 106 81-42v88l-81 42Z" fill="var(--paper)"/>
-            <path d="M126 21v87l81 44m-81-44-78 44" stroke-dasharray="5 7" stroke-width="2.7"/>
-            <path d="m48 64 159 88M126 106l81 46" stroke-width="2.2"/>
-            <path d="M126 21 48 64v88l78 42 81-42V64Z"/>
-            <path d="m48 64 78 42 81-42m-81 42v88"/>
-            <g fill="var(--pen)" stroke-width="2">
-              <circle cx="48" cy="64" r="5"/><circle cx="126" cy="21" r="5"/><circle cx="207" cy="64" r="5"/>
-              <circle cx="207" cy="152" r="5"/><circle cx="126" cy="106" r="5"/><circle cx="48" cy="152" r="5"/>
-            </g>
-          </g>
-          <!-- Thước ê ke và bút chì -->
-          <g transform="rotate(-11 130 185)">
-            <path d="M24 232V102l204 130Z" fill="var(--pen)" stroke-width="6"/>
-            <path d="M28 225V96l204 129Z" fill="var(--paper)"/>
-            <path d="M57 197v-51l80 51Z" fill="var(--amber)"/>
-            <path d="M57 197v-51l80 51h-13l-61-39v39Z" fill="var(--pen)" stroke-width="2"/>
-            <path d="M40 225v-15m10 15v-8m10 8v-8m10 8v-8m10 8v-8m10 8v-15m10 15v-8m10 8v-8m10 8v-8m10 8v-8m10 8v-15m10 15v-8m10 8v-8m10 8v-8m10 8v-8m10 8v-15" stroke-width="2.5"/>
-            <path d="M39 139v73" stroke-width="2.5"/>
-          </g>
-          <path d="M28 31v26M15 44h26m153-24v15m-7-7h14M244 169v25m-12-13h24" stroke-width="3.5"/>
-          <path d="M39 72Q16 84 11 111l-5-12m5 12 12-6" stroke-width="3"/>
-        </g>
-        <g id="pencil" transform="translate(-17 -3) rotate(33 218 132)" fill="none" stroke="var(--pen)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <path fill="var(--coral)" d="M204 35q0-6 7-6h16q6 0 6 6v167l-14 36-15-36Z"/>
-          <path d="M211 63v138m12-138v138" stroke-width="2.5"/>
-          <path d="M204 197q7-9 14 0 7-9 15 0v5l-14 36-15-36Zm0-150h29v14h-29Z" fill="var(--paper)"/>
-          <path d="m213 222 6 16 6-16Z" fill="var(--pen)"/>
-        </g>
-      </symbol>
+      <symbol id="geometry" viewBox="0 0 84 90"><path d="M4 18 42 3l38 15-5 42-33 26L9 60Z" fill="var(--team)" stroke="var(--rim)" stroke-width="3.5"/>
+      <path d="M10 22 42 10l32 12-5 35-27 21-27-21Z" fill="none" stroke="var(--crest)" stroke-width="2" opacity=".8"/>
+      <path d="M10 22 42 10v68L15 57Z" fill="white" opacity=".11"/>
+      <path d="M10 47 32 10l22 37H10ZM25 39l7-13 7 13z" transform="translate(13 12) scale(.91)" stroke="var(--crest)" stroke-width="4.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="m36 66 6-4 6 4-6 5Z" fill="var(--crest)"/></symbol>
+      <symbol id="computer" viewBox="0 0 84 90"><path d="M4 18 42 3l38 15-5 42-33 26L9 60Z" fill="var(--team)" stroke="var(--rim)" stroke-width="3.5"/>
+      <path d="M10 22 42 10l32 12-5 35-27 21-27-21Z" fill="none" stroke="var(--crest)" stroke-width="2" opacity=".8"/>
+      <path d="M10 22 42 10v68L15 57Z" fill="white" opacity=".11"/>
+      <path d="M22 21 10 32l12 11m20-22 12 11-12 11M37 14 27 50" transform="translate(13 12) scale(.91)" stroke="var(--crest)" stroke-width="4.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="m36 66 6-4 6 4-6 5Z" fill="var(--crest)"/></symbol>
+      <symbol id="archive" viewBox="0 0 84 90"><path d="M4 18 42 3l38 15-5 42-33 26L9 60Z" fill="var(--team)" stroke="var(--rim)" stroke-width="3.5"/>
+      <path d="M10 22 42 10l32 12-5 35-27 21-27-21Z" fill="none" stroke="var(--crest)" stroke-width="2" opacity=".8"/>
+      <path d="M10 22 42 10v68L15 57Z" fill="white" opacity=".11"/>
+      <path d="M11 25h42L32 13 11 25Zm6 6v10m10-10v10m10-10v10m10-10v10M10 48h44" transform="translate(13 12) scale(.91)" stroke="var(--crest)" stroke-width="4.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="m36 66 6-4 6 4-6 5Z" fill="var(--crest)"/></symbol>
+      <symbol id="lab-flask" viewBox="0 0 84 90"><path d="M4 18 42 3l38 15-5 42-33 26L9 60Z" fill="var(--team)" stroke="var(--rim)" stroke-width="3.5"/>
+      <path d="M10 22 42 10l32 12-5 35-27 21-27-21Z" fill="none" stroke="var(--crest)" stroke-width="2" opacity=".8"/>
+      <path d="M10 22 42 10v68L15 57Z" fill="white" opacity=".11"/>
+      <path d="M22 12h20m-16 0v14L14 45q-2 6 4 6h28q6 0 4-6L38 26V12M20 36h24m-16 7h.6m7 2h.6" transform="translate(13 12) scale(.91)" stroke="var(--crest)" stroke-width="4.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="m36 66 6-4 6 4-6 5Z" fill="var(--crest)"/></symbol>
+      <symbol id="speech" viewBox="0 0 84 90"><path d="M4 18 42 3l38 15-5 42-33 26L9 60Z" fill="var(--team)" stroke="var(--rim)" stroke-width="3.5"/>
+      <path d="M10 22 42 10l32 12-5 35-27 21-27-21Z" fill="none" stroke="var(--crest)" stroke-width="2" opacity=".8"/>
+      <path d="M10 22 42 10v68L15 57Z" fill="white" opacity=".11"/>
+      <path d="M10 16h44v26H32L20 51v-9H10zM24 34l5-12 5 12m-8-3h6m8-7v10" transform="translate(13 12) scale(.91)" stroke="var(--crest)" stroke-width="4.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="m36 66 6-4 6 4-6 5Z" fill="var(--crest)"/></symbol>
+      <symbol id="globe" viewBox="0 0 84 90"><path d="M4 18 42 3l38 15-5 42-33 26L9 60Z" fill="var(--team)" stroke="var(--rim)" stroke-width="3.5"/>
+      <path d="M10 22 42 10l32 12-5 35-27 21-27-21Z" fill="none" stroke="var(--crest)" stroke-width="2" opacity=".8"/>
+      <path d="M10 22 42 10v68L15 57Z" fill="white" opacity=".11"/>
+      <path d="M51 31a19 19 0 1 1-38 0 19 19 0 1 1 38 0M13 31h38M32 12q-16 18 0 38 16-20 0-38" transform="translate(13 12) scale(.91)" stroke="var(--crest)" stroke-width="4.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="m36 66 6-4 6 4-6 5Z" fill="var(--crest)"/></symbol>
+      <symbol id="scales" viewBox="0 0 84 90"><path d="M4 18 42 3l38 15-5 42-33 26L9 60Z" fill="var(--team)" stroke="var(--rim)" stroke-width="3.5"/>
+      <path d="M10 22 42 10l32 12-5 35-27 21-27-21Z" fill="none" stroke="var(--crest)" stroke-width="2" opacity=".8"/>
+      <path d="M10 22 42 10v68L15 57Z" fill="white" opacity=".11"/>
+      <path d="M32 13v36M21 50h22M11 20l21-3 21 3M17 21 9 36h16l-8-15M47 21l-8 15h16l-8-15M9 36q8 11 16 0m14 0q8 11 16 0" transform="translate(13 12) scale(.91)" stroke="var(--crest)" stroke-width="4.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="m36 66 6-4 6 4-6 5Z" fill="var(--crest)"/></symbol>
+      <symbol id="t-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+      <symbol id="t-edit" viewBox="0 0 24 24"><path d="M4 7v14h14V15M4 7V3h8m-4 13 1-4L19 2l3 3-10 10zM16 5l3 3"/></symbol>
+      <symbol id="t-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v2a5 5 0 0 0 5 5M18 5h4v2a5 5 0 0 1-5 5m-5 2v4m-5 3h10l-2-3H9z"/></symbol>
+      <symbol id="t-bars" viewBox="0 0 24 24"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></symbol>
+      <symbol id="t-user" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0"/></symbol>
+      <symbol id="t-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="t-peers" viewBox="0 0 24 24"><path d="M10 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM1 20v-1a6 6 0 0 1 12 0v1M15 5a3 3 0 1 1 0 6m2 3a6 6 0 0 1 5 6"/></symbol>
+      <symbol id="t-bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+      <symbol id="t-flag" viewBox="0 0 24 24"><path d="M5 22V3m0 1c5-4 9 4 16 0v10c-7 4-11-4-16 0"/></symbol>
+      <symbol id="t-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+      <symbol id="t-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+      <symbol id="t-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+      <symbol id="t-repeat" viewBox="0 0 24 24"><path d="M4 6v6h6M4 12a8 8 0 1 1 3 6"/></symbol>
+      <symbol id="t-time" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 1h6m-3 0v3m0 4v5l3 2M18 6l2-2"/></symbol>
     </defs>
   </svg>
   <header class="shell topbar">
-    <div class="brand" id="brand">
-      <svg id="brandMark" aria-hidden="true" viewBox="0 0 40 40"><use href="#book"/></svg>
-      <span id="brandName">Ôn tập</span>
-      <span id="brandSub">Lớp 11</span>
-    </div>
-    <button id="askAcrux" class="ask-link" type="button" aria-haspopup="dialog" hidden>
-      <svg width="22" height="22" aria-hidden="true"><use href="#acruxMark"/></svg>Hỏi Acrux
+    <button type="button" class="track-logo" id="brand" aria-label="Ôn tập 11 · Trang chủ"><svg viewBox="0 0 46 36" aria-hidden="true" focusable="false" ><path fill="currentColor" d="M8 4h16l-8 28H0zM28 4h16l-8 28H20z"/><path d="M0 15h11m-11 6h8" stroke="var(--base)" stroke-width="3"/></svg><span>Ôn tập <b>11</b></span></button>
+    <nav id="trackNav" aria-label="Điều hướng chính">
+      <button type="button" data-destination="home"><svg class="icon" aria-hidden="true"><use href="#t-grid"/></svg>Môn học</button>
+      <button type="button" data-destination="exam"><svg class="icon" aria-hidden="true"><use href="#t-edit"/></svg>Làm bài</button>
+      <button type="button" data-destination="weekly"><svg class="icon" aria-hidden="true"><use href="#t-trophy"/></svg>Thử thách</button>
+      <button type="button" data-destination="result"><svg class="icon" aria-hidden="true"><use href="#t-bars"/></svg>Kết quả</button>
+    </nav>
+    <button id="askAcrux" aria-label="Hỏi Acrux" title="Hỏi Acrux" class="ask-link" type="button" aria-haspopup="dialog" hidden>
+      <svg width="22" height="22" aria-hidden="true"><use href="#acruxMark"/></svg><span>Hỏi Acrux</span>
     </button>
     <button class="help-trigger" id="openGuide" aria-label="Hướng dẫn" aria-haspopup="dialog" type="button"><svg class="icon" aria-hidden="true"><use href="#help"/></svg><span>Hướng dẫn</span></button>
-    <div class="top-hud" id="topHud" hidden>
-      <span class="hud-pill streak">Chuỗi <strong id="hudStreak"></strong></span>
-      <span class="hud-pill score">Điểm <strong id="hudScore"></strong></span>
-      <button class="icon-button" id="soundButton" type="button" aria-label="Bật âm thanh"><svg class="icon on" aria-hidden="true"><use href="#sound-on"/></svg><svg class="icon off" aria-hidden="true"><use href="#sound-off"/></svg></button>
-    </div>
     <!-- Lucian UX/UI Prompt #447 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#447 -->
     <button type="button" class="u447" role="switch" aria-checked="false" aria-label="Chế độ tối">
       <span class="u447-b" aria-hidden="true">
@@ -1807,6 +1605,7 @@
         <span class="u447-th"><svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="22" cy="24" r="6.5"/><circle cx="40" cy="38" r="8"/><circle cx="39" cy="18" r="3.6"/></svg></span>
       </span>
     </button>
+    <button type="button" id="guestLink" aria-label="Đăng nhập" title="Đăng nhập"><svg class="icon" aria-hidden="true"><use href="#t-user"/></svg><span>Khách</span></button>
     <!-- Lucian UX/UI Prompt #408 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#408 -->
     <div class="u408" id="accountMenu" hidden>
       <button type="button" class="u408-av" id="accountAvatar" aria-label="Menu tài khoản" aria-haspopup="menu" aria-controls="accountItems" aria-expanded="false">
@@ -1833,8 +1632,60 @@
 
   <main class="shell">
     <section class="screen active" id="homeScreen" aria-labelledby="homeTitle">
-      <div class="home-intro">
-        <h1 class="headline" id="homeTitle">Chọn môn <span class="underlined">học<svg aria-hidden="true"><use href="#swoosh"/></svg></span></h1>
+      <button id="openWeekly" type="button" class="race-banner race-blue">
+        <span class="race-copy">
+          <span class="race-label"><svg class="icon" aria-hidden="true"><use href="#t-trophy"/></svg><span id="weekLabel">20 câu mỗi môn</span></span>
+          <strong>Thử thách <em>tuần</em></strong>
+          <span class="race-go">Vào đường đua <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+        </span>
+        <img src="weekly/runner.svg" width="360" height="256" alt="">
+      </button>
+      <div class="track-section">
+        <h1 class="headline" id="homeTitle">Chọn môn</h1>
+        <span>Học kỳ 1</span>
+      </div>
+      <div class="team-grid">
+        <button type="button" class="team-card team0" id="toanSubject">
+          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#geometry"/></svg>
+          <span><b>Toán</b><small id="toanCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+        </button>
+        <button type="button" class="team-card team1" id="tinHocSubject">
+          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#computer"/></svg>
+          <span><b>Tin học</b><small id="tinHocCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+        </button>
+        <button type="button" class="team-card team2" id="lichSuSubject">
+          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#archive"/></svg>
+          <span><b>Lịch sử</b><small id="lichSuCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+        </button>
+        <button type="button" class="team-card team3" id="hoaHocSubject">
+          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#lab-flask"/></svg>
+          <span><b>Hóa học</b><small id="hoaHocCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+        </button>
+        <button type="button" class="team-card team4" id="tiengAnhSubject">
+          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#speech"/></svg>
+          <span><b>Tiếng Anh</b><small id="tiengAnhCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+        </button>
+        <button type="button" class="team-card team5" id="diaLiSubject">
+          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#globe"/></svg>
+          <span><b>Địa lí</b><small id="diaLiCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+        </button>
+        <button type="button" class="team-card team6" id="gdktplSubject">
+          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#scales"/></svg>
+          <span><b>GDKT&amp;PL</b><small id="gdktplCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+        </button>
+      </div>
+      <div class="home-games">
+        <button type="button" id="newMatch"><svg class="icon" aria-hidden="true"><use href="#t-peers"/></svg>Thách đấu</button>
+        <button type="button" id="myMatches"><svg class="icon" aria-hidden="true"><use href="#t-flag"/></svg>Trận của tôi</button>
+      </div>
+      <button class="lb-entry" id="openLeaderboard" type="button">
+        <span class="lb-entry-icon" aria-hidden="true"><svg class="icon"><use href="#podium"/></svg></span>
+        <span class="lb-entry-copy">
+          <strong>Bảng xếp hạng</strong>
+          <span>Xem thứ hạng theo môn và đề</span>
+        </span>
+        <span class="lb-entry-action"><span>Xem bảng</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+      </button>
         <div class="account-entry" id="googleBox">
           <!-- Lucian UX/UI Prompt #401 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#401 -->
           <div class="u401">
@@ -1849,71 +1700,6 @@
             <p id="loginNote" role="status">Đăng nhập để lưu kết quả và xếp hạng.</p>
           </div>
         </div>
-      </div>
-      <button id="openWeekly" type="button" class="race-banner race-blue">
-        <span class="race-copy">
-          <span class="race-label" id="weekLabel">20 câu mỗi môn</span>
-          <strong>Thử thách <em>tuần</em></strong>
-          <span class="race-go">Vào đường đua <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-        </span>
-        <img src="weekly/runner.svg" width="360" height="256" alt="">
-      </button>
-      <div class="covers">
-        <button class="cover" id="tinHocSubject" type="button">
-          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="tinHocCount"></span></span>
-          <span class="subject-name">Tin học</span>
-          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-          <svg class="art" viewBox="0 0 280 260" aria-hidden="true">
-            <use href="#computer-base"/><use class="cover-cursor" href="#cursor"/>
-          </svg>
-        </button>
-        <button class="cover" id="toanSubject" type="button">
-          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="toanCount"></span></span>
-          <span class="subject-name">Toán</span>
-          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-          <svg class="art" viewBox="0 0 280 260" aria-hidden="true">
-            <use href="#geometry-base"/><use class="cover-pencil" href="#pencil"/>
-          </svg>
-        </button>
-        <button class="cover cover-small" id="lichSuSubject" type="button">
-          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="lichSuCount"></span></span>
-          <span class="subject-name">Lịch sử</span>
-          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-          <svg class="art" viewBox="0 0 280 260" aria-hidden="true"><use href="#archive"/></svg>
-        </button>
-        <button class="cover cover-small" id="hoaHocSubject" type="button">
-          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="hoaHocCount"></span></span>
-          <span class="subject-name">Hóa học</span>
-          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-          <svg class="art" viewBox="0 0 280 260" aria-hidden="true"><use href="#lab-flask"/></svg>
-        </button>
-        <button class="cover cover-small cover-language" id="tiengAnhSubject" type="button">
-          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="tiengAnhCount"></span></span>
-          <span class="subject-name">Tiếng Anh</span>
-          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-          <svg class="art" viewBox="0 0 280 260" aria-hidden="true"><use href="#speech"/></svg>
-        </button>
-        <button class="cover cover-small cover-pair" id="diaLiSubject" type="button">
-          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="diaLiCount"></span></span>
-          <span class="subject-name">Địa lí</span>
-          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-          <svg class="art" viewBox="0 0 280 260" aria-hidden="true"><use href="#globe"/></svg>
-        </button>
-        <button class="cover cover-small cover-pair cover-language" id="gdktplSubject" type="button" title="Giáo dục kinh tế và pháp luật">
-          <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="gdktplCount"></span></span>
-          <span class="subject-name">GDKT&amp;PL</span>
-          <span class="cover-link">Chọn đề <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-          <svg class="art" viewBox="0 0 280 260" aria-hidden="true"><use href="#scales"/></svg>
-        </button>
-      </div>
-      <button class="lb-entry" id="openLeaderboard" type="button">
-        <span class="lb-entry-icon" aria-hidden="true"><svg class="icon"><use href="#podium"/></svg></span>
-        <span class="lb-entry-copy">
-          <strong>Bảng xếp hạng</strong>
-          <span>Xem thứ hạng theo môn và đề</span>
-        </span>
-        <span class="lb-entry-action"><span>Xem bảng</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-      </button>
       <h2 class="section-rule">Sắp có</h2>
       <div class="upcoming">
         <div><svg class="icon subject-icon" aria-hidden="true"><use href="#atom"/></svg>Vật lí<svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
@@ -1923,7 +1709,8 @@
 
     <section class="screen" id="examScreen" aria-labelledby="examTitle">
       <button class="back" id="backToHome" type="button"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn môn</button>
-      <h1 class="headline" id="examTitle">Chọn đề <span class="underlined"><span id="subjectTitle"></span><svg aria-hidden="true"><use href="#swoosh"/></svg></span></h1>
+      <div class="exam-title"><svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use id="examCrest"/></svg><h1 class="headline" id="examTitle">Chọn đề <span class="underlined"><span id="subjectTitle"></span><svg aria-hidden="true"><use href="#swoosh"/></svg></span></h1>
+      </div>
       <button class="race-link" type="button" id="weeklySubjectEntry">Thử thách tuần · 20 câu <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
       <section class="semester-section" aria-labelledby="semesterHK1Title">
         <h2 class="section-rule" id="semesterHK1Title">Học kỳ 1</h2>
@@ -1945,7 +1732,7 @@
               <h1 id="pageTitle"></h1>
               <span id="selectedExamTitle"></span>
             </div>
-            <svg class="art" aria-hidden="true"><use id="bookletArt" href="#computer"/></svg>
+            <svg class="art" aria-hidden="true" viewBox="0 0 84 90"><use id="bookletArt" href="#computer"/></svg>
             <div class="stat-row" aria-label="Cấu trúc bộ câu hỏi">
               <div><strong id="mcqCount"></strong>Trắc nghiệm</div>
               <div><strong id="tfCount"></strong>Đúng / Sai</div>
@@ -1996,6 +1783,14 @@
 
     <section class="screen" id="quizScreen" aria-label="Phần làm bài">
       <div class="arena-top">
+        <div class="quiz-title">
+          <div><h1 id="brandName">Ôn tập</h1><small id="brandSub">Lớp 11</small></div>
+          <div class="top-hud" id="topHud" hidden>
+      <span class="hud-pill streak">Chuỗi <strong id="hudStreak"></strong></span>
+      <span class="hud-pill score"><svg class="icon" aria-hidden="true"><use href="#t-bolt"/></svg><strong id="hudScore"></strong> điểm</span>
+      <button class="icon-button" id="soundButton" type="button" aria-label="Bật âm thanh"><svg class="icon on" aria-hidden="true"><use href="#sound-on"/></svg><svg class="icon off" aria-hidden="true"><use href="#sound-off"/></svg></button>
+    </div>
+        </div>
         <div class="progress-line">
           <span id="progressCaption">Đang tải câu hỏi</span>
           <span class="time-left" id="timeLeft" role="timer" hidden></span>
@@ -2024,6 +1819,7 @@
               <div class="meter-row"><span>Tự luận</span><div class="meter-bar"><i id="essayMeter"></i></div><strong id="essayMeterText">0/0</strong></div>
             </div>
           </section>
+          <img alt="" src="weekly/runner.svg" width="360" height="256">
         </details>
       </div>
     </section>
@@ -2031,18 +1827,16 @@
 
     <section class="screen" id="resultScreen" aria-labelledby="resultTitle">
       <button class="back" id="chooseAnother" type="button"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn đề</button>
-      <div class="result-wrap">
-        <div class="report">
-          <div class="report-head">
-            <h1 id="resultTitle">Kết quả</h1>
-            <span id="resultSubject"></span>
-          </div>
+      <div class="track-section"><h1 class="headline" id="resultTitle">Kết quả</h1>
+        <span id="resultSubject"></span>
+      </div>
+      <div class="result-race">
+        <div class="result-wrap">
+          <div class="report">
           <div class="report-body">
-            <div class="marked-score">
-              <svg viewBox="0 0 260 152" aria-hidden="true">
-                <path pathLength="1" d="M210 23C138-4 15 27 12 88c-3 69 179 70 224 6s-61-95-154-71C-5 46-7 125 91 135" />
-              </svg>
-              <strong id="finalScore"></strong>điểm
+            <div class="track-score race-blue">
+              <span>Điểm của bạn</span><strong id="finalScore"></strong>
+              <img src="weekly/cup.svg" alt="">
             </div>
             <div class="report-stats">
               <div><span>Câu đúng</span><strong id="finalCorrect"></strong></div>
@@ -2064,22 +1858,20 @@
           </div>
           <p class="race-status" id="weeklySave" role="status"></p>
           <button id="weeklyRetrySave" class="quiet-button" type="button" hidden>Thử lưu lại</button>
-          <div id="weeklyCompare" hidden>
-            <div class="race-duel">
-              <div><span>Bạn</span><strong id="raceYourScore"></strong><span id="raceYourTime"></span></div>
-              <b>VS</b>
-              <div><span>Người thách</span><strong id="racePeerScore"></strong><span id="racePeerTime"></span></div>
-            </div>
-            <p id="weeklyOutcome"></p>
-            <small id="weeklyVerification"></small>
-          </div>
           <button id="shareWeeklyResult" class="race-button" type="button">Thách bạn <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
         </section>
+        <section class="match-panel" id="matchResult" aria-label="Thành tích thách đấu" hidden></section>
         <div class="result-actions">
+          <button class="secondary-button" id="resultChallenge" type="button"><svg class="icon" aria-hidden="true"><use href="#t-peers"/></svg>Thách đấu</button>
           <button class="primary-button" id="resultDetailsToggle" type="button" aria-expanded="false" aria-controls="reviewList">Xem kết quả</button>
           <button class="secondary-button" id="restartButton" type="button">Ôn lại lượt này</button>
           <button class="secondary-button" id="settingsButton" type="button">Đổi phần ôn</button>
         </div>
+      </div>
+        <section class="review-board">
+          <h2>Chữa bài</h2>
+          <div id="quickReview"></div>
+        </section>
       </div>
       <section class="result-list" id="reviewList" aria-label="Kết quả từng câu" hidden>
         <div class="review-head">
@@ -2093,6 +1885,30 @@
       </section>
     </section>
 
+    <section class="screen" id="matchScreen" aria-labelledby="matchTitle">
+      <button class="back" type="button" id="matchBack"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn môn</button>
+      <div class="race-title">
+        <h1 id="matchTitle" tabindex="-1">Thách đấu</h1>
+        <div class="race-tabs" role="group" aria-label="Thách đấu">
+          <button type="button" id="matchNewTab">Tạo trận</button>
+          <button type="button" id="matchMineTab">Trận của tôi</button>
+        </div>
+      </div>
+      <div class="match-grid">
+        <div class="match-poster race-blue">
+          <span class="race-label"><svg class="icon" aria-hidden="true"><use href="#t-flag"/></svg><span id="matchLabel"></span></span>
+          <h2 id="matchSubjectText"></h2><p id="matchExamText"></p>
+          <img src="weekly/runner.svg" alt="">
+        </div>
+        <div id="matchBody" class="match-panel" aria-busy="false"></div>
+        <aside class="match-rules">
+          <h2>Luật thách đấu</h2>
+          <p>Mỗi người có một lượt. Đồng hồ chạy từ khi bắt đầu đến khi nộp câu cuối. Rời trận giữa chừng sẽ mất lượt.</p>
+          <p>Link dùng được 7 ngày. Nhiều bạn có thể tham gia. Người hoàn thành sẽ thấy biệt danh và kết quả của nhau.</p>
+        </aside>
+      </div>
+    </section>
+
     <section class="screen" id="weeklyScreen" aria-labelledby="weeklyTitle">
       <button type="button" class="back" id="backFromWeekly"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn môn</button>
       <div class="race-title">
@@ -2101,10 +1917,6 @@
           <button type="button" id="thisWeek" aria-pressed="true">Tuần này</button>
           <button type="button" id="lastWeek" aria-pressed="false">Tuần trước</button>
         </div>
-      </div>
-      <div class="race-note" id="inviteNote" hidden>
-        <div><b id="inviteHeading"></b><p id="inviteDetail"></p></div>
-        <button class="quiet-button" type="button" id="leaveInvite">Đóng</button>
       </div>
       <div class="race-grid">
         <div>
@@ -2338,22 +2150,13 @@
     </li>
   </template>
 
-  <dialog id="weeklyShare" aria-labelledby="weeklyShareTitle">
-    <div class="guide-head">
-      <h2 id="weeklyShareTitle">Thách bạn</h2>
-      <form method="dialog"><button class="icon-button" aria-label="Đóng" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
-    </div>
-    <p id="shareSummary"></p>
-    <div id="weeklyLinkBox">
-      <label for="weeklyLink">Liên kết chứa điểm và thời gian của lượt này.</label>
-      <input type="text" id="weeklyLink" readonly spellcheck="false">
-      <div class="race-actions">
-        <button class="race-button" id="copyWeekly" type="button">Sao chép</button>
-        <button class="secondary-button" id="sendWeekly" type="button">Chia sẻ</button>
-      </div>
-      <p class="race-status" id="linkNotice" role="status"></p>
-    </div>
-    <button class="race-button" type="button" id="playToShare" hidden>Làm bài để thách bạn</button>
+  <dialog id="trackNotice" aria-labelledby="noticeHeading">
+    <h2 id="noticeHeading"></h2>
+    <p id="noticeCopy"></p>
+    <form method="dialog" class="race-actions">
+      <button class="secondary-button" value="cancel" autofocus>Đóng</button>
+      <button class="primary-button" id="noticeAction" value="ok"></button>
+    </form>
   </dialog>
 
   <dialog id="guide" aria-labelledby="guideTitle">
@@ -2368,7 +2171,8 @@
       <p>Khi bạn làm trọn một đề sau khi đăng nhập, những người đã đăng nhập khác có thể xem biệt danh và thành tích của bạn. Bảng tổng chỉ cộng lượt tốt nhất của mỗi đề. Đề ngẫu nhiên và lượt ôn từng phần chỉ lưu vào lịch sử cá nhân.</p>
       <p>Chọn một đề để xem <b>Điểm cao nhất</b> hoặc <b>Nhanh nhất</b>. Bảng tốc độ lấy lượt nhanh nhất đạt từ 80% số câu trắc nghiệm đúng.</p>
       <h3>Thi tuần và thách bạn</h3>
-      <p>Chọn <b>Thử thách tuần</b> rồi chọn môn. Đăng nhập và đặt biệt danh trước khi bắt đầu để được xếp hạng. Hết lượt, bấm <b>Thách bạn</b> để gửi đúng bộ câu hỏi kèm điểm và thời gian của bạn. Người nhận làm xong sẽ thấy điểm hai bên. Khách vẫn chơi và so điểm được.</p>
+      <p>Chọn <b>Thử thách tuần</b> rồi chọn môn. Đăng nhập và đặt biệt danh trước khi bắt đầu để được xếp hạng. Hết lượt có xếp hạng, bấm <b>Thách bạn</b> để mời bạn làm cùng 20 câu.</p>
+      <p>Với đề ôn, chọn <b>Thách đấu</b> và làm một lượt mới. Link xuất hiện khi máy chủ chốt kết quả. Trận chỉ dùng câu chấm tự động. Người nhận đăng nhập rồi bấm bắt đầu. Xem lại ở <b>Trận của tôi</b>.</p>
       <h3>Chọn đề và phần ôn</h3>
       <p>Bạn có thể ôn trọn đề hoặc chọn từng phần. Đề ngẫu nhiên lấy câu hỏi trong cùng môn và học kỳ.</p>
       <h3>Trả lời câu hỏi</h3>
@@ -2395,6 +2199,7 @@
     const LETTERS = ['A', 'B', 'C', 'D'];
     const screens = {
       home: document.getElementById('homeScreen'),
+      match: document.getElementById('matchScreen'),
       weekly: document.getElementById('weeklyScreen'),
       exam: document.getElementById('examScreen'),
       start: document.getElementById('startScreen'),
@@ -2545,10 +2350,11 @@
       const subject = isHome ? 'Ôn tập' : isLeaderboard ? 'Bảng xếp hạng' : 'Ôn tập ' + selectedSubject + ' 11';
       const subtitle = isHome ? 'Chọn môn' : isLeaderboard ? lbState.subject : activeExam ? 'HK ' + activeExam.semester + ' · ' + activeExam.title : 'Chọn đề';
       document.title = subject + ' · ' + subtitle;
+      if (screen === 'match') document.title = 'Thách đấu · Ôn tập 11';
       if (screen === 'weekly') document.title = 'Thử thách tuần · Ôn tập 11';
       document.body.dataset.subject = isHome ? '' : isLeaderboard ? lbState.subject : selectedSubject;
       $('brandName').textContent = quiz ? selectedSubject : 'Ôn tập';
-      $('brandSub').textContent = quiz ? subtitle : 'Lớp 11';
+      $('brandSub').textContent = quiz && activeExam.match ? 'Thách đấu · ' + activeExam.title : quiz ? subtitle : 'Lớp 11';
       $('openGuide').hidden = quiz;
       $('askAcrux').hidden = quiz || !window.acrux;
     }
@@ -2712,6 +2518,8 @@
       setSubjectChrome(name);
       Object.values(screens).forEach(screen => screen.classList.remove('active'));
       screens[name].classList.add('active');
+      document.body.dataset.screen = name;
+      window.trackUI?.screen(name);
       $('topHud').hidden = name !== 'quiz';
       window.scrollTo(0, 0);
     }
@@ -2772,24 +2580,25 @@
     }
     function startSession() {
       if (!activeExam) return;
-      const weekly = !!activeExam.weekly;
-      $('weeklyClock').hidden = !weekly;
-      const range = weekly ? 'all' : $('rangeSelect').value;
+      // Cả hai luồng thi dùng thứ tự gốc, không lấy thiết lập đảo của đề ôn.
+      const fixedSet = !!(activeExam.weekly || activeExam.match);
+      $('weeklyClock').hidden = !fixedSet;
+      const range = fixedSet ? 'all' : $('rangeSelect').value;
       stopTimers();
-      state.autoDelay = weekly ? 800 : { fast: 800, steady: 1500, slow: 2500, manual: 0 }[$('speedSelect').value];
-      state.seconds = weekly ? 0 : Number($('timeSelect').value);
+      state.autoDelay = fixedSet ? 800 : { fast: 800, steady: 1500, slow: 2500, manual: 0 }[$('speedSelect').value];
+      state.seconds = fixedSet ? 0 : Number($('timeSelect').value);
       state.sound = $('soundSetting').checked;
       $('soundButton').setAttribute('aria-pressed', String(state.sound));
       $('soundButton').setAttribute('aria-label', state.sound ? 'Tắt âm thanh' : 'Bật âm thanh');
       const filtered = activeExam.questions.filter(question => range === 'all' || question.type === range);
       if (!filtered.length) return;
-      const source = !weekly && $('shuffleQuestions').checked ? shuffle(filtered) : filtered;
+      const source = !fixedSet && $('shuffleQuestions').checked ? shuffle(filtered) : filtered;
       state.list = source.map(question => {
         const copy = { ...question };
         if (question.type === 'mcq') {
           const keys = Array.isArray(question.answer) ? question.answer : [question.answer];
           const options = question.options.map((text, index) => ({ text, index, correct: keys.includes(index) }));
-          copy.options = !weekly && $('shuffleOptions').checked && !question.fixedOptions ? shuffle(options) : options;
+          copy.options = !fixedSet && $('shuffleOptions').checked && !question.fixedOptions ? shuffle(options) : options;
         }
         return copy;
       });
@@ -2802,7 +2611,7 @@
       $('jumpList').replaceChildren();
       $('sideBest').textContent = '0';
       showScreen('quiz');
-      if (!weekly) studyHistory.start(activeExam, range);
+      if (!fixedSet) studyHistory.start(activeExam, range);
       renderQuestion();
     }
     function updateHUD() {
@@ -2835,13 +2644,14 @@
       const question = state.list[state.index];
       const total = state.list.length;
       const donePercent = Math.round((state.index / total) * 100);
+      window.trackUI?.progress(state.index,total);
       $('progressFill').style.width = donePercent + '%';
       $('progressBar').setAttribute('aria-valuenow', String(donePercent));
       $('progressCaption').textContent = 'Câu ' + (state.index + 1) + ' trên ' + total;
       $('progressPercent').textContent = donePercent + '%';
       const card = $('questionCard');
       card.classList.toggle('has-math', activeExam.subject === 'Toán');
-      const base = '<div class="question-meta"><span class="type-tag">' + TYPE_LABEL[question.type] + '</span><span class="topic-tag">' + escapeHTML(question.topic) + '</span></div>' +
+      const base = '<div class="question-meta"><strong class="question-number">Câu ' + (state.index + 1) + '<small> / ' + total + '</small></strong><span class="type-tag">' + TYPE_LABEL[question.type] + '</span><span class="topic-tag">' + escapeHTML(question.topic) + '</span></div>' +
         questionBody(question);
       if (question.type === 'mcq') renderMCQ(question, base);
       else if (question.type === 'tf') renderTF(question, base);
@@ -3098,7 +2908,10 @@
         if (!result.correct) fitMath($('reviewPanel'));
       }
       recordResult(result);
-      if (activeExam.weekly && state.results.length === state.list.length) weeklyRace.submit();
+      if (state.results.length === state.list.length) {
+        if (activeExam.weekly) weeklyRace.submit();
+        if (activeExam.match) matches.submit();
+      }
       showFeedback(result);
       afterAnswer(result);
     }
@@ -3290,7 +3103,7 @@
       $('progressCaption').textContent = 'Hoàn thành';
       const total = state.list.length;
       const accuracy = total ? Math.round(state.correct / total * 100) : 0;
-      $('finalScore').textContent = state.score.toLocaleString('vi-VN');
+      $('finalScore').textContent = activeExam.match ? '—' : state.score.toLocaleString('vi-VN');
       $('finalCorrect').textContent = state.correct + '/' + total;
       $('finalAccuracy').textContent = accuracy + '%';
       $('resultSubject').textContent = activeExam.subject + ' · ' + activeExam.title;
@@ -3303,10 +3116,18 @@
       $('weeklyResult').hidden = !activeExam.weekly;
       $('settingsButton').textContent = activeExam.weekly ? 'Xem hạng tuần' : 'Đổi phần ôn';
       $('restartButton').textContent = activeExam.weekly ? 'Thi lại' : 'Ôn lại lượt này';
-      if (activeExam.weekly) weeklyRace.result();
+      $('matchResult').hidden = !activeExam.match;
+      $('restartButton').hidden = !!activeExam.match;
+      if (activeExam.match) {
+        $('settingsButton').textContent = 'Trận của tôi';
+        matches.result();
+      } else if (activeExam.weekly) weeklyRace.result();
       else studyHistory.finish(state.score, state.correct, total);
     }
-    $('setupForm').addEventListener('submit', event => { event.preventDefault(); startSession(); });
+    $('setupForm').addEventListener('submit', event => {
+      event.preventDefault();
+      if (screens.start.classList.contains('active') && !activeExam?.match) startSession();
+    });
     function chooseSubject(subject) {
       selectedSubject = subject;
       renderExamList();
@@ -3584,10 +3405,14 @@
       $('soundButton').setAttribute('aria-label', state.sound ? 'Tắt âm thanh' : 'Bật âm thanh');
       toast(state.sound ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
     });
-    $('restartButton').addEventListener('click', () => activeExam.weekly ? weeklyRace.replay() : startSession());
-    $('settingsButton').addEventListener('click', () => activeExam.weekly ? weeklyRace.returnToBoard() : showScreen('start'));
+    $('restartButton').addEventListener('click', () => {
+      if (activeExam.match) return;
+      if (activeExam.weekly) weeklyRace.replay();
+      else startSession();
+    });
+    $('settingsButton').addEventListener('click', () => activeExam.match ? matches.mine() : activeExam.weekly ? weeklyRace.returnToBoard() : showScreen('start'));
     document.addEventListener('keydown', event => {
-      if ($('acruxChat').open) return;
+      if (document.querySelector('dialog[open]')) return;
       if ($('accountMenu').classList.contains('is-open') || $('myAccount').open) return;
       if (!screens.quiz.classList.contains('active') || state.answered) return;
       const question = state.list[state.index];
@@ -3712,7 +3537,9 @@
       const url = new URL(location.href);
       const code = url.searchParams.get('code');
       const failed = url.searchParams.has('error') || new URLSearchParams(url.hash.slice(1)).has('error');
-      if (code || failed) history.replaceState(history.state, '', url.pathname);
+      const matchParam = url.searchParams.get('match');
+      if (code || failed) history.replaceState(history.state, '', url.pathname +
+        (matchParam ? '?match=' + encodeURIComponent(matchParam) : ''));
 
       async function acceptSession(session) {
         // Lúc tải lại, SDK có thể báo cả SIGNED_IN và INITIAL_SESSION cho cùng một phiên.
@@ -3783,13 +3610,18 @@
         sdk.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
         sdk.integrity = 'sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';
         sdk.crossOrigin = 'anonymous';
-        const unavailable = () => loginState('error', 'Không kết nối được. Bạn vẫn có thể ôn như khách.');
+        const unavailable = () => {
+          loginState('error', 'Không kết nối được. Bạn vẫn có thể ôn như khách.');
+          document.dispatchEvent(new Event('study-account'));
+        };
         sdk.onerror = unavailable;
         sdk.onload = () => initializeAuth().catch(unavailable);
         loginState('busy', 'Đang kiểm tra phiên đăng nhập…');
         document.head.append(sdk);
       }
-      button.addEventListener('click', async () => {
+      async function googleSignIn(fromMatch = false, id = null) {
+        if (button.disabled) return;
+        const view = fromMatch ? screens.match : screens.home;
         if (!client) { loadSDK(); return; }
         loginState('busy');
         const revision = authRevision;
@@ -3808,19 +3640,20 @@
           const { data, error } = await client.auth.signInWithOAuth({
             provider: 'google',
             options: {
-              redirectTo: new URL('./', location.href).href,
+              redirectTo: fromMatch && id ? MatchRound.url(location.href,id) : new URL('./',location.href).href,
               queryParams: { prompt: 'select_account' },
               skipBrowserRedirect: true
             }
           });
           if (revision !== authRevision) return;
-          if (!screens.home.classList.contains('active')) { loginState('idle'); return; }
+          if (!view.classList.contains('active')) { loginState('idle'); return; }
           if (error || !data.url) throw error;
           location.assign(data.url);
         } catch {
           if (revision === authRevision) loginState('error', cancelled);
         }
-      });
+      }
+      button.addEventListener('click', () => googleSignIn());
       window.addEventListener('pageshow', event => {
         if (event.persisted && !user) loginState('idle');
       });
@@ -4067,13 +3900,28 @@
         if (error) throw error;
         return data;
       }
-      return { start, finish, leaderboardRows, weeklyRPC,
+      async function matchRPC(action, input, owner) {
+        if (!client) throw new Error('match_unavailable');
+        if (action !== 'preview' && (!owner || owner !== user?.id)) throw new Error('match_login');
+        const call = action === 'preview' ? client.rpc('quiz_match_preview', { p_id: input.id })
+          : client.rpc('quiz_match', { p_action: action, p_input: input });
+        const { data, error } = await call.abortSignal(AbortSignal.timeout(15000));
+        if (owner !== user?.id) throw new Error('match_login');
+        if (error || !data) throw error || new Error('match_unavailable');
+        return data;
+      }
+      return { start, finish, leaderboardRows, weeklyRPC, matchRPC,
+        callback: !!(code || failed), matchLogin: id => googleSignIn(true,id),
+        ready: () => !!user?.id || !button.disabled,
         weeklyUser: () => user && { id: user.id, named: !!user.nickname }, openAccount };
     })();
   </script>
   <script src="weekly/roster.js"></script>
   <script src="weekly/core.js"></script>
   <script src="weekly/challenge.js"></script>
+  <script src="matches/round.js"></script>
+  <script src="matches/play.js"></script>
+  <script src="track.js"></script>
   <script src="acrux-photo.js"></script>
   <script src="acrux.js"></script>
 </body>

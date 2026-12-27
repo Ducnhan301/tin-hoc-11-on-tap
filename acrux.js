@@ -223,7 +223,7 @@ window.acrux = (() => {
     $('acruxPrompts').replaceChildren(...prompts.map(prompt => {
       const button = element('button', prompt);
       button.type = 'button';
-      const arrow = document.querySelector('.cover-link svg').cloneNode(true);
+      const arrow = document.querySelector('.race-go svg').cloneNode(true);
       button.append(arrow);
       button.onclick = () => { input.value = prompt; input.focus(); updateInput(); };
       return button;
@@ -266,7 +266,9 @@ window.acrux = (() => {
     const button = $('askAcrux').cloneNode(true);
     button.removeAttribute('id');
     button.hidden = false;
-    button.lastChild.textContent = 'Hỏi về câu này';
+    button.removeAttribute('title');
+    button.removeAttribute('aria-label');
+    button.querySelector('span').textContent = 'Hỏi về câu này';
     button.onclick = () => open(result, index, pause);
     if (pause) container.prepend(button);
     else container.append(button);

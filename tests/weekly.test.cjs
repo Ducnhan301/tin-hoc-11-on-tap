@@ -51,23 +51,6 @@ test('Đủ 20 câu phân biệt cho mỗi môn, mỗi tuần, thứ tự trùng
   }
 });
 
-test('Liên kết giữ tuần, môn, điểm và thời gian, không mang theo truy vấn đăng nhập', () => {
-  const ref = '31010000-1234-4000-9000-000000000001';
-  for (const key of Object.keys(W.names)) {
-    for (const id of [null, ref]) {
-      const result = {score: 2850, ms: 70600, ref: id};
-      const url = new URL(W.inviteURL('https://example.org/quiz/?code=example#x', key, '2026-12-28', result));
-      assert.equal(url.search, '');
-      assert.deepEqual(W.parseInvite(url.hash,'2027-02-01'),{key, day:'2026-12-28',result});
-      assert.equal(W.parseInvite(url.hash, '2026-12-21'), null);
-    }
-  }
-  for (const suffix of ['toan.2026-12-21.2855.10000','toan.2026-12-22.0.10000','toan.2026-02-30.0.10000',
-    '__proto__.2026-12-21.1500.50000','toan.2026-12-21.1500.-1','toan.2026-12-21.1500.10000.<img>']) {
-    assert.equal(W.parseInvite('#thach=v1.'+suffix, '2027-02-01'), null);
-  }
-});
-
 test('Điểm trước, thời gian sau. Mã nộp chỉ chứa lựa chọn gốc', () => {
   assert(W.compare({score: 2850,ms:47000},{score: 2700,ms:44000}) < 0);
   assert(W.compare({score: 2700,ms:47000},{score: 2700,ms:46999}) > 0);

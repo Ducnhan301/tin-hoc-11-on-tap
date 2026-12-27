@@ -2,39 +2,17 @@
 // Không tái tạo v1 khi có thêm đề. Muốn đổi ngân hàng, tạo phiên bản mới cho liên kết mới.
 const { readFileSync, writeFileSync } = require('node:fs');
 const { join } = require('node:path');
-const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const { names } = require('../weekly/core.js');
 const path = file => join(__dirname, '..', file);
 const read = file => readFileSync(path(file), 'utf8');
 const html = read('index.html');
-const ctx = vm.createContext({ window: {} });
-for (const [, file] of html.matchAll(/<script src="(data\/[\w-]+\.js)"><\/script>/g)) {
-  vm.runInContext(read(file), ctx);
-}
-const normalize = vm.runInContext('(' + html.slice(html.indexOf('function normalizeNumber('),
-  html.indexOf('function shortAnswerHTML(')).trim() + ')', ctx);
-function key(q) {
-  if (q.type === 'tf') {
-    assert.equal(q.statements.length, 4);
-    assert(q.statements.every(v => typeof v.correct === 'boolean'));
-    return 't' + q.statements.map(v => Number(v.correct)).join('');
-  }
-  if (q.type === 'short') {
-    const answer = normalize(q.answer, q);
-    assert(answer && answer.length <= 128);
-    return 's' + answer;
-  }
-  assert.equal(q.type, 'mcq');
-  const indices = [q.answer].flat();
-  assert(indices.length && q.options.length === 4 && indices.every(v => [0, 1, 2, 3].includes(v)));
-  return 'm' + indices.join('');
-}
+const { exams, key } = require('./exam-keys.cjs')(html,read);
 const init = process.argv[2] === '--init';
 const frozen = init ? null : require('../weekly/roster.js');
 const registry = [], keys = [];
 for (const [id, name] of Object.entries(names)) {
-  const pool = ctx.window.examData.filter(e => e.subject === name && e.semester === 1)
+  const pool = exams.filter(e => e.subject === name && e.semester === 1)
     .flatMap(e => e.questions).filter(q => q.type !== 'essay');
   const index = new Map(pool.map(q => [q.id, q]));
   assert.equal(index.size, pool.length);

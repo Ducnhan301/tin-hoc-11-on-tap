@@ -47,24 +47,6 @@ const Weekly = (() => {
   }
   const uuid = value => typeof value === 'string' &&
     /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(value);
-  // Liên kết không chứa mã tài khoản, tên hoặc nội dung câu trả lời.
-  function inviteURL(base, key, day, r) {
-    if (!validResult(r) || !validMonday(day) || !Object.hasOwn(names, key)) throw new Error('weekly_link');
-    const url = new URL(base);
-    url.search = '';
-    url.hash = ['thach=v1', key, day, r.score, r.ms, ...(uuid(r.ref) ? [r.ref] : [])].join('.');
-    return url.href;
-  }
-  function parseInvite(hash, today = monday()) {
-    if (typeof hash !== 'string' || hash.length > 140) return null;
-    const parts = hash.split('.');
-    const [version, key, day, score, ms, ref] = parts;
-    const result = { score: Number(score), ms: Number(ms), ref: ref || null };
-    if (version !== '#thach=v1' || !Object.hasOwn(names, key) || !validMonday(day) || day > today ||
-        !/^\d{1,4}$/.test(score) || !/^\d{1,9}$/.test(ms) || !validResult(result) ||
-        !(parts.length === 5 || (parts.length === 6 && uuid(ref)))) return null;
-    return { key, day, result };
-  }
   // Không truyền điểm, đúng/sai do máy tự chấm, hay nội dung tự luận tới RPC.
   function encode(result, normalize) {
     const { question: q, type, choice, timedOut } = result;
@@ -77,7 +59,7 @@ const Weekly = (() => {
     }
     throw new Error('weekly_type');
   }
-  return { names, monday, shift, isoWeek, draw, compare, validResult, uuid, inviteURL, parseInvite, encode,
+  return { names, monday, shift, isoWeek, draw, compare, validResult, uuid, encode,
     nextReset: day => midnight(shift(day, 7)) - OFFSET };
 })();
 if (typeof module !== 'undefined') module.exports = Weekly;

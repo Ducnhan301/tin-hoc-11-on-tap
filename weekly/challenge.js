@@ -8,17 +8,16 @@ const weeklyRace = (() => {
   const account = studyHistory.weeklyUser;
   const active = () => screens.weekly.classList.contains('active');
   const subject = $('raceSubject');
-  const share = $('weeklyShare');
   const start = $('startWeekly');
   const returnKey = 'quiz.weekly.return';
-  let key = 'toan', previous = false, invitation = null, invalidLink = false;
-  let revision = 0, busy = false, best = null, peer = null;
+  let key = 'toan', previous = false;
+  let revision = 0, busy = false, best = null;
   let serverOffset = 0, weekTimer, stopwatch;
 
   for (const [code, name] of Object.entries(Weekly.names)) subject.add(new Option(name, code));
   const codeFor = name => Object.keys(Weekly.names).find(code => Weekly.names[code] === name);
   const current = () => Weekly.monday(Date.now() + serverOffset);
-  const selectedDay = () => invitation?.day || Weekly.shift(current(), previous ? -7 : 0);
+  const selectedDay = () => Weekly.shift(current(), previous ? -7 : 0);
   const localId = (owner, code, date) => [owner || 'guest', code, date].join('/');
   function period(day) {
     const d = value => value.slice(8) + '/' + value.slice(5, 7);
@@ -27,7 +26,7 @@ const weeklyRace = (() => {
   function setBusy(value) {
     busy = value;
     for (const el of [start, $('challengeFriend'), $('thisWeek'), $('lastWeek'), subject,
-      $('refreshWeekly'), $('leaveInvite'), $('practiceOnly'), $('weeklySignIn')]) el.disabled = value;
+      $('refreshWeekly'), $('practiceOnly'), $('weeklySignIn')]) el.disabled = value;
     start.setAttribute('aria-busy', String(value));
   }
   function notice(message, practice = false) {
@@ -49,12 +48,8 @@ const weeklyRace = (() => {
     $('lastWeek').setAttribute('aria-pressed', String(day === Weekly.shift(now, -7)));
     $('raceDate').textContent = period(day);
     $('raceDescription').textContent = day === now ? 'Cùng đề, cùng thứ tự cho cả lớp.' : 'Luyện lại đề cũ, không tính hạng.';
-    start.textContent = invitation ? 'Nhận lời' : day === now ? 'Bắt đầu' : 'Luyện lại';
+    start.textContent = day === now ? 'Bắt đầu' : 'Luyện lại';
     subject.value = key;
-    $('inviteNote').hidden = !invitation && !invalidLink;
-    $('inviteHeading').textContent = invalidLink ? 'Liên kết không hợp lệ' : 'Bạn được thách đấu môn ' + Weekly.names[key];
-    $('inviteDetail').textContent = invalidLink ? 'Hãy xin lại liên kết. Bên dưới là thử thách tuần này.' :
-      'Làm xong 20 câu để so điểm. Đổi môn hoặc tuần sẽ rời lời thách.';
     document.body.dataset.subject = Weekly.names[key];
   }
   function showBoard(list) {
@@ -87,8 +82,8 @@ const weeklyRace = (() => {
     $('weeklyRankStatus').textContent = list.length ? '' : 'Chưa có lượt xếp hạng của môn này trong tuần đã chọn.';
   }
   function updateNotice(day, user) {
-    if (day !== current()) return notice('Đã chốt bảng tuần này. Bạn vẫn có thể thách bạn bè.');
-    if (!user) return notice('Chơi với tư cách khách. Bạn có thể so điểm bằng liên kết, nhưng lượt này không lên bảng.');
+    if (day !== current()) return notice('Đã chốt bảng. Có thể gửi lời thách từ lượt đã xếp hạng.');
+    if (!user) return notice('Chơi với tư cách khách. Đăng nhập trước khi làm để xếp hạng và thách bạn.');
     if (!user.named) return notice('Chọn biệt danh trước khi thi để được xếp hạng.', true);
     notice('Điểm cao nhất và biệt danh của bạn sẽ hiện với người đã đăng nhập.');
   }
@@ -98,7 +93,6 @@ const weeklyRace = (() => {
     let day = selectedDay();
     const user = account();
     best = personal.get(localId(user?.id, key, day)) || null;
-    peer = invitation ? { ...invitation.result, verified: false } : null;
     paintWeek(day);
     updateNotice(day, user);
     $('weeklySignIn').hidden = !!user;
@@ -118,7 +112,7 @@ const weeklyRace = (() => {
     const prev = day !== current();
     try {
       const data = await studyHistory.weeklyRPC('board', {
-        p_subject: key, p_previous: prev, p_ref: invitation?.result.ref || null
+        p_subject: key, p_previous: prev, p_ref: null
       }, user.id);
       if (seq !== revision || !active() || busy) return;
       if (!Array.isArray(data?.rows) || !Number.isFinite(data.serverMs) ||
@@ -127,16 +121,11 @@ const weeklyRace = (() => {
       serverOffset = data.serverMs - Date.now();
       schedule();
       if (selectedDay() !== data.week) {
-        if (invitation && invitation.day > current()) {
-          clearInvite();
-          invalidLink = true;
-        }
         return refresh();
       }
       day = data.week;
       paintWeek(day);
       updateNotice(day, user);
-      if (invitation?.result.ref && Weekly.validResult(data.rival)) peer = { ...data.rival, verified: true };
       const mine = data.rows.find(r => r.isYou);
       if (mine) best = mine;
       showBoard(data.rows);
@@ -146,13 +135,7 @@ const weeklyRace = (() => {
       if (day === current()) notice('Chưa kết nối được bảng tuần. Có thể thử thi lại hoặc chơi không xếp hạng.', true);
     }
   }
-  function clearInvite() {
-    invitation = null;
-    invalidLink = false;
-    if (location.hash.startsWith('#thach=')) history.replaceState(history.state, '', location.pathname + location.search);
-  }
-  function open(code, prev = false, fromLink = false) {
-    if (!fromLink) clearInvite();
+  function open(code, prev = false) {
     key = code;
     previous = prev;
     activeExam = null;
@@ -164,18 +147,10 @@ const weeklyRace = (() => {
   function home() {
     ++revision;
     setBusy(false);
-    clearInvite();
     showScreen('home');
     $('openWeekly').focus({ preventScroll: true });
   }
-  function loadLink() {
-    if (!location.hash.startsWith('#thach=') || screens.quiz.classList.contains('active')) return;
-    invitation = Weekly.parseInvite(location.hash, current());
-    invalidLink = !invitation;
-    open(invitation?.key || 'toan', false, true);
-  }
   function changeWeek(prev) {
-    clearInvite();
     previous = prev;
     refresh();
   }
@@ -183,20 +158,16 @@ const weeklyRace = (() => {
   $('weeklySubjectEntry').onclick = () => open(codeFor(selectedSubject));
   $('weeklyLeaderboardEntry').onclick = () => { clearLeaderboard(); open(codeFor(lbState.subject)); };
   $('backFromWeekly').onclick = home;
-  $('chooseAnother').addEventListener('click', clearInvite);
-  $('leaveInvite').onclick = () => changeWeek(false);
   $('thisWeek').onclick = () => changeWeek(false);
   $('lastWeek').onclick = () => changeWeek(true);
   subject.onchange = () => {
-    if (invitation) previous = invitation.day === Weekly.shift(current(), -7);
-    clearInvite();
     key = subject.value;
     refresh();
   };
   $('refreshWeekly').onclick = refresh;
   $('weeklySignIn').onclick = () => {
     try {
-      sessionStorage.setItem(returnKey, JSON.stringify({ key, previous, hash: location.hash, time: Date.now() }));
+      sessionStorage.setItem(returnKey, JSON.stringify({ key, previous, time: Date.now() }));
     } catch { /* Vẫn cho đăng nhập dù bộ nhớ phiên bị tắt. */ }
     home();
     $('googleLogin').focus();
@@ -210,10 +181,7 @@ const weeklyRace = (() => {
         const target = JSON.parse(sessionStorage.getItem(returnKey));
         sessionStorage.removeItem(returnKey);
         if (!target || Date.now() - target.time > 600000 || !Object.hasOwn(Weekly.names, target.key)) return;
-        if (Weekly.parseInvite(target.hash, current())) {
-          history.replaceState(history.state, '', location.pathname + target.hash);
-          loadLink();
-        } else open(target.key, target.previous);
+        open(target.key, target.previous);
         if (!account().named) studyHistory.openAccount('settings');
       } catch { /* Bộ nhớ phiên có thể bị tắt. */ }
     }
@@ -223,20 +191,6 @@ const weeklyRace = (() => {
     schedule();
     if (active() && !busy) refresh();
   });
-  window.addEventListener('hashchange', loadLink);
-
-  // Nếu bấm nhận lời trước khi bảng tuần tải xong, đối chiếu lại mà không chặn câu đầu.
-  async function verifyRival(run) {
-    if (!run.owner || run.peer?.verified || !run.peer?.ref || run.day < Weekly.shift(current(), -7)) return;
-    try {
-      const data = await studyHistory.weeklyRPC('board', {
-        p_subject: run.key, p_previous: run.day !== current(), p_ref: run.peer.ref
-      }, run.owner);
-      if (data?.week !== run.day || !Weekly.validResult(data.rival)) return;
-      run.peer = { ...data.rival, verified: true };
-      if (screens.result.classList.contains('active') && activeExam?.weekly === run) result();
-    } catch { /* Khi không xác minh được, giữ nhãn điểm từ liên kết. */ }
-  }
   function startLocal(run) {
     const title = 'Tuần ' + Weekly.isoWeek(run.day).week;
     selectedSubject = Weekly.names[run.key];
@@ -250,7 +204,6 @@ const weeklyRace = (() => {
     $('weeklyResult').hidden = true;
     run.started = performance.now();
     startSession();
-    verifyRival(run);
     const showClock = () => {
       $('weeklyClock').textContent = formatDuration(Math.floor((performance.now() - run.started) / 1000));
     };
@@ -270,7 +223,7 @@ const weeklyRace = (() => {
       notice('Thiếu dữ liệu câu hỏi. Hãy tải lại trang để đồng bộ bộ đề.');
       return;
     }
-    const run = { ids, day, key, owner: user?.id, peer, invitation };
+    const run = { ids, day, key, owner: user?.id };
     if (practice || !user || day !== current()) return startLocal(run);
     const seq = ++revision;
     setBusy(true);
@@ -303,7 +256,7 @@ const weeklyRace = (() => {
   function remember(run) {
     const id = localId(run.owner, run.key, run.day);
     const prior = personal.get(id);
-    if (!prior || Weekly.compare(run.result, prior) < 0) personal.set(id, run.result);
+    if (run.result.ref && (!prior || Weekly.compare(run.result, prior) < 0)) personal.set(id, run.result);
   }
   function submit() {
     const run = activeExam.weekly;
@@ -353,74 +306,36 @@ const weeklyRace = (() => {
     $('weeklySave').textContent = run.message;
     $('weeklyRetrySave').hidden = !run.retry;
     $('shareWeeklyResult').disabled = !!run.saving;
-    $('weeklyCompare').hidden = !run.peer;
-    if (!run.peer) return;
-    $('raceYourScore').textContent = number(own.score);
-    $('raceYourTime').textContent = duration(own.ms);
-    $('racePeerScore').textContent = number(run.peer.score);
-    $('racePeerTime').textContent = duration(run.peer.ms);
-    const diff = Weekly.compare(own, run.peer);
-    $('weeklyOutcome').textContent = !diff ? 'Hai bạn hòa nhau.' : own.score === run.peer.score ?
-      (diff < 0 ? 'Bằng điểm, bạn nhanh hơn.' : 'Bằng điểm, người thách nhanh hơn.') :
-      (diff < 0 ? 'Bạn hơn ' : 'Người thách hơn ') + number(Math.abs(diff)) + ' điểm.';
-    $('weeklyVerification').textContent = run.peer.verified ? 'Điểm người thách đã được máy chủ xác nhận.' :
-      'Điểm người thách lấy từ liên kết, chưa xác minh. Chỉ dùng để so sánh.';
   }
   $('weeklyRetrySave').onclick = () => save(activeExam.weekly);
   function returnToBoard() {
     const run = activeExam.weekly;
-    invitation = run.invitation;
-    open(run.key, run.day === Weekly.shift(current(), -7), !!invitation);
+    open(run.key, run.day === Weekly.shift(current(), -7));
   }
   function replay() {
     const run = activeExam.weekly;
-    if (!run.invitation && run.day !== current() && run.day !== Weekly.shift(current(), -7)) {
+    if (run.day !== current() && run.day !== Weekly.shift(current(), -7)) {
       return startLocal({ key: run.key, day: run.day, owner: account()?.id, ids: run.ids });
     }
     returnToBoard();
     play();
   }
 
-  function shareRun(code, day, outcome) {
-    $('weeklyLinkBox').hidden = !outcome;
-    $('playToShare').hidden = !!outcome;
-    $('linkNotice').textContent = '';
-    const what = Weekly.names[code] + ' · ' + period(day);
-    if (!outcome) {
-      $('shareSummary').textContent = what + '. Hoàn thành 20 câu để gửi điểm của bạn cùng bộ câu hỏi này.';
-    } else {
-      $('shareSummary').textContent = what + '. Bạn đạt ' + number(outcome.score) + ' điểm. Người nhận sẽ thấy điểm hai bên sau khi làm bài.';
-      $('weeklyLink').value = Weekly.inviteURL(location.href, code, day, outcome);
-      $('sendWeekly').hidden = !navigator.share;
-    }
-    share.showModal();
-  }
-  $('challengeFriend').onclick = () => shareRun(key, selectedDay(), best);
+  $('challengeFriend').onclick = () => {
+    if (best?.ref) matches.weekly(best.ref);
+    else if (!account()) $('weeklySignIn').click();
+    else if (selectedDay() !== current()) toast('Chưa có lượt xếp hạng để thách bạn.');
+    else toast('Hoàn thành một lượt có xếp hạng rồi bấm Thách bạn.');
+  };
   $('shareWeeklyResult').onclick = () => {
     const run = activeExam.weekly;
-    shareRun(run.key, run.day, run.result);
-  };
-  $('playToShare').onclick = () => { share.close(); play(); };
-  $('weeklyLink').onclick = event => event.target.select();
-  $('copyWeekly').onclick = async () => {
-    const field = $('weeklyLink');
-    try {
-      await navigator.clipboard.writeText(field.value);
-      $('linkNotice').textContent = 'Đã sao chép liên kết.';
-    } catch {
-      field.focus();
-      field.select();
-      $('linkNotice').textContent = 'Hãy sao chép liên kết đã chọn.';
+    if (run.result?.ref && account()?.id === run.owner) matches.weekly(run.result.ref);
+    else {
+      returnToBoard();
+      toast('Cần làm một lượt có xếp hạng để thách bạn.');
     }
   };
-  $('sendWeekly').onclick = async () => {
-    try { await navigator.share({ title: 'Thử thách tuần · Ôn tập 11', url: $('weeklyLink').value }); }
-    catch (error) {
-      if (error.name !== 'AbortError') $('linkNotice').textContent = 'Không mở được chia sẻ. Hãy sao chép liên kết.';
-    }
-  };
-
+  function leave() { clearInterval(stopwatch); ++revision; setBusy(false); }
   schedule();
-  loadLink();
-  return { submit, result, replay, returnToBoard };
+  return { leave, submit, result, replay, returnToBoard };
 })();
