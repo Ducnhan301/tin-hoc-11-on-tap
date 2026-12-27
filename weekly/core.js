@@ -5,7 +5,7 @@ const Weekly = (() => {
   const OFFSET = 7 * 3600000;
   const names = {
     toan: 'Toán', 'tin-hoc': 'Tin học', 'lich-su': 'Lịch sử', 'hoa-hoc': 'Hóa học',
-    'tieng-anh': 'Tiếng Anh', 'dia-li': 'Địa lí', gdktpl: 'GDKT&PL'
+    'tieng-anh': 'Tiếng Anh', 'dia-li': 'Địa lí', gdktpl: 'GDKT&PL', 'sinh-hoc': 'Sinh học'
   };
   const format = ms => new Date(ms).toISOString().slice(0, 10);
   const midnight = day => Date.parse(day + 'T00:00:00Z');

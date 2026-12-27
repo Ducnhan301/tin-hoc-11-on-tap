@@ -127,6 +127,26 @@ const WeeklyRoster = {
       "gdktpl-hk1-01-61", "gdktpl-hk1-01-62", "gdktpl-hk1-01-63", "gdktpl-hk1-01-64", "gdktpl-hk1-01-65", "gdktpl-hk1-01-66",
       "gdktpl-hk1-01-67", "gdktpl-hk1-01-68", "gdktpl-hk1-01-69", "gdktpl-hk1-01-70", "gdktpl-hk1-01-71", "gdktpl-hk1-01-72",
       "gdktpl-hk1-01-73", "gdktpl-hk1-01-74", "gdktpl-hk1-01-75"
+  ],
+  'sinh-hoc': [
+      "sinh-hoc-hk1-01-001", "sinh-hoc-hk1-01-002", "sinh-hoc-hk1-01-003", "sinh-hoc-hk1-01-004", "sinh-hoc-hk1-01-005", "sinh-hoc-hk1-01-006",
+      "sinh-hoc-hk1-01-007", "sinh-hoc-hk1-01-008", "sinh-hoc-hk1-01-009", "sinh-hoc-hk1-01-010", "sinh-hoc-hk1-01-011", "sinh-hoc-hk1-01-012",
+      "sinh-hoc-hk1-01-013", "sinh-hoc-hk1-01-014", "sinh-hoc-hk1-01-015", "sinh-hoc-hk1-01-016", "sinh-hoc-hk1-01-017", "sinh-hoc-hk1-01-018",
+      "sinh-hoc-hk1-01-019", "sinh-hoc-hk1-01-020", "sinh-hoc-hk1-01-021", "sinh-hoc-hk1-01-022", "sinh-hoc-hk1-01-023", "sinh-hoc-hk1-01-024",
+      "sinh-hoc-hk1-01-025", "sinh-hoc-hk1-01-026", "sinh-hoc-hk1-01-027", "sinh-hoc-hk1-01-028", "sinh-hoc-hk1-01-029", "sinh-hoc-hk1-01-030",
+      "sinh-hoc-hk1-01-031", "sinh-hoc-hk1-01-032", "sinh-hoc-hk1-01-033", "sinh-hoc-hk1-01-034", "sinh-hoc-hk1-01-035", "sinh-hoc-hk1-01-036",
+      "sinh-hoc-hk1-01-037", "sinh-hoc-hk1-01-038", "sinh-hoc-hk1-01-039", "sinh-hoc-hk1-01-040", "sinh-hoc-hk1-01-041", "sinh-hoc-hk1-01-042",
+      "sinh-hoc-hk1-01-043", "sinh-hoc-hk1-01-044", "sinh-hoc-hk1-01-045", "sinh-hoc-hk1-01-046", "sinh-hoc-hk1-01-047", "sinh-hoc-hk1-01-048",
+      "sinh-hoc-hk1-01-049", "sinh-hoc-hk1-01-050", "sinh-hoc-hk1-01-051", "sinh-hoc-hk1-01-052", "sinh-hoc-hk1-01-053", "sinh-hoc-hk1-01-054",
+      "sinh-hoc-hk1-01-055", "sinh-hoc-hk1-01-056", "sinh-hoc-hk1-01-057", "sinh-hoc-hk1-01-058", "sinh-hoc-hk1-01-059", "sinh-hoc-hk1-01-060",
+      "sinh-hoc-hk1-01-061", "sinh-hoc-hk1-01-062", "sinh-hoc-hk1-01-063", "sinh-hoc-hk1-01-064", "sinh-hoc-hk1-01-065", "sinh-hoc-hk1-01-066",
+      "sinh-hoc-hk1-01-067", "sinh-hoc-hk1-01-068", "sinh-hoc-hk1-01-069", "sinh-hoc-hk1-01-070", "sinh-hoc-hk1-01-071", "sinh-hoc-hk1-01-072",
+      "sinh-hoc-hk1-01-073", "sinh-hoc-hk1-01-074", "sinh-hoc-hk1-01-075", "sinh-hoc-hk1-01-076", "sinh-hoc-hk1-01-077", "sinh-hoc-hk1-01-078",
+      "sinh-hoc-hk1-01-079", "sinh-hoc-hk1-01-080", "sinh-hoc-hk1-01-081", "sinh-hoc-hk1-01-082", "sinh-hoc-hk1-01-083", "sinh-hoc-hk1-01-084",
+      "sinh-hoc-hk1-01-085", "sinh-hoc-hk1-01-086", "sinh-hoc-hk1-01-087", "sinh-hoc-hk1-01-088", "sinh-hoc-hk1-01-089", "sinh-hoc-hk1-01-090",
+      "sinh-hoc-hk1-01-091", "sinh-hoc-hk1-01-092", "sinh-hoc-hk1-01-093", "sinh-hoc-hk1-01-094", "sinh-hoc-hk1-01-095", "sinh-hoc-hk1-01-096",
+      "sinh-hoc-hk1-01-097", "sinh-hoc-hk1-01-098", "sinh-hoc-hk1-01-099", "sinh-hoc-hk1-01-100", "sinh-hoc-hk1-01-101", "sinh-hoc-hk1-01-102",
+      "sinh-hoc-hk1-01-103", "sinh-hoc-hk1-01-104"
   ]
 };
 if (typeof module !== 'undefined') module.exports = WeeklyRoster;

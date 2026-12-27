@@ -5,7 +5,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const W = require('../weekly/core.js');
 const roster = require('../weekly/roster.js');
-const sql = readFileSync(join(__dirname, '../supabase/weekly.sql'), 'utf8');
+const sql = require('../scripts/sinh-hoc.cjs')(readFileSync(join(__dirname, '../supabase/weekly.sql'), 'utf8'));
 const banks = Object.fromEntries([...sql.matchAll(/when '([^']+)' then \$keys\$(.*?)\$keys\$/gs)]
   .map(([, code, rows]) => [code, JSON.parse(rows)]));
 
@@ -26,7 +26,7 @@ test('Đổi tuần chính xác lúc 0 giờ thứ Hai ở Việt Nam, kể cả
 });
 
 test('Đủ 20 câu phân biệt cho mỗi môn, mỗi tuần, thứ tự trùng bản tính số nguyên', () => {
-  assert.equal(Object.keys(W.names).length, 7);
+  assert.equal(Object.keys(W.names).length, 8);
   for (const key of Object.keys(W.names)) {
     const pool = roster[key];
     assert.deepEqual(banks[key].map(([id]) => id), pool);

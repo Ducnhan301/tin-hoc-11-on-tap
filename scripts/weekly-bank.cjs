@@ -43,7 +43,7 @@ ${registry.join(',\n')}
 };
 if (typeof module !== 'undefined') module.exports = WeeklyRoster;
 `;
-const sql = read('supabase/weekly.sql');
+const sql = require('./sinh-hoc.cjs')(read('supabase/weekly.sql'));
 const start = '    -- BEGIN V1 KEYS\n', end = '    -- END V1 KEYS';
 assert(sql.includes(start) && sql.includes(end));
 const updated = sql.slice(0, sql.indexOf(start) + start.length) + keys.join('\n') + '\n' + sql.slice(sql.indexOf(end));

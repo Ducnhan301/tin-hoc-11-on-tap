@@ -259,7 +259,7 @@
       .exam-card.topic-card { display: grid; grid-template-columns: 1fr auto; gap: .25rem; padding: .85rem 1.2rem; }
       .topic-title { grid-area: 2 / 1 / 3 / -1; }
     }
-    body:is([data-subject="Tiếng Anh"], [data-subject="Hóa học"], [data-subject="Lịch sử"], [data-subject="Địa lí"], [data-subject="GDKT&PL"]) :is(#currentQuestion, .result-detail-prompt, .question-context p) {
+    body:is([data-subject="Tiếng Anh"], [data-subject="Hóa học"], [data-subject="Lịch sử"], [data-subject="Địa lí"], [data-subject="GDKT&PL"], [data-subject="Sinh học"]) :is(#currentQuestion, .result-detail-prompt, .question-context p) {
       white-space: pre-line; line-height: 1.72;
     }
     body[data-subject="Địa lí"] .question-context table { min-width: max-content; }
@@ -1471,6 +1471,22 @@
   <link rel="stylesheet" href="weekly/challenge.css">
   <link rel="stylesheet" href="track.css">
   <link rel="stylesheet" href="matches/play.css">
+  <style>
+    /* Huy hiệu Sinh học và tám ô môn, bốn cột trên máy tính và hai cột trên điện thoại. */
+    .team7 { --team: #ffafca; --crest: #401d3d; }
+    .upcoming > :only-child { grid-column: 1 / -1; }
+    @media (min-width: 56.01rem) {
+      .team-grid .team-card { grid-column: span 3; }
+      .team-grid .team-card .icon { align-self: flex-start; }
+    }
+    @media (max-width: 56rem) {
+      #sinhHocSubject { grid-column: span 1; }
+    }
+    @media (max-width: 40rem) {
+      #sinhHocSubject { flex-direction: column; align-items: flex-start; gap: 9px; }
+      #sinhHocSubject .icon { position: absolute; }
+    }
+  </style>
 </head>
 <body>
 
@@ -1523,7 +1539,7 @@
       </symbol>
       <symbol id="atom" viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="18" ry="7"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(-60 20 20)"/><circle cx="20" cy="20" r="1.7" fill="currentColor"/></symbol>
       <symbol id="flask" viewBox="0 0 40 40"><path d="M13 4h14m-11 0v11L5 32q-2 4 3 4h24q5 0 3-4L24 15V4M11 23q5-3 10 0t8 0m-7 7h1m-6-2h.5"/></symbol>
-      <symbol id="dna" viewBox="0 0 40 40"><path d="M2 31C21 43 22-9 38 9M9 38C-8 18 44 22 31 2M7 27l6 6m-2-11 7 7m4-18 7 7m-2-11 6 6"/></symbol>
+      <symbol id="dna" viewBox="0 0 40 40"><path d="M10 2C10 11 30 11 30 20S10 29 10 38M30 2C30 11 10 11 10 20S30 29 30 38M12 5h16M14 15h12M10 20h20M14 25h12M12 35h16"/></symbol>
       <symbol id="abc" viewBox="0 0 40 40"><path d="m2 31 8-23h2l8 23M5 24h12m19-8v15m0-8a6 7.6 0 1 1-12 0 6 7.6 0 1 1 12 0" stroke-width="3.2"/></symbol>
       <symbol id="swoosh" viewBox="0 0 180 20" preserveAspectRatio="none">
         <path fill="currentColor" d="M2 12Q71-4 172 4q9 2 6 5-103-3-174 8-6-2-2-5Zm69 4q49-6 80-3l-9 2-65 4Z"/>
@@ -1565,6 +1581,11 @@
       <path d="M10 22 42 10l32 12-5 35-27 21-27-21Z" fill="none" stroke="var(--crest)" stroke-width="2" opacity=".8"/>
       <path d="M10 22 42 10v68L15 57Z" fill="white" opacity=".11"/>
       <path d="M32 13v36M21 50h22M11 20l21-3 21 3M17 21 9 36h16l-8-15M47 21l-8 15h16l-8-15M9 36q8 11 16 0m14 0q8 11 16 0" transform="translate(13 12) scale(.91)" stroke="var(--crest)" stroke-width="4.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="m36 66 6-4 6 4-6 5Z" fill="var(--crest)"/></symbol>
+      <symbol id="biology" viewBox="0 0 84 90"><path d="M4 18 42 3l38 15-5 42-33 26L9 60Z" fill="var(--team)" stroke="var(--rim)" stroke-width="3.5"/>
+      <path d="M10 22 42 10l32 12-5 35-27 21-27-21Z" fill="none" stroke="var(--crest)" stroke-width="2" opacity=".8"/>
+      <path d="M10 22 42 10v68L15 57Z" fill="white" opacity=".11"/>
+      <use href="#dna" x="19" y="17" width="46" height="46" transform="rotate(34 42 40)" fill="none" stroke="var(--crest)" stroke-width="3" stroke-linecap="round"/>
       <path d="m36 66 6-4 6 4-6 5Z" fill="var(--crest)"/></symbol>
       <symbol id="t-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
       <symbol id="t-edit" viewBox="0 0 24 24"><path d="M4 7v14h14V15M4 7V3h8m-4 13 1-4L19 2l3 3-10 10zM16 5l3 3"/></symbol>
@@ -1673,6 +1694,10 @@
           <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#scales"/></svg>
           <span><b>GDKT&amp;PL</b><small id="gdktplCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
         </button>
+        <button type="button" class="team-card team7" id="sinhHocSubject">
+          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#biology"/></svg>
+          <span><b>Sinh học</b><small id="sinhHocCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+        </button>
       </div>
       <div class="home-games">
         <button type="button" id="newMatch"><svg class="icon" aria-hidden="true"><use href="#t-peers"/></svg>Thách đấu</button>
@@ -1703,7 +1728,6 @@
       <h2 class="section-rule">Sắp có</h2>
       <div class="upcoming">
         <div><svg class="icon subject-icon" aria-hidden="true"><use href="#atom"/></svg>Vật lí<svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
-        <div><svg class="icon subject-icon" aria-hidden="true"><use href="#dna"/></svg>Sinh học<svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
       </div>
     </section>
 
@@ -2191,6 +2215,7 @@
   <script src="data/tieng-anh.js"></script>
   <script src="data/dia-li.js"></script>
   <script src="data/gdktpl.js"></script>
+  <script src="data/sinh-hoc.js"></script>
   <script>
     const examSets = window.examData;
 
@@ -2220,7 +2245,8 @@
     const subjects = {
       'Tin học': ['tinHoc', '#computer'], 'Toán': ['toan', '#geometry'],
       'Lịch sử': ['lichSu', '#archive'], 'Hóa học': ['hoaHoc', '#lab-flask'], 'Tiếng Anh': ['tiengAnh', '#speech'],
-      'Địa lí': ['diaLi', '#globe'], 'GDKT&PL': ['gdktpl', '#scales']
+      'Địa lí': ['diaLi', '#globe'], 'GDKT&PL': ['gdktpl', '#scales'],
+      'Sinh học': ['sinhHoc', '#biology']
     };
     for (const [name, [key]] of Object.entries(subjects)) {
       $(key + 'Count').textContent = examSets.filter(exam => exam.subject === name).length + ' đề ôn';
@@ -2511,7 +2537,7 @@
       const title = inResults
         ? '<p class="result-detail-prompt">' + prompt + '</p>'
         : '<h2 id="currentQuestion">' + prompt + '</h2>';
-      return ['Toán', 'Hóa học', 'Lịch sử', 'Địa lí', 'GDKT&PL'].includes(activeExam.subject) ? title + context : context + title;
+      return ['Toán', 'Hóa học', 'Lịch sử', 'Địa lí', 'GDKT&PL', 'Sinh học'].includes(activeExam.subject) ? title + context : context + title;
     }
     function showScreen(name) {
       if (name !== 'quiz') stopTimers();

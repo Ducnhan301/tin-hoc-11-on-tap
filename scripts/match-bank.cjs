@@ -26,7 +26,7 @@ for (const exam of exams) {
 for (const [subject, ids] of Object.entries(roster)) {
   entry('weekly/' + subject, {subject,version:version(ids.map(id => questions.get(id)))});
 }
-const file = 'supabase/matches.sql', sql = read(file);
+const file = 'supabase/matches.sql', sql = require('./sinh-hoc.cjs')(read(file));
 const begin = '    -- BEGIN MATCH V1\n', end = '    -- END MATCH V1';
 assert(sql.includes(begin) && sql.includes(end));
 const updated = sql.slice(0,sql.indexOf(begin)+begin.length) + entries.join('\n') + '\n' + sql.slice(sql.indexOf(end));
