@@ -234,5 +234,109 @@
     });
   }
 
+  /* 5A. Kết quả: lọc "Chỉ câu sai" (#errorsOnly) & mở danh sách chữa bài mượt mà, giữ nguyên MathML */
+  const errorsOnly = document.getElementById('errorsOnly');
+  const resultDetails = document.getElementById('resultDetails');
+  const reviewAnims = [];
+
+  if (errorsOnly && resultDetails) {
+    new MutationObserver(() => {
+      if (reduced.matches || document.getElementById('reviewList')?.hidden) return;
+      cancelGroup(reviewAnims);
+      const visibleCards = [...resultDetails.querySelectorAll('.result-detail-item:not([hidden])')].slice(0, 5);
+      visibleCards.forEach((card, idx) => {
+        const anim = runAnim(
+          card,
+          [
+            { opacity: 0, transform: 'translate3d(0, 8px, 0)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+          ],
+          { duration: 190, delay: Math.min(idx * 22, 66), easing: EASE_OUT, fill: 'backwards' }
+        );
+        if (anim) reviewAnims.push(anim);
+      });
+    }).observe(errorsOnly, { attributes: true, attributeFilter: ['aria-pressed'] });
+  }
+
+  /* 5B. Xếp hạng tuần: nút tải lại (#refreshWeekly) xoay một vòng gọn 240ms */
+  const refreshWeekly = document.getElementById('refreshWeekly');
+  refreshWeekly?.addEventListener('click', () => {
+    const svg = refreshWeekly.querySelector('svg');
+    runAnim(
+      svg || refreshWeekly,
+      [{ transform: 'rotate(0deg)' }, { transform: 'rotate(180deg)' }],
+      { duration: 240, easing: EASE_OUT }
+    );
+  });
+
+  /* 5C. Thách đấu & Thử thách tuần: đổi tab / môn / đề mượt mà, không chặn thao tác */
+  const matchBody = document.getElementById('matchBody');
+  const matchAnims = [];
+  if (matchBody) {
+    new MutationObserver(mutations => {
+      if (reduced.matches) return;
+      const hasElements = mutations.some(m => [...m.addedNodes].some(n => n.nodeType === 1));
+      if (!hasElements) return;
+      cancelGroup(matchAnims);
+      const panelAnim = runAnim(
+        matchBody,
+        [
+          { opacity: 0, transform: 'translate3d(0, 8px, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+        ],
+        { duration: 200, easing: EASE_OUT }
+      );
+      if (panelAnim) matchAnims.push(panelAnim);
+
+      [...matchBody.querySelectorAll('.match-item, .match-player')].slice(0, 5).forEach((row, idx) => {
+        const anim = runAnim(
+          row,
+          [
+            { opacity: 0, transform: 'translate3d(0, 6px, 0)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+          ],
+          { duration: 180, delay: Math.min(idx * 20, 60), easing: EASE_OUT, fill: 'backwards' }
+        );
+        if (anim) matchAnims.push(anim);
+      });
+    }).observe(matchBody, { childList: true });
+  }
+
+  const matchSubjectText = document.getElementById('matchSubjectText');
+  const matchExamText = document.getElementById('matchExamText');
+  if (matchSubjectText) {
+    new MutationObserver(() => {
+      if (reduced.matches || document.body.dataset.screen !== 'match') return;
+      [matchSubjectText, matchExamText].forEach((el, idx) => {
+        runAnim(
+          el,
+          [
+            { opacity: 0.35, transform: 'translate3d(0, 5px, 0)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+          ],
+          { duration: 180, delay: idx * 20, easing: EASE_OUT }
+        );
+      });
+    }).observe(matchSubjectText, { childList: true, characterData: true, subtree: true });
+  }
+
+  const raceDate = document.getElementById('raceDate');
+  const raceDescription = document.getElementById('raceDescription');
+  if (raceDate) {
+    new MutationObserver(() => {
+      if (reduced.matches || document.body.dataset.screen !== 'weekly') return;
+      [raceDate, raceDescription].forEach((el, idx) => {
+        runAnim(
+          el,
+          [
+            { opacity: 0.35, transform: 'translate3d(0, 4px, 0)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+          ],
+          { duration: 180, delay: idx * 20, easing: EASE_OUT }
+        );
+      });
+    }).observe(raceDate, { childList: true, characterData: true, subtree: true });
+  }
+
   window.motionUI = { reduced, EASE_OUT, runAnim, cancelGroup, observeMeter };
 })();
