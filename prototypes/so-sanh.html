@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Ôn tập 11 · So sánh ba mẫu</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 system-ui,sans-serif;color:#172a40;background:#edf0f4}
+body{margin:0 auto;width:min(1128px,100% - 44px);padding:32px 0 64px}
+header,.controls,.choices,article header,a{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.05em}
+p{color:#536378;font-size:.94rem}
+.controls{margin:24px auto 18px;gap:14px}
+.choices{gap:3px;background:white;border:1px solid #d2d9e5;padding:4px;border-radius:12px}
+button,a{font:inherit;font-weight:650;font-size:.92rem;text-decoration:none;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation;min-height:44px;color:#35485f;background:none;padding:0 13px}
+[aria-pressed=true],.close{color:white;background:#172a40}
+button[aria-pressed=false]:hover{background:#edf0f4}
+a{gap:6px;color:#1648ce;justify-content:center;padding-inline:6px}
+a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible{outline:3px solid #1154dc;outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px;align-items:start}
+main.wide{grid-template-columns:minmax(0,1fr)}
+article header{margin-bottom:10px}
+h2{font-size:1.12rem;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+h2 b{background:#214ce2;color:white;display:grid;place-items:center;font-size:.9rem;width:29px;height:29px;border-radius:8px}
+article:nth-child(2) h2 b{background:#a33d25}
+article:nth-child(3) h2 b{background:#046f61}
+.shot{display:block;cursor:zoom-in;width:100%;padding:0;box-shadow:0 0 0 1px #152d481f,0 7px 18px #152d480c;overflow:hidden;border-radius:12px}
+img{display:block;width:100%;height:auto}
+dialog{max-width:98vw;max-height:96dvh;padding:0;border:none;background:#fff;border-radius:10px;color:inherit}
+dialog::backdrop{background:#08111fd9}
+dialog header{position:sticky;top:0;background:white;padding:8px 14px;font-weight:700}
+dialog img{width:auto;max-width:100%;min-width:min(360px,94vw)}
+@media(max-width:920px){
+  body{width:calc(100% - 28px);padding:18px 0 44px}
+  main{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .controls{margin:16px 0;justify-content:flex-start}
+  .choices{gap:1px}
+  .choices button{font-size:.84rem;padding:0 10px}
+}
+@media(max-width:680px){
+  main{grid-template-columns:1fr;gap:26px}
+  article{width:min(100%,390px);margin:auto}
+  .wide article{width:100%}
+  .controls{gap:8px}
+  .choices{flex:1 0 auto;justify-content:center}
+  .choices:first-child{flex-basis:100%}
+  .choices button{flex:auto;font-size:.82rem;padding:0 4px}
+  h2{font-size:1.02rem}
+  p{font-size:.86rem}
+  a{font-size:.86rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ôn tập 11 · Ba mẫu giao diện</h1>
+  <p>Bấm ảnh để phóng to hoặc chọn “Làm thử” để mở mẫu.</p>
+</header>
+<div class="controls">
+  <div class="choices" role="group" aria-label="Màn hình" data-key="step">
+    <button value="mon-hoc">Chọn môn</button><button value="lam-bai">Làm bài</button>
+    <button value="tuan">Thử thách</button><button value="ket-qua">Kết quả</button>
+  </div>
+  <div class="choices" role="group" aria-label="Chiều rộng" data-key="size">
+    <button value="360">360px</button><button value="1366">Desktop</button>
+  </div>
+  <div class="choices" role="group" aria-label="Màu" data-key="theme">
+    <button value="auto">Mặc định</button><button value="light">Sáng</button><button value="dark">Tối</button>
+  </div>
+</div>
+<main></main>
+<dialog aria-labelledby="caption">
+  <header><span id="caption"></span><form method="dialog"><button class="close">Đóng</button></form></header>
+  <img alt="">
+</dialog>
+<script>
+const examples=[['A','Đường đua','duong-dua','light'],['B','Sổ tay','so-tay','light'],['C','Sân trường pixel','san-truong','dark']];
+const choice={step:'mon-hoc',size:'360',theme:'auto'};
+const imageSource=key=>'screens/'+key+'.png';
+const demoSource=slug=>slug+'.html';
+const main=document.querySelector('main'),zoom=document.querySelector('dialog');
+const panels=examples.map(([code,title,slug,palette])=>{
+  const el=document.createElement('article');
+  el.innerHTML=`<header><h2><b>${code}</b>${title}</h2><a href="#" target="_blank" rel="noopener" aria-label="Làm thử ${title} trong tab mới">Làm thử<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></header>
+    <button class="shot"><img alt=""></button>`;
+  main.append(el);
+  const img=el.querySelector('img'),a=el.querySelector('a'),url=demoSource(slug);
+  el.querySelector('.shot').onclick=()=>{
+    zoom.querySelector('#caption').textContent=title;
+    const full=zoom.querySelector('img');full.src=img.src;full.alt=img.alt;
+    zoom.showModal();zoom.scrollTop=0;
+  };
+  return ()=>{
+    const theme=choice.theme==='auto'?palette:choice.theme;
+    const screen=document.querySelector('[data-key=step] [aria-pressed=true]').textContent;
+    img.src=imageSource([slug,choice.step,choice.size,theme].join('-'));
+    img.alt=`${title} · ${screen} · ${choice.size}px · ${theme==='dark'?'tối':'sáng'}`;
+    a.href=url+'#'+choice.step+'/'+theme;
+  };
+});
+function render(){
+  main.classList.toggle('wide',choice.size==='1366');
+  for(const button of document.querySelectorAll('.choices button')){
+    button.setAttribute('aria-pressed',String(button.value===choice[button.parentNode.dataset.key]));
+  }
+  panels.forEach(update=>update());
+}
+document.querySelector('.controls').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  choice[b.parentNode.dataset.key]=b.value;
+  render();
+};
+render();
+</script>
+</body>
+</html>

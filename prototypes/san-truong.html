@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi" data-theme="dark" class="pixel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Ôn tập 11 · Sân trường pixel</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="pixel.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="mast">
+      <a class="brand" href="#mon-hoc"><span data-art="mark"></span><span>Ôn tập <b>11</b></span></a>
+      <nav aria-label="Điều hướng mẫu"></nav>
+      <div class="tools">
+        <button type="button" id="theme"></button>
+        <span class="guest"><span data-icon="user"></span>Khách</span>
+      </div>
+    </header>
+    <main id="page" tabindex="-1"></main>
+  </div>
+  <template id="home">
+    <div class="home">
+      <a href="#tuan" class="hero">
+        <div class="hero-art" data-art="hero"></div>
+        <div class="hero-copy">
+          <div><span class="label">Tuần 52 · 20 câu mỗi môn</span><h2>Thử thách tuần</h2></div>
+          <span class="action"><span data-icon="play"></span></span>
+        </div>
+      </a>
+      <section class="catalog" aria-labelledby="choose">
+        <div class="section-title"><h1 id="choose">Chọn môn</h1><span class="term">Học kỳ 1</span></div>
+        <div class="subjects"></div>
+      </section>
+    </div>
+  </template>
+  <dialog aria-labelledby="inviteTitle" id="invite"></dialog>
+  <!-- Chỉ đọc câu hỏi trên máy, không gửi kết quả ra ngoài. -->
+  <script src="../data/tin-hoc.js"></script>
+  <script src="../data/toan.js"></script>
+  <script src="../data/lich-su.js"></script>
+  <script src="../data/hoa-hoc.js"></script>
+  <script src="../data/tieng-anh.js"></script>
+  <script src="../data/dia-li.js"></script>
+  <script src="../data/gdktpl.js"></script>
+  <script src="icons.js"></script>
+  <script src="pixel.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

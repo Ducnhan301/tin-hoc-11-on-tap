@@ -1,0 +1,154 @@
+/* A · Đường đua */
+html { --base:#f3f5fa; --ink:#111d38; --panel:#fff; --line:#d4dce9; --soft:#e2ebff; --muted:#52617a; --accent:#1949da; --on:#fff; --lime:#dcff4a; --rim:#13203e; --radius:20px; --small:12px; --display:'Barlow Condensed',sans-serif }
+html[data-theme=dark] { --base:#0d1427; --ink:#f1f6ff; --panel:#18253d; --line:#364763; --soft:#263d67; --muted:#b4c4df; --accent:#a6c3ff; --on:#0c1c3d; --rim:#f0f4ff }
+.mast { border-bottom: 1px solid var(--line) }
+.brand, h1,.hero h2,.poster-copy h2,.score strong, .rank-title h2,.review h2 { font-family:var(--display); font-weight:800; font-style:italic; text-transform:uppercase; letter-spacing:-.015em; line-height:1.08 }
+.brand { font-size:2.05rem; color:var(--ink); gap:7px; letter-spacing:-.03em }
+.brand [data-art],.brand b { color:var(--accent) }
+.brand [data-art] { width:37px; transform:skewX(-6deg) }
+nav a[aria-current] { background:var(--soft) }
+html[data-theme=dark] nav a[aria-current] { color:var(--lime) }
+main { padding-top:30px }
+.hero,.week-poster,.scoreboard { background:#1f4aee; color:#fff; overflow:hidden }
+.hero { display:flex; align-items:center; min-height:278px; padding:34px 4.6%; border-radius:23px }
+.hero-art,.lanes,.finish,.cup,.runner { position:absolute; pointer-events:none }
+.hero-art,.lanes { inset:0; width:100%; height:100%; z-index:-1 }
+.lanes { color:#83a2ff; opacity:.8 }
+.finish { right:-35px; bottom:-40px; transform:skew(-19deg) rotate(-12deg); width:176px; opacity:.84 }
+.hero .runner { width:min(44%,404px); top:50%; right:7%; transform:translateY(-50%) rotate(-3deg) }
+.hero .label,.poster-copy .label { font-size:.875rem; font-weight:700; letter-spacing:.055em; text-transform:uppercase }
+.hero .label .ico { color:var(--lime); width:24px; height:24px; stroke-width:2.25 }
+.hero .label i { width:4px; height:4px; border-radius:50%; background:currentColor; margin:0 3px }
+.hero h2 { font-size:clamp(3.4rem,6.4vw,5.7rem); line-height:1.1; margin:8px 0 24px -.045em }
+.hero h2 em { color:var(--lime) }
+.hero .action,.week-poster .action:not(.alt),.progress .step.current { color:#111d38; background:var(--lime) }
+.hero .action { gap:20px; padding:14px 23px }
+.action .ico { stroke-width:2.4 }
+.catalog { margin-top:32px }
+.section-title h1,.topline h1 { font-size:clamp(2.1rem,3.7vw,3.12rem) }
+.section-title h1::after,.topline h1::after { content:""; display:inline-block; width:.15em; height:.62em; margin:0 0 .02em .36em; background:var(--accent); transform:skewX(-16deg); box-shadow:.21em 0 var(--accent) }
+.term { font-size:.92rem; font-weight:700 }
+.subjects { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.subject { padding:20px 17px; border:1px solid var(--line); gap:12px; min-height:124px; position:relative; box-shadow:0 3px 0 var(--line) }
+.subject-art { width:clamp(52px,5.2vw,69px); filter:drop-shadow(2px 3px 0 #15245421) }
+.subject-name b { font-weight:800; font-size:1.24rem; letter-spacing:-.04em }
+.subject>.ico { align-self:flex-start; color:var(--muted); width:19px; height:19px; margin-left:auto; stroke-width:2.4 }
+.team0 { --team:#1c55e9; --crest:#fff }
+.team1 { --team:#68dfb1; --crest:#102a3d }
+.team2 { --team:#ff775f; --crest:#211c33 }
+.team3 { --team:#ffcf3d; --crest:#111d38 }
+.team4 { --team:#a8b1fc; --crest:#171f42 }
+.team5 { --team:#a5ed69; --crest:#133533 }
+.team6 { --team:#7edffa; --crest:#17274b }
+@media (hover:hover) {
+  .subject:hover { border-color:var(--accent); box-shadow:0 4px 0 var(--accent); transform:translateY(-2px) }
+  .subject:hover>.ico { color:var(--accent); transform:translate(2px,-2px) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero .runner { transition:transform .38s cubic-bezier(.2,.75,.25,1.3) }
+  .hero:hover .runner,.hero:focus-visible .runner { transform:translate(4%,-53%) rotate(2deg) }
+  .cup { animation: lift .45s ease-out }
+  @keyframes lift { from { transform:translateY(16px) rotate(-10deg) } }
+}
+.quiz-head h1 { font-size:2.55rem }
+.meter { transform:skew(-18deg); gap:5px }
+.meter span { height:9px; border-radius:1px }
+.running-score { background:var(--lime); color:#111d38 }
+.running-score .ico { fill:#111d38 }
+.sheet,.ranking,.result-card,.review { box-shadow:0 3px 0 var(--line) }
+.item-head h2 { font:italic 800 1.85rem/1 var(--display); text-transform:uppercase }
+.item-head small { font-size:.75em }
+.progress { --muted:#e5ebff; --base:#2440a2; --ink:#fff; --line:#7a99f4; --good:#e2ff74; --bad:#ffceb3; --panel:#233475; background:#1c43ce; color:white; border:0; overflow:hidden }
+.step.right,.step.wrong { background:#142855 }
+.support { height:170px; position:relative }
+.support .runner { width:225px; top:-6px; transform:rotate(-6deg) }
+.sheet .option { font-size:1.06rem }
+.option .letter { transform:skew(-6deg) }
+.poster-copy h2 { font-size:3.35rem; color:var(--lime) }
+.week-art .cup { right:-1%; top:13%; width:44% }
+.week-art .finish { right:-2%; top:-6%; width:21%; opacity:.42 }
+.week-art .lanes { opacity:.45 }
+.week-description { max-width:55% }
+.week-poster .action.alt { color:white; border:1px solid #9ab5ff; background:#1538b4 }
+.rank-title h2,.review h2 { font-size:2.02rem }
+.rank1 strong { font-size:1.25rem }
+.rank strong { font-weight:800; font-style:italic }
+.place { font-family:var(--display); font-style:italic; font-size:1.25rem }
+:is(.rank1,.rank2,.rank3) .place { border-radius:6px; transform:skew(-6deg); font-size:1.18rem }
+.score-art .cup { width:46%; right:3%; top:7% }
+.scoreboard { padding-block:34px }
+.score strong { color:var(--lime); line-height:.95; margin-left:-.035em }
+.score span { font-weight:700; text-transform:uppercase; font-size:.95rem; letter-spacing:.05em }
+.stats dd { font-weight:800 }
+@media (min-width:901px) {
+  .subjects { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .subject { grid-column:span 3 }
+  .subject:nth-child(n+5) { grid-column:span 4 }
+  .subject>.ico { position:absolute; top:12px; right:13px }
+  .subject:nth-child(n+5)>.ico { position:static; align-self:center }
+}
+@media (max-width:1140px) and (min-width:901px) {
+  .subject { padding:18px 13px; gap:9px }
+  .subject-name b { font-size:1.08rem }
+  .week-art .cup { width:36%; right:1%; top:20% }
+  .poster-copy h2 { font-size:2.65rem }
+}
+@media (max-width:900px) {
+  main { padding-top:18px }
+  .brand { font-size:1.8rem }
+  .hero { min-height:238px; padding:25px }
+  .hero h2 { font-size:3.1rem }
+  .hero .runner { right:1.5%; width:46% }
+  .finish { width:120px }
+  .subjects { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .subject:last-child { grid-column:span 2 }
+  .subject { min-height:98px; padding:16px }
+  .subject-name b { font-size:1.11rem }
+  .subject>.ico { align-self:center }
+  .subject-art { width:54px }
+  .week-art .cup,.score-art .cup { height:80%; top:10%; right:4% }
+  .progress .support { display:none }
+}
+@media (max-width:620px) {
+  main { padding-top:12px }
+  .mast { border:0; min-height:61px }
+  .brand { font-size:1.56rem }
+  .brand [data-art] { width:29px }
+  .hero { padding:19px 17px; min-height:193px; border-radius:18px }
+  .label,.hero .label,.poster-copy .label { font-size:.72rem; gap:6px; letter-spacing:.01em }
+  .hero .label .ico { width:17px; height:17px }
+  .hero .label i { margin:0 }
+  .hero h2 { font-size:clamp(2.08rem,9.8vw,3rem); line-height:1.03; margin:10px 0 16px }
+  .hero h2 em { display:block }
+  .hero .action { padding:9px 11px; gap:7px; font-size:.8rem; min-height:44px; border-radius:10px }
+  .hero .runner { width:54%; right:-1%; top:56% }
+  .finish { width:76px; right:-6px; bottom:-28px }
+  .catalog { margin-top:23px }
+  .section-title h1,.topline h1 { font-size:2.04rem }
+  .term { font-size:.8rem }
+  .subjects { gap:13px 11px }
+  .subject { border-radius:15px; padding:12px 14px; flex-direction:column; align-items:flex-start; gap:9px; min-height:121px }
+  .subject .subject-art { width:46px }
+  .subject-name b { font-size:1.08rem }
+  .subject-name { gap:2px }
+  .subject>.ico { position:absolute; top:14px; right:12px; width:17px; height:17px }
+  .subject:last-child { flex-direction:row; min-height:78px; align-items:center; gap:14px }
+  .subject:last-child>.ico { position:static }
+  .quiz-head h1 { font-size:1.85rem }
+  .item-head h2 { font-size:1.55rem }
+  .meter span { height:7px }
+  .rank1 strong { font-size:.87rem }
+  .poster-copy h2 { font-size:2.17rem }
+  .rank-title h2,.review h2 { font-size:1.57rem }
+  .week-art .cup { height:auto; width:40%; top:19%; right:-1% }
+  .week-art .finish { top:-8%; right:-4% }
+  .score-art .cup { right:0; width:48% }
+  .score span { font-size:.8rem }
+  .score strong { font-size:4.7rem }
+  .scoreboard { padding:21px }
+}
+@media (max-width:359px) {
+  .hero .runner { width:53%; top:54% }
+  .hero h2 { font-size:1.85rem }
+  .hero .action { font-size:.74rem; gap:4px }
+}
