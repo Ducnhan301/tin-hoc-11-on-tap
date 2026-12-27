@@ -47,12 +47,11 @@ window.trackUI = (() => {
       else notice('Chưa có kết quả','Hoàn thành một lượt để xem điểm và chữa từng câu.','Chọn môn',() => go('home'));
     } else if (tab === 'exam') chooseSubject(lastSubject);
     else if (tab === 'weekly') $('openWeekly').click();
+    else if (tab === 'login' && prior === 'match' && $('matchLogin')) $('matchLogin').click();
+    else if (tab === 'login' && prior === 'weekly') $('weeklySignIn').click();
     else {
       showScreen('home');
-      if (tab === 'login') {
-        $('googleLogin').scrollIntoView({block:'center'});
-        $('googleLogin').focus({preventScroll:true});
-      }
+      if (tab === 'login') studyHistory.login();
     }
   }
   function review() {

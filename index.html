@@ -1626,7 +1626,7 @@
         <span class="u447-th"><svg viewBox="0 0 62 62" aria-hidden="true"><circle cx="22" cy="24" r="6.5"/><circle cx="40" cy="38" r="8"/><circle cx="39" cy="18" r="3.6"/></svg></span>
       </span>
     </button>
-    <button type="button" id="guestLink" aria-label="Đăng nhập" title="Đăng nhập"><svg class="icon" aria-hidden="true"><use href="#t-user"/></svg><span>Khách</span></button>
+    <button type="button" id="guestLink" aria-label="Đăng nhập bằng Google" title="Đăng nhập bằng Google"><svg class="icon" aria-hidden="true"><use href="#t-user"/></svg><span>Đăng nhập</span></button>
     <!-- Lucian UX/UI Prompt #408 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#408 -->
     <div class="u408" id="accountMenu" hidden>
       <button type="button" class="u408-av" id="accountAvatar" aria-label="Menu tài khoản" aria-haspopup="menu" aria-controls="accountItems" aria-expanded="false">
@@ -2022,7 +2022,7 @@
         <h2 id="lbEmptyTitle">Chưa có ai làm đề này</h2>
         <p id="lbEmptyText">Lượt hoàn thành đầu tiên của đề này sẽ hiển thị tại đây.</p>
         <button class="secondary-button" id="lbRetry" type="button" hidden>Thử lại</button>
-        <button class="secondary-button" id="lbSignIn" type="button" hidden>Về trang đăng nhập</button>
+        <button class="secondary-button" id="lbSignIn" type="button" hidden>Đăng nhập bằng Google</button>
         <button class="secondary-button" id="lbTryExam" type="button" hidden>Làm thử đề này</button>
       </div>
 
@@ -3388,7 +3388,7 @@
     $('lbSignIn').addEventListener('click', () => {
       clearLeaderboard();
       showScreen('home');
-      $('googleLogin').focus();
+      studyHistory.login();
     });
     $('lbToolbar').addEventListener('keydown', event => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
@@ -3461,7 +3461,8 @@
       const avatar = $('accountAvatar');
       const items = [...menu.querySelectorAll('[role="menuitem"]')];
       const cancelled = 'Đăng nhập chưa hoàn tất. Bạn có thể thử lại.';
-      let client, user, run, checkingUser;
+      let client, user, run, checkingUser, authReady, authStorage;
+      let openingGoogle = false;
       let authRevision = 0;
       let historyRevision = 0;
 
@@ -3596,9 +3597,24 @@
         if (!owner.nickname && screens.home.classList.contains('active') && !$('guide').open) openAccount('settings');
       }
 
-      async function initializeAuth() {
-        client = window.supabase.createClient(projectUrl, publishableKey, {
-          auth: { flowType: 'pkce', detectSessionInUrl: false, persistSession: true, autoRefreshToken: true },
+      function availableStorage() {
+        // PKCE cần giữ mã xác minh qua lần chuyển trang đến Google và quay lại.
+        for (const name of ['localStorage', 'sessionStorage']) {
+          try {
+            const storage = window[name];
+            const probe = 'on-tap-11.auth-check.' + Date.now();
+            storage.setItem(probe, '1');
+            storage.removeItem(probe);
+            return storage;
+          } catch { /* Có trình duyệt chỉ cho phép lưu trong thẻ hiện tại. */ }
+        }
+      }
+
+      async function initializeAuth(sdk) {
+        authStorage = availableStorage();
+        client = sdk.createClient(projectUrl, publishableKey, {
+          auth: { flowType: 'pkce', detectSessionInUrl: false, storage: authStorage,
+            persistSession: !!authStorage, autoRefreshToken: true },
           // Cho phép gửi nốt hai yêu cầu nhỏ này nếu người dùng tải lại hoặc đóng trang ngay.
           global: {
             fetch(url, options) {
@@ -3615,7 +3631,7 @@
           const { error } = await client.auth.exchangeCodeForSession(code);
           callbackFailed = !!error;
         }
-        client.auth.onAuthStateChange((event, session) => {
+        function onSession(event, session) {
           if (!session) {
             resetAccount();
             if (event === 'INITIAL_SESSION' && callbackFailed) loginState('error', cancelled);
@@ -3628,56 +3644,99 @@
               loginState('error', cancelled);
             }
           }));
+        }
+        // Đợi SDK báo phiên ban đầu để lần bấm thử lại không bị resetAccount() hủy.
+        await new Promise(resolve => {
+          client.auth.onAuthStateChange((event, session) => {
+            onSession(event, session);
+            if (event === 'INITIAL_SESSION') resolve();
+          });
         });
       }
 
-      function loadSDK() {
-        const sdk = document.createElement('script');
-        sdk.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
-        sdk.integrity = 'sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';
-        sdk.crossOrigin = 'anonymous';
-        const unavailable = () => {
-          loginState('error', 'Không kết nối được. Bạn vẫn có thể ôn như khách.');
-          document.dispatchEvent(new Event('study-account'));
-        };
-        sdk.onerror = unavailable;
-        sdk.onload = () => initializeAuth().catch(unavailable);
+      function loadScript(src, timeout) {
+        return new Promise(resolve => {
+          const script = document.createElement('script');
+          script.src = src;
+          script.integrity = 'sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';
+          script.crossOrigin = 'anonymous';
+          const timer = setTimeout(() => finish(null), timeout);
+          function finish(sdk) {
+            clearTimeout(timer);
+            script.onload = script.onerror = null;
+            if (!sdk) script.remove();
+            resolve(sdk);
+          }
+          script.onerror = () => finish(null);
+          script.onload = () => finish(typeof window.supabase?.createClient === 'function' ? window.supabase : null);
+          document.head.append(script);
+        });
+      }
+      async function loadSDK() {
         loginState('busy', 'Đang kiểm tra phiên đăng nhập…');
-        document.head.append(sdk);
+        // Dùng bản cùng tên miền trước. Cả hai nguồn phải khớp cùng mã kiểm tra.
+        const sdk = await loadScript('./vendor/supabase-js-2.121.0/supabase.js', 5000)
+          || await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js', 8000);
+        try {
+          if (sdk) {
+            await initializeAuth(sdk);
+            return true;
+          }
+        } catch {
+          client = null;
+        }
+        loginState('error', sdk
+          ? 'Chưa khởi tạo được đăng nhập. Hãy tải lại trang hoặc thử bằng trình duyệt đã cập nhật.'
+          : 'Chưa tải được thư viện đăng nhập. Kiểm tra mạng rồi bấm lại nút Google.');
+        document.dispatchEvent(new Event('study-account'));
+        return false;
       }
       async function googleSignIn(fromMatch = false, id = null) {
-        if (button.disabled) return;
+        if (openingGoogle || user || checkingUser) return;
         const view = fromMatch ? screens.match : screens.home;
-        if (!client) { loadSDK(); return; }
+        openingGoogle = true;
+        try {
+          if (!await authReady) {
+            authReady = loadSDK();
+            if (!await authReady) return;
+          }
+          if (button.disabled || user || checkingUser || !view.classList.contains('active')) return;
+          if (!authStorage) {
+            loginState('error', 'Hãy cho phép trang này lưu dữ liệu trong trình duyệt rồi thử đăng nhập lại.');
+            return;
+          }
+          await openGoogle(view, id);
+        } finally {
+          openingGoogle = false;
+        }
+      }
+      async function openGoogle(view, id) {
         loginState('busy');
         const revision = authRevision;
         try {
-          // Supabase trả về trang lỗi JSON nếu nhà cung cấp chưa được bật.
-          const response = await fetch(projectUrl + '/auth/v1/settings', {
-            headers: { apikey: publishableKey }, cache: 'no-store', signal: AbortSignal.timeout(10000)
-          });
-          if (!response.ok) throw new Error('Không tải được cấu hình đăng nhập');
-          const settings = await response.json();
-          if (revision !== authRevision) return;
-          if (!settings.external?.google) {
-            loginState('error', 'Google chưa được bật. Bạn vẫn có thể ôn như khách.');
+          if (!navigator.onLine) {
+            loginState('error', 'Bạn đang ngoại tuyến. Kết nối mạng rồi bấm lại nút Google.');
             return;
           }
           const { data, error } = await client.auth.signInWithOAuth({
             provider: 'google',
             options: {
-              redirectTo: fromMatch && id ? MatchRound.url(location.href,id) : new URL('./',location.href).href,
+              redirectTo: id ? MatchRound.url(location.href,id) : new URL('./',location.href).href,
               queryParams: { prompt: 'select_account' },
               skipBrowserRedirect: true
             }
           });
           if (revision !== authRevision) return;
           if (!view.classList.contains('active')) { loginState('idle'); return; }
-          if (error || !data.url) throw error;
+          if (error || !data?.url) throw error;
           location.assign(data.url);
         } catch {
           if (revision === authRevision) loginState('error', cancelled);
         }
+      }
+      function login() {
+        $('googleBox').scrollIntoView({ block: 'center' });
+        return googleSignIn();
       }
       button.addEventListener('click', () => googleSignIn());
       window.addEventListener('pageshow', event => {
@@ -3914,7 +3973,7 @@
         if (error || !Array.isArray(data)) throw error || new Error('Bảng xếp hạng không hợp lệ');
         return data;
       }
-      loadSDK();
+      authReady = loadSDK();
       // Lượt thi tuần dùng RPC riêng, không ghi vào hàng đợi của đề ôn thường.
       async function weeklyRPC(action, params, owner) {
         if (!owner || user?.id !== owner || !['board', 'start', 'finish'].includes(action)) {
@@ -3937,17 +3996,17 @@
         return data;
       }
       return { start, finish, leaderboardRows, weeklyRPC, matchRPC,
-        callback: !!(code || failed), matchLogin: id => googleSignIn(true,id),
+        callback: !!(code || failed), login, matchLogin: id => googleSignIn(true,id),
         ready: () => !!user?.id || !button.disabled,
         weeklyUser: () => user && { id: user.id, named: !!user.nickname }, openAccount };
     })();
   </script>
   <script src="weekly/roster.js"></script>
   <script src="weekly/core.js"></script>
-  <script src="weekly/challenge.js"></script>
+  <script src="weekly/challenge.js?v=auth2"></script>
   <script src="matches/round.js"></script>
   <script src="matches/play.js"></script>
-  <script src="track.js"></script>
+  <script src="track.js?v=auth2"></script>
   <script src="acrux-photo.js"></script>
   <script src="acrux.js"></script>
 </body>

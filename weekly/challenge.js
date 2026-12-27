@@ -170,7 +170,7 @@ const weeklyRace = (() => {
       sessionStorage.setItem(returnKey, JSON.stringify({ key, previous, time: Date.now() }));
     } catch { /* Vẫn cho đăng nhập dù bộ nhớ phiên bị tắt. */ }
     home();
-    $('googleLogin').focus();
+    studyHistory.login();
   };
   document.addEventListener('study-account', () => {
     if (active()) {
