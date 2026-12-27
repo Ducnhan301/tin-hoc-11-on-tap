@@ -1,0 +1,193 @@
+/* Chuyển động bổ sung · 150–300ms · Chỉ transform và opacity · Tôn trọng prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --m-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --m-tap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* 1. Bấm nút, chọn thẻ */
+  :is(
+    .primary-button,
+    .secondary-button,
+    .quiet-button,
+    .race-button,
+    .ask-link,
+    .icon-button,
+    .help-trigger,
+    .back,
+    .race-link,
+    .track-logo,
+    #guestLink,
+    #trackNav button,
+    .home-games button,
+    .race-tabs button,
+    .lb-seg-btn,
+    .lb-jump-you,
+    .math-size,
+    .blank-button,
+    #refreshWeekly
+  ) {
+    transition: transform 180ms var(--m-out), opacity 180ms var(--m-out);
+  }
+
+  :is(
+    .team-card,
+    .exam-card,
+    #openWeekly,
+    #openLeaderboard,
+    .option-card,
+    .tf-choice,
+    .match-item,
+    #quickReview button,
+    .jump-list button
+  ) {
+    transition: transform 200ms var(--m-out), opacity 180ms var(--m-out);
+  }
+
+  :is(
+    .primary-button,
+    .race-button,
+    .race-link,
+    .race-go,
+    .lb-entry-action,
+    .back,
+    #toReport,
+    #trackNav button,
+    .team-card
+  ) .icon,
+  .option-card .option-letter,
+  .toggle-row .toggle-track {
+    transition: transform 180ms var(--m-out), opacity 180ms var(--m-out);
+  }
+
+  @media (hover: hover) {
+    :is(.primary-button, .race-button, .home-games button):enabled:hover {
+      transform: translateY(-2px);
+    }
+    :is(.secondary-button, .ask-link, .lb-jump-you):enabled:hover {
+      transform: translateY(-1.5px);
+    }
+    :is(.primary-button, .race-button, .race-link):enabled:hover .icon,
+    #openWeekly:enabled:hover .race-go .icon,
+    #openLeaderboard:enabled:hover .lb-entry-action .icon {
+      transform: translateX(3px);
+    }
+    .back:enabled:hover .icon {
+      transform: rotate(180deg) translateX(3px);
+    }
+    #toReport:enabled:hover .icon {
+      transform: rotate(-90deg) translateX(2px);
+    }
+    #trackNav button:enabled:hover .icon {
+      transform: translateY(-1.5px);
+    }
+
+    .team-card:enabled:hover {
+      transform: translateY(-3px);
+    }
+    .team-card:enabled:hover .icon {
+      transform: translate(2px, -2px);
+    }
+    :is(.exam-card, #openLeaderboard):enabled:hover {
+      transform: translateY(-2.5px);
+    }
+    #openWeekly:enabled:hover {
+      transform: translateY(-2px);
+    }
+    .option-card:enabled:hover {
+      transform: translateX(3px);
+    }
+    .option-card:enabled:hover .option-letter {
+      transform: skewX(-5deg) scale(1.06);
+    }
+    .tf-choice[aria-pressed="false"]:enabled:hover,
+    .jump-list button:enabled:hover {
+      transform: translateY(-1.5px);
+    }
+    :is(.match-item, #quickReview button):enabled:hover {
+      transform: translateX(3px);
+    }
+  }
+
+  /* Độ lún tức thời khi chạm / bấm (150ms, không chặn thao tác) */
+  :is(.primary-button, .secondary-button, .race-button, .home-games button, .ask-link, .lb-jump-you):enabled:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 150ms;
+  }
+  :is(
+    .quiet-button,
+    .icon-button,
+    .help-trigger,
+    .back,
+    .race-link,
+    .track-logo,
+    #guestLink,
+    #trackNav button,
+    .race-tabs button,
+    .lb-seg-btn,
+    .math-size,
+    .blank-button,
+    #refreshWeekly
+  ):enabled:active {
+    transform: scale(0.94);
+    transition-duration: 150ms;
+  }
+  .team-card:enabled:active {
+    transform: translateY(0) scale(0.975);
+    transition-duration: 150ms;
+  }
+  :is(.exam-card, #openWeekly, #openLeaderboard):enabled:active {
+    transform: translateY(0) scale(0.982);
+    transition-duration: 150ms;
+  }
+  .option-card:enabled:active {
+    transform: translateX(0) scale(0.986);
+    transition-duration: 150ms;
+  }
+  .option-card:enabled:active .option-letter {
+    transform: skewX(-5deg) scale(0.95);
+    transition-duration: 150ms;
+  }
+  .tf-choice:enabled:active {
+    transform: translateY(0) scale(0.96);
+    transition-duration: 150ms;
+  }
+  :is(.match-item, #quickReview button, .jump-list button):enabled:active {
+    transform: scale(0.975);
+    transition-duration: 150ms;
+  }
+  .toggle-row:active .toggle-track {
+    transform: scale(0.94);
+    transition-duration: 150ms;
+  }
+
+  /* Phản hồi chọn thẻ / chế độ (không đè mark-answer trên ::before) */
+  @keyframes m-card-pick {
+    0% { transform: scale(0.96); }
+    60% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+  .tf-choice[aria-pressed="true"]:not(:disabled),
+  .race-tabs button[aria-pressed="true"],
+  .lb-seg-btn[aria-selected="true"],
+  .math-size[aria-pressed="true"] {
+    animation: m-card-pick 180ms var(--m-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .team-card,
+    .exam-card,
+    #openWeekly,
+    #openLeaderboard,
+    .option-card,
+    .tf-choice,
+    .match-item,
+    #quickReview button,
+    .jump-list button
+  ) {
+    transition: none !important;
+    animation: none !important;
+  }
+}
