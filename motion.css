@@ -173,6 +173,56 @@
   .math-size[aria-pressed="true"] {
     animation: m-card-pick 180ms var(--m-out);
   }
+
+  /* 2. Chuyển màn, chuyển câu (chỉ dịch chuyển & mờ, không scale để giữ đo MathML chính xác) */
+  @keyframes m-screen-forward {
+    from { opacity: 0; transform: translate3d(12px, 0, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-screen-back {
+    from { opacity: 0; transform: translate3d(-12px, 0, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-screen-lateral {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-rise-soft {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-hud-in {
+    from { opacity: 0; transform: translate3d(0, -6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-nav-active {
+    0% { transform: translateY(2px) scale(0.92); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  body[data-motion-nav="forward"] .screen.active {
+    animation: m-screen-forward 220ms var(--m-out);
+  }
+  body[data-motion-nav="back"] .screen.active {
+    animation: m-screen-back 220ms var(--m-out);
+  }
+  body[data-motion-nav="lateral"] .screen.active {
+    animation: m-screen-lateral 200ms var(--m-out);
+  }
+
+  #startScreen.active .booklet {
+    animation: m-rise-soft 210ms var(--m-out) both;
+  }
+  #startScreen.active .setup-card {
+    animation: m-rise-soft 220ms 35ms var(--m-out) both;
+  }
+
+  #topHud:not([hidden]) {
+    animation: m-hud-in 200ms var(--m-out);
+  }
+  #trackNav button[aria-current="page"] .icon {
+    animation: m-nav-active 180ms var(--m-out);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -185,7 +235,12 @@
     .tf-choice,
     .match-item,
     #quickReview button,
-    .jump-list button
+    .jump-list button,
+    .screen.active,
+    #startScreen.active .booklet,
+    #startScreen.active .setup-card,
+    #topHud,
+    #trackNav button .icon
   ) {
     transition: none !important;
     animation: none !important;
