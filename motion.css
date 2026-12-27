@@ -1,0 +1,612 @@
+/* Chuyển động bổ sung · 150–300ms · Chỉ transform và opacity · Tôn trọng prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --m-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --m-tap: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* 1. Bấm nút, chọn thẻ */
+  :is(
+    .primary-button,
+    .secondary-button,
+    .quiet-button,
+    .race-button,
+    .ask-link,
+    .icon-button,
+    .help-trigger,
+    .back,
+    .race-link,
+    .track-logo,
+    #guestLink,
+    #trackNav button,
+    .home-games button,
+    .race-tabs button,
+    .lb-seg-btn,
+    .lb-jump-you,
+    .math-size,
+    .blank-button,
+    #refreshWeekly
+  ) {
+    transition: transform 180ms var(--m-out), opacity 180ms var(--m-out);
+  }
+
+  :is(
+    .team-card,
+    .exam-card,
+    #openWeekly,
+    #openLeaderboard,
+    .option-card,
+    .tf-choice,
+    .match-item,
+    #quickReview button,
+    .jump-list button
+  ) {
+    transition: transform 200ms var(--m-out), opacity 180ms var(--m-out);
+  }
+
+  :is(
+    .primary-button,
+    .race-button,
+    .race-link,
+    .race-go,
+    .lb-entry-action,
+    .back,
+    #toReport,
+    #trackNav button,
+    .team-card
+  ) .icon,
+  .option-card .option-letter,
+  .toggle-row .toggle-track,
+  #quickReview button > :last-child,
+  #resultDetailsToggle::after {
+    transition: transform 180ms var(--m-out), opacity 180ms var(--m-out);
+  }
+
+  @media (hover: hover) {
+    :is(.primary-button, .race-button, .home-games button):enabled:hover {
+      transform: translateY(-2px);
+    }
+    :is(.secondary-button, .ask-link, .lb-jump-you):enabled:hover {
+      transform: translateY(-1.5px);
+    }
+    :is(.primary-button, .race-button, .race-link):enabled:hover .icon,
+    #openWeekly:enabled:hover .race-go .icon,
+    #openLeaderboard:enabled:hover .lb-entry-action .icon {
+      transform: translateX(3px);
+    }
+    .back:enabled:hover .icon {
+      transform: rotate(180deg) translateX(3px);
+    }
+    #toReport:enabled:hover .icon {
+      transform: rotate(-90deg) translateX(2px);
+    }
+    #trackNav button:enabled:hover .icon {
+      transform: translateY(-1.5px);
+    }
+
+    .team-card:enabled:hover {
+      transform: translateY(-3px);
+    }
+    .team-card:enabled:hover .icon {
+      transform: translate(2px, -2px);
+    }
+    :is(.exam-card, #openLeaderboard):enabled:hover {
+      transform: translateY(-2.5px);
+    }
+    #openWeekly:enabled:hover {
+      transform: translateY(-2px);
+    }
+    .option-card:enabled:hover {
+      transform: translateX(3px);
+    }
+    .option-card:enabled:hover .option-letter {
+      transform: skewX(-5deg) scale(1.06);
+    }
+    .tf-choice[aria-pressed="false"]:enabled:hover,
+    .jump-list button:enabled:hover {
+      transform: translateY(-1.5px);
+    }
+    :is(.match-item, #quickReview button):enabled:hover {
+      transform: translateX(3px);
+    }
+    #quickReview button:enabled:hover > :last-child {
+      transform: translateY(2px);
+    }
+  }
+
+  /* Độ lún tức thời khi chạm / bấm (150ms, không chặn thao tác) */
+  :is(.primary-button, .secondary-button, .race-button, .home-games button, .ask-link, .lb-jump-you):enabled:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 150ms;
+  }
+  :is(
+    .quiet-button,
+    .icon-button,
+    .help-trigger,
+    .back,
+    .race-link,
+    .track-logo,
+    #guestLink,
+    #trackNav button,
+    .race-tabs button,
+    .lb-seg-btn,
+    .math-size,
+    .blank-button,
+    #refreshWeekly
+  ):enabled:active {
+    transform: scale(0.94);
+    transition-duration: 150ms;
+  }
+  .team-card:enabled:active {
+    transform: translateY(0) scale(0.975);
+    transition-duration: 150ms;
+  }
+  :is(.exam-card, #openWeekly, #openLeaderboard):enabled:active {
+    transform: translateY(0) scale(0.982);
+    transition-duration: 150ms;
+  }
+  .option-card:enabled:active {
+    transform: translateX(0) scale(0.986);
+    transition-duration: 150ms;
+  }
+  .option-card:enabled:active .option-letter {
+    transform: skewX(-5deg) scale(0.95);
+    transition-duration: 150ms;
+  }
+  .tf-choice:enabled:active {
+    transform: translateY(0) scale(0.96);
+    transition-duration: 150ms;
+  }
+  :is(.match-item, #quickReview button, .jump-list button):enabled:active {
+    transform: scale(0.975);
+    transition-duration: 150ms;
+  }
+  .toggle-row:active .toggle-track {
+    transform: scale(0.94);
+    transition-duration: 150ms;
+  }
+
+  /* Phản hồi chọn thẻ / chế độ (không đè mark-answer trên ::before) */
+  @keyframes m-card-pick {
+    0% { transform: scale(0.96); }
+    60% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+  .tf-choice[aria-pressed="true"]:not(:disabled),
+  .race-tabs button[aria-pressed="true"],
+  .lb-seg-btn[aria-selected="true"],
+  .math-size[aria-pressed="true"] {
+    animation: m-card-pick 180ms var(--m-out);
+  }
+
+  /* 2. Chuyển màn, chuyển câu (chỉ dịch chuyển & mờ, không scale để giữ đo MathML chính xác) */
+  @keyframes m-screen-forward {
+    from { opacity: 0; transform: translate3d(12px, 0, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-screen-back {
+    from { opacity: 0; transform: translate3d(-12px, 0, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-screen-lateral {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-rise-soft {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-hud-in {
+    from { opacity: 0; transform: translate3d(0, -6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-nav-active {
+    0% { transform: translateY(2px) scale(0.92); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  body[data-motion-nav="forward"] .screen.active {
+    animation: m-screen-forward 220ms var(--m-out);
+  }
+  body[data-motion-nav="back"] .screen.active {
+    animation: m-screen-back 220ms var(--m-out);
+  }
+  body[data-motion-nav="lateral"] .screen.active {
+    animation: m-screen-lateral 200ms var(--m-out);
+  }
+
+  #startScreen.active .booklet {
+    animation: m-rise-soft 210ms var(--m-out) both;
+  }
+  #startScreen.active .setup-card {
+    animation: m-rise-soft 220ms 35ms var(--m-out) both;
+  }
+
+  #topHud:not([hidden]) {
+    animation: m-hud-in 200ms var(--m-out);
+  }
+  #trackNav button[aria-current="page"] .icon {
+    animation: m-nav-active 180ms var(--m-out);
+  }
+
+  /* 3. Đúng, sai, thanh tiến độ (không đè mark-answer / trace-ink, không lặp vô tận) */
+  @keyframes m-answer-ok {
+    0% { transform: translate3d(0, 0, 0); }
+    45% { transform: translate3d(0, -3px, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-answer-wrong {
+    0% { transform: translate3d(0, 0, 0); }
+    24% { transform: translate3d(-5px, 0, 0); }
+    52% { transform: translate3d(4px, 0, 0); }
+    78% { transform: translate3d(-2px, 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-tag-in {
+    from { opacity: 0; transform: translate3d(-4px, 0, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-feedback-in {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-sheet-ok {
+    0% { opacity: 0.7; transform: scale(0.84); }
+    65% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes m-sheet-bad {
+    0% { transform: translateX(0) scale(0.9); }
+    35% { transform: translateX(-2px) scale(1.04); }
+    70% { transform: translateX(2px) scale(1.02); }
+    100% { transform: translateX(0) scale(1); }
+  }
+  @keyframes m-sheet-current {
+    from { transform: scale(0.88); opacity: 0.75; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .option-card.correct,
+  .tf-item.correct {
+    animation: m-answer-ok 220ms var(--m-out);
+  }
+  .option-card.incorrect,
+  .tf-item.incorrect {
+    animation: m-answer-wrong 240ms var(--m-out);
+  }
+  .option-card:is(.correct, .incorrect)::after,
+  .tf-item:is(.correct, .incorrect) .tf-status {
+    animation: m-tag-in 180ms var(--m-out);
+  }
+  .option-card.dim {
+    opacity: 0.62;
+  }
+
+  .feedback.show,
+  .question-card .answer-panel.show,
+  .question-card .review-panel.show {
+    animation: m-feedback-in 210ms var(--m-out);
+  }
+  .question-card details.solution,
+  .question-actions:not(:empty) {
+    animation: m-rise-soft 200ms var(--m-out);
+  }
+
+  #answerSheet li.correct {
+    animation: m-sheet-ok 210ms var(--m-out);
+  }
+  #answerSheet li.incorrect {
+    animation: m-sheet-bad 220ms var(--m-out);
+  }
+  #answerSheet li[aria-current="true"] {
+    animation: m-sheet-current 180ms var(--m-out);
+  }
+
+  /* Thanh tiến độ chia đốt & thanh phần ôn: chỉ dùng transform: scaleX() và opacity */
+  .progress-track i {
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-track i.done {
+    background: var(--line);
+  }
+  .progress-track i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    transition: transform 240ms var(--m-out), opacity 160ms var(--m-out);
+  }
+  .progress-track i.done::after {
+    transform: scaleX(1);
+    opacity: 1;
+    @starting-style {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+  }
+
+  .progress-fill,
+  .meter-bar i {
+    transform-origin: left center;
+    transition: transform 240ms var(--m-out), opacity 180ms var(--m-out);
+  }
+
+  /* 4. Mở menu, khung Hỏi Acrux, tin nhắn (không đè u408 / u452 / u453 / u432 / ac-pop) */
+  @keyframes m-expand-in {
+    from { opacity: 0; transform: translate3d(0, -6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-dialog-in {
+    from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.975); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes m-sheet-up {
+    from { opacity: 0; transform: translate3d(0, 18px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes m-toast-in {
+    from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.97); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes m-msg-user {
+    from { opacity: 0; transform: translate3d(8px, 8px, 0) scale(0.98); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes m-msg-reply {
+    from { opacity: 0; transform: translate3d(-6px, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  /* Mục con trong menu tài khoản u408 (giữ nguyên spring gốc của .u408-m và .u408-av) */
+  .u408-it svg {
+    transition: transform 170ms var(--m-out), opacity 170ms var(--m-out);
+  }
+  @media (hover: hover) {
+    .u408-it:hover svg {
+      transform: translateX(2px) scale(1.06);
+    }
+  }
+  .u408-it:active svg {
+    transform: scale(0.92);
+    transition-duration: 150ms;
+  }
+
+  /* Các khung xổ xuống (<details>: thiết lập thêm, phiếu làm bài, ngữ cảnh Acrux) */
+  #extras[open] .toggle-row,
+  #sheet[open] > :not(summary),
+  #acruxContext[open] #acruxExcerpt {
+    animation: m-expand-in 190ms var(--m-out);
+  }
+  #acruxContext summary::after {
+    transition: transform 190ms var(--m-out);
+  }
+
+  /* Hộp thoại top-layer (#acruxChat, #acruxUpload, #guide, #myAccount, #trackNotice) */
+  dialog[open] {
+    animation: m-dialog-in 220ms var(--m-out);
+  }
+  dialog[open]::backdrop {
+    animation: m-backdrop-in 200ms var(--m-out);
+  }
+  @media (max-width: 40rem) {
+    #acruxChat[open] {
+      animation: m-sheet-up 230ms var(--m-out);
+    }
+  }
+
+  .toast.show {
+    animation: m-toast-in 200ms var(--m-out);
+  }
+
+  /* Gợi ý mở đầu & nút điều khiển trong Hỏi Acrux */
+  #acruxPrompts button,
+  .ac-head button {
+    transition: transform 180ms var(--m-out), opacity 180ms var(--m-out);
+  }
+  #acruxPrompts .icon {
+    transition: transform 180ms var(--m-out);
+  }
+  @media (hover: hover) {
+    #acruxPrompts button:enabled:hover {
+      transform: translateX(3px);
+    }
+    #acruxPrompts button:enabled:hover .icon {
+      transform: rotate(-40deg) translateX(3px);
+    }
+    .ac-head button:enabled:hover {
+      transform: scale(1.06);
+    }
+  }
+  #acruxPrompts button:enabled:active {
+    transform: scale(0.98);
+    transition-duration: 150ms;
+  }
+  .ac-head button:enabled:active {
+    transform: scale(0.92);
+    transition-duration: 150ms;
+  }
+
+  #acruxPrompts button:nth-child(1) {
+    animation: m-rise-soft 190ms var(--m-out) both;
+  }
+  #acruxPrompts button:nth-child(2) {
+    animation: m-rise-soft 190ms 35ms var(--m-out) both;
+  }
+  #acruxPrompts button:nth-child(3) {
+    animation: m-rise-soft 190ms 70ms var(--m-out) both;
+  }
+
+  .u452-preview:not([hidden]),
+  #acruxStatus:not(:empty),
+  #acruxRetry:not([hidden]) {
+    animation: m-rise-soft 180ms var(--m-out);
+  }
+
+  .ac-user {
+    animation: m-msg-user 200ms var(--m-out);
+  }
+  .ac-reply {
+    animation: m-msg-reply 210ms var(--m-out);
+  }
+
+  /* 5. Kết quả, xếp hạng, thách đấu (không đè stamp-score, cup-in, lb-intro, race-lift) */
+  @keyframes m-podium-swap {
+    from { opacity: 0; transform: translate3d(0, 8px, 0) rotate(var(--tilt, 0deg)); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg)); }
+  }
+  @keyframes m-bar-grow {
+    from { opacity: 0; transform: scaleX(0); }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+  @keyframes m-match-runner {
+    from { opacity: 0.35; transform: translate3d(10px, -50%, 0); }
+    to { opacity: 1; transform: translate3d(0, -50%, 0); }
+  }
+
+  /* Kết quả (#resultScreen) */
+  #resultScreen.active .report-stats > div:nth-child(1) {
+    animation: m-rise-soft 190ms var(--m-out) both;
+  }
+  #resultScreen.active .report-stats > div:nth-child(2) {
+    animation: m-rise-soft 190ms 35ms var(--m-out) both;
+  }
+  #resultScreen.active .report-stats > div:nth-child(3) {
+    animation: m-rise-soft 190ms 70ms var(--m-out) both;
+  }
+  #resultScreen.active .result-actions {
+    animation: m-rise-soft 210ms 50ms var(--m-out) both;
+  }
+  #resultScreen.active .review-board {
+    animation: m-rise-soft 220ms 40ms var(--m-out) both;
+  }
+  #quickReview button:nth-child(-n+6) {
+    animation: m-rise-soft 180ms var(--m-out) both;
+  }
+  #quickReview button:nth-child(2) { animation-delay: 20ms; }
+  #quickReview button:nth-child(3) { animation-delay: 40ms; }
+  #quickReview button:nth-child(4) { animation-delay: 60ms; }
+  #quickReview button:nth-child(5) { animation-delay: 80ms; }
+  #quickReview button:nth-child(6) { animation-delay: 100ms; }
+
+  #reviewList:not([hidden]),
+  #weeklyResult:not([hidden]),
+  #matchResult:not([hidden]),
+  #saveRow:not([hidden]) {
+    animation: m-rise-soft 210ms var(--m-out);
+  }
+
+  /* Xếp hạng (#leaderboardScreen & #weeklyScreen) */
+  .lb-podium:not(.lb-intro) .lb-sheet {
+    animation: m-podium-swap 210ms var(--m-out);
+  }
+  .lb-empty:not([hidden]),
+  #lbYouDock:not([hidden]),
+  #weeklyRankTable:not([hidden]) {
+    animation: m-rise-soft 210ms var(--m-out);
+  }
+  .lb-row:nth-child(-n+6),
+  #weeklyRanks li.race-columns:nth-child(-n+6) {
+    animation: m-rise-soft 185ms var(--m-out) both;
+  }
+  .lb-row:nth-child(2), #weeklyRanks li.race-columns:nth-child(2) { animation-delay: 20ms; }
+  .lb-row:nth-child(3), #weeklyRanks li.race-columns:nth-child(3) { animation-delay: 40ms; }
+  .lb-row:nth-child(4), #weeklyRanks li.race-columns:nth-child(4) { animation-delay: 60ms; }
+  .lb-row:nth-child(5), #weeklyRanks li.race-columns:nth-child(5) { animation-delay: 80ms; }
+  .lb-row:nth-child(6), #weeklyRanks li.race-columns:nth-child(6) { animation-delay: 100ms; }
+
+  .lb-row::before,
+  .lb-you-progress i {
+    transform-origin: left center;
+    animation: m-bar-grow 260ms var(--m-out) both;
+  }
+
+  /* Thách đấu & Thử thách tuần (#matchScreen & #weeklyScreen) */
+  #matchScreen.active .match-poster img {
+    animation: m-match-runner 240ms var(--m-out);
+  }
+  #matchScreen.active .match-rules,
+  #weeklyScreen.active .race-board,
+  #weeklyScreen.active .race-rules {
+    animation: m-rise-soft 220ms 35ms var(--m-out) both;
+  }
+  .match-player,
+  .match-share {
+    animation: m-rise-soft 190ms var(--m-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .team-card,
+    .exam-card,
+    #openWeekly,
+    #openLeaderboard,
+    .option-card,
+    .tf-choice,
+    .tf-item,
+    .match-item,
+    #quickReview button,
+    .jump-list button,
+    .screen.active,
+    #startScreen.active .booklet,
+    #startScreen.active .setup-card,
+    #topHud,
+    #trackNav button .icon,
+    .feedback.show,
+    .question-card details.solution,
+    .question-actions,
+    #answerSheet li,
+    .progress-track i::after,
+    .progress-fill,
+    .meter-bar i,
+    dialog,
+    dialog::backdrop,
+    .toast,
+    #extras[open] .toggle-row,
+    #sheet[open] > :not(summary),
+    #acruxContext[open] #acruxExcerpt,
+    #acruxContext summary::after,
+    #acruxPrompts button,
+    #acruxPrompts .icon,
+    .ac-head button,
+    .u452-preview,
+    #acruxStatus,
+    #acruxRetry,
+    .ac-user,
+    .ac-reply,
+    .u408-it svg,
+    #resultDetailsToggle::after,
+    #resultScreen .report-stats > div,
+    #resultScreen .result-actions,
+    #resultScreen .review-board,
+    #reviewList,
+    #weeklyResult,
+    #matchResult,
+    #saveRow,
+    .lb-podium .lb-sheet,
+    .lb-empty,
+    #lbYouDock,
+    #weeklyRankTable,
+    .lb-row,
+    .lb-row::before,
+    .lb-you-progress i,
+    #weeklyRanks li.race-columns,
+    #matchScreen .match-poster img,
+    #matchScreen .match-rules,
+    #weeklyScreen .race-board,
+    #weeklyScreen .race-rules,
+    .match-player,
+    .match-share
+  ) {
+    transition: none !important;
+    animation: none !important;
+  }
+}
