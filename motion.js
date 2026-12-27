@@ -38,6 +38,34 @@
   };
   let lastScreen = document.body.dataset.screen || 'home';
 
+  /* Bộ nhớ tỉ lệ thanh tiến độ để chạy FLIP scaleX() trên compositor */
+  const meterPrev = new WeakMap();
+  const meterAnims = new WeakMap();
+
+  function observeMeter(el) {
+    if (!el) return;
+    meterPrev.set(el, parseFloat(el.style.width) || 0);
+    new MutationObserver(() => {
+      const next = parseFloat(el.style.width) || 0;
+      const prev = meterPrev.get(el) ?? 0;
+      meterPrev.set(el, next);
+      if (reduced.matches || next === prev || next <= 0) return;
+      meterAnims.get(el)?.cancel();
+      const fromRatio = Math.max(0, Math.min(1, prev / next));
+      if (Math.abs(1 - fromRatio) < 0.01) return;
+      const anim = runAnim(
+        el,
+        [{ transform: 'scaleX(' + fromRatio + ')' }, { transform: 'scaleX(1)' }],
+        { duration: 240, easing: EASE_OUT }
+      );
+      if (anim) meterAnims.set(el, anim);
+    }).observe(el, { attributes: true, attributeFilter: ['style'] });
+  }
+
+  ['progressFill', 'mcqMeter', 'tfMeter', 'shortMeter', 'essayMeter'].forEach(id => {
+    observeMeter(document.getElementById(id));
+  });
+
   new MutationObserver(() => {
     const next = document.body.dataset.screen;
     if (!next || next === lastScreen) return;
@@ -45,21 +73,54 @@
     const nextDepth = SCREEN_DEPTH[next] ?? 1;
     document.body.dataset.motionNav =
       nextDepth > prevDepth ? 'forward' : nextDepth < prevDepth ? 'back' : 'lateral';
+    if (next === 'quiz') {
+      lastHudScore = 0;
+      lastHudStreak = 0;
+    }
     lastScreen = next;
   }).observe(document.body, { attributes: true, attributeFilter: ['data-screen'] });
 
-  /* 2B. Chuyển câu mượt trong #questionCard (không khóa tương tác, không scale để giữ MathML) */
+  /* 2B & 3A. Chuyển câu mượt + phản hồi trả lời ngắn sai trong #questionCard */
   const questionCard = document.getElementById('questionCard');
   const questionAnims = [];
   let lastQuestionHeader = '';
+  let feedbackObserver = null;
+
+  function watchFeedback() {
+    feedbackObserver?.disconnect();
+    const feedback = document.getElementById('feedback');
+    if (!feedback) return;
+    feedbackObserver = new MutationObserver(() => {
+      if (reduced.matches || !feedback.classList.contains('show')) return;
+      if (feedback.classList.contains('bad')) {
+        const shortForm = document.getElementById('shortForm');
+        if (shortForm) {
+          runAnim(
+            shortForm,
+            [
+              { transform: 'translate3d(0, 0, 0)' },
+              { transform: 'translate3d(-5px, 0, 0)', offset: 0.24 },
+              { transform: 'translate3d(4px, 0, 0)', offset: 0.52 },
+              { transform: 'translate3d(-2px, 0, 0)', offset: 0.78 },
+              { transform: 'translate3d(0, 0, 0)' }
+            ],
+            { duration: 240, easing: EASE_OUT }
+          );
+        }
+      }
+    });
+    feedbackObserver.observe(feedback, { attributes: true, attributeFilter: ['class'] });
+  }
 
   if (questionCard) {
     new MutationObserver(mutations => {
-      if (reduced.matches) return;
       const replacedQuestion = mutations.some(m =>
         [...m.addedNodes].some(n => n.nodeType === 1 && n.classList.contains('question-meta'))
       );
       if (!replacedQuestion) return;
+
+      watchFeedback();
+      if (reduced.matches) return;
 
       const header = questionCard.querySelector('.question-number')?.textContent || '';
       const isNextQuestion = lastQuestionHeader !== '' && header !== lastQuestionHeader;
@@ -95,5 +156,40 @@
     }).observe(questionCard, { childList: true });
   }
 
-  window.motionUI = { reduced, EASE_OUT, runAnim, cancelGroup };
+  /* 3B. Nhịp nảy một lần cho điểm số & chuỗi đúng trên HUD (không lặp vô tận) */
+  let lastHudScore = 0;
+  let lastHudStreak = 0;
+  const hudScore = document.getElementById('hudScore');
+  const hudStreak = document.getElementById('hudStreak');
+
+  function pulseOnce(target) {
+    if (!target) return;
+    runAnim(
+      target,
+      [
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.09)', offset: 0.45 },
+        { transform: 'scale(1)' }
+      ],
+      { duration: 200, easing: EASE_OUT }
+    );
+  }
+
+  if (hudScore) {
+    new MutationObserver(() => {
+      const val = Number((hudScore.textContent || '').replace(/\D/g, '')) || 0;
+      if (val > lastHudScore) pulseOnce(hudScore.closest('.hud-pill') || hudScore);
+      lastHudScore = val;
+    }).observe(hudScore, { childList: true, characterData: true, subtree: true });
+  }
+
+  if (hudStreak) {
+    new MutationObserver(() => {
+      const val = Number(hudStreak.textContent) || 0;
+      if (val > lastHudStreak) pulseOnce(hudStreak.closest('.hud-pill') || hudStreak);
+      lastHudStreak = val;
+    }).observe(hudStreak, { childList: true, characterData: true, subtree: true });
+  }
+
+  window.motionUI = { reduced, EASE_OUT, runAnim, cancelGroup, observeMeter };
 })();

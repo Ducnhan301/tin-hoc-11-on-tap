@@ -223,6 +223,112 @@
   #trackNav button[aria-current="page"] .icon {
     animation: m-nav-active 180ms var(--m-out);
   }
+
+  /* 3. Đúng, sai, thanh tiến độ (không đè mark-answer / trace-ink, không lặp vô tận) */
+  @keyframes m-answer-ok {
+    0% { transform: translate3d(0, 0, 0); }
+    45% { transform: translate3d(0, -3px, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-answer-wrong {
+    0% { transform: translate3d(0, 0, 0); }
+    24% { transform: translate3d(-5px, 0, 0); }
+    52% { transform: translate3d(4px, 0, 0); }
+    78% { transform: translate3d(-2px, 0, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-tag-in {
+    from { opacity: 0; transform: translate3d(-4px, 0, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-feedback-in {
+    from { opacity: 0; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes m-sheet-ok {
+    0% { opacity: 0.7; transform: scale(0.84); }
+    65% { opacity: 1; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes m-sheet-bad {
+    0% { transform: translateX(0) scale(0.9); }
+    35% { transform: translateX(-2px) scale(1.04); }
+    70% { transform: translateX(2px) scale(1.02); }
+    100% { transform: translateX(0) scale(1); }
+  }
+  @keyframes m-sheet-current {
+    from { transform: scale(0.88); opacity: 0.75; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .option-card.correct,
+  .tf-item.correct {
+    animation: m-answer-ok 220ms var(--m-out);
+  }
+  .option-card.incorrect,
+  .tf-item.incorrect {
+    animation: m-answer-wrong 240ms var(--m-out);
+  }
+  .option-card:is(.correct, .incorrect)::after,
+  .tf-item:is(.correct, .incorrect) .tf-status {
+    animation: m-tag-in 180ms var(--m-out);
+  }
+  .option-card.dim {
+    opacity: 0.62;
+  }
+
+  .feedback.show,
+  .question-card .answer-panel.show,
+  .question-card .review-panel.show {
+    animation: m-feedback-in 210ms var(--m-out);
+  }
+  .question-card details.solution,
+  .question-actions:not(:empty) {
+    animation: m-rise-soft 200ms var(--m-out);
+  }
+
+  #answerSheet li.correct {
+    animation: m-sheet-ok 210ms var(--m-out);
+  }
+  #answerSheet li.incorrect {
+    animation: m-sheet-bad 220ms var(--m-out);
+  }
+  #answerSheet li[aria-current="true"] {
+    animation: m-sheet-current 180ms var(--m-out);
+  }
+
+  /* Thanh tiến độ chia đốt & thanh phần ôn: chỉ dùng transform: scaleX() và opacity */
+  .progress-track i {
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-track i.done {
+    background: var(--line);
+  }
+  .progress-track i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    transition: transform 240ms var(--m-out), opacity 160ms var(--m-out);
+  }
+  .progress-track i.done::after {
+    transform: scaleX(1);
+    opacity: 1;
+    @starting-style {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+  }
+
+  .progress-fill,
+  .meter-bar i {
+    transform-origin: left center;
+    transition: transform 240ms var(--m-out), opacity 180ms var(--m-out);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -233,6 +339,7 @@
     #openLeaderboard,
     .option-card,
     .tf-choice,
+    .tf-item,
     .match-item,
     #quickReview button,
     .jump-list button,
@@ -240,7 +347,14 @@
     #startScreen.active .booklet,
     #startScreen.active .setup-card,
     #topHud,
-    #trackNav button .icon
+    #trackNav button .icon,
+    .feedback.show,
+    .question-card details.solution,
+    .question-actions,
+    #answerSheet li,
+    .progress-track i::after,
+    .progress-fill,
+    .meter-bar i
   ) {
     transition: none !important;
     animation: none !important;
