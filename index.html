@@ -1587,6 +1587,7 @@
   </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Noto+Sans+Math&amp;family=Roboto:wght@500&amp;display=swap">
   <link rel="stylesheet" href="acrux.css">
+  <link rel="stylesheet" href="weekly/challenge.css">
 </head>
 <body>
 
@@ -1849,6 +1850,14 @@
           </div>
         </div>
       </div>
+      <button id="openWeekly" type="button" class="race-banner race-blue">
+        <span class="race-copy">
+          <span class="race-label" id="weekLabel">20 câu mỗi môn</span>
+          <strong>Thử thách <em>tuần</em></strong>
+          <span class="race-go">Vào đường đua <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+        </span>
+        <img src="weekly/runner.svg" width="360" height="256" alt="">
+      </button>
       <div class="covers">
         <button class="cover" id="tinHocSubject" type="button">
           <span class="cover-label"><svg class="icon" aria-hidden="true"><use href="#papers"/></svg><span id="tinHocCount"></span></span>
@@ -1915,6 +1924,7 @@
     <section class="screen" id="examScreen" aria-labelledby="examTitle">
       <button class="back" id="backToHome" type="button"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn môn</button>
       <h1 class="headline" id="examTitle">Chọn đề <span class="underlined"><span id="subjectTitle"></span><svg aria-hidden="true"><use href="#swoosh"/></svg></span></h1>
+      <button class="race-link" type="button" id="weeklySubjectEntry">Thử thách tuần · 20 câu <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
       <section class="semester-section" aria-labelledby="semesterHK1Title">
         <h2 class="section-rule" id="semesterHK1Title">Học kỳ 1</h2>
         <div class="exam-grid" id="examListHK1"></div>
@@ -1989,6 +1999,7 @@
         <div class="progress-line">
           <span id="progressCaption">Đang tải câu hỏi</span>
           <span class="time-left" id="timeLeft" role="timer" hidden></span>
+          <span class="time-left" id="weeklyClock" role="timer" aria-label="Thời gian thi" hidden></span>
           <strong id="progressPercent">0%</strong>
         </div>
         <div class="progress-track" role="progressbar" id="progressBar" aria-label="Tiến độ bài làm" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div>
@@ -2046,6 +2057,24 @@
           <button id="retryAttempt" type="button" class="quiet-button" hidden>Thử lưu lại</button>
           <button id="openHistory" type="button" class="quiet-button" aria-haspopup="dialog">Xem lịch sử</button>
         </div>
+        <section id="weeklyResult" hidden aria-labelledby="weeklyResultTitle">
+          <div class="race-result-head">
+            <h2 id="weeklyResultTitle">Thành tích tuần</h2>
+            <span id="weeklyTime"></span>
+          </div>
+          <p class="race-status" id="weeklySave" role="status"></p>
+          <button id="weeklyRetrySave" class="quiet-button" type="button" hidden>Thử lưu lại</button>
+          <div id="weeklyCompare" hidden>
+            <div class="race-duel">
+              <div><span>Bạn</span><strong id="raceYourScore"></strong><span id="raceYourTime"></span></div>
+              <b>VS</b>
+              <div><span>Người thách</span><strong id="racePeerScore"></strong><span id="racePeerTime"></span></div>
+            </div>
+            <p id="weeklyOutcome"></p>
+            <small id="weeklyVerification"></small>
+          </div>
+          <button id="shareWeeklyResult" class="race-button" type="button">Thách bạn <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+        </section>
         <div class="result-actions">
           <button class="primary-button" id="resultDetailsToggle" type="button" aria-expanded="false" aria-controls="reviewList">Xem kết quả</button>
           <button class="secondary-button" id="restartButton" type="button">Ôn lại lượt này</button>
@@ -2064,10 +2093,68 @@
       </section>
     </section>
 
+    <section class="screen" id="weeklyScreen" aria-labelledby="weeklyTitle">
+      <button type="button" class="back" id="backFromWeekly"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn môn</button>
+      <div class="race-title">
+        <h1 id="weeklyTitle">Thử thách tuần</h1>
+        <div class="race-tabs" role="group" aria-label="Chọn tuần">
+          <button type="button" id="thisWeek" aria-pressed="true">Tuần này</button>
+          <button type="button" id="lastWeek" aria-pressed="false">Tuần trước</button>
+        </div>
+      </div>
+      <div class="race-note" id="inviteNote" hidden>
+        <div><b id="inviteHeading"></b><p id="inviteDetail"></p></div>
+        <button class="quiet-button" type="button" id="leaveInvite">Đóng</button>
+      </div>
+      <div class="race-grid">
+        <div>
+          <div class="race-poster race-blue">
+            <span class="race-label" id="raceDate"></span>
+            <img src="weekly/cup.svg" alt="">
+            <h2>20 câu hỏi</h2>
+            <p id="raceDescription">Cùng đề, cùng thứ tự cho cả lớp.</p>
+            <label class="select-wrap" for="raceSubject">
+              <select id="raceSubject" aria-label="Môn thử thách"></select>
+            </label>
+            <div class="race-actions">
+              <button type="button" id="startWeekly" class="race-button">Bắt đầu</button>
+              <button type="button" id="challengeFriend" class="race-button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a7 6 0 0 1 14 0v2m0-16a3.5 3.5 0 0 1 0 7m2 2q4 1 4 7"/></svg>
+                Thách bạn
+              </button>
+            </div>
+          </div>
+          <p id="raceNotice" class="race-status" role="status"></p>
+          <button class="quiet-button" type="button" id="practiceOnly" hidden>Làm thử, không xếp hạng</button>
+        </div>
+        <section class="race-board" aria-labelledby="weeklyRankHeading">
+          <div class="race-board-top">
+            <h2 id="weeklyRankHeading">Bảng xếp hạng</h2>
+            <button id="refreshWeekly" type="button" title="Tải lại bảng" aria-label="Tải lại bảng xếp hạng">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 .7 6"/></svg>
+            </button>
+          </div>
+          <p id="weeklyRankStatus" role="status"></p>
+          <button id="weeklySignIn" class="secondary-button" type="button" hidden>Đăng nhập để thi</button>
+          <div id="weeklyRankTable" hidden>
+            <div class="race-columns"><span>Hạng</span><span>Học sinh</span><span>Thời gian</span><span>Điểm</span></div>
+            <ol id="weeklyRanks"></ol>
+          </div>
+        </section>
+        <section class="race-rules">
+          <h2>Luật thi</h2>
+          <p>Mỗi môn có một bộ 20 câu chấm tự động. Không có câu tự luận. Đề đổi lúc 0 giờ thứ Hai theo giờ Việt Nam.</p>
+          <p>Lấy lượt cao điểm nhất của mỗi bạn. Nếu bằng điểm, ai làm nhanh hơn đứng trên. Giờ thi tính từ lúc máy chủ mở lượt đến khi nhận câu trả lời cuối.</p>
+          <p>Làm xong trước khi đổi tuần để được xếp hạng. Bạn vẫn có thể chơi lại đề cũ và so điểm với bạn bè.</p>
+        </section>
+      </div>
+    </section>
+
     <section class="screen" id="leaderboardScreen" aria-labelledby="leaderboardTitle">
       <button class="back" id="backFromLeaderboard" type="button"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn môn</button>
       <div class="lb-head">
         <h1 class="headline" id="leaderboardTitle">Bảng <span class="underlined">xếp hạng<svg aria-hidden="true"><use href="#swoosh"/></svg></span></h1>
+        <button class="race-link" type="button" id="weeklyLeaderboardEntry">Xếp hạng tuần <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
       </div>
       <div class="lb-controls" role="group" aria-label="Chọn môn và đề">
         <div class="lb-control-group">
@@ -2251,6 +2338,24 @@
     </li>
   </template>
 
+  <dialog id="weeklyShare" aria-labelledby="weeklyShareTitle">
+    <div class="guide-head">
+      <h2 id="weeklyShareTitle">Thách bạn</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Đóng" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+    </div>
+    <p id="shareSummary"></p>
+    <div id="weeklyLinkBox">
+      <label for="weeklyLink">Liên kết chứa điểm và thời gian của lượt này.</label>
+      <input type="text" id="weeklyLink" readonly spellcheck="false">
+      <div class="race-actions">
+        <button class="race-button" id="copyWeekly" type="button">Sao chép</button>
+        <button class="secondary-button" id="sendWeekly" type="button">Chia sẻ</button>
+      </div>
+      <p class="race-status" id="linkNotice" role="status"></p>
+    </div>
+    <button class="race-button" type="button" id="playToShare" hidden>Làm bài để thách bạn</button>
+  </dialog>
+
   <dialog id="guide" aria-labelledby="guideTitle">
     <form method="dialog">
       <div class="guide-head">
@@ -2262,6 +2367,8 @@
       <h3>Bảng xếp hạng</h3>
       <p>Khi bạn làm trọn một đề sau khi đăng nhập, những người đã đăng nhập khác có thể xem biệt danh và thành tích của bạn. Bảng tổng chỉ cộng lượt tốt nhất của mỗi đề. Đề ngẫu nhiên và lượt ôn từng phần chỉ lưu vào lịch sử cá nhân.</p>
       <p>Chọn một đề để xem <b>Điểm cao nhất</b> hoặc <b>Nhanh nhất</b>. Bảng tốc độ lấy lượt nhanh nhất đạt từ 80% số câu trắc nghiệm đúng.</p>
+      <h3>Thi tuần và thách bạn</h3>
+      <p>Chọn <b>Thử thách tuần</b> rồi chọn môn. Đăng nhập và đặt biệt danh trước khi bắt đầu để được xếp hạng. Hết lượt, bấm <b>Thách bạn</b> để gửi đúng bộ câu hỏi kèm điểm và thời gian của bạn. Người nhận làm xong sẽ thấy điểm hai bên. Khách vẫn chơi và so điểm được.</p>
       <h3>Chọn đề và phần ôn</h3>
       <p>Bạn có thể ôn trọn đề hoặc chọn từng phần. Đề ngẫu nhiên lấy câu hỏi trong cùng môn và học kỳ.</p>
       <h3>Trả lời câu hỏi</h3>
@@ -2288,6 +2395,7 @@
     const LETTERS = ['A', 'B', 'C', 'D'];
     const screens = {
       home: document.getElementById('homeScreen'),
+      weekly: document.getElementById('weeklyScreen'),
       exam: document.getElementById('examScreen'),
       start: document.getElementById('startScreen'),
       quiz: document.getElementById('quizScreen'),
@@ -2437,6 +2545,7 @@
       const subject = isHome ? 'Ôn tập' : isLeaderboard ? 'Bảng xếp hạng' : 'Ôn tập ' + selectedSubject + ' 11';
       const subtitle = isHome ? 'Chọn môn' : isLeaderboard ? lbState.subject : activeExam ? 'HK ' + activeExam.semester + ' · ' + activeExam.title : 'Chọn đề';
       document.title = subject + ' · ' + subtitle;
+      if (screen === 'weekly') document.title = 'Thử thách tuần · Ôn tập 11';
       document.body.dataset.subject = isHome ? '' : isLeaderboard ? lbState.subject : selectedSubject;
       $('brandName').textContent = quiz ? selectedSubject : 'Ôn tập';
       $('brandSub').textContent = quiz ? subtitle : 'Lớp 11';
@@ -2663,22 +2772,24 @@
     }
     function startSession() {
       if (!activeExam) return;
-      const range = $('rangeSelect').value;
+      const weekly = !!activeExam.weekly;
+      $('weeklyClock').hidden = !weekly;
+      const range = weekly ? 'all' : $('rangeSelect').value;
       stopTimers();
-      state.autoDelay = { fast: 800, steady: 1500, slow: 2500, manual: 0 }[$('speedSelect').value];
-      state.seconds = Number($('timeSelect').value);
+      state.autoDelay = weekly ? 800 : { fast: 800, steady: 1500, slow: 2500, manual: 0 }[$('speedSelect').value];
+      state.seconds = weekly ? 0 : Number($('timeSelect').value);
       state.sound = $('soundSetting').checked;
       $('soundButton').setAttribute('aria-pressed', String(state.sound));
       $('soundButton').setAttribute('aria-label', state.sound ? 'Tắt âm thanh' : 'Bật âm thanh');
       const filtered = activeExam.questions.filter(question => range === 'all' || question.type === range);
       if (!filtered.length) return;
-      const source = $('shuffleQuestions').checked ? shuffle(filtered) : filtered;
+      const source = !weekly && $('shuffleQuestions').checked ? shuffle(filtered) : filtered;
       state.list = source.map(question => {
         const copy = { ...question };
         if (question.type === 'mcq') {
           const keys = Array.isArray(question.answer) ? question.answer : [question.answer];
           const options = question.options.map((text, index) => ({ text, index, correct: keys.includes(index) }));
-          copy.options = $('shuffleOptions').checked && !question.fixedOptions ? shuffle(options) : options;
+          copy.options = !weekly && $('shuffleOptions').checked && !question.fixedOptions ? shuffle(options) : options;
         }
         return copy;
       });
@@ -2691,7 +2802,7 @@
       $('jumpList').replaceChildren();
       $('sideBest').textContent = '0';
       showScreen('quiz');
-      studyHistory.start(activeExam, range);
+      if (!weekly) studyHistory.start(activeExam, range);
       renderQuestion();
     }
     function updateHUD() {
@@ -2987,6 +3098,7 @@
         if (!result.correct) fitMath($('reviewPanel'));
       }
       recordResult(result);
+      if (activeExam.weekly && state.results.length === state.list.length) weeklyRace.submit();
       showFeedback(result);
       afterAnswer(result);
     }
@@ -3188,7 +3300,11 @@
         : 'Mở “Xem kết quả” để đối chiếu đáp án' + (state.correct ? ' hoặc chỉ xem những câu sai.' : '.');
       toggleResults(false);
       showScreen('result');
-      studyHistory.finish(state.score, state.correct, total);
+      $('weeklyResult').hidden = !activeExam.weekly;
+      $('settingsButton').textContent = activeExam.weekly ? 'Xem hạng tuần' : 'Đổi phần ôn';
+      $('restartButton').textContent = activeExam.weekly ? 'Thi lại' : 'Ôn lại lượt này';
+      if (activeExam.weekly) weeklyRace.result();
+      else studyHistory.finish(state.score, state.correct, total);
     }
     $('setupForm').addEventListener('submit', event => { event.preventDefault(); startSession(); });
     function chooseSubject(subject) {
@@ -3348,6 +3464,7 @@
       $('lbCountNote').textContent = '';
     }
     function refreshLeaderboard() {
+      document.dispatchEvent(new Event('study-account'));
       if (screens.leaderboard.classList.contains('active')) renderLeaderboard();
     }
     async function renderLeaderboard(playIntro = false) {
@@ -3467,8 +3584,8 @@
       $('soundButton').setAttribute('aria-label', state.sound ? 'Tắt âm thanh' : 'Bật âm thanh');
       toast(state.sound ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
     });
-    $('restartButton').addEventListener('click', startSession);
-    $('settingsButton').addEventListener('click', () => showScreen('start'));
+    $('restartButton').addEventListener('click', () => activeExam.weekly ? weeklyRace.replay() : startSession());
+    $('settingsButton').addEventListener('click', () => activeExam.weekly ? weeklyRace.returnToBoard() : showScreen('start'));
     document.addEventListener('keydown', event => {
       if ($('acruxChat').open) return;
       if ($('accountMenu').classList.contains('is-open') || $('myAccount').open) return;
@@ -3939,9 +4056,24 @@
         return data;
       }
       loadSDK();
-      return { start, finish, leaderboardRows };
+      // Lượt thi tuần dùng RPC riêng, không ghi vào hàng đợi của đề ôn thường.
+      async function weeklyRPC(action, params, owner) {
+        if (!owner || user?.id !== owner || !['board', 'start', 'finish'].includes(action)) {
+          throw new Error('weekly_session');
+        }
+        const { data, error } = await client.rpc('quiz_weekly_' + action, params)
+          .abortSignal(AbortSignal.timeout(12000));
+        if (user?.id !== owner) throw new Error('weekly_session');
+        if (error) throw error;
+        return data;
+      }
+      return { start, finish, leaderboardRows, weeklyRPC,
+        weeklyUser: () => user && { id: user.id, named: !!user.nickname }, openAccount };
     })();
   </script>
+  <script src="weekly/roster.js"></script>
+  <script src="weekly/core.js"></script>
+  <script src="weekly/challenge.js"></script>
   <script src="acrux-photo.js"></script>
   <script src="acrux.js"></script>
 </body>
