@@ -8,8 +8,12 @@ window.acrux = (() => {
   let thread, pending, resume, proof, turnstileReady;
 
   const form = $('acruxForm'), send = $('acruxSend');
-  const photos = setupAcruxPhoto(photo => { thread.photo = photo; syncPhoto(); updateInput(); });
-  const syncPhoto = () => photos.display(thread?.photo, !!pending);
+  const photos = setupAcruxPhoto(items => { thread.attachments = items; syncPhoto(); updateInput(); });
+  function syncPhoto() {
+    photos.display(thread?.attachments, !!pending);
+    $('acruxGreeting').textContent = thread?.attachments?.length ? 'Bạn muốn hỏi gì về tệp đính kèm?' :
+      thread?.context ? 'Bạn muốn hiểu rõ phần nào?' : 'Bạn đang ôn gì hôm nay?';
+  }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let ready = false;
 
@@ -198,7 +202,7 @@ window.acrux = (() => {
     input.style.overflowY = height > 96 ? 'auto' : 'hidden';
     $('acruxLength').hidden = input.value.length < 1000;
     $('acruxLength').textContent = input.value.length + '/1200';
-    const canSend = !!(input.value.trim() || thread?.photo);
+    const canSend = !!(input.value.trim() || thread?.attachments?.length);
     if (!ready && canSend && !pending) bump(.86);
     ready = canSend;
     send.disabled = !pending && !canSend;
@@ -216,7 +220,6 @@ window.acrux = (() => {
     for (const { role, content, timing } of turns) showMessage(role, content, timing);
     $('acruxWelcome').hidden = !!turns.length;
     $('acruxReset').hidden = !turns.length;
-    $('acruxGreeting').textContent = context ? 'Bạn muốn hiểu rõ phần nào?' : 'Bạn đang ôn gì hôm nay?';
     const prompts = context
       ? ['Giải thích đáp án từng bước', 'Chỉ mình chỗ dễ nhầm', 'Cho mình một câu tương tự']
       : ['Khi nào dùng cấp số nhân?', 'Giúp mình ôn câu lệnh SQL', 'Đố mình 3 câu tiếng Anh'];
@@ -343,11 +346,13 @@ window.acrux = (() => {
     const data = await response.json().catch(() => null);
     if (!response.ok || !data) {
       const message = {
-        400: 'Nội dung hoặc ảnh không hợp lệ. Kiểm tra lại rồi gửi.',
+        400: 'Nội dung hoặc tệp đính kèm không hợp lệ. Kiểm tra lại rồi gửi.',
         401: 'Phiên xác minh đã hết hạn. Hãy thử lại.',
         403: 'Chưa xác minh được trang này với Cloudflare.',
-        413: 'Nội dung quá dài. Hãy rút gọn hoặc mở cuộc trò chuyện mới.',
+        413: 'Tin nhắn quá lớn. Hãy rút gọn hoặc bớt tệp đính kèm.',
         429: data?.code === 'daily' ? 'Đã hết lượt hôm nay. Hãy quay lại vào ngày mai.' : 'Có nhiều yêu cầu cùng lúc. Hãy đợi một phút rồi gửi lại.',
+        502: body?.documents || body?.photos ? 'AI chưa trả lời được. Thử lại hoặc chia nhỏ nhóm đính kèm.' : 'Chưa nhận được câu trả lời. Hãy thử lại.',
+        504: 'AI đã hết thời gian xử lý. Hãy thử lại hoặc gửi ít tệp hơn.',
         503: 'Acrux chưa sẵn sàng. Bạn có thể tiếp tục ôn bài.'
       }[response.status] || 'Chưa nhận được câu trả lời. Hãy thử lại.';
       throw Object.assign(new Error(message), { status: response.status });
@@ -389,7 +394,7 @@ window.acrux = (() => {
     while (history.reduce((n,m) => n + m.content.length,0) > 10000) history.splice(0,2);
     const images = await Promise.all((context?.images || []).map(b => imageData(b, signal)));
     const payload = { question, context: context?.text || '', images, history };
-    if (session.photo) payload.photo = session.photo.url;
+    Object.assign(payload, photos.pack(session.attachments));
     for (let attempt = 0; attempt < 2; attempt++) {
       const token = await ensureProof(signal);
       notify();
@@ -425,7 +430,7 @@ window.acrux = (() => {
   async function submit(event) {
     event.preventDefault();
     if (pending) { cancel(); return; }
-    const text = input.value.trim() || (thread.photo ? 'Giúp mình giải thích nội dung trong ảnh.' : '');
+    const text = input.value.trim() || (thread.attachments?.length ? 'Giúp mình giải thích nội dung đính kèm.' : '');
     if (!text || !chat.open) return;
     const sentAt = performance.now();
     fly(input.value);
@@ -437,7 +442,7 @@ window.acrux = (() => {
     updateInput();
     $('acruxWelcome').hidden = true;
     $('acruxContext').open = false;
-    const sent = thread.photo ? '[Ảnh đính kèm]\n' + text : text;
+    const sent = thread.attachments?.length ? '[' + photos.summary(thread.attachments) + ']\n' + text : text;
     const userMessage = showMessage('user', sent);
     const answer = showMessage('assistant');
     notify();
@@ -452,7 +457,7 @@ window.acrux = (() => {
       appendReply(answer, reply.text);
       thread.turns.push({ role: 'user', content: sent }, { role: 'assistant', content: reply.text, timing });
       thread.draft = '';
-      thread.photo = null;
+      thread.attachments = [];
       notify();
       $('acruxReset').hidden = false;
       answer.scrollIntoView({ block: 'start' });
@@ -491,7 +496,7 @@ window.acrux = (() => {
   form.querySelector('.u452-box').addEventListener('mousedown', event => {
     if (event.target === event.currentTarget) { event.preventDefault(); input.focus(); }
   });
-  $('acruxReset').onclick = () => { thread.turns = []; thread.draft = ''; thread.photo = null; draw(); input.focus(); };
+  $('acruxReset').onclick = () => { thread.turns = []; thread.draft = ''; thread.attachments = []; draw(); input.focus(); };
   $('acruxClose').onclick = () => chat.close();
   chat.addEventListener('close', () => {
     cancel();

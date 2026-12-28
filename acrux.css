@@ -241,10 +241,24 @@ button.u453-h:hover{background:color-mix(in srgb,var(--ux-ink) 6%,transparent);c
 .u432.is-err .u432-nm small{color:var(--bad)}
 .u452 .u452-ta { min-height: 24px; border-radius: 0; overflow-wrap: anywhere; }
 .u452-fly { max-height: 96px; overflow: hidden; }
-.u452-preview { display: flex; gap: .75rem; align-items: center; margin: 0 0 .8rem; font-size: .88rem; }
-.u452-preview img { width: 3rem; height: 3rem; object-fit: cover; border-radius: .65rem; }
-.u452-preview span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.u452-preview button { display: grid; place-items: center; margin-left: auto; }
+.u452-preview { margin: 0 0 .7rem; font-size: .83rem; text-align: left; }
+#acruxChat:has(.u452-preview:not([hidden])) #acruxPrompts { display: none; }
+#acruxChat:has(.u452-preview:not([hidden])) #acruxGreeting { margin-bottom: .3rem; }
+.u452-count { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem; margin-bottom: .4rem; }
+.u452-preview strong { display: block; color: var(--ux-ink-2); font-size: .8rem; }
+.u452-preview ul { list-style: none; padding: 0; margin: 0; overflow: auto; max-height: 162px; border-bottom: 1px solid var(--ux-line); overscroll-behavior: contain; scrollbar-width: thin; }
+.u452-preview li { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) 44px; height: 54px; border-top: 1px solid var(--ux-line); }
+.u452-preview img, .u452-preview b { width: 38px; height: 38px; object-fit: contain; border-radius: .5rem; background: var(--ux-surface); }
+.u452-preview b { display: grid; place-items: center; font-size: .66rem; color: var(--ux-accent); }
+.u452-preview span, .u452-preview small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.u452-preview small { color: var(--ux-ink-2); font-size: .72rem; }
+.u452-preview .u452-view { display: grid; grid-template-columns: 38px minmax(0,1fr); align-items: center; width: 100%; text-align: left; padding: 2px; gap: .62rem; min-height: 48px; border-radius: .5rem; color: var(--ux-ink); }
+.u452-preview button:focus-visible { outline-offset: -2px; }
+.u452-preview .u452-view:hover { background: var(--ux-surface); }
+.u452-preview .u452-remove { display: grid; place-items: center; width: 44px; height: 44px; font-size: 1.4rem; color: var(--ux-ink-2); border-radius: 50%; }
+.u452-preview .u452-remove:hover { background: var(--ux-surface); color: var(--bad); }
+.u432 .u432-idle small { text-align: center; line-height: 1.7; color: var(--ux-ink-2); }
+.u432 .u432-live { overflow-wrap: anywhere; }
 .u452-add:disabled, .u452-preview button:disabled { opacity: .5; }
 .u432 { width: min(23rem, 100% - 2rem); padding: 1rem; }
 .u432 .ac-head { padding: 0 0 .7rem; border: 0; }
@@ -265,4 +279,17 @@ button.u453-h:hover{background:color-mix(in srgb,var(--ux-ink) 6%,transparent);c
   .u432 .u432-dz { min-height: 9rem; }
   .u432 .u432-st { transform: scale(.8); }
   .u432 .u432-nm { margin: 0; }
+}
+
+#acruxInspect { width: min(38rem, 100% - 2rem); padding: 0; --pad: 1rem; }
+#acruxInspect h2 { margin: 0 auto 0 0; font-size: 1rem; overflow-wrap: anywhere; }
+#inspectClose { flex: none; }
+#inspectContent { padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 64dvh; overflow-y: auto; font-size: .95rem; line-height: 1.6; }
+#inspectContent img { display: block; max-width: 100%; height: auto; margin: .8rem auto; }
+@media (max-height: 38rem) { .u452-preview ul { max-height: 108px; } }
+@media (max-height: 29rem) {
+  .u452-preview ul { max-height: 54px; }
+  .u452 .u452-ta { max-height: 48px; overflow-y: auto !important; }
+  .ac-note { margin-top: .2rem; }
+  .ac-bottom { padding-block: .1rem; }
 }
