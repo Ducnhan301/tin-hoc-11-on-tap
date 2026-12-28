@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-ryWz7aow8Qjof9hdNT5k/4of9QdXs8rnfsMWv+Vmcp8=' 'sha256-/fz6nHinTyz0RpchFEV6t4uegEYkc7KvQ51F7La7wjA='">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color">
   <meta property="og:type" content="website">
@@ -375,6 +376,10 @@
     .topic-tag, .essay-help, .tf-instruction { color: var(--muted); }
     code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     code { font-size: .98em; }
+    body[data-subject="Lịch sử"] .question-context table { min-width: 33rem; white-space: normal; }
+    body[data-subject="Lịch sử"] .question-context td { white-space: normal; vertical-align: top; }
+    body[data-subject="Lịch sử"] .question-context td:first-child { min-width: 8rem; }
+    body[data-subject="Lịch sử"] .question-context td:last-child { text-align:left; }
     .question-context { margin-block: 1rem; }
     .question-context a {
       display: block; width: fit-content; max-width: 100%; margin: 1rem auto;
@@ -1474,7 +1479,7 @@
   <link rel="stylesheet" href="acrux.css?v=attachments1">
   <link rel="stylesheet" href="weekly/challenge.css">
   <link rel="stylesheet" href="track.css">
-  <link rel="stylesheet" href="matches/play.css">
+  <link rel="stylesheet" href="matches/play.css?v=history04">
   <style>
     /* Huy hiệu Sinh học và tám ô môn, bốn cột trên máy tính và hai cột trên điện thoại. */
     .team7 { --team: #ffafca; --crest: #401d3d; }
@@ -1650,7 +1655,7 @@
         <div class="u408-hr" role="separator" style="--i:3"></div>
         <button type="button" class="u408-it is-out" id="logout" role="menuitem" tabindex="-1" style="--i:4">
           <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7"/><path d="M11.5 12.5 15 9l-3.5-3.5M15 9H7.5"/></svg>
-          <span>Đăng xuất</span>
+          <span>Đăng xuất mọi thiết bị</span>
         </button>
       </div>
     </div>
@@ -2221,7 +2226,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="data/tin-hoc.js"></script>
   <script src="data/toan.js"></script>
-  <script src="data/lich-su.js"></script>
+  <script src="data/lich-su.js?v=history04"></script>
   <script src="data/hoa-hoc.js"></script>
   <script src="data/tieng-anh.js"></script>
   <script src="data/dia-li.js"></script>
@@ -2310,12 +2315,13 @@
       const first = exams[0];
       const source = exams.flatMap(exam => exam.questions);
       const standard = countQuestionTypes(first.questions);
-      // Mỗi chủ đề Sử chỉ có một dạng. Lấy đủ ba chủ đề để không bỏ sót phần đúng/sai.
+      // Sử trộn trọn bộ, Toán thêm một câu tự luận từ kho HK1.
+      if (first.subject === 'Toán' && !standard.essay && source.some(q => q.type === 'essay')) standard.essay = 1;
       const questions = first.subject === 'Lịch sử' ? source : TYPES.flatMap(type =>
         shuffle(source.filter(question => question.type === type)).slice(0, standard[type])
       );
       return {
-        id: first.id + '-random', subject: first.subject, semester: first.semester,
+        id: first.id + (['Toán','Lịch sử'].includes(first.subject) ? '-v2-random' : '-random'), subject: first.subject, semester: first.semester,
         title: 'Ngẫu nhiên', updatedAt: latestExamDate(exams), questions: shuffle(questions)
       };
     }
@@ -2343,7 +2349,7 @@
       } else {
         card.classList.add('exam-card-random');
         card.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#shuffle"/></svg>Ngẫu nhiên' +
-          '<span class="random-description">Trộn câu hỏi từ các đề cùng học kỳ</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg>';
+          '<span class="random-description">Trộn ' + counts.total + ' câu từ các đề cùng học kỳ</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg>';
       }
       card.addEventListener('click', onSelect);
       list.append(card);
@@ -2374,7 +2380,7 @@
           continue;
         }
         exams.forEach(exam => addExamCard(list, exam, () => prepareExamSettings(exam)));
-        const card = { ...exams[0], title: 'Ngẫu nhiên', updatedAt: latestExamDate(exams) };
+        const card = createRandomExam(exams);
         addExamCard(list, card, () => prepareExamSettings(createRandomExam(exams)));
       }
       showScreen('exam');
@@ -2543,7 +2549,7 @@
     }
     // Số thứ tự trên phiếu là số của lượt làm. Giữ nguyên đề gốc để kiểm tra phiên bản trận.
     function displayPrompt(question) {
-      return question.prompt.replace(/^\s*(?:<b>Câu\s+\d+[.:]<\/b>|Câu\s+\d+[.:])\s*/iu, '');
+      return question.prompt.replace(/^\s*(?:<b>(?:Câu|Question)\s+\d+[.:]<\/b>|(?:Câu|Question)\s+\d+[.:])\s*/iu, '');
     }
     function questionBody(question, inResults = false) {
       const context = question.fields && !inResults ? '' : renderQuestionContext(question);
@@ -2896,7 +2902,7 @@
       $('questionCard').innerHTML = base +
         '<p class="essay-help">' + essayHelp + '</p>' +
         '<label class="essay-input-label" for="essayNotes">Ghi nhanh ý trả lời (chỉ dùng trong lượt này)</label>' +
-        '<textarea class="essay-notes" id="essayNotes" placeholder="Viết các ý chính hoặc câu lệnh SQL bạn nhớ được…"></textarea>' +
+        '<textarea class="essay-notes" id="essayNotes" placeholder="Viết các ý chính bạn nhớ được…"></textarea>' +
         recallBox +
         '<div class="answer-panel" id="answerPanel">' + essayAnswer(question) + '</div>' +
         '<section class="review-panel" id="reviewPanel"><h3>Nội dung ôn</h3><p>' + safePromptHTML(question.review) + '</p></section>' +
@@ -3257,14 +3263,14 @@
       }
       podium.hidden = false;
       podium.innerHTML = topRows.map((row, idx) => {
-        const rank = idx + 1;
+        const rank = row.rank;
         const primary = isFast ? formatDuration(row.timeSec) : row.score.toLocaleString('vi-VN');
         const metaLines = isAll
           ? '<span>' + row.examsDone + '/' + row.totalExams + ' đề</span><span>' + formatDuration(row.timeSec) + '</span>'
           : isFast
             ? '<span>' + row.score.toLocaleString('vi-VN') + ' điểm</span><span>' + lbPercent.format(row.mcqPct) + '% TN</span>'
             : '<span>' + formatDuration(row.timeSec) + '</span>';
-        return '<article class="lb-sheet lb-sheet-rank-' + rank + (row.isYou ? ' is-you' : '') + '" aria-label="Hạng ' + rank + ': ' + escapeHTML(row.name) + '">' +
+        return '<article class="lb-sheet lb-sheet-rank-' + (idx+1) + (row.isYou ? ' is-you' : '') + '" aria-label="Hạng ' + rank + ': ' + escapeHTML(row.name) + '">' +
           '<svg class="lb-medal" viewBox="0 0 64 76" aria-hidden="true"><use href="#medal-' + rank + '"/></svg>' +
           '<div class="lb-sheet-name">' + escapeHTML(row.name) + '</div>' +
           (row.isYou ? '<span class="lb-sheet-you-pill">Bạn</span>' : '') +
@@ -3276,6 +3282,14 @@
         void podium.offsetWidth;
         podium.classList.add('lb-intro');
       }
+    }
+    function rankAttempts(rows) {
+      let rank;
+      return rows.map((row,i) => {
+        const prev = rows[i-1];
+        if (!prev || row.score !== prev.score || row.timeSec !== prev.timeSec) rank = i+1;
+        return { ...row, rank };
+      });
     }
     function renderYouDock(list, raw, isAll, isFast) {
       const dock = $('lbYouDock');
@@ -3300,8 +3314,8 @@
       }
 
       const you = list[youIndex];
-      const rank = youIndex + 1;
-      const above = youIndex > 0 ? list[youIndex - 1] : null;
+      const rank = you.rank;
+      const above = rank > 1 ? list[rank - 2] : null;
       let gapText = '';
       let progressPct = 100;
 
@@ -3309,7 +3323,7 @@
         gapText = 'Bạn đang dẫn đầu bảng xếp hạng.';
         progressPct = 100;
       } else {
-        const person = '<b>' + escapeHTML(above.name) + '</b> (#' + youIndex + ')';
+        const person = '<b>' + escapeHTML(above.name) + '</b> (#' + above.rank + ')';
         if (isFast && you.timeSec > above.timeSec) {
           gapText = 'Chậm hơn ' + person + ' <b>' + (you.timeSec - above.timeSec) + ' giây</b>.';
           progressPct = Math.round(above.timeSec / you.timeSec * 100);
@@ -3386,7 +3400,7 @@
         leaderboardMessage('Đăng nhập để xem thứ hạng', 'Bảng chỉ hiển thị biệt danh và thành tích làm trọn đề.', 'lbSignIn');
         return;
       }
-      const list = isFast ? raw.filter(row => row.mcqPct >= 80) : raw;
+      const list = rankAttempts(isFast ? raw.filter(row => row.mcqPct >= 80) : raw);
       $('lbCountNote').textContent = isFast && raw.length ? list.length + '/' + raw.length + ' người đủ điều kiện' : list.length + ' người';
       if (!list.length) {
         const noSpeed = isFast && raw.length > 0;
@@ -3404,7 +3418,7 @@
       const topScore = list.reduce((best, row) => Math.max(best, row.score), 1);
       $('lbBoard').hidden = !rest.length;
       $('lbList').innerHTML = rest.map((row, idx) => {
-        const rank = idx + 4;
+        const rank = row.rank;
         const ratio = Math.max(8, Math.min(100, Math.round((row.score / topScore) * 100)));
         const sub = isAll ? '<span class="lb-name-sub">' + row.examsDone + '/' + row.totalExams + ' đề</span>' : '';
         return '<li class="lb-row' + (row.isYou ? ' is-you' : '') + '" style="--ratio:' + ratio + '%">' +
@@ -3790,7 +3804,7 @@
         const owner = user;
         $('logout').disabled = true;
         try {
-          const { error } = await client.auth.signOut({ scope: 'local' });
+          const { error } = await client.auth.signOut({ scope: 'global' });
           if (error) throw error;
           if (owner === user) resetAccount();
         } catch {
@@ -3861,14 +3875,25 @@
         $('saveNickname').disabled = true;
         $('accountNotice').textContent = 'Đang lưu…';
         const table = client.from('quiz_profiles');
+        // Khởi tạo ở hai tab không được ghi đè tên đã lưu ở tab kia.
         const query = owner.nickname
-          ? table.update({ nickname }).eq('user_id', owner.id)
-          : table.insert({ user_id: owner.id, nickname });
-        const { data, error } = await query.select('nickname').single();
+          ? table.update({ nickname }).eq('user_id', owner.id).eq('nickname', owner.nickname)
+          : table.upsert({ user_id: owner.id, nickname }, {onConflict:'user_id', ignoreDuplicates:true});
+        const { data, error } = await query.select('nickname').maybeSingle();
         if (owner !== user) return;
         $('saveNickname').disabled = false;
-        $('accountNotice').textContent = error ? 'Chưa lưu được biệt danh. Hãy thử lại.' : '';
-        if (error) return;
+        if (error) {
+          $('accountNotice').textContent = error.code === '23505' ? 'Biệt danh đã được dùng. Hãy chọn tên khác.' : 'Chưa lưu được biệt danh. Hãy thử lại.';
+          return;
+        }
+        if (!data) {
+          const latest = await table.select('nickname').eq('user_id', owner.id).maybeSingle();
+          if (owner !== user) return;
+          if (latest.data) displayName(owner, latest.data.nickname);
+          $('accountNotice').textContent = 'Biệt danh đã thay đổi ở tab khác. Kiểm tra lại trước khi lưu.';
+          return;
+        }
+        $('accountNotice').textContent = '';
         displayName(owner, data.nickname);
         dialog.close();
         toast('Đã lưu biệt danh');
@@ -3942,7 +3967,7 @@
         $('saveNotice').classList.remove('error');
         $('saveNotice').textContent = 'Đang lưu kết quả…';
         try {
-          let invalid = false;
+          let invalid = false, unranked = false;
           // Lượt bị DB từ chối vẫn nằm trong thẻ, không chặn các lượt hợp lệ kế tiếp.
           while (owner === user) {
             const index = owner.pending.findIndex(row => !row.rejected);
@@ -3966,6 +3991,8 @@
               invalid = true;
             } else {
               if (error) throw error;
+              const row = owner.pending[index];
+              if (row.section === 'all' && !row.verified && !row.exam_id.endsWith('-random')) unranked = true;
               owner.pending.splice(index, 1);
             }
             cachePending(owner);
@@ -3974,7 +4001,7 @@
           $('saveNotice').classList.toggle('error', invalid);
           $('saveNotice').textContent = invalid
             ? 'Có lượt không được lưu vì quá nhanh hoặc kết quả không hợp lệ.'
-            : 'Đã lưu vào lịch sử';
+            : unranked ? 'Đã lưu vào lịch sử. Không xếp hạng vì thiếu giờ bắt đầu từ máy chủ.' : 'Đã lưu vào lịch sử';
           refreshLeaderboard();
           if (dialog.open && !$('attemptsPanel').hidden) loadAttempts(true);
         } catch {
@@ -3991,11 +4018,21 @@
 
       function start(exam, section) {
         $('saveRow').hidden = true;
-        run = user ? { owner: user, exam, section, started: Date.now() } : null;
+        run = null;
+        if (!user) return;
+        const attempt = { owner: user, exam, section, started: Date.now(), id: crypto.randomUUID() };
+        run = attempt;
+        // Không chặn câu đầu tiên khi mất mạng. Thiếu vé chỉ lưu lịch sử cá nhân.
+        client.rpc('quiz_practice_start', { p_exam:exam.id }).then(({data,error}) => {
+          if (!error && run === attempt && Weekly.uuid(data)) {
+            attempt.id = data;
+            attempt.timed = true;
+          }
+        }, () => {});
       }
       function finish(score, correct, total) {
         if (!run) return;
-        const { owner, exam, section, started } = run;
+        const { owner, exam, section, started, id, timed } = run;
         run = null;
         $('saveRow').hidden = false;
         $('openHistory').hidden = owner !== user;
@@ -4009,7 +4046,9 @@
         const mcqPct = mcq.length ? 100 * mcq.filter(result => result.correct).length / mcq.length : null;
         owner.pending.push({
           mcq_pct: mcqPct,
-          user_id: owner.id, attempt_id: crypto.randomUUID(),
+          user_id: owner.id, attempt_id: id, verified: !!timed,
+          responses: state.results.map(r => [r.question.id, r.type === 'essay'
+            ? (r.choice === true ? '1' : '0') : Weekly.encode(r,normalizeNumber)]),
           exam_id: exam.id, subject: exam.subject, semester: exam.semester, exam_title: exam.title, section,
           score, correct_count: correct, total_count: total,
           duration_seconds: Math.max(0, Math.round((end - started) / 1000))
@@ -4056,13 +4095,13 @@
     })();
   </script>
   <script src="weekly/roster.js"></script>
-  <script src="weekly/core.js"></script>
-  <script src="weekly/challenge.js?v=auth2"></script>
+  <script src="weekly/core.js?v=history04"></script>
+  <script src="weekly/challenge.js?v=history04"></script>
   <script src="matches/round.js"></script>
-  <script src="matches/play.js"></script>
+  <script src="matches/play.js?v=history04"></script>
   <script src="track.js?v=auth2"></script>
   <script src="acrux-photo.js?v=attachments1"></script>
-  <script src="acrux.js?v=attachments1"></script>
+  <script src="acrux.js?v=history04"></script>
   <script src="motion.js"></script>
 </body>
 </html>

@@ -41,7 +41,7 @@
 
 #matchTitle:focus { outline:none; }
 @media (max-width:40rem) {
-  #matchBack { display:none; }
+  #matchBack { display:inline-flex; min-height:44px; }
   #matchScreen .race-title { margin:1.1rem 0 .9rem; gap:.85rem; }
   #matchScreen .match-poster { min-height:8rem; padding:1rem 1.2rem; }
   .match-poster img { width:39%; right:2%; }

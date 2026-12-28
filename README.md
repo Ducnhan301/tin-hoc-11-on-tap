@@ -1,6 +1,6 @@
 # Ôn tập 11 · Đường đua
 
-Web có 8 môn, 24 đề học kỳ 1 và hai cách chơi cùng bạn bè. Mở `index.html` để ôn dưới dạng khách. Dùng một máy chủ tĩnh trên localhost hoặc HTTPS để đăng nhập và chơi cùng nhau.
+Web có 8 môn, 25 đề học kỳ 1 và hai cách chơi cùng bạn bè. Mở `index.html` để ôn dưới dạng khách. Dùng một máy chủ tĩnh trên localhost hoặc HTTPS để đăng nhập và chơi cùng nhau.
 
 - **Ôn theo đề** — chọn môn, đề, phần ôn và tốc độ chuyển câu. Khi sai hoặc hết giờ, xem đáp án rồi bấm **Tiếp tục**. Màn kết quả cho phép mở lại từng câu hoặc lọc câu sai.
 - **[Thử thách tuần](weekly/README.md)** — mỗi môn có chung 20 câu, đổi lúc 0 giờ thứ Hai ở Việt Nam. Bảng hạng lấy lượt tốt nhất.
@@ -27,6 +27,10 @@ Khi trả lời sai, tiêu điểm chuyển tới **Tiếp tục** để có th�
 2. [fix-leaderboard.sql](supabase/fix-leaderboard.sql) cài bộ lọc điểm và bảng hạng. Chạy lại tệp này sau mỗi lần cài lại `schema.sql`.
 3. [weekly.sql](supabase/weekly.sql) cài ngân hàng và thử thách tuần.
 4. [matches.sql](supabase/matches.sql) cài thách đấu theo đề và theo tuần. `CREATE TABLE IF NOT EXISTS` không thay thế khóa ngoại của bảng cũ.
+
+**Lịch sử HK1.** Chủ đề 4 có 32 câu trắc nghiệm, 18 câu đúng/sai và 3 câu tự luận. Ôn ngẫu nhiên trộn đủ 94 câu của bốn chủ đề. Thách đấu Chủ đề 4 gồm 50 câu chấm tự động. Ngân hàng tuần thêm 50 câu từ ngày 04/01/2027, giữ lịch cũ của tuần đã mở. Link thách đấu có bộ câu đã chốt vẫn dùng phiên bản lúc tạo. Ôn ngẫu nhiên Toán thêm một câu tự luận, tổng 23 câu.
+
+**Điểm ôn tập.** Sau khi đã cài đủ bốn tệp, máy chủ chấm lại lượt mới theo thứ tự câu, dùng cùng hàm chấm với thách đấu và tính giờ từ lúc cấp mã lượt. Tự luận lấy trạng thái do học sinh tự đánh giá. Không lưu chi tiết câu trả lời ở bảng lượt ôn. Lượt mới thiếu mã giờ hoặc thiếu lựa chọn từ phiên bản cũ chỉ lưu vào lịch sử riêng. Các lượt có trước nâng cấp vẫn qua bộ lọc điểm như cũ. Không coi đây là giám sát thi vì khóa chấm có trong dữ liệu web công khai. Biệt danh là duy nhất sau khi bỏ khoảng trắng hai đầu và chuyển thành chữ thường. Nếu đã có tên trùng, giao dịch nâng cấp dừng để chủ dự án xử lý, không tự đổi tên.
 
 **Phiên đăng nhập.** Hồ sơ, lịch sử, bảng hạng, thi tuần và các thao tác trận yêu cầu JWT có `is_anonymous=false`. Bản vá từ chối phiên ẩn danh của Supabase và phiên người dùng thiếu thuộc tính này. Kiểm tra với tài khoản Google trên bản sao trước khi phát hành. Khách chưa đăng nhập vẫn ôn cục bộ và xem được lời mời công khai, không thấy điểm của người khác.
 
@@ -59,9 +63,13 @@ from bank cross join (values ('sinh-hoc-hk1-01'), ('sinh-hoc-hk1-01-random')) as
 Dùng Node.js 22 trở lên. Các lệnh đối chiếu tệp và chạy mô phỏng tại máy, không kết nối cơ sở dữ liệu hoặc nhà cung cấp AI.
 
 ```sh
+node scripts/csp.cjs
+node scripts/practice-bank.cjs
 node scripts/weekly-bank.cjs
 node scripts/match-bank.cjs
 node --test tests/*.test.cjs
 ```
+
+Sau khi sửa script nội tuyến, chạy node scripts/csp.cjs --write. Khi thay đề, chạy node scripts/practice-bank.cjs --write để tạo lại phần khóa ôn rồi đối chiếu cả bộ tuần và thách đấu trước khi cập nhật SQL.
 
 Phông Barlow Condensed có [giấy phép SIL OFL](weekly/barlowcondensed-OFL.txt).

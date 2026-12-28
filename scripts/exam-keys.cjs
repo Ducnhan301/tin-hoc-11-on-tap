@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 module.exports = (html, read) => {
   const ctx = vm.createContext({ window: {} });
-  for (const [, file] of html.matchAll(/<script src="(data\/[\w-]+\.js)"><\/script>/g)) {
+  for (const [, file] of html.matchAll(/<script src="(data\/[\w-]+\.js)(?:\?[^"]*)?"><\/script>/g)) {
     vm.runInContext(read(file), ctx);
   }
   const normalize = vm.runInContext('(' + html.slice(html.indexOf('function normalizeNumber('),

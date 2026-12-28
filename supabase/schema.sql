@@ -10,6 +10,8 @@ create table if not exists public.quiz_profiles (
   )
 );
 
+create unique index if not exists quiz_profiles_nickname_ci on public.quiz_profiles (lower(btrim(nickname)));
+
 create table if not exists public.quiz_attempts (
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   attempt_id uuid not null default gen_random_uuid(),
@@ -25,6 +27,9 @@ create table if not exists public.quiz_attempts (
   completed_at timestamptz not null default now(),
   primary key (user_id, attempt_id)
 );
+
+alter table public.quiz_attempts add column if not exists responses jsonb;
+alter table public.quiz_attempts add column if not exists verified boolean;
 
 create index if not exists quiz_attempts_history
   on public.quiz_attempts (user_id, completed_at desc, attempt_id desc);
@@ -99,7 +104,7 @@ as $$
     from public.quiz_attempts a
     where (select auth.uid()) is not null
       and (select auth.jwt()->>'is_anonymous') = 'false'
-      and a.section = 'all' and a.subject = p_subject
+      and a.verified is not false and a.section = 'all' and a.subject = p_subject
       and a.exam_id = any (p_exam_ids) and a.exam_id not like '%-random'
       and (p_exam_id = 'all' or a.exam_id = p_exam_id)
       and (not p_fastest or p_exam_id <> 'all')

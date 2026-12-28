@@ -55,7 +55,7 @@ function environment(total = 1000, perIP = 500) {
     }
   };
   return {QUIZ_DB:db, QUIZ_DAILY_LIMIT:total, QUIZ_IP_DAILY_LIMIT:perIP,
-    TURNSTILE_SECRET:true,TURNSTILE_SITE_KEY:true,REQUIRE_TURNSTILE:'true',
+    QUIZ_ALLOWED_MODEL:'openrouter::nvidia/nemotron-3.5-super-vl:free',TURNSTILE_SECRET:true,TURNSTILE_SITE_KEY:true,REQUIRE_TURNSTILE:'true',
     QUIZ_IP_LIMIT:{},QUIZ_PROOF_LIMIT:{},OPENROUTER_API_KEY:true,PROOF_SECRET:crypto.randomUUID()};
 }
 async function ask(env,address,signal) {
@@ -105,8 +105,8 @@ test('Ghép với Worker mẫu, xác nhận mọi bộ hình và chặn hình b�
   assert.equal(ai.mock.callCount(),questions);
   assert.equal(task.length,questions+2);
   await Promise.all(task);
-  assert.equal(count,74);
-  assert.equal(questions,69);
+  assert.equal(count,78);
+  assert.equal(questions,72);
   t.diagnostic(count+' hình · '+questions+' câu · '+new Set(exams.map(e=>e.subject)).size+' môn');
 });
 
@@ -129,7 +129,7 @@ test('Hoàn đúng một lượt khi lỗi HTTP, mạng, nội dung rỗng, JSON
   assert.equal((await ask(env)).status,200);
   for (const [reply,status] of [
     [()=>new Response(null,{status:429}),429], [()=>new Response(null,{status:500}),502],
-    [()=>{throw new Error('network');},502], [()=>new Response('malformed'),502],
+    [()=>{throw new Error('network');},503], [()=>new Response('malformed'),502],
     [()=>json({choices:[{message:{content:' '}}]},200),502],
     [()=>json({error:{},choices:[{message:{content:'partial'}}]},200),502],
     [()=>json({choices:[{finish_reason:'error',message:{content:'partial'}}]},200),502]

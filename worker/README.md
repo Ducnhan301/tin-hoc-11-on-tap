@@ -20,7 +20,7 @@ node --check ../acrux-quiz.mjs
 
 So sánh mã ghép với bản sao lưu trước khi phát hành. Xác nhận các tuyến cũ, model, kiểm tra Turnstile, CORS và cách liên hệ nhà cung cấp vẫn khớp cấu hình đang dùng. Nếu công cụ báo nguồn khác phiên bản, dừng và kiểm tra các điểm ghép.
 
-Công cụ đọc các tệp môn khai báo trong `index.html` và gắn mã SHA-256 của từng bộ hình PNG theo đúng thứ tự câu. Hiện có 8 môn, 74 hình trong 69 câu. Ghép lại sau khi thêm môn có hình, thêm ảnh hoặc thay đổi ảnh của đề.
+Công cụ đọc các tệp môn khai báo trong `index.html` và gắn mã SHA-256 của từng bộ hình PNG theo đúng thứ tự câu. Hiện có 8 môn, 78 hình trong 72 câu. Ghép lại sau khi thêm môn có hình, thêm ảnh hoặc thay đổi ảnh của đề.
 
 ## 3. Cập nhật D1 và kiểm tra bindings
 
@@ -47,10 +47,10 @@ Bảng vé chỉ chứa mã ngẫu nhiên, ngày và mã HMAC của IP theo ngà
 
 1. Trong **Workers & Pages → Worker → Edit code**, dùng nội dung tệp `acrux-quiz.mjs` vừa kiểm tra. Đối chiếu bản thay đổi, giữ nguyên secrets, bindings, routes và cấu hình. Sau khi đã duyệt, chọn **Deploy** và ghi lại phiên bản mới.
 2. Mở [GET /quiz/config](https://acrux-proxy-secure.nhanbui369092.workers.dev/quiz/config) từ origin được phép. Có thể kiểm tra trong Network khi gửi câu đầu tiên trên web ôn tập. Mong đợi HTTP 200, `requireTurnstile` bật và site key công khai.
-3. Từ web ôn tập, mở Hỏi Acrux, xác minh Turnstile rồi gửi một câu. Kiểm tra `/quiz/challenge` và `/quiz/chat/completions` thành công. Thử thêm Sinh học câu 6 có hình. Không chia sẻ proof, mã xác minh hoặc thông tin cá nhân.
+3. Từ web ôn tập, mở Hỏi Acrux, xác minh Turnstile rồi gửi một câu. Kiểm tra `/quiz/challenge` và `/quiz/chat/completions` thành công. Thử thêm Sinh học câu 6 và Lịch sử Chủ đề 4 phần II câu 16 có hai hình. Không chia sẻ proof, mã xác minh hoặc thông tin cá nhân.
 4. Mở web Acrux cũ, gửi một câu để kiểm tra tuyến cũ và action `acrux_proxy`. Tuyến quiz dùng `acrux_quiz`. Chỉ thử trần thấp, hủy và lỗi AI có chủ đích trên bản thử độc lập.
 5. Nếu phát sinh lỗi, quay lại **Deployments** và khôi phục phiên bản đã sao lưu. Giữ nguyên bảng D1. Phiên bản trước vẫn dùng được bảng `quiz_daily`.
 
-## Giới hạn đầu vào giữ nguyên
+## Giới hạn đầu vào
 
-Mỗi câu hỏi tối đa 1.200 ký tự, tư liệu 16.000 ký tự và 4 cặp hội thoại gần nhất trong 10.000 ký tự. Đầu ra tối đa 1.536 token. Tổng thân yêu cầu tối đa 1 MiB. Ảnh người dùng là một JPG hoặc PNG tối đa 4 MiB trước xử lý, nén xuống tối đa 320 KiB và cạnh dài tối đa 1.600 px. Worker kiểm tra định dạng, kích thước và tách ảnh tải lên khỏi các bộ hình của đề. Dữ liệu gửi cho nhà cung cấp AI chịu chính sách xử lý dữ liệu của họ.
+Mỗi câu hỏi tối đa 1.200 ký tự, tư liệu 16.000 ký tự và 4 cặp hội thoại gần nhất trong 10.000 ký tự. Đầu ra tối đa 1.536 token. Tổng thân yêu cầu tối đa 9 MiB. Có thể gửi 10 ảnh JPG/PNG và 3 tài liệu PDF, DOCX hoặc TXT. Trình duyệt trích nội dung tài liệu trước khi gửi, tổng cộng tối đa 60.000 ký tự và 6 hình từ tài liệu. Mỗi ảnh được nén xuống tối đa 320 KiB và cạnh dài tối đa 1.600 px. Worker kiểm tra định dạng, kích thước và tách ảnh tải lên khỏi các bộ hình của đề. Dữ liệu gửi cho nhà cung cấp AI chịu chính sách xử lý dữ liệu của họ.

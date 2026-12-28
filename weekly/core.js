@@ -25,6 +25,12 @@ const Weekly = (() => {
     return /^20\d\d-\d\d-\d\d$/.test(day) && Number.isFinite(midnight(day)) &&
       monday(midnight(day)) === day;
   }
+  // V1 đã có bài nộp và link đang chơi. Chỉ thêm Chủ đề 4 từ tuần kế tiếp.
+  function pool(key, day, roster) {
+    const ids = roster[key];
+    if (key !== 'lich-su' || day < '2027-01-04') return ids;
+    return ids.concat(Array.from({length:50}, (_,i) => 'lich-su-hk1-04-' + String(i+1).padStart(2,'0')));
+  }
   function draw(key, day, pool) {
     if (!Object.hasOwn(names, key) || !validMonday(day) || !pool || pool.length < 20) {
       throw new Error('weekly_pool');
@@ -59,7 +65,7 @@ const Weekly = (() => {
     }
     throw new Error('weekly_type');
   }
-  return { names, monday, shift, isoWeek, draw, compare, validResult, uuid, encode,
+  return { names, pool, monday, shift, isoWeek, draw, compare, validResult, uuid, encode,
     nextReset: day => midnight(shift(day, 7)) - OFFSET };
 })();
 if (typeof module !== 'undefined') module.exports = Weekly;

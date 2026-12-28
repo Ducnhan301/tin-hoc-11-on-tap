@@ -262,9 +262,20 @@ const matches = (() => {
     message(body,'Đang kiểm tra đề…');
     try {
       const e = info.exam ? examFor(info.exam) : null;
-      const bank = e ? automatic(e) : WeeklyRoster[info.subject].map(id => questions.get(id));
-      const list = e ? bank : Weekly.draw(info.subject,info.monday,WeeklyRoster[info.subject]).map(id => questions.get(id));
-      const stamp = await version(bank);
+      const pool = e ? null : Weekly.pool(info.subject,info.monday,WeeklyRoster);
+      const bank = e ? automatic(e) : pool.map(id => questions.get(id));
+      let list = e ? bank : Weekly.draw(info.subject,info.monday,pool).map(id => questions.get(id));
+      let stamp = await version(bank);
+      // Chỉ link đã phát hành trước đính chính 28/12 dùng khóa chấm đã đóng băng.
+      if (info.id && info.monday === '2026-12-28' && info.subject === 'lich-su' &&
+          info.version === 'b3dd25d6cff7a713e7c692551392a832e4483f4c686a7748149f91a8e73054ad' &&
+          stamp === 'af612a62eb16c3b7c4218e34a9a1775e6509ceeab1b1b5a95637173e94958a02') {
+        stamp = info.version;
+        list = list.map(q => q.id !== 'lich-su-hk1-02-04' ? q : {
+          ...q, statements:q.statements.map((s,i)=>i===3 ? {...s,correct:false} : s),
+          solution:'Trận này giữ khóa chấm lúc tạo. Đáp án ôn tập đã đính chính ý d là Đúng.\n' + q.solution
+        });
+      }
       if (!list.length || !list.every(Boolean) || (info.id && (info.version !== stamp || list.length !== info.count))) {
         throw new Error('match_version');
       }

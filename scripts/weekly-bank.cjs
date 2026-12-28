@@ -47,6 +47,13 @@ const sql = read('supabase/weekly.sql');
 const start = '    -- BEGIN V1 KEYS\n', end = '    -- END V1 KEYS';
 assert(sql.includes(start) && sql.includes(end));
 const updated = sql.slice(0, sql.indexOf(start) + start.length) + keys.join('\n') + '\n' + sql.slice(sql.indexOf(end));
+const history = exams.find(e=>e.id==='lich-su-hk1-04').questions.filter(q=>q.type!=='essay');
+const extra = JSON.parse(sql.match(/\$cd4\$(.*?)\$cd4\$/)[1]);
+assert.deepEqual(extra,Array.from(history,q=>[q.id,key(q)]));
+const pool=require('../weekly/core.js').pool('lich-su','2027-01-04',frozen);
+assert.deepEqual(pool,frozen['lich-su'].concat(extra.map(([id])=>id)));
+assert.equal(new Set(pool).size,90);
+console.log('Lịch sử từ 04/01/2027',pool.length);
 if (init) {
   assert(!sql.includes('$keys$'), 'V1 đã đóng băng');
   writeFileSync(path('weekly/roster.js'), js);

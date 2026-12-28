@@ -23,6 +23,8 @@ Thi tuần dùng [supabase/weekly.sql](../supabase/weekly.sql). Thách đấu c�
 
 ## Quy tắc và giới hạn
 
+- Ngày 04/01/2027 lúc 0 giờ Việt Nam, môn Lịch sử chuyển từ 40 lên 90 câu trong kho tuần. Cả web và SQL chọn theo ngày thứ Hai của lượt, kể cả khi mở lại tuần trước.
+
 - Tuần ISO bắt đầu lúc 00 giờ thứ Hai tại Việt Nam. Trình duyệt dùng UTC+7, RPC dùng `Asia/Ho_Chi_Minh` và kiểm tra tuần khi bắt đầu lẫn khi nhận đáp án. Lượt qua mốc chốt tuần không cập nhật bảng. Tuần trước và tuần hiện tại có bảng riêng.
 - Mỗi môn dùng ngân hàng V1 theo thứ tự cố định, từ tám môn HK 1 có sẵn. Đã lọc câu trùng nội dung và câu tự luận do học sinh tự đánh giá. Chọn 20 mã khác nhau bằng số tuần, năm ISO và môn. Giữ nguyên thứ tự phương án, đoạn đọc, bảng và hình. Đề ôn thường vẫn có tự luận.
 - Máy chủ đối chiếu mã câu, kiểm tra chủ lượt, tính lại điểm theo đáp án chuẩn hóa và thưởng chuỗi, chặn lượt dưới 10 giây theo ngưỡng cũ 0,5 giây mỗi câu. Mỗi tài khoản mở tối đa 6 lượt xếp hạng mỗi phút. Không nhận điểm hoặc thời gian do trình duyệt khai. Lượt tốt nhất được chọn theo điểm giảm dần rồi số mili giây tăng dần. Bằng cả hai thì đồng hạng.

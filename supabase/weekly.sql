@@ -260,12 +260,19 @@ returns jsonb language plpgsql immutable security invoker set search_path = ''
 as $$
 declare
   bank jsonb := quiz_private.weekly_bank_v1(p_subject);
-  n integer := jsonb_array_length(bank);
+  n integer;
   seed bigint;
   positions integer[];
   picked jsonb := '[]'::jsonb;
   j integer;
 begin
+  -- Giữ nguyên bộ câu đã mở, thêm các câu tự chấm từ thứ Hai kế tiếp.
+  if p_subject='lich-su' and p_monday >= date '2027-01-04' then
+    -- BEGIN HISTORY 04
+    bank := bank || $cd4$[["lich-su-hk1-04-01","m0"],["lich-su-hk1-04-02","m3"],["lich-su-hk1-04-03","m3"],["lich-su-hk1-04-04","m2"],["lich-su-hk1-04-05","m3"],["lich-su-hk1-04-06","m0"],["lich-su-hk1-04-07","m2"],["lich-su-hk1-04-08","m1"],["lich-su-hk1-04-09","m2"],["lich-su-hk1-04-10","m0"],["lich-su-hk1-04-11","m3"],["lich-su-hk1-04-12","m1"],["lich-su-hk1-04-13","m0"],["lich-su-hk1-04-14","m0"],["lich-su-hk1-04-15","m1"],["lich-su-hk1-04-16","m1"],["lich-su-hk1-04-17","m0"],["lich-su-hk1-04-18","m1"],["lich-su-hk1-04-19","m2"],["lich-su-hk1-04-20","m2"],["lich-su-hk1-04-21","m1"],["lich-su-hk1-04-22","m2"],["lich-su-hk1-04-23","m3"],["lich-su-hk1-04-24","m0"],["lich-su-hk1-04-25","m3"],["lich-su-hk1-04-26","m1"],["lich-su-hk1-04-27","m2"],["lich-su-hk1-04-28","m3"],["lich-su-hk1-04-29","m0"],["lich-su-hk1-04-30","m1"],["lich-su-hk1-04-31","m1"],["lich-su-hk1-04-32","m1"],["lich-su-hk1-04-33","t0111"],["lich-su-hk1-04-34","t1010"],["lich-su-hk1-04-35","t1000"],["lich-su-hk1-04-36","t0100"],["lich-su-hk1-04-37","t0011"],["lich-su-hk1-04-38","t1110"],["lich-su-hk1-04-39","t1110"],["lich-su-hk1-04-40","t0101"],["lich-su-hk1-04-41","t1001"],["lich-su-hk1-04-42","t0101"],["lich-su-hk1-04-43","t1000"],["lich-su-hk1-04-44","t1001"],["lich-su-hk1-04-45","t1010"],["lich-su-hk1-04-46","t0010"],["lich-su-hk1-04-47","t1011"],["lich-su-hk1-04-48","t1001"],["lich-su-hk1-04-49","t0110"],["lich-su-hk1-04-50","t1010"]]$cd4$::jsonb;
+    -- END HISTORY 04
+  end if;
+  n := jsonb_array_length(bank);
   if n is null or n < 20 or p_monday is null or extract(isodow from p_monday) <> 1 then
     raise sqlstate 'PT422' using message = 'weekly_pool';
   end if;

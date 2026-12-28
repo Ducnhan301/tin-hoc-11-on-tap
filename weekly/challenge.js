@@ -218,7 +218,7 @@ const weeklyRace = (() => {
       studyHistory.openAccount('settings');
       return;
     }
-    const ids = Weekly.draw(key, day, WeeklyRoster[key]);
+    const ids = Weekly.draw(key, day, Weekly.pool(key, day, WeeklyRoster));
     if (!ids.every(id => bank.has(id))) {
       notice('Thiếu dữ liệu câu hỏi. Hãy tải lại trang để đồng bộ bộ đề.');
       return;

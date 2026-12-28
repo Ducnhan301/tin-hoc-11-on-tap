@@ -90,7 +90,8 @@ test('Chỉ bỏ nhãn số ở đầu đề, giữ tham chiếu và nội dung 
   assert.equal(display({prompt:'Câu 12. Xem Câu 3.'}), 'Xem Câu 3.');
   assert.equal(display({prompt:'<b>Câu 12:</b> <i>X</i>'}), '<i>X</i>');
   assert.equal(display({prompt:'Câu chuyện'}), 'Câu chuyện');
-  assert.equal(display({prompt:'<b>Question 3:</b>'}), '<b>Question 3:</b>');
+  assert.equal(display({prompt:'<b>Question 3:</b>'}), '');
+  assert.equal(display({prompt:'<b>Question 8:</b> Read Question 2.'}), 'Read Question 2.');
   for (const e of exams) for (const q of e.questions) {
     const source = q.prompt;
     assert.doesNotMatch(display(q), /^(?:<b>)?Câu\s+\d+[.:]/iu);

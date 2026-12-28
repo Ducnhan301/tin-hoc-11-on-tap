@@ -22,7 +22,7 @@ test('Link chỉ có mã trận, không lưu mã đăng nhập, bộ câu hay đ
 });
 
 test('Mỗi đề giữ thứ tự câu, đáp án và phiên bản phương án. Tự luận vẫn có trong đề ôn', async () => {
-  assert.equal(exams.length,24);
+  assert.equal(exams.length,25);
   let counted=0, essays=0;
   for (const e of exams) {
     const list = round.automatic(e);
@@ -33,8 +33,8 @@ test('Mỗi đề giữ thứ tự câu, đáp án và phiên bản phương án
     counted += list.length;
     essays += e.questions.filter(q=>q.type==='essay').length;
   }
-  assert.equal(counted,777);
-  assert.equal(essays,31);
+  assert.equal(counted,827);
+  assert.equal(essays,34);
   const list = round.automatic(exams[0]);
   const copy = structuredClone(list);
   copy[0].options.reverse();
