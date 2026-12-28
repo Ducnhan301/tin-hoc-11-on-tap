@@ -8,7 +8,7 @@ const weekly = require('../weekly/core.js');
 const roster = require('../weekly/roster.js');
 const read = file => readFileSync(join(__dirname,'..',file),'utf8');
 const { exams, key } = require('../scripts/exam-keys.cjs')(read('index.html'),read);
-const sql = require('../scripts/sinh-hoc.cjs')(read('supabase/matches.sql'));
+const sql = read('supabase/matches.sql');
 const bank = new Map([...sql.matchAll(/when '([^']+)' then \$bank\$(.*?)\$bank\$/g)]
   .map(([,id,raw])=>[id,JSON.parse(raw)]));
 

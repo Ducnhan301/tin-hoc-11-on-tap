@@ -63,8 +63,9 @@ window.acrux = (() => {
         passage.push(block.rows.map(row => row.map(plain).join(' | ')).join('\n'));
       } else passage.push(plain(block.text));
     }
-    if (activeExam.subject === 'Tiếng Anh') lines.push(...passage, plain(q.prompt));
-    else lines.push(plain(q.prompt), ...passage);
+    const prompt = plain(displayPrompt(q));
+    if (activeExam.subject === 'Tiếng Anh') lines.push(...passage, prompt);
+    else lines.push(prompt, ...passage);
     let answer, selected;
     if (type === 'mcq') {
       const option = (o, i) => LETTERS[i] + '. ' + plain(o.text);

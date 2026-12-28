@@ -66,6 +66,20 @@ drop policy if exists quiz_attempts_create_own on public.quiz_attempts;
 create policy quiz_attempts_create_own on public.quiz_attempts
   for insert to authenticated with check (user_id = (select auth.uid()));
 
+-- Supabase cũng cấp role authenticated cho tài khoản ẩn danh.
+-- Chính sách restrictive bắt buộc đồng thời với các chính sách sở hữu dòng ở trên.
+drop policy if exists quiz_profiles_permanent on public.quiz_profiles;
+create policy quiz_profiles_permanent on public.quiz_profiles
+  as restrictive for all to authenticated
+  using ((select auth.jwt()->>'is_anonymous') = 'false')
+  with check ((select auth.jwt()->>'is_anonymous') = 'false');
+
+drop policy if exists quiz_attempts_permanent on public.quiz_attempts;
+create policy quiz_attempts_permanent on public.quiz_attempts
+  as restrictive for all to authenticated
+  using ((select auth.jwt()->>'is_anonymous') = 'false')
+  with check ((select auth.jwt()->>'is_anonymous') = 'false');
+
 -- Chỉ công bố kết quả xếp hạng cho người đã đăng nhập. Giữ nguyên RLS
 -- trên hồ sơ và lịch sử, không trả mã người dùng hoặc chi tiết từng lượt.
 create schema if not exists quiz_private;
@@ -84,6 +98,7 @@ as $$
       a.user_id, a.score, a.duration_seconds, a.mcq_pct
     from public.quiz_attempts a
     where (select auth.uid()) is not null
+      and (select auth.jwt()->>'is_anonymous') = 'false'
       and a.section = 'all' and a.subject = p_subject
       and a.exam_id = any (p_exam_ids) and a.exam_id not like '%-random'
       and (p_exam_id = 'all' or a.exam_id = p_exam_id)

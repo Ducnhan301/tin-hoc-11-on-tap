@@ -5,7 +5,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const W = require('../weekly/core.js');
 const roster = require('../weekly/roster.js');
-const sql = require('../scripts/sinh-hoc.cjs')(readFileSync(join(__dirname, '../supabase/weekly.sql'), 'utf8'));
+const sql = readFileSync(join(__dirname, '../supabase/weekly.sql'), 'utf8');
 const banks = Object.fromEntries([...sql.matchAll(/when '([^']+)' then \$keys\$(.*?)\$keys\$/gs)]
   .map(([, code, rows]) => [code, JSON.parse(rows)]));
 
