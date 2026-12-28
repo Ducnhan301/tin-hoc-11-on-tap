@@ -28,7 +28,7 @@ Khi trả lời sai, tiêu điểm chuyển tới **Tiếp tục** để có th�
 3. [weekly.sql](supabase/weekly.sql) cài ngân hàng và thử thách tuần.
 4. [matches.sql](supabase/matches.sql) cài thách đấu theo đề và theo tuần. `CREATE TABLE IF NOT EXISTS` không thay thế khóa ngoại của bảng cũ.
 
-**Lịch sử HK1.** Chủ đề 4 có 32 câu trắc nghiệm, 18 câu đúng/sai và 3 câu tự luận. Ôn ngẫu nhiên trộn đủ 94 câu của bốn chủ đề. Thách đấu Chủ đề 4 gồm 50 câu chấm tự động. Ngân hàng tuần thêm 50 câu từ ngày 04/01/2027, giữ lịch cũ của tuần đã mở. Link thách đấu có bộ câu đã chốt vẫn dùng phiên bản lúc tạo. Ôn ngẫu nhiên Toán thêm một câu tự luận, tổng 23 câu.
+**Lịch sử HK1.** Chủ đề 4 có 50 câu gồm 32 câu trắc nghiệm và 18 câu đúng/sai. Ôn ngẫu nhiên trộn đủ 91 câu của bốn chủ đề. Thách đấu Chủ đề 4 gồm 50 câu chấm tự động. Ngân hàng tuần thêm 50 câu từ ngày 04/01/2027, giữ lịch cũ của tuần đã mở. Link thách đấu có bộ câu đã chốt vẫn dùng phiên bản lúc tạo. Ôn ngẫu nhiên Toán thêm một câu tự luận, tổng 23 câu.
 
 **Điểm ôn tập.** Sau khi đã cài đủ bốn tệp, máy chủ chấm lại lượt mới theo thứ tự câu, dùng cùng hàm chấm với thách đấu và tính giờ từ lúc cấp mã lượt. Tự luận lấy trạng thái do học sinh tự đánh giá. Không lưu chi tiết câu trả lời ở bảng lượt ôn. Lượt mới thiếu mã giờ hoặc thiếu lựa chọn từ phiên bản cũ chỉ lưu vào lịch sử riêng. Các lượt có trước nâng cấp vẫn qua bộ lọc điểm như cũ. Không coi đây là giám sát thi vì khóa chấm có trong dữ liệu web công khai. Biệt danh là duy nhất sau khi bỏ khoảng trắng hai đầu và chuyển thành chữ thường. Nếu đã có tên trùng, giao dịch nâng cấp dừng để chủ dự án xử lý, không tự đổi tên.
 

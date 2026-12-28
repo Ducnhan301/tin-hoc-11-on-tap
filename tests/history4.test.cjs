@@ -13,11 +13,12 @@ const roster = require('../weekly/roster.js');
 
 test('Đáp án Lịch sử chủ đề 4 theo hai bảng trong đề Word',()=>{
   const qs=Array.from(exams.find(e=>e.id==='lich-su-hk1-04').questions);
-  assert.equal(qs.length,53);
+  assert.equal(qs.length,50);
   assert.equal(qs.slice(0,32).map(q=>'ABCD'[q.answer]).join(''),'ADDCDACBCADBAABBABCCBCDADBCDABBB');
   assert.equal(qs.slice(32,50).map(q=>key(q).slice(1).replaceAll('1','Đ').replaceAll('0','S')).join(' '),
     'SĐĐĐ ĐSĐS ĐSSS SĐSS SSĐĐ ĐĐĐS ĐĐĐS SĐSĐ ĐSSĐ SĐSĐ ĐSSS ĐSSĐ ĐSĐS SSĐS ĐSĐĐ ĐSSĐ SĐĐS ĐSĐS');
-  assert.ok(qs.slice(50).every(q=>q.type==='essay'&&q.notes&&q.review));
+  assert.ok(qs.every((q,i)=>q.type===(i<32?'mcq':'tf')));
+  assert.equal(exams.filter(e=>e.subject==='Lịch sử' && e.semester===1).flatMap(e=>e.questions).length,91);
   assert.equal(qs[36].contextBlocks.filter(c=>c.type==='table').length,1);
   assert.deepEqual(qs.flatMap((q,i)=>Array.from(q.contextBlocks||[]).filter(c=>c.type==='image').map(()=>i-31)),[8,15,16,16]);
 });

@@ -34,7 +34,7 @@ test('Mỗi đề giữ thứ tự câu, đáp án và phiên bản phương án
     essays += e.questions.filter(q=>q.type==='essay').length;
   }
   assert.equal(counted,827);
-  assert.equal(essays,34);
+  assert.equal(essays,31);
   const list = round.automatic(exams[0]);
   const copy = structuredClone(list);
   copy[0].options.reverse();
