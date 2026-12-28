@@ -137,7 +137,7 @@ as $$
       ["lich-su-hk1-01-01","m3"], ["lich-su-hk1-01-02","m0"], ["lich-su-hk1-01-03","m0"], ["lich-su-hk1-01-04","m2"],
       ["lich-su-hk1-01-05","m0"], ["lich-su-hk1-01-06","m3"], ["lich-su-hk1-01-07","m1"], ["lich-su-hk1-01-08","m0"],
       ["lich-su-hk1-01-09","m2"], ["lich-su-hk1-01-10","m2"], ["lich-su-hk1-01-11","m2"], ["lich-su-hk1-02-01","t0110"],
-      ["lich-su-hk1-02-02","t1010"], ["lich-su-hk1-02-03","t1001"], ["lich-su-hk1-02-04","t1010"], ["lich-su-hk1-02-05","t1101"],
+      ["lich-su-hk1-02-02","t1010"], ["lich-su-hk1-02-03","t1001"], ["lich-su-hk1-02-04","t1011"], ["lich-su-hk1-02-05","t1101"],
       ["lich-su-hk1-02-06","t1011"], ["lich-su-hk1-03-01","m0"], ["lich-su-hk1-03-02","m0"], ["lich-su-hk1-03-03","m0"],
       ["lich-su-hk1-03-04","m0"], ["lich-su-hk1-03-05","m3"], ["lich-su-hk1-03-06","m0"], ["lich-su-hk1-03-07","m0"],
       ["lich-su-hk1-03-08","m0"], ["lich-su-hk1-03-09","m0"], ["lich-su-hk1-03-10","m0"], ["lich-su-hk1-03-12","m2"],

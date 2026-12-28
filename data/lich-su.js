@@ -299,10 +299,10 @@ window.examData.push({
         },
         {
           "text": "Thắng lợi của cách mạng Trung Quốc năm 1949 đã củng cố hậu phương chiến lược, tạo điều kiện trực tiếp cho cuộc kháng chiến chống Pháp của Việt Nam chuyển sang giai đoạn phản công.",
-          "correct": false
+          "correct": true
         }
       ],
-      "solution": "• <b>Ý b (Sai):</b> Nước Cộng hòa Nhân dân Trung Hoa lựa chọn con đường đi lên <b>chủ nghĩa xã hội</b>, không phải tư bản chủ nghĩa tự do.\n• <b>Ý c (Đúng):</b> Thắng lợi của cách mạng Trung Quốc (1949) đã nối liền hệ thống xã hội chủ nghĩa từ châu Âu sang châu Á.\n• <b>Ý d (Sai):</b> Sau Chiến dịch Biên giới thu - đông năm <b>1950</b>, cuộc kháng chiến chống Pháp của Việt Nam mới giành quyền chủ động chiến lược trên chiến trường chính Bắc Bộ (chuyển sang giai đoạn <b>tiến công</b>), và đến Đông - Xuân <b>1953 - 1954</b> đẩy mạnh tiến công chiến lược; sự kiện năm 1949 chỉ mới nối liền biên giới, khai thông hậu phương quốc tế.",
+      "solution": "• <b>Ý b (Sai):</b> Nước Cộng hòa Nhân dân Trung Hoa lựa chọn con đường đi lên <b>chủ nghĩa xã hội</b>, không phải tư bản chủ nghĩa tự do.\n• <b>Ý c (Đúng):</b> Thắng lợi của cách mạng Trung Quốc (1949) đã nối liền hệ thống xã hội chủ nghĩa từ châu Âu sang châu Á.\n• <b>Ý d (Đúng):</b> Thắng lợi của cách mạng Trung Quốc (1949) đã củng cố hậu phương chiến lược, tạo điều kiện trực tiếp cho cuộc kháng chiến chống Pháp của Việt Nam chuyển sang giai đoạn phản công.",
       "id": "lich-su-hk1-02-04"
     },
     {
