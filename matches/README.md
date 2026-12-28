@@ -2,6 +2,8 @@
 
 ## Cài đặt thủ công
 
+**Sao lưu trước khi chạy SQL.** Nếu đã cài đủ V1, xem [hướng dẫn nâng cấp và kiểm tra môn Sinh](../README.md#cài-đặt-và-nâng-cấp-supabase) trước. Các bước cài bốn tệp bên dưới dành cho dự án mới.
+
 1. Mở đúng dự án Supabase của trang ôn tập. Xem **Authentication → Sign In / Providers → Google** để xác nhận đã bật Google. Giữ nguyên Callback URL của nhà cung cấp Google. Không đưa bất kỳ secret nào vào trang tĩnh.
 2. Trong **Authentication → URL Configuration → Redirect URLs**, bấm **Add URL**. Giữ những địa chỉ đã có và thêm các dòng còn thiếu tương ứng với nơi chạy bản `v2`.
 
@@ -31,7 +33,7 @@
 ## Quy tắc triển khai
 
 - Một lượt được tính ngay khi máy chủ nhận bắt đầu. Tải lại hoặc rời tab giữa chừng không cấp lượt mới. Mỗi mã có hiệu lực 168 giờ từ khi người tạo nộp thành công hoặc xuất bản kết quả tuần. Phải nộp trước khi hết hạn. Giờ hiển thị theo Việt Nam.
-- 23 đề có 673 câu chấm tự động. Tự luận do người học tự đánh giá chỉ nằm trong ôn thường. Câu đúng/sai chấm từng ý và thưởng chuỗi giữ như bài ôn. Điểm trận được tính lại từ các lựa chọn, thời gian do máy chủ đo. Lượt quá ngắn dưới 0,5 giây mỗi câu bị từ chối. Không có điểm do người dùng khai trong RPC. Trang tĩnh có sẵn đáp án để tự ôn nên không thể bảo đảm người chơi không tra đáp án.
+- 24 đề có 777 câu chấm tự động. Tự luận do người học tự đánh giá chỉ nằm trong ôn thường. Câu đúng/sai chấm từng ý và thưởng chuỗi giữ như bài ôn. Điểm trận được tính lại từ các lựa chọn, thời gian do máy chủ đo. Lượt quá ngắn dưới 0,5 giây mỗi câu bị từ chối. Không có điểm do người dùng khai trong RPC. Trang tĩnh có sẵn đáp án để tự ôn nên không thể bảo đảm người chơi không tra đáp án.
 - RLS được bật cho cả hai bảng mới, không cấp quyền trực tiếp cho khách hoặc tài khoản. RPC xem trước chỉ trả lời mời theo mã. Kết quả chỉ gửi cho người đã hoàn thành. RPC còn lại dùng tài khoản đã xác thực. Biệt danh là thông tin định danh duy nhất hiển thị. Không lưu nội dung bài làm. Một khóa chính ghép chặn lượt trùng. Nộp lại sau khi mất phản hồi chỉ nhận kết quả đã ghi.
 - Mã trận được giữ trong URL trả về và trong `sessionStorage` của tab tối đa 30 phút cho lần quay lại sau Google. Link cũ dạng `#thach=v1…` chứa điểm không còn dùng được. Tạo link mới từ lượt tuần đã được máy chủ ghi nhận.
 - Để đối chiếu ngoại tuyến, chạy `node scripts/weekly-bank.cjs`, `node scripts/match-bank.cjs` rồi `node --test tests/*.test.cjs`. Các lệnh trên chỉ đọc tệp. Nếu nội dung hoặc thứ tự phương án khác phiên bản đã chốt, web dừng trước khi tính lượt. Khi thay ngân hàng, giữ phiên bản cũ cho các trận đang mở.

@@ -478,7 +478,10 @@
     .tf-choice:disabled { --accent: var(--mark); --on-accent: var(--on-mark); }
     .question-actions:not(:empty) { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
     .question-actions:has(#submitTF):has(+ .feedback.show), .essay-actions:has(#essayRetry:disabled), .short-answer-form button:disabled { display: none; }
-    .short-answer-form .primary-button { flex: none; }
+    .short-answer-form .primary-button { flex: none; align-self: start; }
+    .short-field { flex: 1; min-width: 0; }
+    .short-field input[aria-invalid="true"] { border-color: var(--bad); }
+    .short-error:not(:empty) { margin-top: .55rem; color: var(--bad); font-size: .94rem; font-weight: 600; }
     .short-answer-input { font-variant-numeric: tabular-nums; font-weight: 600; }
     .short-answer-input:disabled { color: var(--ink); }
     .short-answer-form.multi-answer { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -1165,6 +1168,7 @@
       .tf-item { padding: .9rem; }
       .tf-choice { min-width: 44px; flex: 1; }
       .essay-actions, .short-answer-form { flex-direction: column; }
+      .short-answer-form .primary-button { align-self: stretch; }
       .question-actions button { width: 100%; }
       .essay-actions-right button { padding-inline: .5rem; }
       .feedback.show { padding: .95rem .8rem; gap: .6rem; }
@@ -2531,16 +2535,27 @@
       }).join('');
       return '<div class="question-context">' + html + '</div>';
     }
+    // Số thứ tự trên phiếu là số của lượt làm. Giữ nguyên đề gốc để kiểm tra phiên bản trận.
+    function displayPrompt(question) {
+      return question.prompt.replace(/^\s*(?:<b>Câu\s+\d+[.:]<\/b>|Câu\s+\d+[.:])\s*/iu, '');
+    }
     function questionBody(question, inResults = false) {
       const context = question.fields && !inResults ? '' : renderQuestionContext(question);
-      const text = question.type === 'tf' ? question.prompt.replace(/ Tích các nhận định đúng\.$/i, '') : question.prompt;
-      const prompt = safePromptHTML(text);
+      const text = displayPrompt(question);
+      const prompt = safePromptHTML(question.type === 'tf' ? text.replace(/ Tích các nhận định đúng\.$/i, '') : text);
+      if (!prompt) return context;
       const title = inResults
         ? '<p class="result-detail-prompt">' + prompt + '</p>'
         : '<h2 id="currentQuestion">' + prompt + '</h2>';
       return ['Toán', 'Hóa học', 'Lịch sử', 'Địa lí', 'GDKT&PL', 'Sinh học'].includes(activeExam.subject) ? title + context : context + title;
     }
+    function warnQuizExit(event) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
     function showScreen(name) {
+      if (name === 'quiz') window.addEventListener('beforeunload', warnQuizExit);
+      else window.removeEventListener('beforeunload', warnQuizExit);
       if (name !== 'quiz') stopTimers();
       setSubjectChrome(name);
       Object.values(screens).forEach(screen => screen.classList.remove('active'));
@@ -2678,7 +2693,7 @@
       $('progressPercent').textContent = donePercent + '%';
       const card = $('questionCard');
       card.classList.toggle('has-math', activeExam.subject === 'Toán');
-      const base = '<div class="question-meta"><strong class="question-number">Câu ' + (state.index + 1) + '<small> / ' + total + '</small></strong><span class="type-tag">' + TYPE_LABEL[question.type] + '</span><span class="topic-tag">' + escapeHTML(question.topic) + '</span></div>' +
+      const base = '<div class="question-meta"><strong id="questionNumber" class="question-number">Câu ' + (state.index + 1) + '<small> / ' + total + '</small></strong><span class="type-tag">' + TYPE_LABEL[question.type] + '</span><span class="topic-tag">' + escapeHTML(question.topic) + '</span></div>' +
         questionBody(question);
       if (question.type === 'mcq') renderMCQ(question, base);
       else if (question.type === 'tf') renderTF(question, base);
@@ -2783,27 +2798,40 @@
         const picture = question.fields && question.contextBlocks?.[i];
         return (picture ? renderQuestionContext({ contextBlocks: [picture] }) : '') +
           (question.fields ? '<label class="field-label" for="' + id + '">' + safePromptHTML(label) + '</label>' : '') +
-          '<input class="short-answer-input" id="' + id + '" type="text" inputmode="' + mode + '" autocomplete="off" required>';
+          '<div class="short-field"><input class="short-answer-input" id="' + id + '" type="text" inputmode="' + mode +
+          '" autocomplete="off" required aria-describedby="' + id + 'Error">' +
+          '<p class="short-error" id="' + id + 'Error" role="alert"></p></div>';
       }).join('');
       $('questionCard').innerHTML = base +
         (question.fields ? '<p class="field-label">' + hint + '</p>' : '<label class="field-label" for="shortAnswer">' + hint + '</label>') +
-        '<form class="short-answer-form' + (question.fields ? ' multi-answer' : '') + '" id="shortForm">' +
+        '<form class="short-answer-form' + (question.fields ? ' multi-answer' : '') + '" id="shortForm" novalidate>' +
         fields +
         '<button class="primary-button" type="submit">Nộp câu trả lời</button></form>' +
         '<div class="feedback" id="feedback" role="status"></div><div class="question-actions" id="afterActions"></div>';
       const inputs = [...$('shortForm').querySelectorAll('input')];
-      inputs.forEach(input => input.addEventListener('input', () => input.setCustomValidity('')));
+      inputs.forEach(input => input.addEventListener('input', () => clearShortError(input)));
       $('shortForm').addEventListener('submit', event => {
         event.preventDefault();
         const format = question.fields ? { answer: '' } : question;
         const invalid = inputs.find(input => normalizeNumber(input.value, format) === null);
         if (invalid) {
-          invalid.setCustomValidity(hint);
-          invalid.reportValidity();
+          const error = $(invalid.id + 'Error');
+          error.textContent = !invalid.value.trim() ? 'Bạn chưa nhập câu trả lời.' :
+            question.formula ? 'Công thức có ký tự không hợp lệ.' :
+            question.power ? 'Hãy dùng số thập phân hoặc dạng 10^n.' :
+            question.requireReduced ? 'Cần phân số tối giản, mẫu khác 0.' :
+            fraction ? 'Số thập phân hoặc phân số chưa hợp lệ.' : 'Hãy nhập một số hợp lệ vào ô này.';
+          invalid.setAttribute('aria-invalid', 'true');
+          invalid.focus({ preventScroll: true });
+          revealQuizControl(invalid.parentElement, $('shortForm'));
           return;
         }
         submitAnswer(question, readShortAnswer());
       });
+    }
+    function clearShortError(input) {
+      input.removeAttribute('aria-invalid');
+      $(input.id + 'Error').textContent = '';
     }
     function renderTF(question, base) {
       state.tfAnswers = new Map();
@@ -2818,7 +2846,7 @@
       }).join('');
       $('questionCard').innerHTML = base +
         '<p class="tf-instruction">Chọn Đúng hoặc Sai cho từng nhận định.</p>' +
-        '<div class="tf-list" role="group" aria-labelledby="currentQuestion">' + statements + '</div>' +
+        '<div class="tf-list" role="group" aria-labelledby="' + (displayPrompt(question) ? 'currentQuestion' : 'questionNumber') + '">' + statements + '</div>' +
         '<div class="question-actions"><button class="primary-button" id="submitTF" type="button" disabled>Nộp câu trả lời</button></div>' +
         '<div class="feedback" id="feedback" role="status"></div><div class="question-actions" id="afterActions"></div>';
       $('questionCard').querySelectorAll('.tf-choice').forEach(button => {
@@ -2922,6 +2950,7 @@
       } else if (type === 'short') {
         result.correct = !timedOut && normalizeNumber(choice, question) === normalizeNumber(question.answer, question);
         if (timedOut) result.draft = readShortAnswer();
+        $('shortForm').querySelectorAll('input').forEach(clearShortError);
         $('shortForm').querySelectorAll('input, button').forEach(el => { el.disabled = true; });
       } else if (type === 'essay') {
         result.correct = choice === true;
@@ -3008,15 +3037,20 @@
       if (question.explain && (!correct || type === 'tf')) message += '<br>' + safePromptHTML(question.explain);
       feedback.innerHTML = '<span aria-hidden="true">' + (correct ? '✓' : '×') + '</span><div><strong>' +
         title + '</strong>' + (message ? '<p>' + message + '</p>' : '') + '</div>';
-      // Đưa phản hồi vào tầm nhìn, giữ nút tiếp tục bên dưới lời giải.
-      if (!correct || !state.autoDelay) requestAnimationFrame(() => {
-        if (!feedback.isConnected || !screens.quiz.classList.contains('active')) return;
-        const bottom = $('nextNow').getBoundingClientRect().bottom;
-        if (bottom > innerHeight) {
-          const first = type === 'essay' ? $('answerPanel') : feedback;
-          const top = first.getBoundingClientRect().top;
-          window.scrollBy(0, Math.max(0, Math.min(top - 16, bottom - innerHeight + 16)));
-        }
+    }
+    function revealQuizControl(control, group = control) {
+      requestAnimationFrame(() => {
+        if (!control.isConnected || !screens.quiz.classList.contains('active')) return;
+        const viewport = window.visualViewport;
+        const top = viewport?.offsetTop || 0;
+        const nav = $('trackNav');
+        const bottom = Math.min(top + (viewport?.height || innerHeight),
+          getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : innerHeight);
+        const block = group.getBoundingClientRect();
+        const rect = block.height <= bottom - top - 32 ? block : control.getBoundingClientRect();
+        // Chừa chỗ cho thanh điều hướng và vùng an toàn, kể cả khi lời giải dài hơn màn hình.
+        if (rect.bottom > bottom - 16) window.scrollBy(0, Math.ceil(rect.bottom - bottom + 16));
+        else if (rect.top < top + 16) window.scrollBy(0, Math.floor(rect.top - top - 16));
       });
     }
     function afterAnswer(result) {
@@ -3036,6 +3070,8 @@
         }
       });
       fitMath($('feedback'));
+      if (!result.correct) next.focus({ preventScroll: true });
+      if (!result.correct || !state.autoDelay) revealQuizControl(next);
       // Nút và bộ hẹn giờ chỉ có hiệu lực cho đúng lượt trả lời này.
       function goNext(event) {
         if (!state.answered || state.list[state.index] !== result.question) return;
@@ -3545,6 +3581,7 @@
       function resetAccount() {
         authRevision++;
         historyRevision++;
+        clearTimeout(user?.retrySync);
         user = checkingUser = null;
         closeMenu();
         dialog.close();
@@ -3893,7 +3930,7 @@
         syncPending(owner);
       }
       async function syncPending(owner) {
-        if (!owner || owner !== user || owner.saving || !owner.pending.some(row => !row.rejected)) return;
+        if (!owner || owner !== user || owner.saving || owner.retrySync || !owner.pending.some(row => !row.rejected)) return;
         owner.saving = true;
         $('retryAttempt').hidden = true;
         $('saveNotice').classList.remove('error');
@@ -3908,6 +3945,16 @@
             const { error } = await client.from('quiz_attempts').upsert(owner.pending[index], {
               onConflict: 'user_id,attempt_id', ignoreDuplicates: true
             });
+            if (owner !== user) return;
+            if (error?.code === 'PT429' && error.message === 'quiz_attempt_limit') {
+              // Giữ nguyên mã lượt và hàng đợi. Một lần thử lại cho cả tài khoản trong tab này.
+              $('saveNotice').textContent = 'Đang chờ đồng bộ. Bài sẽ tự lưu lại sau khoảng một phút nếu bạn giữ tab này.';
+              owner.retrySync = setTimeout(() => {
+                owner.retrySync = null;
+                syncPending(owner);
+              }, 61000);
+              return;
+            }
             if (error?.code === 'PT422' && error.message === 'quiz_attempt_invalid') {
               owner.pending[index].rejected = true;
               invalid = true;

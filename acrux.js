@@ -59,8 +59,9 @@ window.acrux = (() => {
         passage.push(block.rows.map(row => row.map(plain).join(' | ')).join('\n'));
       } else passage.push(plain(block.text));
     }
-    if (activeExam.subject === 'Tiếng Anh') lines.push(...passage, plain(q.prompt));
-    else lines.push(plain(q.prompt), ...passage);
+    const prompt = plain(displayPrompt(q));
+    if (activeExam.subject === 'Tiếng Anh') lines.push(...passage, prompt);
+    else lines.push(prompt, ...passage);
     let answer, selected;
     if (type === 'mcq') {
       const option = (o, i) => LETTERS[i] + '. ' + plain(o.text);
@@ -348,7 +349,8 @@ window.acrux = (() => {
         403: 'Chưa xác minh được trang này với Cloudflare.',
         413: 'Nội dung quá dài. Hãy rút gọn hoặc mở cuộc trò chuyện mới.',
         429: data?.code === 'daily' ? 'Đã hết lượt hôm nay. Hãy quay lại vào ngày mai.' : 'Có nhiều yêu cầu cùng lúc. Hãy đợi một phút rồi gửi lại.',
-        503: 'Acrux chưa sẵn sàng. Bạn có thể tiếp tục ôn bài.'
+        503: 'Acrux chưa sẵn sàng. Bạn có thể tiếp tục ôn bài.',
+        504: 'Acrux trả lời quá lâu. Câu hỏi vẫn còn, bạn có thể gửi lại.'
       }[response.status] || 'Chưa nhận được câu trả lời. Hãy thử lại.';
       throw Object.assign(new Error(message), { status: response.status });
     }

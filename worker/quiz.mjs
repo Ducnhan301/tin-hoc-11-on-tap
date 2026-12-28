@@ -24,18 +24,97 @@ async function readBody(request, limit) {
   try { return JSON.parse(text + decoder.decode()); } catch { return null; }
 }
 
-// One row for the entire quiz. The upsert reserves a slot atomically, even across regions.
-async function reserveDaily(env) {
+// D1 serializes each batch. Only a successful reservation can change the global count.
+// Daily HMACs make the same school IP unlinkable between days without the Worker secret.
+async function reserveDaily(env, ip) {
   const cap = Number(env.QUIZ_DAILY_LIMIT ?? 1000);
-  if (!Number.isSafeInteger(cap) || cap < 1) throw new Error('Invalid quota');
+  const ipCap = Number(env.QUIZ_IP_DAILY_LIMIT ?? 500);
+  if (![cap, ipCap].every(n => Number.isSafeInteger(n) && n > 0)) throw new Error('Invalid quota');
+  const db = env.QUIZ_DB;
   const day = new Date(Date.now() + 7 * 3600000).toISOString().slice(0,10);
-  const row = await env.QUIZ_DB.prepare(`
-    INSERT INTO quiz_daily (id, day, used) VALUES (1, ?1, 1)
-    ON CONFLICT(id) DO UPDATE SET day = excluded.day,
-      used = CASE WHEN quiz_daily.day < excluded.day THEN 1 ELSE quiz_daily.used + 1 END
-    WHERE quiz_daily.day < excluded.day OR (quiz_daily.day = excluded.day AND quiz_daily.used < ?2)
-    RETURNING used`).bind(day, cap).first();
-  return !!row;
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', encoder.encode(env.PROOF_SECRET),
+    { name:'HMAC', hash:'SHA-256' }, false, ['sign']);
+  const tag = await crypto.subtle.sign('HMAC', key, encoder.encode('quiz:daily:' + day + ':' + ip));
+  const ipTag = btoa(String.fromCharCode(...new Uint8Array(tag)));
+  const ticket = crypto.randomUUID();
+  const slot = { day, ticket };
+  try {
+    const [claim] = await db.batch([
+      db.prepare(
+        'INSERT INTO quiz_daily_slots (ticket, day, ip_tag) SELECT ?1, ?2, ?3 ' +
+        'WHERE NOT EXISTS (SELECT 1 FROM quiz_daily WHERE id=1 AND (day>?2 OR (day=?2 AND used>=?4))) ' +
+        'AND (SELECT count(*) FROM quiz_daily_slots WHERE day=?2 AND ip_tag=?3) < ?5 ' +
+        'RETURNING ticket'
+      ).bind(ticket, day, ipTag, cap, ipCap),
+      db.prepare(
+        'INSERT INTO quiz_daily (id, day, used) SELECT 1, ?1, 1 ' +
+        'WHERE EXISTS (SELECT 1 FROM quiz_daily_slots WHERE ticket=?2 AND day=?1) ' +
+        'ON CONFLICT(id) DO UPDATE SET day=excluded.day, used=' +
+        'CASE WHEN quiz_daily.day=excluded.day THEN quiz_daily.used+1 ELSE 1 END'
+      ).bind(day, ticket),
+      // Discard only expired quota metadata. The original quiz_daily row is retained.
+      db.prepare('DELETE FROM quiz_daily_slots WHERE day < ?1').bind(day)
+    ]);
+    return claim.results[0]?.ticket === ticket ? slot : null;
+  } catch (error) {
+    // A response can be lost after the batch commits.
+    await refundDaily(db, slot);
+    throw error;
+  }
+}
+
+async function refundDaily(db, { day, ticket }) {
+  // A repeated refund or a late response from yesterday cannot decrement another slot.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await db.batch([
+        db.prepare(
+          'UPDATE quiz_daily SET used=used-1 WHERE id=1 AND day=?1 AND used>0 ' +
+          'AND EXISTS (SELECT 1 FROM quiz_daily_slots WHERE day=?1 AND ticket=?2)'
+        ).bind(day, ticket),
+        db.prepare('DELETE FROM quiz_daily_slots WHERE day=?1 AND ticket=?2').bind(day, ticket)
+      ]);
+      return;
+    } catch (error) {
+      if (attempt >= 1) throw error;
+    }
+  }
+}
+
+const QUIZ_UPSTREAM_TIMEOUT_MS = 45000;
+async function fetchQuizAnswer(target, messages, signal) {
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  if (signal?.aborted) return { status: 502 };
+  const interrupted = new Promise(resolve => {
+    controller.signal.addEventListener('abort', () => resolve({ status: signal?.aborted ? 502 : 504 }), { once: true });
+  });
+  signal?.addEventListener('abort', cancel, { once: true });
+  const timer = setTimeout(cancel, QUIZ_UPSTREAM_TIMEOUT_MS);
+  async function complete() {
+    const res = await fetch(target.url, {
+      method: 'POST', signal: controller.signal, redirect: 'error',
+      headers: { ...target.headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: MODEL, messages, max_tokens: 1536, stream: false, store: false })
+    });
+    if (!res.ok) return { status: res.status === 429 ? 429 : 502 };
+    // Keep the deadline active until the provider's entire JSON body has arrived.
+    const data = await res.json();
+    const choice = data?.choices?.[0];
+    const content = choice?.message?.content;
+    if (data?.error || choice?.error || choice?.finish_reason === 'error' ||
+        typeof content !== 'string' || !content.trim()) return { status: 502 };
+    return { content };
+  }
+  try {
+    return await Promise.race([complete(), interrupted]);
+  } catch {
+    return { status: 502 };
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', cancel);
+  }
 }
 
 // Only the exact sets of diagrams bundled with a quiz may use the diagram slots.
@@ -152,16 +231,18 @@ export async function handleQuiz(request, env, origin, cors, helpers) {
     const messages = await buildMessages(body);
     if (!messages) return fail(400, 'input');
     const target = upstreamConfig('openrouter', 'chat', MODEL, env);
-    if (!await reserveDaily(env)) return fail(429, 'daily');
-    const res = await fetch(target.url, {
-      method: 'POST', signal: request.signal, redirect: 'error',
-      headers: { ...target.headers, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, messages, max_tokens: 1536, stream: false, store: false })
-    });
-    if (!res.ok) return fail(res.status === 429 ? 429 : 502, 'upstream');
-    const content = (await res.json())?.choices?.[0]?.message?.content;
-    if (typeof content !== 'string' || !content.trim()) return fail(502, 'upstream');
-    return json({ choices: [{ message: { role: 'assistant', content } }] }, 200, cors);
+    const slot = await reserveDaily(env, ip);
+    if (!slot) return fail(429, 'daily');
+    let answered = false;
+    try {
+      const { content, status } = await fetchQuizAnswer(target, messages, request.signal);
+      if (status) return fail(status, status === 504 ? 'timeout' : 'upstream');
+      const response = json({ choices: [{ message: { role: 'assistant', content } }] }, 200, cors);
+      answered = true;
+      return response;
+    } finally {
+      if (!answered) await refundDaily(env.QUIZ_DB, slot);
+    }
   } catch {
     // Never log chat content, pictures, proofs, IPs or provider responses.
     return fail(503, 'unavailable');

@@ -221,6 +221,34 @@ as $$
       ["gdktpl-hk1-01-69","t1011"], ["gdktpl-hk1-01-70","t1010"], ["gdktpl-hk1-01-71","t1010"], ["gdktpl-hk1-01-72","t1111"],
       ["gdktpl-hk1-01-73","t1110"], ["gdktpl-hk1-01-74","t1101"], ["gdktpl-hk1-01-75","t1101"]
     ]$keys$::jsonb
+    when 'sinh-hoc' then $keys$[
+      ["sinh-hoc-hk1-01-001","m2"], ["sinh-hoc-hk1-01-002","m3"], ["sinh-hoc-hk1-01-003","m0"], ["sinh-hoc-hk1-01-004","m0"],
+      ["sinh-hoc-hk1-01-005","m1"], ["sinh-hoc-hk1-01-006","m2"], ["sinh-hoc-hk1-01-007","m2"], ["sinh-hoc-hk1-01-008","m2"],
+      ["sinh-hoc-hk1-01-009","m1"], ["sinh-hoc-hk1-01-010","m1"], ["sinh-hoc-hk1-01-011","m0"], ["sinh-hoc-hk1-01-012","m0"],
+      ["sinh-hoc-hk1-01-013","m0"], ["sinh-hoc-hk1-01-014","m0"], ["sinh-hoc-hk1-01-015","m2"], ["sinh-hoc-hk1-01-016","m3"],
+      ["sinh-hoc-hk1-01-017","m1"], ["sinh-hoc-hk1-01-018","m2"], ["sinh-hoc-hk1-01-019","m0"], ["sinh-hoc-hk1-01-020","m2"],
+      ["sinh-hoc-hk1-01-021","m0"], ["sinh-hoc-hk1-01-022","m0"], ["sinh-hoc-hk1-01-023","m0"], ["sinh-hoc-hk1-01-024","m3"],
+      ["sinh-hoc-hk1-01-025","m0"], ["sinh-hoc-hk1-01-026","m2"], ["sinh-hoc-hk1-01-027","m3"], ["sinh-hoc-hk1-01-028","m1"],
+      ["sinh-hoc-hk1-01-029","m1"], ["sinh-hoc-hk1-01-030","m1"], ["sinh-hoc-hk1-01-031","m2"], ["sinh-hoc-hk1-01-032","m2"],
+      ["sinh-hoc-hk1-01-033","m0"], ["sinh-hoc-hk1-01-034","m2"], ["sinh-hoc-hk1-01-035","m1"], ["sinh-hoc-hk1-01-036","m3"],
+      ["sinh-hoc-hk1-01-037","m1"], ["sinh-hoc-hk1-01-038","m1"], ["sinh-hoc-hk1-01-039","m0"], ["sinh-hoc-hk1-01-040","m1"],
+      ["sinh-hoc-hk1-01-041","m1"], ["sinh-hoc-hk1-01-042","m3"], ["sinh-hoc-hk1-01-043","m3"], ["sinh-hoc-hk1-01-044","m1"],
+      ["sinh-hoc-hk1-01-045","m1"], ["sinh-hoc-hk1-01-046","m1"], ["sinh-hoc-hk1-01-047","m2"], ["sinh-hoc-hk1-01-048","m3"],
+      ["sinh-hoc-hk1-01-049","m1"], ["sinh-hoc-hk1-01-050","m1"], ["sinh-hoc-hk1-01-051","m1"], ["sinh-hoc-hk1-01-052","m0"],
+      ["sinh-hoc-hk1-01-053","m2"], ["sinh-hoc-hk1-01-054","m0"], ["sinh-hoc-hk1-01-055","m0"], ["sinh-hoc-hk1-01-056","m2"],
+      ["sinh-hoc-hk1-01-057","m1"], ["sinh-hoc-hk1-01-058","m3"], ["sinh-hoc-hk1-01-059","m3"], ["sinh-hoc-hk1-01-060","m0"],
+      ["sinh-hoc-hk1-01-061","t1111"], ["sinh-hoc-hk1-01-062","t1101"], ["sinh-hoc-hk1-01-063","t1111"], ["sinh-hoc-hk1-01-064","t1111"],
+      ["sinh-hoc-hk1-01-065","t1001"], ["sinh-hoc-hk1-01-066","s4/1"], ["sinh-hoc-hk1-01-067","s2/1"], ["sinh-hoc-hk1-01-068","s2/1"],
+      ["sinh-hoc-hk1-01-069","s123/1"], ["sinh-hoc-hk1-01-070","s4/1"], ["sinh-hoc-hk1-01-071","s3/1"], ["sinh-hoc-hk1-01-072","s1234/1"],
+      ["sinh-hoc-hk1-01-073","s4/1"], ["sinh-hoc-hk1-01-074","s3/1"], ["sinh-hoc-hk1-01-075","s1/1"], ["sinh-hoc-hk1-01-076","s3/1"],
+      ["sinh-hoc-hk1-01-077","s1/1"], ["sinh-hoc-hk1-01-078","s2/1"], ["sinh-hoc-hk1-01-079","s2/1"], ["sinh-hoc-hk1-01-080","s1/1"],
+      ["sinh-hoc-hk1-01-081","s4/1"], ["sinh-hoc-hk1-01-082","s3/1"], ["sinh-hoc-hk1-01-083","s1/1"], ["sinh-hoc-hk1-01-084","s1/1"],
+      ["sinh-hoc-hk1-01-085","s1234/1"], ["sinh-hoc-hk1-01-086","s2/1"], ["sinh-hoc-hk1-01-087","s2/1"], ["sinh-hoc-hk1-01-088","s3/1"],
+      ["sinh-hoc-hk1-01-089","s1/1"], ["sinh-hoc-hk1-01-090","s4132/1"], ["sinh-hoc-hk1-01-091","s2/1"], ["sinh-hoc-hk1-01-092","s234/1"],
+      ["sinh-hoc-hk1-01-093","s4/1"], ["sinh-hoc-hk1-01-094","s3/1"], ["sinh-hoc-hk1-01-095","s3/1"], ["sinh-hoc-hk1-01-096","s4/1"],
+      ["sinh-hoc-hk1-01-097","s135/1"], ["sinh-hoc-hk1-01-098","s14/1"], ["sinh-hoc-hk1-01-099","s124/1"], ["sinh-hoc-hk1-01-100","s3/25"],
+      ["sinh-hoc-hk1-01-101","s27/100"], ["sinh-hoc-hk1-01-102","s30/1"], ["sinh-hoc-hk1-01-103","s31/100"], ["sinh-hoc-hk1-01-104","s7/50"]
+    ]$keys$::jsonb
     -- END V1 KEYS
     else null::jsonb end;
 $$;
@@ -265,7 +293,9 @@ declare
   expected text[];
   ticket uuid;
 begin
-  if uid is null then raise sqlstate 'PT401' using message = 'weekly_login'; end if;
+  if uid is null or (auth.jwt()->>'is_anonymous') is distinct from 'false' then
+    raise sqlstate 'PT401' using message = 'weekly_login';
+  end if;
   -- Tuần tự hóa thao tác bắt đầu của từng người, không khóa các bạn khác.
   perform 1 from public.quiz_profiles p where p.user_id = uid for update;
   if not found then raise sqlstate 'PT403' using message = 'weekly_profile'; end if;
@@ -307,7 +337,9 @@ declare
   correct integer := 0;
   streak integer := 0;
 begin
-  if uid is null then raise sqlstate 'PT401' using message = 'weekly_login'; end if;
+  if uid is null or (auth.jwt()->>'is_anonymous') is distinct from 'false' then
+    raise sqlstate 'PT401' using message = 'weekly_login';
+  end if;
   select * into attempt from quiz_private.weekly_runs r
     where r.run_id = p_run and r.user_id = uid for update;
   if not found then raise sqlstate 'PT404' using message = 'weekly_unknown'; end if;
@@ -373,7 +405,9 @@ declare
   ranking jsonb;
   rival jsonb;
 begin
-  if uid is null then raise sqlstate 'PT401' using message = 'weekly_login'; end if;
+  if uid is null or (auth.jwt()->>'is_anonymous') is distinct from 'false' then
+    raise sqlstate 'PT401' using message = 'weekly_login';
+  end if;
   if quiz_private.weekly_bank_v1(p_subject) is null then
     raise sqlstate 'PT422' using message = 'weekly_pool';
   end if;

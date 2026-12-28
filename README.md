@@ -1,6 +1,6 @@
 # Ôn tập 11 · Đường đua
 
-Bản `v2` có 7 môn, 23 đề học kỳ 1 và hai cách chơi cùng bạn bè. Mở `index.html` để ôn dưới dạng khách. Dùng một máy chủ tĩnh trên localhost hoặc HTTPS để đăng nhập và chơi cùng nhau.
+Web có 8 môn, 24 đề học kỳ 1 và hai cách chơi cùng bạn bè. Mở `index.html` để ôn dưới dạng khách. Dùng một máy chủ tĩnh trên localhost hoặc HTTPS để đăng nhập và chơi cùng nhau.
 
 - **Ôn theo đề** — chọn môn, đề, phần ôn và tốc độ chuyển câu. Khi sai hoặc hết giờ, xem đáp án rồi bấm **Tiếp tục**. Màn kết quả cho phép mở lại từng câu hoặc lọc câu sai.
 - **[Thử thách tuần](weekly/README.md)** — mỗi môn có chung 20 câu, đổi lúc 0 giờ thứ Hai ở Việt Nam. Bảng hạng lấy lượt tốt nhất.
@@ -10,11 +10,53 @@ Bản `v2` có 7 môn, 23 đề học kỳ 1 và hai cách chơi cùng bạn bè
 
 Đọc [hướng dẫn Supabase, SQL và Redirect URLs](matches/README.md) trước khi mở thách đấu. Tính năng trực tuyến cần kết nối mạng. Chạy `python3 -m http.server 8000 --bind 127.0.0.1` từ thư mục này để thử tại [localhost](http://localhost:8000/).
 
-[GitHub Pages](https://ducnhan301.github.io/tin-hoc-11-on-tap/) lấy bản phát hành từ `main`. Bản trên nhánh `v2` có thể khác.
+[GitHub Pages](https://ducnhan301.github.io/tin-hoc-11-on-tap/) lấy bản phát hành từ `main`. Workflow chỉ tải lên thư mục `_site` chứa web và tài nguyên sử dụng. Nếu thêm tệp tĩnh ngoài danh sách, cập nhật bước đóng gói trong [deploy-pages.yml](.github/workflows/deploy-pages.yml).
+
+Hỏi Acrux cần cập nhật riêng. Xem [hướng dẫn sao lưu, ghép Worker và triển khai](worker/README.md). [quiz-quota.sql](worker/quiz-quota.sql) chỉ dành cho Cloudflare D1, không dùng trên Supabase.
+
+Khi trả lời sai, tiêu điểm chuyển tới **Tiếp tục** để có thể nhấn Enter. Khi tải lại hoặc đóng tab giữa bài, trình duyệt có thể hiển thị cảnh báo tiêu chuẩn sau lần tương tác đầu tiên. Trên điện thoại, hệ điều hành có thể đóng ứng dụng mà không báo trước. Bài đang làm chưa được tự động lưu.
+
+### Cài đặt và nâng cấp Supabase
+
+**Sao lưu cơ sở dữ liệu, kiểm tra khả năng khôi phục và thử trên bản sao trước khi chạy SQL.** Mở đúng dự án trong SQL Editor. Giữ `quiz_private` và `quiz_duels` ngoài danh sách Exposed schemas.
+
+- **Dự án đã cài đủ bốn tệp ở `b485244`**, kể cả đã vá riêng môn Sinh, chỉ cần chạy toàn bộ [supabase/fix-audit.sql](supabase/fix-audit.sql) một lần. Tệp cập nhật các hàm V1 và khóa ngoại trong một giao dịch. Chọn lúc ít người dùng vì thay ràng buộc cần khóa bảng. Nếu có lỗi, dừng và kiểm tra phiên bản, tên ràng buộc và các tùy chỉnh của dự án. Không áp dụng bản vá V1 lên ngân hàng mới hơn.
+- **Dự án mới** chạy lần lượt từng tệp dưới đây. Bộ đề Sinh đã nằm trong các tệp cài đặt. Không cần tạo SQL bằng JavaScript hay chạy thêm bản vá.
+
+1. [schema.sql](supabase/schema.sql) tạo hồ sơ, lượt ôn và quyền truy cập.
+2. [fix-leaderboard.sql](supabase/fix-leaderboard.sql) cài bộ lọc điểm và bảng hạng. Chạy lại tệp này sau mỗi lần cài lại `schema.sql`.
+3. [weekly.sql](supabase/weekly.sql) cài ngân hàng và thử thách tuần.
+4. [matches.sql](supabase/matches.sql) cài thách đấu theo đề và theo tuần. `CREATE TABLE IF NOT EXISTS` không thay thế khóa ngoại của bảng cũ.
+
+**Phiên đăng nhập.** Hồ sơ, lịch sử, bảng hạng, thi tuần và các thao tác trận yêu cầu JWT có `is_anonymous=false`. Bản vá từ chối phiên ẩn danh của Supabase và phiên người dùng thiếu thuộc tính này. Kiểm tra với tài khoản Google trên bản sao trước khi phát hành. Khách chưa đăng nhập vẫn ôn cục bộ và xem được lời mời công khai, không thấy điểm của người khác.
+
+**Đồng bộ bù.** Mỗi tài khoản có tối đa 20 lượt ôn mới trong 60 giây trượt. Máy chủ khóa theo tài khoản và dùng giờ máy chủ. Gửi lại cùng mã lượt với `ON CONFLICT DO NOTHING` không tiêu thêm lượt. Hàng đợi trong tab đồng bộ lần lượt khi có mạng. Nếu nhận `PT429 / quiz_attempt_limit`, hãy giữ tab mở. Web tự thử lại sau 61 giây với các mã cũ. Giới hạn tạo trận và thi tuần vẫn độc lập.
+
+Trên bản sao, kiểm tra bằng hai tài khoản riêng. Thử đồng bộ vài lượt ngoại tuyến, gửi lại cùng mã, rồi kiểm tra lượt mới thứ 21 trong một phút bị từ chối và tài khoản thứ hai vẫn ghi được. Xác nhận phiên ẩn danh không thể đọc/ghi hồ sơ, lượt ôn hay gọi các chức năng thi và xếp hạng.
+
+**Kiểm tra môn Sinh** trong SQL Editor với quyền quản trị sau khi có đủ bốn tệp. Truy vấn chỉ đọc, dùng hai lượt giả trong bộ nhớ. Kết quả mỗi dòng cần có 104 câu và ba cột kiểm tra đều là `true`. Nếu thiếu hàm, kiểm tra thứ tự cài đặt trên.
+
+```sql
+with bank as (
+  select quiz_private.weekly_bank_v1('sinh-hoc') as weekly,
+         quiz_duels.bank_v1('sinh-hoc-hk1-01') as duel,
+         quiz_duels.bank_v1('weekly/sinh-hoc') as shared
+)
+select exam_id, coalesce(jsonb_array_length(weekly), 0) as so_cau,
+       quiz_private.valid_attempt(jsonb_populate_record(null::public.quiz_attempts,
+         jsonb_build_object('subject','Sinh học','exam_id',exam_id,'semester',1,
+           'section','all','score',0,'correct_count',0,'total_count',104,'duration_seconds',52)
+       )) is true as on_tap,
+       (duel->>'subject' = 'sinh-hoc' and duel->'keys' = weekly) is true as thach_dau,
+       (shared->>'subject' = 'sinh-hoc' and shared->>'version' = duel->>'version') is true as chia_se_tuan
+from bank cross join (values ('sinh-hoc-hk1-01'), ('sinh-hoc-hk1-01-random')) as exams(exam_id);
+```
+
+**Khi xóa tài khoản trong Auth**, hồ sơ, các lượt ôn, lượt tuần và lượt tham gia thách đấu của chính tài khoản đó bị xóa theo. Bản vá không tự xóa tài khoản hoặc lượt nào. Nếu người bị xóa từng tạo trận, mã chủ trận và tham chiếu đến lượt tuần bị xóa được đặt về `NULL`. Lời mời đóng, bộ câu và điểm của những người khác vẫn còn. Người đã nộp xem lại ở **Trận của tôi**. Người đã vào trận vẫn có thể nộp từ tab đang làm trong hạn ban đầu. Trận không còn người chơi được giữ trong bảng riêng và không nhận người mới.
 
 ## Kiểm tra ngoại tuyến
 
-Dùng Node.js 22 trở lên. Các lệnh chỉ đối chiếu tệp, không kết nối cơ sở dữ liệu.
+Dùng Node.js 22 trở lên. Các lệnh đối chiếu tệp và chạy mô phỏng tại máy, không kết nối cơ sở dữ liệu hoặc nhà cung cấp AI.
 
 ```sh
 node scripts/weekly-bank.cjs

@@ -48,10 +48,11 @@ const matches = (() => {
   });
   const link = id => MatchRound.url(location.href,id);
   function route(id) {
-    if (id && Weekly.uuid(id)) history.replaceState(history.state,'',link(id));
-    else if (new URLSearchParams(location.search).has('match') || location.hash.startsWith('#thach=')) {
-      history.replaceState(history.state,'',location.pathname);
-    }
+    const url = new URL(location.href);
+    if (Weekly.uuid(id)) url.searchParams.set('match',id);
+    else url.searchParams.delete('match');
+    if (url.hash.startsWith('#thach=')) url.hash = '';
+    if (url.href !== location.href) history.replaceState(history.state,'',url);
   }
   function setBusy(value) {
     inFlight = value;
@@ -165,6 +166,8 @@ const matches = (() => {
   }
   function invite(info) {
     if (info.status === 'invalid' || info.status === 'expired') {
+      current = null;
+      route();
       const expired = info.status === 'expired';
       poster('Thách đấu','Lời mời',expired ? 'Đã hết hạn' : 'Không hợp lệ');
       body.replaceChildren(node('h2',expired ? 'Link đã hết hạn' : 'Link không hợp lệ'),
@@ -181,7 +184,7 @@ const matches = (() => {
       body.append(button('Cập nhật kết quả',() => open(info.id),'matchReload'));
       return;
     }
-    body.append(node('h2',info.host + ' thách bạn'),node('p',subject(info.subject) + ' · ' + examName(info) + ' · ' + info.count + ' câu'),
+    body.append(node('h2',info.archived ? 'Người thách đã xóa tài khoản' : info.host + ' thách bạn'),node('p',subject(info.subject) + ' · ' + examName(info) + ' · ' + info.count + ' câu'),
       node('p','Hạn nộp ' + when(info.expires) + ' (giờ Việt Nam).'));
     if (info.status === 'started') {
       body.append(node('p','Bạn đã dùng lượt. Nếu vẫn đang làm bài, hãy trở lại tab ban đầu.'));
@@ -203,6 +206,8 @@ const matches = (() => {
       if (seq === generation && active()) invite(info);
     } catch (err) {
       if (seq !== generation || !active()) return;
+      if (err.message === 'match_unknown') return invite({status:'invalid'});
+      if (err.message === 'match_expired') return invite({status:'expired'});
       poster('Lời mời','Thách đấu','Kiểm tra kết nối');
       failed(err,() => open(id));
     }
@@ -226,8 +231,9 @@ const matches = (() => {
         const row = button('',() => open(item.id));
         row.className = 'match-item';
         const title = node('span',subject(item.subject) + ' · ' + examName(item));
-        title.append(node('small',(item.isHost ? 'Bạn tạo' : item.host + ' thách') + ' · ' + when(item.started)),
-          node('small',item.expired ? 'Đã hết hạn' : 'Còn hạn'));
+        const owner = item.archived ? 'Người thách đã xóa tài khoản' : item.isHost ? 'Bạn tạo' : item.host + ' thách';
+        title.append(node('small',owner + ' · ' + when(item.started)),
+          node('small',item.archived ? 'Đã đóng lời mời' : item.expired ? 'Đã hết hạn' : 'Còn hạn'));
         row.append(title,node('b',item.score == null ? 'Chưa nộp' : item.score.toLocaleString('vi-VN') + ' đ'));
         body.append(row);
       }
@@ -363,8 +369,9 @@ const matches = (() => {
       box.append(node('p',!diff ? 'Hai bạn hòa nhau.' : you.score === host.score ?
         (diff < 0 ? 'Bằng điểm, bạn nhanh hơn.' : 'Bằng điểm, người thách nhanh hơn.') :
         (diff < 0 ? 'Bạn hơn ' : 'Người thách hơn ') + Math.abs(diff) + ' điểm.'));
-    } else if (info.rows.length === 1 && !info.expired) box.append(node('p','Gửi link cho bạn bè. Xem điểm của các bạn ở Trận của tôi.'));
-    if (info.expired) box.append(node('p','Trận đã đóng. Bạn vẫn xem được kết quả.'));
+    } else if (info.rows.length === 1 && !info.expired && !info.archived) box.append(node('p','Gửi link cho bạn bè. Xem điểm của các bạn ở Trận của tôi.'));
+    if (info.archived) box.append(node('p','Người thách đã xóa tài khoản. Bạn vẫn xem được kết quả.'));
+    else if (info.expired) box.append(node('p','Trận đã đóng. Bạn vẫn xem được kết quả.'));
     else shareControls(box,info);
   }
   function result() {
@@ -390,7 +397,7 @@ const matches = (() => {
     if (screens.result.classList.contains('active') && activeExam?.match) result();
     if (!active()) return;
     setBusy(false);
-    if (screen === 'invite') open(current);
+    if (screen === 'invite' && current) open(current);
     if (screen === 'mine') mine(0);
     if (screen === 'new') setup();
   }
@@ -399,12 +406,6 @@ const matches = (() => {
   $('myMatches').onclick = $('matchMineTab').onclick = () => mine(0);
   $('resultChallenge').onclick = () => setup(activeExam);
   document.addEventListener('study-account',changed);
-  window.addEventListener('beforeunload',event => {
-    if (screens.quiz.classList.contains('active') && activeExam?.match && !activeExam.match.info) {
-      event.preventDefault();
-      event.returnValue = true;
-    }
-  });
 
   // Khôi phục đúng trận sau Google, chỉ tính lượt khi người chơi bấm bắt đầu.
   const search = new URLSearchParams(location.search);

@@ -12,6 +12,8 @@ Giao diện Đường đua trên nhánh `v2`. Màn làm bài, đáp án, chữa 
 
 ## Cài đặt thủ công trên Supabase
 
+**Sao lưu trước khi chạy SQL.** Dự án đang dùng V1 cần theo [hướng dẫn nâng cấp](../README.md#cài-đặt-và-nâng-cấp-supabase) để cập nhật cả khóa ngoại.
+
 Thi tuần dùng [supabase/weekly.sql](../supabase/weekly.sql). Thách đấu cần cài thêm [supabase/matches.sql](../supabase/matches.sql) sau đó. Xem [hướng dẫn mã trận và đăng nhập Google](../matches/README.md). Chủ dự án quyết định lúc cài đặt. Mã web và bài kiểm tra trong kho không chạy SQL.
 
 - Nếu dự án đã có `schema.sql` và `fix-leaderboard.sql`, chỉ cần xem xét và chạy tệp mới trong SQL Editor với tài khoản quản trị dự án. Với dự án trống, thứ tự là `schema.sql`, `fix-leaderboard.sql` rồi `weekly.sql`.
@@ -22,7 +24,7 @@ Thi tuần dùng [supabase/weekly.sql](../supabase/weekly.sql). Thách đấu c�
 ## Quy tắc và giới hạn
 
 - Tuần ISO bắt đầu lúc 00 giờ thứ Hai tại Việt Nam. Trình duyệt dùng UTC+7, RPC dùng `Asia/Ho_Chi_Minh` và kiểm tra tuần khi bắt đầu lẫn khi nhận đáp án. Lượt qua mốc chốt tuần không cập nhật bảng. Tuần trước và tuần hiện tại có bảng riêng.
-- Mỗi môn dùng ngân hàng V1 theo thứ tự cố định, từ bảy môn HK 1 có sẵn. Đã lọc câu trùng nội dung và câu tự luận do học sinh tự đánh giá. Chọn 20 mã khác nhau bằng số tuần, năm ISO và môn. Giữ nguyên thứ tự phương án, đoạn đọc, bảng và hình. Đề ôn thường vẫn có tự luận.
+- Mỗi môn dùng ngân hàng V1 theo thứ tự cố định, từ tám môn HK 1 có sẵn. Đã lọc câu trùng nội dung và câu tự luận do học sinh tự đánh giá. Chọn 20 mã khác nhau bằng số tuần, năm ISO và môn. Giữ nguyên thứ tự phương án, đoạn đọc, bảng và hình. Đề ôn thường vẫn có tự luận.
 - Máy chủ đối chiếu mã câu, kiểm tra chủ lượt, tính lại điểm theo đáp án chuẩn hóa và thưởng chuỗi, chặn lượt dưới 10 giây theo ngưỡng cũ 0,5 giây mỗi câu. Mỗi tài khoản mở tối đa 6 lượt xếp hạng mỗi phút. Không nhận điểm hoặc thời gian do trình duyệt khai. Lượt tốt nhất được chọn theo điểm giảm dần rồi số mili giây tăng dần. Bằng cả hai thì đồng hạng.
 - Dữ liệu chỉ lưu mã lượt, môn, tuần, người chơi, thời gian, điểm, số câu đúng và mã chia sẻ. Không lưu nội dung câu trả lời. Các lượt tuần nằm riêng trong `quiz_private.weekly_runs`. Xem thành tích tốt nhất ở bảng tuần. Lịch sử cá nhân và bảng đề thường vẫn đọc `quiz_attempts`.
 - Liên kết thách đấu mới có hạn 7 ngày và chỉ chứa mã ngẫu nhiên. Người dùng phải đăng nhập trước khi bắt đầu. Mỗi tài khoản chơi một lượt mỗi trận. Bảng xếp hạng tuần vẫn cho thi nhiều lượt, lấy lượt tốt nhất.

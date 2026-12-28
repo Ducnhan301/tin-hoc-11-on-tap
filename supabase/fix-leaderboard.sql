@@ -1,5 +1,5 @@
 -- Chạy sau schema.sql hiện tại. Không sửa hay xóa lượt cũ.
--- Nếu cài lại schema.sql, chạy lại tệp này sau cùng để khôi phục bộ lọc xếp hạng.
+-- Nếu cài lại schema.sql, chạy lại tệp này ngay sau đó để khôi phục bộ lọc xếp hạng.
 begin;
 
 -- Đối chiếu với danh mục đề, không dùng tổng số câu do trình duyệt khai làm trần.
@@ -19,6 +19,7 @@ declare
 begin
   if a.semester <> 1 then return false; end if;
   counts := case
+    when a.subject = 'Sinh học' and a.exam_id in ('sinh-hoc-hk1-01','sinh-hoc-hk1-01-random') then array[60,5,39,0]
     when a.subject = 'Tin học' and
       (a.exam_id ~ '^tin-[1-5]$' or a.exam_id = 'tin-1-random') then array[16,3,0,3]
     when a.subject = 'Toán' and
@@ -70,9 +71,23 @@ create or replace function quiz_private.guard_attempt()
 returns trigger language plpgsql security definer set search_path = ''
 as $$
 begin
-  new.completed_at := statement_timestamp();
+  if auth.uid() is null or auth.uid() is distinct from new.user_id
+     or (auth.jwt()->>'is_anonymous') is distinct from 'false' then
+    raise sqlstate 'PT403' using message = 'quiz_attempt_login';
+  end if;
   if quiz_private.valid_attempt(new) is not true then
     raise sqlstate 'PT422' using message = 'quiz_attempt_invalid';
+  end if;
+  -- Tuần tự hóa các tab cùng tài khoản. Đo cửa sổ 60 giây sau khi lấy khóa.
+  perform pg_advisory_xact_lock(hashtextextended('quiz_attempts:' || new.user_id::text, 0));
+  new.completed_at := clock_timestamp();
+  -- Gửi lại cùng mã sau khi mất mạng vẫn được đi tới ON CONFLICT DO NOTHING.
+  if (select count(*) from public.quiz_attempts a
+      where a.user_id = new.user_id and a.completed_at > new.completed_at - interval '1 minute'
+        and a.completed_at <= new.completed_at) >= 20
+     and not exists (select 1 from public.quiz_attempts a
+                     where a.user_id = new.user_id and a.attempt_id = new.attempt_id) then
+    raise sqlstate 'PT429' using message = 'quiz_attempt_limit';
   end if;
   return new;
 end;
@@ -95,6 +110,7 @@ as $$
       a.user_id, a.score, a.duration_seconds, a.mcq_pct
     from public.quiz_attempts a
     where (select auth.uid()) is not null
+      and (select auth.jwt()->>'is_anonymous') = 'false'
       and a.section = 'all' and a.subject = p_subject
       and a.completed_at <= now() and quiz_private.valid_attempt(a)
       and a.exam_id = any (p_exam_ids) and a.exam_id not like '%-random'

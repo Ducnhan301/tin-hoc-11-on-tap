@@ -1,4 +1,5 @@
 -- Thách đấu V1. Chủ dự án chạy sau schema.sql, fix-leaderboard.sql và weekly.sql.
+-- Nếu đã có bảng V1 cũ, sao lưu rồi nâng cấp bằng fix-audit.sql theo README.
 -- Không thêm quiz_duels vào Exposed schemas. Chỉ mở hai RPC trong public.
 begin;
 create schema if not exists quiz_duels;
@@ -7,21 +8,22 @@ grant usage on schema quiz_duels to anon, authenticated;
 
 create table if not exists quiz_duels.matches (
   id uuid primary key default gen_random_uuid(),
-  host uuid not null references public.quiz_profiles(user_id),
+  host uuid references public.quiz_profiles(user_id) on delete set null,
   exam text,
   subject text not null,
   monday date,
-  source_run uuid unique references quiz_private.weekly_runs(run_id),
+  source_run uuid unique references quiz_private.weekly_runs(run_id) on delete set null,
   bank_version text not null,
   questions jsonb not null check (jsonb_typeof(questions) = 'array' and jsonb_array_length(questions) between 1 and 500),
   created_at timestamptz not null default clock_timestamp(),
   published_at timestamptz,
-  check ((exam is not null and monday is null and source_run is null) or
-         (exam is null and monday is not null and source_run is not null))
+  -- Lượt tuần gốc có thể bị xóa trước hồ sơ. Ngày thứ Hai vẫn xác định bộ câu.
+  constraint matches_check check ((exam is not null and monday is null and source_run is null) or
+                                  (exam is null and monday is not null))
 );
 create table if not exists quiz_duels.players (
   match_id uuid not null references quiz_duels.matches(id),
-  player uuid not null references public.quiz_profiles(user_id),
+  player uuid not null references public.quiz_profiles(user_id) on delete cascade,
   started_at timestamptz not null default clock_timestamp(),
   finished_at timestamptz,
   ms integer,
@@ -69,6 +71,7 @@ as $$
     when 'tieng-anh-hk1-01' then $bank${"subject":"tieng-anh","version":"8dfe750bce99d80d76a9a48bb71504cdc4e2e13a0a28e88d44a36c535b0852ae","keys":[["tieng-anh-hk1-01-01","m1"],["tieng-anh-hk1-01-02","m0"],["tieng-anh-hk1-01-03","m2"],["tieng-anh-hk1-01-04","m3"],["tieng-anh-hk1-01-05","m3"],["tieng-anh-hk1-01-06","m0"],["tieng-anh-hk1-01-07","m2"],["tieng-anh-hk1-01-08","m1"],["tieng-anh-hk1-01-09","m0"],["tieng-anh-hk1-01-10","m3"],["tieng-anh-hk1-01-11","m1"],["tieng-anh-hk1-01-12","m0"],["tieng-anh-hk1-01-13","m2"],["tieng-anh-hk1-01-14","m3"],["tieng-anh-hk1-01-15","m2"],["tieng-anh-hk1-01-16","m0"],["tieng-anh-hk1-01-17","m2"],["tieng-anh-hk1-01-18","m0"],["tieng-anh-hk1-01-19","m1"],["tieng-anh-hk1-01-20","m2"],["tieng-anh-hk1-01-21","m1"],["tieng-anh-hk1-01-22","m0"],["tieng-anh-hk1-01-23","m1"],["tieng-anh-hk1-01-24","m2"],["tieng-anh-hk1-01-25","m1"],["tieng-anh-hk1-01-26","m3"],["tieng-anh-hk1-01-27","m2"],["tieng-anh-hk1-01-28","m0"],["tieng-anh-hk1-01-29","m1"],["tieng-anh-hk1-01-30","m2"],["tieng-anh-hk1-01-31","m0"],["tieng-anh-hk1-01-32","m2"],["tieng-anh-hk1-01-33","m2"],["tieng-anh-hk1-01-34","m3"],["tieng-anh-hk1-01-35","m3"],["tieng-anh-hk1-01-36","m1"]]}$bank$::jsonb
     when 'dia-li-hk1-01' then $bank${"subject":"dia-li","version":"feca1c4f7b873ede7df6f61975488a64e3d0e1f0d8733a4a574ce610aea2e9ce","keys":[["dia-li-hk1-01-01","m0"],["dia-li-hk1-01-02","m2"],["dia-li-hk1-01-03","m0"],["dia-li-hk1-01-04","m3"],["dia-li-hk1-01-05","m0"],["dia-li-hk1-01-06","m1"],["dia-li-hk1-01-07","m2"],["dia-li-hk1-01-08","m3"],["dia-li-hk1-01-09","m1"],["dia-li-hk1-01-10","m3"],["dia-li-hk1-01-11","m3"],["dia-li-hk1-01-12","m2"],["dia-li-hk1-01-13","m3"],["dia-li-hk1-01-14","m0"],["dia-li-hk1-01-15","m1"],["dia-li-hk1-01-16","m3"],["dia-li-hk1-01-17","m2"],["dia-li-hk1-01-18","m3"],["dia-li-hk1-01-19","m3"],["dia-li-hk1-01-20","m0"],["dia-li-hk1-01-21","m1"],["dia-li-hk1-01-22","m3"],["dia-li-hk1-01-23","m0"],["dia-li-hk1-01-24","m0"],["dia-li-hk1-01-25","m0"],["dia-li-hk1-01-26","m2"],["dia-li-hk1-01-27","m3"],["dia-li-hk1-01-28","m2"],["dia-li-hk1-01-29","m3"],["dia-li-hk1-01-30","m3"],["dia-li-hk1-01-31","m0"],["dia-li-hk1-01-32","m1"],["dia-li-hk1-01-33","m2"],["dia-li-hk1-01-34","m1"],["dia-li-hk1-01-35","m0"],["dia-li-hk1-01-36","m1"],["dia-li-hk1-01-37","m3"],["dia-li-hk1-01-38","m3"],["dia-li-hk1-01-39","m1"],["dia-li-hk1-01-40","m1"],["dia-li-hk1-01-41","m0"],["dia-li-hk1-01-42","m1"],["dia-li-hk1-01-43","m0"],["dia-li-hk1-01-44","m0"],["dia-li-hk1-01-45","m1"],["dia-li-hk1-01-46","m3"],["dia-li-hk1-01-47","m1"],["dia-li-hk1-01-48","m1"],["dia-li-hk1-01-49","m2"],["dia-li-hk1-01-50","m1"],["dia-li-hk1-01-51","m0"],["dia-li-hk1-01-52","m0"],["dia-li-hk1-01-53","m3"],["dia-li-hk1-01-54","m3"],["dia-li-hk1-01-55","m3"],["dia-li-hk1-01-56","m0"],["dia-li-hk1-01-57","m3"],["dia-li-hk1-01-58","m1"],["dia-li-hk1-01-59","m2"],["dia-li-hk1-01-60","m0"],["dia-li-hk1-01-61","t1000"],["dia-li-hk1-01-62","t0010"],["dia-li-hk1-01-63","t0111"],["dia-li-hk1-01-64","t1001"],["dia-li-hk1-01-65","t1100"],["dia-li-hk1-01-66","t0100"],["dia-li-hk1-01-67","t1001"],["dia-li-hk1-01-68","t1010"],["dia-li-hk1-01-69","t1011"],["dia-li-hk1-01-70","t0101"],["dia-li-hk1-01-71","s162/5"]]}$bank$::jsonb
     when 'gdktpl-hk1-01' then $bank${"subject":"gdktpl","version":"dd41309dfd5ca2bc68320c9bf3b60ea5e4be46b34036ab7fcfac8e8ca348fcc7","keys":[["gdktpl-hk1-01-01","m0"],["gdktpl-hk1-01-02","m2"],["gdktpl-hk1-01-03","m0"],["gdktpl-hk1-01-04","m1"],["gdktpl-hk1-01-05","m2"],["gdktpl-hk1-01-06","m0"],["gdktpl-hk1-01-07","m3"],["gdktpl-hk1-01-08","m1"],["gdktpl-hk1-01-09","m1"],["gdktpl-hk1-01-10","m3"],["gdktpl-hk1-01-11","m0"],["gdktpl-hk1-01-12","m1"],["gdktpl-hk1-01-13","m2"],["gdktpl-hk1-01-14","m3"],["gdktpl-hk1-01-15","m0"],["gdktpl-hk1-01-16","m1"],["gdktpl-hk1-01-17","m2"],["gdktpl-hk1-01-18","m0"],["gdktpl-hk1-01-19","m1"],["gdktpl-hk1-01-20","m1"],["gdktpl-hk1-01-21","m2"],["gdktpl-hk1-01-22","m0"],["gdktpl-hk1-01-23","m1"],["gdktpl-hk1-01-24","m2"],["gdktpl-hk1-01-25","m2"],["gdktpl-hk1-01-26","m0"],["gdktpl-hk1-01-27","m1"],["gdktpl-hk1-01-28","m1"],["gdktpl-hk1-01-29","m1"],["gdktpl-hk1-01-30","m0"],["gdktpl-hk1-01-31","m2"],["gdktpl-hk1-01-32","m3"],["gdktpl-hk1-01-33","m0"],["gdktpl-hk1-01-34","m1"],["gdktpl-hk1-01-35","m1"],["gdktpl-hk1-01-36","m2"],["gdktpl-hk1-01-37","m0"],["gdktpl-hk1-01-38","m1"],["gdktpl-hk1-01-39","m2"],["gdktpl-hk1-01-40","m3"],["gdktpl-hk1-01-41","m0"],["gdktpl-hk1-01-42","m1"],["gdktpl-hk1-01-43","m1"],["gdktpl-hk1-01-44","m3"],["gdktpl-hk1-01-45","m0"],["gdktpl-hk1-01-46","m2"],["gdktpl-hk1-01-47","m3"],["gdktpl-hk1-01-48","m0"],["gdktpl-hk1-01-49","m0"],["gdktpl-hk1-01-50","m1"],["gdktpl-hk1-01-51","m0"],["gdktpl-hk1-01-52","m0"],["gdktpl-hk1-01-53","m2"],["gdktpl-hk1-01-54","m1"],["gdktpl-hk1-01-55","m0"],["gdktpl-hk1-01-56","m0"],["gdktpl-hk1-01-57","m0"],["gdktpl-hk1-01-58","m3"],["gdktpl-hk1-01-59","m1"],["gdktpl-hk1-01-60","m2"],["gdktpl-hk1-01-61","m1"],["gdktpl-hk1-01-62","m1"],["gdktpl-hk1-01-63","t1111"],["gdktpl-hk1-01-64","t0100"],["gdktpl-hk1-01-65","t0110"],["gdktpl-hk1-01-66","t1110"],["gdktpl-hk1-01-67","t0110"],["gdktpl-hk1-01-68","t0010"],["gdktpl-hk1-01-69","t1011"],["gdktpl-hk1-01-70","t1010"],["gdktpl-hk1-01-71","t1010"],["gdktpl-hk1-01-72","t1111"],["gdktpl-hk1-01-73","t1110"],["gdktpl-hk1-01-74","t1101"],["gdktpl-hk1-01-75","t1101"]]}$bank$::jsonb
+    when 'sinh-hoc-hk1-01' then $bank${"subject":"sinh-hoc","version":"12eae2e205e2a155fe30c3d5e6ebb53f4053e5e1d02c3566ce0116a505899329","keys":[["sinh-hoc-hk1-01-001","m2"],["sinh-hoc-hk1-01-002","m3"],["sinh-hoc-hk1-01-003","m0"],["sinh-hoc-hk1-01-004","m0"],["sinh-hoc-hk1-01-005","m1"],["sinh-hoc-hk1-01-006","m2"],["sinh-hoc-hk1-01-007","m2"],["sinh-hoc-hk1-01-008","m2"],["sinh-hoc-hk1-01-009","m1"],["sinh-hoc-hk1-01-010","m1"],["sinh-hoc-hk1-01-011","m0"],["sinh-hoc-hk1-01-012","m0"],["sinh-hoc-hk1-01-013","m0"],["sinh-hoc-hk1-01-014","m0"],["sinh-hoc-hk1-01-015","m2"],["sinh-hoc-hk1-01-016","m3"],["sinh-hoc-hk1-01-017","m1"],["sinh-hoc-hk1-01-018","m2"],["sinh-hoc-hk1-01-019","m0"],["sinh-hoc-hk1-01-020","m2"],["sinh-hoc-hk1-01-021","m0"],["sinh-hoc-hk1-01-022","m0"],["sinh-hoc-hk1-01-023","m0"],["sinh-hoc-hk1-01-024","m3"],["sinh-hoc-hk1-01-025","m0"],["sinh-hoc-hk1-01-026","m2"],["sinh-hoc-hk1-01-027","m3"],["sinh-hoc-hk1-01-028","m1"],["sinh-hoc-hk1-01-029","m1"],["sinh-hoc-hk1-01-030","m1"],["sinh-hoc-hk1-01-031","m2"],["sinh-hoc-hk1-01-032","m2"],["sinh-hoc-hk1-01-033","m0"],["sinh-hoc-hk1-01-034","m2"],["sinh-hoc-hk1-01-035","m1"],["sinh-hoc-hk1-01-036","m3"],["sinh-hoc-hk1-01-037","m1"],["sinh-hoc-hk1-01-038","m1"],["sinh-hoc-hk1-01-039","m0"],["sinh-hoc-hk1-01-040","m1"],["sinh-hoc-hk1-01-041","m1"],["sinh-hoc-hk1-01-042","m3"],["sinh-hoc-hk1-01-043","m3"],["sinh-hoc-hk1-01-044","m1"],["sinh-hoc-hk1-01-045","m1"],["sinh-hoc-hk1-01-046","m1"],["sinh-hoc-hk1-01-047","m2"],["sinh-hoc-hk1-01-048","m3"],["sinh-hoc-hk1-01-049","m1"],["sinh-hoc-hk1-01-050","m1"],["sinh-hoc-hk1-01-051","m1"],["sinh-hoc-hk1-01-052","m0"],["sinh-hoc-hk1-01-053","m2"],["sinh-hoc-hk1-01-054","m0"],["sinh-hoc-hk1-01-055","m0"],["sinh-hoc-hk1-01-056","m2"],["sinh-hoc-hk1-01-057","m1"],["sinh-hoc-hk1-01-058","m3"],["sinh-hoc-hk1-01-059","m3"],["sinh-hoc-hk1-01-060","m0"],["sinh-hoc-hk1-01-061","t1111"],["sinh-hoc-hk1-01-062","t1101"],["sinh-hoc-hk1-01-063","t1111"],["sinh-hoc-hk1-01-064","t1111"],["sinh-hoc-hk1-01-065","t1001"],["sinh-hoc-hk1-01-066","s4/1"],["sinh-hoc-hk1-01-067","s2/1"],["sinh-hoc-hk1-01-068","s2/1"],["sinh-hoc-hk1-01-069","s123/1"],["sinh-hoc-hk1-01-070","s4/1"],["sinh-hoc-hk1-01-071","s3/1"],["sinh-hoc-hk1-01-072","s1234/1"],["sinh-hoc-hk1-01-073","s4/1"],["sinh-hoc-hk1-01-074","s3/1"],["sinh-hoc-hk1-01-075","s1/1"],["sinh-hoc-hk1-01-076","s3/1"],["sinh-hoc-hk1-01-077","s1/1"],["sinh-hoc-hk1-01-078","s2/1"],["sinh-hoc-hk1-01-079","s2/1"],["sinh-hoc-hk1-01-080","s1/1"],["sinh-hoc-hk1-01-081","s4/1"],["sinh-hoc-hk1-01-082","s3/1"],["sinh-hoc-hk1-01-083","s1/1"],["sinh-hoc-hk1-01-084","s1/1"],["sinh-hoc-hk1-01-085","s1234/1"],["sinh-hoc-hk1-01-086","s2/1"],["sinh-hoc-hk1-01-087","s2/1"],["sinh-hoc-hk1-01-088","s3/1"],["sinh-hoc-hk1-01-089","s1/1"],["sinh-hoc-hk1-01-090","s4132/1"],["sinh-hoc-hk1-01-091","s2/1"],["sinh-hoc-hk1-01-092","s234/1"],["sinh-hoc-hk1-01-093","s4/1"],["sinh-hoc-hk1-01-094","s3/1"],["sinh-hoc-hk1-01-095","s3/1"],["sinh-hoc-hk1-01-096","s4/1"],["sinh-hoc-hk1-01-097","s135/1"],["sinh-hoc-hk1-01-098","s14/1"],["sinh-hoc-hk1-01-099","s124/1"],["sinh-hoc-hk1-01-100","s3/25"],["sinh-hoc-hk1-01-101","s27/100"],["sinh-hoc-hk1-01-102","s30/1"],["sinh-hoc-hk1-01-103","s31/100"],["sinh-hoc-hk1-01-104","s7/50"]]}$bank$::jsonb
     when 'weekly/toan' then $bank${"subject":"toan","version":"5403d041cbbd4c6e17054a7d7db0e15821ff9525f5218bab76db213f3c5a22be"}$bank$::jsonb
     when 'weekly/tin-hoc' then $bank${"subject":"tin-hoc","version":"c098ad612bd56944325808b618aef2324d57db9e7ecd1ce37bcf9bd5fecb1a1d"}$bank$::jsonb
     when 'weekly/lich-su' then $bank${"subject":"lich-su","version":"b3dd25d6cff7a713e7c692551392a832e4483f4c686a7748149f91a8e73054ad"}$bank$::jsonb
@@ -76,6 +79,7 @@ as $$
     when 'weekly/tieng-anh' then $bank${"subject":"tieng-anh","version":"8dfe750bce99d80d76a9a48bb71504cdc4e2e13a0a28e88d44a36c535b0852ae"}$bank$::jsonb
     when 'weekly/dia-li' then $bank${"subject":"dia-li","version":"feca1c4f7b873ede7df6f61975488a64e3d0e1f0d8733a4a574ce610aea2e9ce"}$bank$::jsonb
     when 'weekly/gdktpl' then $bank${"subject":"gdktpl","version":"dd41309dfd5ca2bc68320c9bf3b60ea5e4be46b34036ab7fcfac8e8ca348fcc7"}$bank$::jsonb
+    when 'weekly/sinh-hoc' then $bank${"subject":"sinh-hoc","version":"12eae2e205e2a155fe30c3d5e6ebb53f4053e5e1d02c3566ce0116a505899329"}$bank$::jsonb
     -- END MATCH V1
     else null end
 $$;
@@ -94,19 +98,25 @@ declare
   info jsonb;
   roster jsonb;
 begin
+  -- Khách chưa đăng nhập vẫn xem được lời mời. Từ chối phiên Supabase ẩn danh.
+  if uid is not null and (auth.jwt()->>'is_anonymous') is distinct from 'false' then
+    raise exception 'match_login';
+  end if;
   select * into m from quiz_duels.matches where id = p_id;
   if not found or m.published_at is null then return jsonb_build_object('status','invalid'); end if;
   select * into mine from quiz_duels.players where match_id = m.id and player = uid;
+  -- Sau khi xóa chủ trận, chỉ người đã nhận lời mới được xem lại trận.
+  if m.host is null and mine.player is null then return jsonb_build_object('status','invalid'); end if;
   expired := clock_timestamp() >= m.published_at + interval '168 hours';
   if expired and mine.player is null then return jsonb_build_object('status','expired'); end if;
   info := jsonb_build_object(
-    'id',m.id, 'host',(select nickname from public.quiz_profiles where user_id = m.host),
+    'id',m.id, 'host',(select nickname from public.quiz_profiles where user_id = m.host),'archived',m.host is null,
     'subject',m.subject,'exam',m.exam,'monday',m.monday,'count',jsonb_array_length(m.questions),
-    'version',m.bank_version,'expires',m.published_at + interval '168 hours','expired',expired,
+    'version',m.bank_version,'expires',m.published_at + interval '168 hours','expired',expired or m.host is null,
     'status',case when mine.finished_at is not null then 'finished'
                   when expired then 'expired' when mine.player is not null then 'started' else 'open' end);
   if mine.finished_at is null then return info; end if;
-  select jsonb_agg(jsonb_build_object('name',p.nickname,'isYou',r.player=uid,'isHost',r.player=m.host,
+  select jsonb_agg(jsonb_build_object('name',p.nickname,'isYou',r.player=uid,'isHost',(r.player=m.host) is true,
           'score',r.points,'correct',r.correct,'ms',r.ms)
           order by (r.player=m.host) desc, (r.player=uid) desc, r.points desc, r.ms, r.finished_at)
     into roster from quiz_duels.players r join public.quiz_profiles p on p.user_id=r.player
@@ -178,17 +188,17 @@ declare
   instant timestamptz;
   elapsed bigint;
 begin
-  if uid is null or coalesce(auth.jwt()->>'is_anonymous','false')='true' then raise exception 'match_login'; end if;
+  if uid is null or (auth.jwt()->>'is_anonymous') is distinct from 'false' then raise exception 'match_login'; end if;
   if p_action='list' then
     select coalesce(jsonb_agg(item order by started_at desc, match_id),'[]'::jsonb)
     into result from (
       select r.started_at, r.match_id, jsonb_build_object(
         'id',d.id,'subject',d.subject,'exam',d.exam,'monday',d.monday,'host',p.nickname,
-        'isHost',d.host=uid,'score',r.points,'count',jsonb_array_length(d.questions),
+        'isHost',(d.host=uid) is true,'archived',d.host is null,'score',r.points,'count',jsonb_array_length(d.questions),
         'started',r.started_at,'expired',clock_timestamp()>=d.published_at+interval '168 hours'
       ) as item
       from quiz_duels.players r join quiz_duels.matches d on d.id=r.match_id
-      join public.quiz_profiles p on p.user_id=d.host
+      left join public.quiz_profiles p on p.user_id=d.host
       where r.player=uid and d.published_at is not null
       order by r.started_at desc,r.match_id limit 21 offset greatest(0,(p_input->>'offset')::integer)
     ) page;
@@ -200,14 +210,19 @@ begin
     perform 1 from public.quiz_profiles where user_id=uid for update;
     if not found then raise exception 'match_profile'; end if;
     instant := clock_timestamp();
-    if (select count(*) from quiz_duels.matches where host=uid
-        and created_at>instant-interval '1 minute')>=6 then raise exception 'match_limit'; end if;
     if p_action='weekly' then
       select * into src from quiz_private.weekly_runs
         where share_ref=(p_input->>'ref')::uuid and user_id=uid and completed_at is not null;
       if not found then raise exception 'match_unknown'; end if;
       select * into m from quiz_duels.matches where source_run=src.run_id;
       if found then return quiz_duels.preview(m.id); end if;
+    end if;
+    -- Chỉ hai nhánh tạo trận mới tiêu hạn mức. Nhận lời vẫn phải qua khóa duy nhất của lượt chơi.
+    if p_action in ('create','weekly') then
+      if (select count(*) from quiz_duels.matches where host=uid
+          and created_at>instant-interval '1 minute')>=6 then raise exception 'match_limit'; end if;
+    end if;
+    if p_action='weekly' then
       bank := quiz_duels.bank_v1('weekly/'||src.subject);
       insert into quiz_duels.matches(host,subject,monday,source_run,bank_version,questions,published_at)
         values(uid,src.subject,src.monday,src.run_id,bank->>'version',
@@ -223,8 +238,8 @@ begin
       insert into quiz_duels.matches(host,exam,subject,bank_version,questions)
         values(uid,p_input->>'exam',bank->>'subject',bank->>'version',bank->'keys') returning * into m;
     else
-      select * into m from quiz_duels.matches where id=(p_input->>'id')::uuid;
-      if not found or m.published_at is null then raise exception 'match_unknown'; end if;
+      select * into m from quiz_duels.matches where id=(p_input->>'id')::uuid for share;
+      if not found or m.host is null or m.published_at is null then raise exception 'match_unknown'; end if;
       if instant>=m.published_at+interval '168 hours' then raise exception 'match_expired'; end if;
       if m.bank_version is distinct from (p_input->>'version') then raise exception 'match_version'; end if;
     end if;
