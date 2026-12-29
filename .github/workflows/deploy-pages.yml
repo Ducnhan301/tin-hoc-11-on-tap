@@ -40,6 +40,7 @@ jobs:
           cp -R vendor _site/
           mkdir _site/exam
           cp exam/{index.html,exam.css,exam.js,theme.js} _site/exam/
+          cp exam/{upload.js,word-reader.js,upload.css,de-mau.docx} _site/exam/
 
       - name: Upload the static quiz
         uses: actions/upload-pages-artifact@v4

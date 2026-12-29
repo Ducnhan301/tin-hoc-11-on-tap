@@ -29,3 +29,40 @@ Trang riêng ở đường dẫn exam/. Nút **Tạo đề kiểm tra** nằm tr
     node scripts/exam-mode.cjs --write
     node scripts/exam-mode.cjs
     node --test tests/*.test.cjs
+
+## Đề riêng từ Word
+
+Trong **Tạo đề kiểm tra**, đăng nhập, chọn **Từ file Word** và tải [file mẫu](de-mau.docx). Sau khi đồng ý điều khoản, chọn hoặc kéo một file .docx tối đa 2 MB vào trang. Trình duyệt đọc file bằng bản zip.js 2.30.0 trong vendor/. Tệp gốc và tên tệp không được gửi đi. Bản đang sửa chỉ nằm trong bộ nhớ của trang.
+
+- Có thể dùng một đoạn đầu kiểu **Title** của Word để đặt tên đề. Nếu bỏ qua, nhập tên lúc xem trước. Chọn môn trước khi lưu.
+- Gõ số câu liên tục từ 1. Mỗi câu hỏi, phương án, ý, đáp án ngắn và lời giải nằm trên dòng riêng. Không dùng danh sách đánh số tự động. Word tự xuống dòng theo chiều rộng trang vẫn được.
+- Đánh dấu đúng một phương án trắc nghiệm bằng dấu * trước chữ cái. Với đúng/sai, ghi [Đ] hoặc [S] cho từng ý. Với câu ngắn, ghi một số nguyên, thập phân hoặc phân số. Có thể thêm một dòng giải thích ở cuối mỗi câu.
+
+```text
+Câu 1. Chọn số chẵn.
+A. 1
+*B. 2
+C. 3
+D. 5
+
+Câu 2. Xét các khẳng định.
+a) [Đ] Số 2 là số chẵn.
+b) [S] Số 3 là số chẵn.
+c) [Đ] Số 5 là số nguyên tố.
+d) [S] Số 1 là số nguyên tố.
+
+Câu 3. Nửa giờ bằng bao nhiêu phút?
+Đáp án: 30
+Giải thích: Một giờ có 60 phút.
+```
+
+Bản này nhận văn bản thuần. Cần bỏ hình, bảng, công thức Word, trường tự động và các đối tượng đặc biệt trước khi nhập. Nội dung thẻ HTML được hiển thị như chữ. Chọn từng số câu để sửa trực tiếp. Mỗi đề tối đa 200 câu. Tên đề tối đa 100 ký tự, mỗi câu hỏi hoặc lời giải tối đa 4.000 ký tự, mỗi ý 1.500 ký tự, đáp số tối đa 64 ký tự.
+
+Trong **Đề của tôi**, chọn **Ôn riêng** để làm thử không giới hạn thời gian và chấm bằng hàm của chế độ kiểm tra. Kết quả chỉ hiển thị trong lần ôn. **Tạo link** dùng lại thời hạn, bảo vệ lượt thi, chấm điểm và thời điểm mở lời giải của chế độ kiểm tra. **Xóa** chỉ xóa bản trong thư viện. Để ngừng nhận bài, cần đóng các link đã tạo. Bài nộp và bản đề gắn với từng link vẫn được giữ.
+
+### Cài đặt và kiểm tra trên dự án thử
+
+1. Sao lưu dự án trước khi thay đổi. Cần cài exam-mode trước và giữ schema quiz_exam ngoài Exposed schemas. Sau khi được duyệt, chủ dự án chạy riêng [upload-exam.sql](../supabase/upload-exam.sql) trong SQL Editor. Không cần cài lại đề có sẵn. Nếu sau này chạy lại exam-mode.sql thì chạy upload-exam.sql sau cùng để cấp lại quyền gọi hàm riêng.
+2. Bảng word_papers bật RLS, thu hồi quyền truy cập bảng và chỉ cho phép gọi RPC quiz_word_exam với phiên hợp lệ. Máy chủ kiểm tra chủ sở hữu, chặn tài khoản ẩn danh, giới hạn 20 ô lưu mỗi người. Tạo link sẽ chụp bản cố định ngoài danh mục công khai. Người nhận chỉ dùng RPC quiz_exam_link cũ.
+3. Dùng hai tài khoản trên hai trình duyệt. A lưu đề mẫu. B không thấy đề riêng và không thể đọc, chấm, tạo link hay xóa bằng mã đề của A. A tạo link, B đăng nhập và nộp. Kiểm tra phản hồi lúc thi không có khóa và lời giải. Đóng link rồi kiểm tra phần xem lại. Xóa bản thư viện và kiểm tra bài đã nộp vẫn còn.
+4. Thử lưu đề thứ 21 và lưu đồng thời ở ô cuối. Kiểm tra cả hai tài khoản vẫn sử dụng được đề có sẵn. Tệp SQL và kiểm thử phải nằm ngoài gói Pages.

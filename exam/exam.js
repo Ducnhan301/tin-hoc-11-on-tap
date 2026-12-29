@@ -16,6 +16,7 @@
   const listen = (id,fn) => { if($(id)) $(id).onclick=fn; };
   const validId = id => /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id);
   const base = new URL('./',location.href).href;
+  const questionText=(q,text)=>q.plain===true?esc(text):rich(text);
   const link = id => base+'?id='+encodeURIComponent(id);
   const returnKey='on-tap-11.exam.return';
   const errors={
@@ -26,6 +27,7 @@
     '23505':'Biệt danh này đã có người dùng. Hãy chọn tên khác.'
   };
   const errorText=e=>errors[e?.message]||errors[e?.code]||'Chưa kết nối được máy chủ. Kiểm tra mạng và thử lại.';
+  let practiceId=null;
   let id, client, uid, room, pollTimer, toastTimer, clockTimer;
   let draft,revision,events=[],queued=false,saving=false,dirty=false,delay,submit=false;
   let running=false, locked=false, hidden=false, lastTime, remaining, cacheKey, pendingRevision;
@@ -59,16 +61,17 @@
     screen('Kiểm tra','<section class="panel stack"><p role="alert">'+esc(message)+'</p>'+btn('retry','Thử lại','primary')+'<a href="../">Về trang ôn tập</a></section>');
     listen('retry',()=>location.reload());
   }
-  async function rpc(action,input={}){
+  async function rpc(action,input={},endpoint='quiz_exam_link'){
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),12000);
     try {
-      const {data,error}=await client.rpc('quiz_exam_link',{p_action:action,p_input:input}).abortSignal(controller.signal);
+      const {data,error}=await client.rpc(endpoint,{p_action:action,p_input:input}).abortSignal(controller.signal);
       if(error) throw error;
       if(!data) throw Error('exam_missing');
       return data;
     } finally { clearTimeout(timeout); }
   }
+  const wordRPC=(action,input)=>rpc(action,input,'quiz_word_exam');
   function login(message=''){
     screen('Kiểm tra','<div class="layout">'+poster('Ôn tập 11',id?'Lời mời':'Phòng thi',id?'Kiểm tra qua link':'Tạo và quản lý đề')+
       '<section class="panel stack"><h2>Đăng nhập</h2><p>'+(id?'Đăng nhập để xem luật và thời gian làm bài. Đồng hồ chỉ chạy sau khi bạn bấm bắt đầu.':'Dùng tài khoản Google để tạo link, theo dõi lượt làm và xem kết quả.')+'</p>'+
@@ -118,7 +121,7 @@
     uid=session.user.id;
     client.auth.onAuthStateChange((event,session)=>{
       if(event==='SIGNED_OUT'||(session&&session.user.id!==uid)){
-        if(running) cache();
+        if(running&&!practiceId) cache();
         stop(); location.reload();
       }
     });
@@ -129,13 +132,41 @@
   }
   function dashboard({catalog,links,nickname}){
     $('name').textContent=nickname;
-    screen('Tạo đề kiểm tra','<div class="layout"><section class="stack"><div id="poster"></div>'+
+    screen('Tạo đề kiểm tra','<nav class="exam-tabs" aria-label="Nguồn đề">'+
+      btn('stockTab','Đề có sẵn')+btn('wordTab','Từ file Word')+btn('libraryTab','Đề của tôi')+'</nav>'+
+      '<div id="wordPane" hidden></div><div id="stock"><div class="layout"><section class="stack"><div id="poster"></div>'+
       '<div class="panel stack"><h2>Quy định</h2><p>Link mở trong 3 ngày. Mỗi tài khoản chỉ làm một lượt. Khi bạn đóng link, hệ thống nộp phần đã lưu và mở đáp án.</p></div></section>'+
       '<form class="panel stack" id="create"><h2>Thiết lập đề</h2><label>Môn học<select id="subject"></select></label><label>Đề có sẵn<select id="exam"></select></label>'+
       '<div class="pair"><label>Thời gian (phút)<input id="minutes" type="number" inputmode="numeric" required min="5" max="180" value="45"></label>'+
       '<label>Số người tối đa<input id="capacity" type="number" inputmode="numeric" required min="1" max="999999999" value="40"></label></div>'+
       '<p class="hint">Từ 5 đến 180 phút. Chỉ lấy câu chấm tự động.</p><button id="make" class="primary">Tạo link kiểm tra</button><p id="note" role="alert" hidden></p></form></div>'+
-      '<section class="stack history"><h2>Đề của tôi</h2><div class="list" id="links"></div></section>');
+      '</div><section class="stack history" id="linkHistory"><h2>Link kiểm tra</h2><div class="list" id="links"></div></section>');
+    const tabs=['stock','word','library'];
+    let view=0,leave=null;
+    async function switchTab(tab,force=false){
+      if(!force && (leave?.(tab)||$('wordPane').inert)) return;
+      leave=null;
+      const turn=++view;
+      const pane=$('wordPane');
+      if(force) window.scrollTo({top:0,behavior:'instant'});
+      for(const key of tabs) $(key+'Tab').setAttribute('aria-pressed',tab===key);
+      $('stock').hidden=tab!=='stock';
+      $('linkHistory').hidden=tab==='word';
+      pane.hidden=tab==='stock';
+      history.replaceState(null,'',base+(tab==='stock'?'':'#'+tab));
+      if(pane.hidden){pane.replaceChildren();return;}
+      pane.textContent='Đang mở…';
+      try{
+        const {mount}=await import('./upload.js');
+        if(turn!==view) return;
+        await mount({pane,tab,rpc:wordRPC,ask,toast,esc,link,openDialog,modal,
+          startPractice,errorText,subjects:[...new Set(catalog.map(e=>e.subject))],
+          active:()=>turn===view && pane.isConnected,setGuard:fn=>{leave=fn;},
+          show:next=>switchTab(next,true)});
+      }catch(e){if(turn===view) pane.textContent=errorText(e);}
+    }
+    for(const tab of tabs) listen(tab+'Tab',()=>switchTab(tab));
+    switchTab(tabs.includes(location.hash.slice(1))?location.hash.slice(1):'stock');
     const subject=$('subject'),exam=$('exam');
     for(const name of new Set(catalog.map(e=>e.subject))) subject.add(new Option(name,name));
     if(catalog.some(e=>e.subject==='Toán')) subject.value='Toán';
@@ -261,7 +292,8 @@
     }).join('');
   }
   function stem(q){
-    const title='<p class="stem copy">'+rich(q.prompt.replace(/^\s*(?:<b>)?(?:Câu|Question)\s+\d+[.:](?:<\/b>)?\s*/iu,''))+'</p>';
+    const prompt=q.plain===true?q.prompt:q.prompt.replace(/^\s*(?:<b>)?(?:Câu|Question)\s+\d+[.:](?:<\/b>)?\s*/iu,'');
+    const title='<p class="stem copy">'+questionText(q,prompt)+'</p>';
     const blocks=context(q);
     return ['Tiếng Anh','Tin học'].includes(room.subject)?blocks+title:title+blocks;
   }
@@ -283,11 +315,11 @@
       item.innerHTML='<summary>Câu '+(i+1)+' · '+esc(readable(q,answer.correct))+'</summary>';
       item.ontoggle=()=>{
         if(!item.open||item.querySelector('.question')) return;
-        const options=(q.options||q.statements||q.fields||[]).map((text,k)=>'<div class="copy">'+(q.fields?'':(q.options?'ABCD':'abcd')[k]+'. ')+rich(text)+'</div>').join('');
+        const options=(q.options||q.statements||q.fields||[]).map((text,k)=>'<div class="copy">'+(q.fields?'':(q.options?'ABCD':'abcd')[k]+'. ')+questionText(q,text)+'</div>').join('');
         item.insertAdjacentHTML('beforeend','<div class="question stack">'+stem(q)+options+
           (data.mine?'<p>Bạn chọn · '+esc(readable(q,mine))+'</p>':'')+
           '<p><b>Đáp án · '+esc(readable(q,answer.correct))+'</b></p>'+
-          (answer.solution?'<div class="copy">'+rich(answer.solution)+'</div>':'')+'</div>');
+          (answer.solution?'<div class="copy">'+questionText(q,answer.solution)+'</div>':'')+'</div>');
         fitFormulas(item);
       };
       root.append(item);
@@ -317,7 +349,7 @@
     $('sideNav').innerHTML=navigation();
     $('sideNav').querySelector('.navgrid').scrollTop=top;
     $('jump').textContent='Câu '+(draft.pos+1)+'/'+room.count;
-    $('away').textContent='Rời '+Math.min(4,room.mine.away+events.length)+'/4';
+    $('away').textContent=practiceId?countDone()+'/'+room.count+' câu':'Rời '+Math.min(4,room.mine.away+events.length)+'/4';
   }
   function go(i){
     if(!running||locked||i<0||i>=room.count) return;
@@ -337,14 +369,14 @@
     const header='<div class="spread"><span class="chip">'+typeName[q.type]+'</span>'+btn('mark','Đánh dấu')+'</div><h2>Câu '+(index+1)+' / '+room.count+'</h2>';
     let html='';
     if(q.type==='mcq'){
-      html=q.options.map((o,k)=>'<button class="pick" data-choice="'+k+'"><strong>'+'ABCD'[k]+'</strong><span class="copy">'+rich(o)+'</span></button>').join('');
+      html=q.options.map((o,k)=>'<button class="pick" data-choice="'+k+'"><strong>'+'ABCD'[k]+'</strong><span class="copy">'+questionText(q,o)+'</span></button>').join('');
     }else if(q.type==='tf'){
-      html=q.statements.map((s,k)=>'<div class="tf"><p class="copy"><b>'+'abcd'[k]+')</b> '+rich(s)+'</p><div class="row" role="group" aria-label="Ý '+'abcd'[k]+'">'+
+      html=q.statements.map((s,k)=>'<div class="tf"><p class="copy"><b>'+'abcd'[k]+')</b> '+questionText(q,s)+'</p><div class="row" role="group" aria-label="Ý '+'abcd'[k]+'">'+
         '<button data-part="'+k+'" data-choice="1">Đúng</button><button data-part="'+k+'" data-choice="0">Sai</button></div></div>').join('');
     }else{
       const hint=q.formula?'Nhập công thức. Dùng dấu chấm để nối các phần.':q.requireReduced?'Nhập phân số tối giản dạng a/b.':
         q.power?'Nhập số thập phân hoặc dạng 10^n.':q.fields?'Điền đủ từng ô.':q.fraction?'Nhập phân số a/b hoặc số thập phân chính xác.':'Dùng dấu phẩy hoặc dấu chấm cho số thập phân.';
-      html='<div class="panel stack"><p class="hint">'+hint+'</p>'+(q.fields||['Đáp số']).map((f,k)=>'<label><span>'+rich(f)+'</span>'+
+      html='<div class="panel stack"><p class="hint">'+hint+'</p>'+(q.fields||['Đáp số']).map((f,k)=>'<label><span>'+questionText(q,f)+'</span>'+
         '<input autocomplete="off" spellcheck="false" type="text" maxlength="'+(q.fields?64:128)+'" value="'+esc(v.split(';')[k])+'"></label>').join('')+'</div>';
     }
     const el=$('question');
@@ -388,7 +420,7 @@
       paint();changed(450);
     });
     $('previous').disabled=index===0;
-    $('next').textContent=index===room.count-1?'Nộp bài':'Tiếp theo →';
+    $('next').textContent=index===room.count-1?(practiceId?'Chấm bài':'Nộp bài'):'Tiếp theo →';
     listen('previous',()=>go(index-1));
     listen('next',()=>index===room.count-1?confirmSubmit():go(index+1));
     paint();
@@ -396,6 +428,7 @@
   function confirmSubmit(){
     if(locked) return;
     const unfilled=room.count-countDone();
+    if(practiceId) return finishPractice(unfilled);
     ask('Nộp bài?',(unfilled?'Còn '+unfilled+' câu chưa điền đủ. ':'Đã điền đủ '+room.count+' câu. ')+
       'Bạn có '+draft.flags.length+' câu đánh dấu. Sau khi nộp không thể sửa đáp án.','Xác nhận nộp',()=>{
       submit=true;lock('Đang nộp bài…');changed(0);
@@ -439,6 +472,7 @@
     }else if(!locked) $('notice').hidden=true;
   }
   function changed(ms=100){
+    if(practiceId) return;
     dirty=true;saveToken++;cache();status();
     clearTimeout(delay);
     if(!ms) sync(); else delay=setTimeout(sync,ms);
@@ -465,7 +499,7 @@
     $('home').href='../';
   }
   async function sync(){
-    if(!running) return;
+    if(!running||practiceId) return;
     if(saving){queued=true;return;}
     clearTimeout(delay);
     saving=true;queued=false;
@@ -519,13 +553,39 @@
       if(queued&&running){queued=false;sync();}
     }
   }
+  function startPractice(data){
+    clearTimeout(toastTimer);$('toast').hidden=true;
+    practiceId=data.id;
+    enter(data);
+  }
+  function finishPractice(unfilled){
+    ask('Chấm bài ôn?',(unfilled?'Còn '+unfilled+' câu chưa điền đủ. ':'')+
+      'Điểm chỉ hiện trong lần ôn này. Bạn có thể làm lại bất cứ lúc nào.','Chấm bài',async()=>{
+      if(locked) return;
+      locked=true;$('work').inert=true;$('handIn').disabled=$('jump').disabled=true;
+      try{
+        const result=await wordRPC('grade',{id:practiceId,answers:draft.answers});
+        stop();
+        screen('Kết quả ôn riêng','<section class="panel stack"><h2>'+esc(room.title)+'</h2>'+
+          '<div class="score">'+points(result.score)+' / 10</div><div class="pair">'+btn('again','Ôn lại','primary')+
+          '<a class="btn" href="./#library" id="backLibrary">Đề của tôi</a></div></section><section id="review" class="stack history"></section>');
+        review({...room,review:result.review,mine:{draft}});
+        listen('again',()=>startPractice(room));
+        listen('backLibrary',e=>{e.preventDefault();location.reload();});
+      }catch(e){
+        locked=false;$('work').inert=false;$('handIn').disabled=$('jump').disabled=false;
+        toast(errorText(e));
+      }
+    });
+  }
   function enter(data){
     stop();room=data;
     running=true;locked=false;dirty=false;submit=false;hidden=false;
     document.body.classList.add('in-test');
     $('home').removeAttribute('href');
     $('name').textContent=data.subject+' · '+data.title;
-    restore(data.mine);setTime(data);
+    if(practiceId) draft={answers:Array(data.count).fill(''),pos:0,flags:[]};
+    else {restore(data.mine);setTime(data);}
     document.title='Làm bài · '+data.subject;
     app.innerHTML='<div class="timerbar"><div><div class="clock" id="time" role="timer"></div><div id="sync" aria-live="polite"></div></div>'+
       btn('jump','Câu','mobile')+'<div class="stack">'+btn('handIn','Nộp bài','primary')+'</div></div>'+
@@ -540,6 +600,13 @@
     });
     question();
     window.scrollTo({top:0,behavior:'instant'});
+    if(practiceId){
+      $('time').textContent='Ôn riêng';$('time').removeAttribute('role');
+      $('sync').replaceWith(Object.assign(document.createElement('button'),{id:'exitPractice',className:'link',textContent:'Thoát ôn'}));
+      listen('exitPractice',()=>ask('Thoát ôn riêng?','Lựa chọn trong lần ôn này sẽ không được lưu.','Thoát ôn',()=>location.reload()));
+      $('handIn').textContent='Chấm bài';
+      return;
+    }
     if(submit||events.length+data.mine.away>=4) lock('Đang xác nhận nộp bài…');
     else if(data.mine.away+events.length) warn(data.mine.away+events.length);
     tick();status();
@@ -552,7 +619,7 @@
     $('cancelDialog').textContent='Làm tiếp';
   }
   function away(){
-    if(!running||locked||hidden) return;
+    if(practiceId||!running||locked||hidden) return;
     hidden=true;
     events.push(crypto.randomUUID());
     const total=room.mine.away+events.length;
@@ -561,13 +628,13 @@
     $('away').textContent='Rời '+total+'/4';changed(0);
   }
   function resume(){
-    if(!running||document.hidden) return;
+    if(practiceId||!running||document.hidden) return;
     hidden=false;tick();sync();
   }
   document.addEventListener('visibilitychange',()=>document.hidden?away():resume());
   window.addEventListener('pagehide',away);
   window.addEventListener('pageshow',e=>{if(e.persisted) resume();});
   window.addEventListener('online',resume);
-  window.addEventListener('offline',()=>{offline=true;status();});
+  window.addEventListener('offline',()=>{if(!practiceId){offline=true;status();}});
   init().catch(e=>e.message==='exam_profile'?nickname():blocked(errorText(e)));
 })();

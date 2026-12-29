@@ -1,0 +1,67 @@
+.exam-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;background:var(--tint);padding:.32rem;border-radius:1rem;width:min(100%,32rem);margin:-.3rem 0 1.3rem}
+.exam-tabs button{background:none;border:0;font-size:.92rem;padding:.55rem .35rem;color:var(--blue)}
+.exam-tabs [aria-pressed=true]{background:var(--blue);color:var(--inv);box-shadow:0 2px 0 var(--edge)}
+#wordPane{margin-bottom:1.5rem}
+.word-start{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.word-start section>p{font-size:.93rem}
+.word-start .sample{background:var(--tint);color:var(--blue);border-color:transparent}
+.word-start .consent{font-weight:500;align-items:flex-start;line-height:1.55}
+.consent input{margin:.12rem 0 0}
+.drop{display:grid;justify-items:center;align-content:center;text-align:center;gap:.45rem;min-height:15.8rem;padding:1.25rem .8rem;border:2px dashed var(--edge);border-radius:1rem;transition:background .15s,border-color .15s}
+.drop svg{width:4.35rem;color:var(--ink)}
+.drop.enabled{background:var(--bg);border-color:var(--blue)}
+.drop.hover{background:var(--tint)}
+.drop button{margin-top:.45rem;min-width:65%}
+.guide{font-size:.9rem;color:var(--sub)}
+.guide h2,.guide b{color:var(--ink)}
+.guide h3{margin-bottom:.3rem;color:var(--blue)}
+.guide code{display:block;font:600 .88rem/1.6 'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--ink);padding:.58rem .9rem;border-radius:.55rem;margin-top:.5rem}
+.guide .hint{border-top:1px solid var(--edge);padding-top:.9rem}
+.meta-grid,.edit-grid{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+.edit-grid{grid-template-columns:minmax(17rem,30%) minmax(0,1fr);align-items:start;margin-top:1.4rem}
+.edit-head{gap:.75rem}
+#inspect{scroll-margin:1rem}
+#inspect:focus{outline:none}
+#inspect.invalid,#docNav .bad,[aria-invalid=true]{border:2px solid var(--red)}
+.invalid #kind,#docNav .bad{background:var(--paper);color:var(--red)}
+#docNav button[aria-current=true]{background:var(--blue);color:var(--inv)}
+#docNav .bad[aria-current=true]{background:var(--red)}
+#docNav{max-height:38dvh}
+#source{width:100%;font:500 1rem/1.65 'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:.75rem;resize:vertical;padding:.9rem;min-height:9rem}
+#source[aria-invalid=true]{border-color:var(--red)}
+.scan{position:sticky;top:1rem}
+.scan,.scan button{font-size:.88rem}
+.scan h2{font-size:1.6rem}
+#help .guide{padding:1rem;margin-bottom:1rem}
+#help .guide h2{display:none}
+#preview{gap:.6rem}
+#preview .choice-line{display:flex;gap:.75rem;padding:.7rem .9rem;border-radius:.65rem;background:var(--bg)}
+#preview .choice-line span{flex:1}
+#preview .correct{font-weight:700;color:var(--good);border:1px solid var(--good);padding:.7rem .9rem;border-radius:.65rem}
+#preview .hint{padding:.4rem .1rem}
+.paper-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;border:1px solid var(--edge);padding:1rem;border-radius:1rem}
+.paper-row h3{margin-top:.23rem;font-size:1.1rem}
+.paper-actions{display:flex;flex:none;gap:.5rem}
+#wordLink label{display:grid;font-weight:700;gap:.5rem}
+#exitPractice{min-height:44px}
+.timerbar>div:has(#exitPractice){display:flex;align-items:center;gap:.65rem}
+@media(max-width:48rem){
+  .exam-tabs{gap:.12rem;padding:.24rem;margin-bottom:1rem}
+  .exam-tabs button{font-size:clamp(.71rem,3.35vw,.88rem);min-height:46px;padding:.5rem .07rem}
+  .word-start,.edit-grid,.meta-grid{grid-template-columns:100%}
+  .word-start .drop{min-height:13rem}
+  .word-start .drop strong{display:none}
+  .word-start input,.meta-grid :is(input,select),#wordLink input{font-size:1rem}
+  .edit-grid{margin-top:1rem}
+  .scan{position:static}
+  #docNav{max-height:10.1rem}
+  .scan small{display:none}
+  .paper-row{align-items:stretch;flex-direction:column;padding:.8rem}
+  .paper-actions{display:grid;grid-template-columns:1.2fr 1fr .65fr;gap:.35rem}
+  .paper-actions button{font-size:.82rem;padding:.45rem .1rem}
+  #wordPane .chip{font-size:.7rem}
+  #wordPane .spread{flex-wrap:wrap}
+  #inspect{scroll-margin:.6rem}
+  .timerbar:has(#exitPractice) button{font-size:.8rem;padding:.4rem}
+  .timerbar:has(#exitPractice) .clock{font-size:1.25rem}
+}
