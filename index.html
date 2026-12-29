@@ -589,6 +589,8 @@
     }
     .toast.show { visibility: visible; }
 
+    #openTest { text-decoration:none }
+    #openTest .lb-entry-icon { background:var(--surface-raised); color:var(--accent) }
     /* Bảng xếp hạng */
     .lb-entry {
       margin-top: var(--gap);
@@ -1713,6 +1715,11 @@
         <button type="button" id="newMatch"><svg class="icon" aria-hidden="true"><use href="#t-peers"/></svg>Thách đấu</button>
         <button type="button" id="myMatches"><svg class="icon" aria-hidden="true"><use href="#t-flag"/></svg>Trận của tôi</button>
       </div>
+      <a class="lb-entry" id="openTest" href="exam/">
+        <span class="lb-entry-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3H4v18h16V3h-3M8 2h8v4H8zM8 13l3 3 5-6"/></svg></span>
+        <span class="lb-entry-copy"><strong>Tạo đề kiểm tra</strong><span>Chia sẻ link và theo dõi bài nộp</span></span>
+        <span class="lb-entry-action"><span>Quản lý</span><svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+      </a>
       <button class="lb-entry" id="openLeaderboard" type="button">
         <span class="lb-entry-icon" aria-hidden="true"><svg class="icon"><use href="#podium"/></svg></span>
         <span class="lb-entry-copy">

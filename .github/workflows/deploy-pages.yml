@@ -38,6 +38,8 @@ jobs:
           cp matches/{play.css,play.js,round.js,thach-dau.png} _site/matches/
           cp weekly/*.{js,css,svg,woff2,txt} _site/weekly/
           cp -R vendor _site/
+          mkdir _site/exam
+          cp exam/{index.html,exam.css,exam.js,theme.js} _site/exam/
 
       - name: Upload the static quiz
         uses: actions/upload-pages-artifact@v4
