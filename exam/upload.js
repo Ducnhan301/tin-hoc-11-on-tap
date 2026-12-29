@@ -76,7 +76,7 @@ export async function mount(ctx){
     reading=true;controls();
     try{
       const doc=await readWord(files[0]);
-      if(active()) editor(ctx,doc,guide);
+      if(active()) editor(ctx,doc,guide,files[0].name);
     }catch(e){
       if(!active())return;
       reading=false;controls();
@@ -87,12 +87,29 @@ export async function mount(ctx){
   }
 }
 
-function editor(ctx,doc,guide){
+// Use explicit Word headings only. A file name or a question about a subject is not a subject declaration.
+export function wordHeading(notes,subjects){
+  const names=new Map([...subjects,'Vật lý'].map(name=>[name.toLowerCase(),name]));
+  const labels=new Set(),codes=new Set();
+  for(const note of notes){
+    for(const line of note.normalize('NFC').split(/[\n|]/)){
+      const m=/^\s*môn(?:\s+học)?\s*:\s*(.+?)\s*(?:[–—-]\s*mã\s+đề\s*:?\s*\d+)?\s*$/iu.exec(line);
+      if(m)labels.add(m[1].trim().toLowerCase().replace(/\s+/g,' ').replace(/^vật lí$/u,'vật lý'));
+      const code=/\bmã\s+đề\s*:?\s*(\d{1,12})\s*$/iu.exec(line);
+      if(code)codes.add(code[1]);
+    }
+  }
+  const subject=labels.size===1?names.get([...labels][0]):undefined;
+  return {subject,code:codes.size===1?[...codes][0]:undefined};
+}
+
+function editor(ctx,doc,guide,fileName){
   const {blocks,title,meta}=doc;
   const {pane,subjects,esc,show,ask,toast,rpc,active,setGuard}=ctx;
   pane.innerHTML='<section class="panel stack edit-head"><div class="spread"><h2>Xem trước đề</h2><button class="link" id="replaceFile">Đổi file</button></div>'+
-    '<div class="meta-grid"><label>Tên đề<input id="docTitle" placeholder="Nhập tên đề" required maxlength="100"></label>'+
-    '<label>Môn học<select id="docSubject" required><option value="">Chọn môn</option></select></label></div>'+
+    '<div class="hint" id="sourceFile"></div>'+
+    '<div class="meta-grid"><label>Tên đề<input id="docTitle" autocomplete="off" placeholder="Nhập tên đề" required maxlength="100"></label>'+
+    '<label>Môn học<select id="docSubject" autocomplete="off" required><option value="">Chọn môn</option></select></label></div>'+
     '<p id="titleError" class="hint" role="status"></p><div id="importInfo" class="stack"></div></section>'+
     '<div class="edit-grid"><aside class="panel stack scan"><div class="spread"><h2>Phiếu câu hỏi</h2><span class="chip" id="total"></span></div>'+
     '<button id="findIssue" class="error" hidden></button><div class="navgrid" id="docNav"></div>'+
@@ -105,8 +122,16 @@ function editor(ctx,doc,guide){
     '<details id="help"><summary>Xem quy tắc soạn đề</summary></details>'+
     '<div class="pair"><button id="before">Câu trước</button><button id="after">Câu sau</button></div></section></div>';
   $('help').append(guide);
-  $('docTitle').value=title;
-  for(const subject of [...subjects,'Khác']) $('docSubject').add(new Option(subject,subject));
+  const heading=wordHeading(doc.notes,subjects);
+  const category=heading.subject&&!subjects.includes(heading.subject)?'Khác':heading.subject;
+  $('sourceFile').textContent='Tệp đã chọn · '+fileName;
+  $('docTitle').value=title||(heading.subject?heading.subject+(heading.code?' · Mã đề '+heading.code:''):'');
+  for(const subject of [...subjects,'Khác']){
+    const label=category==='Khác'&&subject==='Khác'?heading.subject+' (nhóm Khác)':subject;
+    $('docSubject').add(new Option(label,subject));
+  }
+  $('docSubject').value=category||'';
+  if(category==='Khác')doc.notices.unshift('Trong tệp ghi môn '+heading.subject+'. Thư viện lưu môn này trong nhóm Khác.');
   const check=i=>parseQuestion(blocks[i],i,doc);
   const checks=blocks.map((_,i)=>check(i));
   let current=0,busy=false;

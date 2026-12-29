@@ -102,3 +102,14 @@ test('Các mô-đun và mẫu Word mới có trong danh sách phát hành',()=>{
     assert.ok(workflow.includes(file));
   }
 });
+
+test('Đề Word · chỉ chọn môn theo tiêu đề rõ ràng trong tệp vừa mở',async()=>{
+  const {wordHeading}=await import('../exam/upload.js');
+  const read=notes=>wordHeading(notes,['Toán','Tin học']);
+  assert.deepEqual(read(['Tên trường | Kiểm tra\nMÔN: VẬT LÝ\n45 phút','Số báo danh ...\tMã đề 1113','Môn: Vật lí – Mã đề 1113']),{subject:'Vật lý',code:'1113'});
+  assert.deepEqual(read(['Môn: Toán – Mã đề 0123']),{subject:'Toán',code:'0123'});
+  assert.equal(read(['MÔN: VẬT LÝ','MÔN: TOÁN']).subject,undefined);
+  assert.equal(read(['Môn: Tin học','Mã đề 123','Mã đề 456']).code,undefined);
+  assert.equal(read(['Dùng kiến thức môn Toán trong Vật lý']).subject,undefined);
+  assert.equal(read([]).subject,undefined);
+});

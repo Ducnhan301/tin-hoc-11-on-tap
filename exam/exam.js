@@ -20,6 +20,7 @@ import {displayWord} from './word-format.js';
   const questionText=(q,text)=>q.plain===true?displayWord(text):rich(text);
   const link = id => base+'?id='+encodeURIComponent(id);
   const returnKey='on-tap-11.exam.return';
+  const dashboardHash=hash=>['#word','#library'].includes(hash)?hash:'';
   const errors={
     exam_full:'Đề này đã đủ người làm.',exam_missing:'Không tìm thấy đề kiểm tra. Hãy kiểm tra lại link.',
     exam_login:'Phiên đăng nhập đã hết. Hãy đăng nhập lại.',exam_forbidden:'Chỉ người tạo được đóng link.',
@@ -80,7 +81,7 @@ import {displayWord} from './word-format.js';
     listen('google',async()=>{
       $('google').disabled=true;
       try{
-        if(!storage('sessionStorage',s=>{s.setItem(returnKey,id||'');return true;})) throw Error('storage');
+        if(!storage('sessionStorage',s=>{s.setItem(returnKey,id||dashboardHash(location.hash));return true;})) throw Error('storage');
         const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:base,queryParams:{prompt:'select_account'}}});
         if(error) throw error;
       }catch(e){$('note').textContent=e.message==='storage'?'Cho phép lưu dữ liệu trang này để giữ mã đề.':errorText(e);$('google').disabled=false;}
@@ -99,10 +100,12 @@ import {displayWord} from './word-format.js';
   async function init(){
     const url=new URL(location.href);
     const callback=url.searchParams.has('code')||url.searchParams.has('error');
-    id=url.searchParams.get('id')??(callback?storage('sessionStorage',s=>s.getItem(returnKey)):null);
+    const saved=callback?storage('sessionStorage',s=>s.getItem(returnKey)):null;
+    const tab=dashboardHash(saved);
+    id=url.searchParams.get('id')??(tab?null:saved);
     if(id!==null && id!=='' && !validId(id)) return blocked(errors.exam_missing);
     if(callback){
-      history.replaceState(null,'',id?link(id):base);
+      history.replaceState(null,'',id?link(id):base+tab);
       storage('sessionStorage',s=>s.removeItem(returnKey));
     }
     if(!window.supabase) return blocked('Chưa tải được bộ đăng nhập. Hãy thử lại.');
