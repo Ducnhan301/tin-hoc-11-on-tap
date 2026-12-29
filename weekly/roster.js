@@ -147,6 +147,12 @@ const WeeklyRoster = {
       "sinh-hoc-hk1-01-091", "sinh-hoc-hk1-01-092", "sinh-hoc-hk1-01-093", "sinh-hoc-hk1-01-094", "sinh-hoc-hk1-01-095", "sinh-hoc-hk1-01-096",
       "sinh-hoc-hk1-01-097", "sinh-hoc-hk1-01-098", "sinh-hoc-hk1-01-099", "sinh-hoc-hk1-01-100", "sinh-hoc-hk1-01-101", "sinh-hoc-hk1-01-102",
       "sinh-hoc-hk1-01-103", "sinh-hoc-hk1-01-104"
+  ],
+  'vat-ly': [
+      "vat-ly-hk1-01-001", "vat-ly-hk1-01-002", "vat-ly-hk1-01-003", "vat-ly-hk1-01-004", "vat-ly-hk1-01-005", "vat-ly-hk1-01-006",
+      "vat-ly-hk1-01-007", "vat-ly-hk1-01-008", "vat-ly-hk1-01-009", "vat-ly-hk1-01-010", "vat-ly-hk1-01-011", "vat-ly-hk1-01-012",
+      "vat-ly-hk1-01-013", "vat-ly-hk1-01-014", "vat-ly-hk1-01-015", "vat-ly-hk1-01-016", "vat-ly-hk1-01-017", "vat-ly-hk1-01-018",
+      "vat-ly-hk1-01-019", "vat-ly-hk1-01-020", "vat-ly-hk1-01-021", "vat-ly-hk1-01-022"
   ]
 };
 if (typeof module !== 'undefined') module.exports = WeeklyRoster;

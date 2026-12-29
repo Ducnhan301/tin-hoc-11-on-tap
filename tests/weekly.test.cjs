@@ -26,7 +26,7 @@ test('Đổi tuần chính xác lúc 0 giờ thứ Hai ở Việt Nam, kể cả
 });
 
 test('Đủ 20 câu phân biệt cho mỗi môn, mỗi tuần, thứ tự trùng bản tính số nguyên', () => {
-  assert.equal(Object.keys(W.names).length, 8);
+  assert.equal(Object.keys(W.names).length, 9);
   for (const key of Object.keys(W.names)) {
     const pool = roster[key];
     assert.deepEqual(banks[key].map(([id]) => id), pool);

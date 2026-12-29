@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-ryWz7aow8Qjof9hdNT5k/4of9QdXs8rnfsMWv+Vmcp8=' 'sha256-/fz6nHinTyz0RpchFEV6t4uegEYkc7KvQ51F7La7wjA='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-0EQv9mk8oqYUiXDEFRrf5OZiFnpMcxq6PD/taJw0qTg=' 'sha256-/fz6nHinTyz0RpchFEV6t4uegEYkc7KvQ51F7La7wjA='">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color">
   <meta property="og:type" content="website">
@@ -260,7 +260,7 @@
       .exam-card.topic-card { display: grid; grid-template-columns: 1fr auto; gap: .25rem; padding: .85rem 1.2rem; }
       .topic-title { grid-area: 2 / 1 / 3 / -1; }
     }
-    body:is([data-subject="Tiếng Anh"], [data-subject="Hóa học"], [data-subject="Lịch sử"], [data-subject="Địa lí"], [data-subject="GDKT&PL"], [data-subject="Sinh học"]) :is(#currentQuestion, .result-detail-prompt, .question-context p) {
+    body:is([data-subject="Tiếng Anh"], [data-subject="Hóa học"], [data-subject="Lịch sử"], [data-subject="Địa lí"], [data-subject="GDKT&PL"], [data-subject="Sinh học"], [data-subject="Vật lý"]) :is(#currentQuestion, .result-detail-prompt, .question-context p) {
       white-space: pre-line; line-height: 1.72;
     }
     body[data-subject="Địa lí"] .question-context table { min-width: max-content; }
@@ -1483,19 +1483,11 @@
   <link rel="stylesheet" href="track.css">
   <link rel="stylesheet" href="matches/play.css?v=history04">
   <style>
-    /* Huy hiệu Sinh học và tám ô môn, bốn cột trên máy tính và hai cột trên điện thoại. */
     .team7 { --team: #ffafca; --crest: #401d3d; }
-    .upcoming > :only-child { grid-column: 1 / -1; }
+    .team8 { --team: #ffab68; --crest: #39213d; }
     @media (min-width: 56.01rem) {
-      .team-grid .team-card { grid-column: span 3; }
+      .team-grid .team-card { grid-column: span 4; }
       .team-grid .team-card .icon { align-self: flex-start; }
-    }
-    @media (max-width: 56rem) {
-      #sinhHocSubject { grid-column: span 1; }
-    }
-    @media (max-width: 40rem) {
-      #sinhHocSubject { flex-direction: column; align-items: flex-start; gap: 9px; }
-      #sinhHocSubject .icon { position: absolute; }
     }
   </style>
   <link rel="stylesheet" href="motion.css">
@@ -1598,6 +1590,11 @@
       <path d="M10 22 42 10l32 12-5 35-27 21-27-21Z" fill="none" stroke="var(--crest)" stroke-width="2" opacity=".8"/>
       <path d="M10 22 42 10v68L15 57Z" fill="white" opacity=".11"/>
       <use href="#dna" x="19" y="17" width="46" height="46" transform="rotate(34 42 40)" fill="none" stroke="var(--crest)" stroke-width="3" stroke-linecap="round"/>
+      <path d="m36 66 6-4 6 4-6 5Z" fill="var(--crest)"/></symbol>
+      <symbol id="physics" viewBox="0 0 84 90"><path d="M4 18 42 3l38 15-5 42-33 26L9 60Z" fill="var(--team)" stroke="var(--rim)" stroke-width="3.5"/>
+      <path d="M10 22 42 10l32 12-5 35-27 21-27-21Z" fill="none" stroke="var(--crest)" stroke-width="2" opacity=".8"/>
+      <path d="M10 22 42 10v68L15 57Z" fill="white" opacity=".11"/>
+      <use href="#atom" x="19" y="18" width="46" height="46" fill="none" color="var(--crest)" stroke="var(--crest)" stroke-width="2.4"/>
       <path d="m36 66 6-4 6 4-6 5Z" fill="var(--crest)"/></symbol>
       <symbol id="t-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
       <symbol id="t-edit" viewBox="0 0 24 24"><path d="M4 7v14h14V15M4 7V3h8m-4 13 1-4L19 2l3 3-10 10zM16 5l3 3"/></symbol>
@@ -1710,6 +1707,10 @@
           <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#biology"/></svg>
           <span><b>Sinh học</b><small id="sinhHocCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
         </button>
+        <button type="button" class="team-card team8" id="vatLySubject">
+          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#physics"/></svg>
+          <span><b>Vật lý</b><small id="vatLyCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+        </button>
       </div>
       <div class="home-games">
         <button type="button" id="newMatch"><svg class="icon" aria-hidden="true"><use href="#t-peers"/></svg>Thách đấu</button>
@@ -1742,10 +1743,6 @@
             <p id="loginNote" role="status">Đăng nhập để lưu kết quả và xếp hạng.</p>
           </div>
         </div>
-      <h2 class="section-rule">Sắp có</h2>
-      <div class="upcoming">
-        <div><svg class="icon subject-icon" aria-hidden="true"><use href="#atom"/></svg>Vật lí<svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
-      </div>
     </section>
 
     <section class="screen" id="examScreen" aria-labelledby="examTitle">
@@ -2239,6 +2236,7 @@
   <script src="data/dia-li.js"></script>
   <script src="data/gdktpl.js"></script>
   <script src="data/sinh-hoc.js"></script>
+  <script src="data/vat-ly.js"></script>
   <script>
     const examSets = window.examData;
 
@@ -2269,7 +2267,7 @@
       'Tin học': ['tinHoc', '#computer'], 'Toán': ['toan', '#geometry'],
       'Lịch sử': ['lichSu', '#archive'], 'Hóa học': ['hoaHoc', '#lab-flask'], 'Tiếng Anh': ['tiengAnh', '#speech'],
       'Địa lí': ['diaLi', '#globe'], 'GDKT&PL': ['gdktpl', '#scales'],
-      'Sinh học': ['sinhHoc', '#biology']
+      'Sinh học': ['sinhHoc', '#biology'], 'Vật lý': ['vatLy', '#physics']
     };
     for (const [name, [key]] of Object.entries(subjects)) {
       $(key + 'Count').textContent = examSets.filter(exam => exam.subject === name).length + ' đề ôn';
@@ -2566,7 +2564,7 @@
       const title = inResults
         ? '<p class="result-detail-prompt">' + prompt + '</p>'
         : '<h2 id="currentQuestion">' + prompt + '</h2>';
-      return ['Toán', 'Hóa học', 'Lịch sử', 'Địa lí', 'GDKT&PL', 'Sinh học'].includes(activeExam.subject) ? title + context : context + title;
+      return ['Toán', 'Hóa học', 'Lịch sử', 'Địa lí', 'GDKT&PL', 'Sinh học', 'Vật lý'].includes(activeExam.subject) ? title + context : context + title;
     }
     function warnQuizExit(event) {
       event.preventDefault();
@@ -4101,8 +4099,8 @@
         weeklyUser: () => user && { id: user.id, named: !!user.nickname }, openAccount };
     })();
   </script>
-  <script src="weekly/roster.js"></script>
-  <script src="weekly/core.js?v=history04"></script>
+  <script src="weekly/roster.js?v=physics01"></script>
+  <script src="weekly/core.js?v=physics01"></script>
   <script src="weekly/challenge.js?v=history04"></script>
   <script src="matches/round.js"></script>
   <script src="matches/play.js?v=history04"></script>

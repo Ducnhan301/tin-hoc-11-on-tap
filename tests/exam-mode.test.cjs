@@ -9,12 +9,12 @@ const read = f=>readFileSync(file(f),'utf8');
 const bank = JSON.parse(JSON.stringify(require('../scripts/exam-mode.cjs')));
 const {exams,key} = require('../scripts/exam-keys.cjs')(read('index.html'),read);
 const sql = read('supabase/exam-mode.sql');
-test('Kiểm tra · giữ đủ 25 đề, tách lựa chọn khỏi khóa và lời giải',()=>{
+test('Kiểm tra · giữ đủ 26 đề, tách lựa chọn khỏi khóa và lời giải',()=>{
   execFileSync(process.execPath,[file('scripts/exam-mode.cjs')]);
-  assert.equal(bank.length,25);
-  assert.equal(new Set(bank.map(e=>e.subject)).size,8);
+  assert.equal(bank.length,26);
+  assert.equal(new Set(bank.map(e=>e.subject)).size,9);
   assert.equal(bank.find(e=>e.subject==='Sinh học').questions.length,104);
-  assert.equal(bank.flatMap(e=>e.questions).length,827);
+  assert.equal(bank.flatMap(e=>e.questions).length,849);
   for(const b of bank) {
     const source=exams.find(e=>e.id===b.id).questions.filter(q=>q.type!=='essay');
     assert.equal(b.questions.length,source.length);
@@ -63,4 +63,19 @@ test('Kiểm tra · ví dụ tính điểm độc lập và đối chiếu hằn
   assert.ok(sql.includes('array[0,10,25,50,100]'));
   assert.ok(sql.includes("q->>'type'='short' and b.subject='Toán' then 50 else 25"));
   assert.ok(sql.includes('round(10.0*earned/maximum,2)'));
+});
+
+test('Vật lý HK1 · mã 1113 giữ đúng ba phần và khóa trong Word, bỏ hai câu tự luận',()=>{
+  const exam = bank.find(b=>b.id==='vat-ly-hk1-01');
+  assert.equal(exam.subject,'Vật lý');
+  assert.equal(exam.semester,1);
+  assert.deepEqual(exam.questions.map(q=>q.type),[
+    ...Array(12).fill('mcq'), ...Array(2).fill('tf'), ...Array(8).fill('short')
+  ]);
+  assert.deepEqual(exam.answers.map(a=>a.correct),[
+    ...Array.from('BDDDDDCCADBB',letter=>String('ABCD'.indexOf(letter))),
+    '1111','1111',['0,04'],['50'],['48'],['3'],['1'],['500'],['30'],['500']
+  ]);
+  assert.ok(exam.answers.every(a=>a.solution));
+  assert.match(read('supabase/upload-exam.sql'),/course not in \([^)]*'Vật lý'/);
 });

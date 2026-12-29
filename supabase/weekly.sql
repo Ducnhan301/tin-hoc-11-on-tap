@@ -249,6 +249,14 @@ as $$
       ["sinh-hoc-hk1-01-097","s135/1"], ["sinh-hoc-hk1-01-098","s14/1"], ["sinh-hoc-hk1-01-099","s124/1"], ["sinh-hoc-hk1-01-100","s3/25"],
       ["sinh-hoc-hk1-01-101","s27/100"], ["sinh-hoc-hk1-01-102","s30/1"], ["sinh-hoc-hk1-01-103","s31/100"], ["sinh-hoc-hk1-01-104","s7/50"]
     ]$keys$::jsonb
+    when 'vat-ly' then $keys$[
+      ["vat-ly-hk1-01-001","m1"], ["vat-ly-hk1-01-002","m3"], ["vat-ly-hk1-01-003","m3"], ["vat-ly-hk1-01-004","m3"],
+      ["vat-ly-hk1-01-005","m3"], ["vat-ly-hk1-01-006","m3"], ["vat-ly-hk1-01-007","m2"], ["vat-ly-hk1-01-008","m2"],
+      ["vat-ly-hk1-01-009","m0"], ["vat-ly-hk1-01-010","m3"], ["vat-ly-hk1-01-011","m1"], ["vat-ly-hk1-01-012","m1"],
+      ["vat-ly-hk1-01-013","t1111"], ["vat-ly-hk1-01-014","t1111"], ["vat-ly-hk1-01-015","s1/25"], ["vat-ly-hk1-01-016","s50/1"],
+      ["vat-ly-hk1-01-017","s48/1"], ["vat-ly-hk1-01-018","s3/1"], ["vat-ly-hk1-01-019","s1/1"], ["vat-ly-hk1-01-020","s500/1"],
+      ["vat-ly-hk1-01-021","s30/1"], ["vat-ly-hk1-01-022","s500/1"]
+    ]$keys$::jsonb
     -- END V1 KEYS
     else null::jsonb end;
 $$;

@@ -1,6 +1,6 @@
 # Ôn tập 11 · Đường đua
 
-Web có 8 môn, 25 đề học kỳ 1 và hai cách chơi cùng bạn bè. Mở `index.html` để ôn dưới dạng khách. Dùng một máy chủ tĩnh trên localhost hoặc HTTPS để đăng nhập và chơi cùng nhau.
+Web có 9 môn, 26 đề học kỳ 1 và hai cách chơi cùng bạn bè. Mở `index.html` để ôn dưới dạng khách. Dùng một máy chủ tĩnh trên localhost hoặc HTTPS để đăng nhập và chơi cùng nhau.
 
 - **Ôn theo đề** — chọn môn, đề, phần ôn và tốc độ chuyển câu. Khi sai hoặc hết giờ, xem đáp án rồi bấm **Tiếp tục**. Màn kết quả cho phép mở lại từng câu hoặc lọc câu sai.
 - **[Thử thách tuần](weekly/README.md)** — mỗi môn có chung 20 câu, đổi lúc 0 giờ thứ Hai ở Việt Nam. Bảng hạng lấy lượt tốt nhất.

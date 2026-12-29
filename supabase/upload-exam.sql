@@ -58,7 +58,7 @@ begin
     if (p_input->'consent') is distinct from 'true'::jsonb
       or jsonb_typeof(p_input->'title') is distinct from 'string'
       or length(label_text) not between 1 and 100 or label_text !~ '[^[:space:]]'
-      or course is null or course not in ('Toán','Tin học','Lịch sử','Địa lí','GDKT&PL','Tiếng Anh','Sinh học','Hóa học','Khác')
+      or course is null or course not in ('Toán','Tin học','Lịch sử','Địa lí','GDKT&PL','Tiếng Anh','Sinh học','Hóa học','Vật lý','Khác')
       or jsonb_typeof(p_input->'items') is distinct from 'array' then raise exception 'word_invalid'; end if;
     if jsonb_array_length(p_input->'items') not between 1 and 200 then raise exception 'word_invalid'; end if;
     -- Cùng một người chỉ cấp một ô lưu tại một thời điểm. UNIQUE bảo vệ cả khi hai yêu cầu tới cùng lúc.

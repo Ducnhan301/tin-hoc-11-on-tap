@@ -22,7 +22,7 @@ test('Link chỉ có mã trận, không lưu mã đăng nhập, bộ câu hay đ
 });
 
 test('Mỗi đề giữ thứ tự câu, đáp án và phiên bản phương án. Tự luận vẫn có trong đề ôn', async () => {
-  assert.equal(exams.length,25);
+  assert.equal(exams.length,26);
   let counted=0, essays=0;
   for (const e of exams) {
     const list = round.automatic(e);
@@ -33,7 +33,7 @@ test('Mỗi đề giữ thứ tự câu, đáp án và phiên bản phương án
     counted += list.length;
     essays += e.questions.filter(q=>q.type==='essay').length;
   }
-  assert.equal(counted,827);
+  assert.equal(counted,849);
   assert.equal(essays,31);
   const list = round.automatic(exams[0]);
   const copy = structuredClone(list);
@@ -41,7 +41,7 @@ test('Mỗi đề giữ thứ tự câu, đáp án và phiên bản phương án
   assert.notEqual(await round.version(copy),await round.version(list));
 });
 
-test('Trận từ lượt tuần đọc đúng phiên bản ngân hàng của cả 8 môn', async () => {
+test('Trận từ lượt tuần đọc đúng phiên bản ngân hàng của cả 9 môn', async () => {
   const byId = new Map(exams.flatMap(e=>e.questions.map(q=>[q.id,q])));
   for (const [subject,ids] of Object.entries(roster)) {
     const list = ids.map(id=>byId.get(id));
