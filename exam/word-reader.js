@@ -1,3 +1,6 @@
+import {format,encodeWord} from './word-format.js';
+import {assemble,keyOf,shortNumber} from './word-keys.js';
+import {wordNodes} from './word-xml.js';
 // The document never leaves this browser. Only the reviewed question model can be saved.
 export const maxBytes = 2 * 1024 * 1024;
 export const maxQuestions = 200;
@@ -7,7 +10,6 @@ function reject(message) { throw new WordIssue(message); }
 const invalid = 'Tệp không phải tài liệu Word .docx hợp lệ hoặc đã bị hỏng. Hãy lưu lại bằng Word.';
 const wordNS = ['http://schemas.openxmlformats.org/wordprocessingml/2006/main','http://purl.oclc.org/ooxml/wordprocessingml/main'];
 const all = (node,name) => Array.from(node.getElementsByTagNameNS('*',name));
-const attr = (el,key) => el?.getAttributeNS(el.namespaceURI,key);
 
 async function readPackage(file) {
   const {ZipReader,BlobReader} = await import('../vendor/zipjs-2.30.0/index.min.js');
@@ -51,43 +53,14 @@ async function readPackage(file) {
     if(!wordNS.includes(ns)||doc.documentElement.localName!=='document'||all(doc,'body').length!==1) reject(invalid);
     const body=doc.getElementsByTagNameNS(ns,'body')[0];
     if(!body || body.getElementsByTagName('*').length>160000) reject('Tài liệu quá phức tạp. Hãy dùng tệp mẫu.');
-    const issues=new Set();
-    for(const name of entries.keys()){
-      if(/^word\/media\/.+/i.test(name)) issues.add('hình ảnh');
-      if(/^word\/(embeddings|charts|diagrams)\//i.test(name)) issues.add('đối tượng nhúng');
-      if(/^word\/(header|footer)\d*\.xml$/i.test(name)) {
-        const part=await xml(name,256*1024);
-        if(all(part,'t').some(t=>t.textContent.trim()) || all(part,'tbl').length || all(part,'drawing').length || all(part,'oMath').length) issues.add('nội dung đầu hoặc chân trang');
-      }
-    }
-    for(const el of body.getElementsByTagName('*')){
-      const tag=el.localName;
-      if(['drawing','pict','blip','imagedata','shape','txbxContent'].includes(tag)) issues.add('hình ảnh hoặc hộp văn bản');
-      if(tag==='tbl') issues.add('bảng');
-      if(['oMath','oMathPara','math','object','OLEObject','instrText','fldSimple'].includes(tag)) issues.add('công thức hoặc trường Word');
-      if(tag==='vertAlign' && ['superscript','subscript'].includes(attr(el,'val'))) issues.add('chỉ số trên hoặc dưới');
-      if(['ins','del','moveFrom','moveTo','altChunk','sym','footnoteReference','endnoteReference','numPr','vanish','sdt','AlternateContent'].includes(tag))
-        issues.add('đánh số tự động, chú thích hoặc nội dung đặc biệt');
-    }
-    if(issues.size) reject('Chưa hỗ trợ '+[...issues].join(', ')+'. Hãy chuyển sang văn bản thuần rồi chọn lại tệp.');
-    const lines=[];
-    let title='';
-    for(const p of body.children) {
-      if(p.localName==='sectPr') continue;
-      if(p.localName!=='p'||p.namespaceURI!==ns) reject('Hãy dùng các đoạn văn bản thường như trong mẫu.');
-      let line='';
-      for(const el of p.getElementsByTagName('*')){
-        if(el.namespaceURI!==ns) continue;
-        if(el.localName==='t') line+=el.textContent;
-        if(el.localName==='tab') line+=' ';
-        if(['br','cr'].includes(el.localName)) line+='\n';
-        if(el.localName==='noBreakHyphen') line+='‑';
-      }
-      if(!line.trim()) continue;
-      if(!title && !lines.length && attr(all(p,'pStyle')[0],'val')==='Title' && !/^Câu\s+\d/iu.test(line.trim()) && !line.includes('\n')) title=line.trim();
-      else lines.push(line);
-    }
-    return {title,blocks:splitQuestions(lines.join('\n'))};
+    const notices=[];
+    const parts=[...entries.keys()];
+    if(parts.some(name=>/^word\/header\d*\.xml$/i.test(name)))notices.push('Đã bỏ qua đầu trang.');
+    if(parts.some(name=>/^word\/footer\d*\.xml$/i.test(name)))notices.push('Đã bỏ qua chân trang.');
+    const numbering=entries.has('word/numbering.xml')?await xml('word/numbering.xml',2*1024*1024):null;
+    const styles=entries.has('word/styles.xml')?await xml('word/styles.xml',3*1024*1024):null;
+    try{return assemble(wordNodes(body,numbering?.documentElement,styles?.documentElement),notices);}
+    catch(e){reject(e.message);}
   } finally { await archive.close(); }
 }
 
@@ -124,45 +97,88 @@ export function splitQuestions(text) {
   return groups.map(lines=>lines.join('\n'));
 }
 
-export function parseQuestion(text,index) {
+// Resolve conflicting sources only after a deliberate choice in the editor.
+// Do not copy the key into the student-facing text.
+export function parseQuestion(text,index,context){
   const fail=error=>({error});
+  const ctx=typeof context?.meta==='object'?context:null;
+  const original=ctx?.meta[index];
+  const expected=original?.number??index+1;
   const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
-  const header=/^Câu\s+(\d+)\.\s*(.+)$/iu.exec(lines.shift()||'');
-  if(!header || header[1]!==String(index+1)) return fail('Bắt đầu bằng “Câu '+(index+1)+'. ” và nội dung câu hỏi.');
-  const prompt=header[2].trim();
-  if(!prompt||prompt.length>4000) return fail('Câu hỏi cần từ 1 đến 4.000 ký tự.');
-  if(lines.some(s=>/^Câu\s*\d/iu.test(s))) return fail('Mỗi ô chỉ chứa một câu. Hãy tách câu trong file Word.');
-  if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(text)) return fail('Có ký tự điều khiển. Hãy nhập lại bằng văn bản thường.');
+  const header=/^Câu\s+(\d+)\.\s*(.*)$/iu.exec(lines.shift()||'');
+  if(!header||header[1]!==String(expected))return fail('Bắt đầu bằng “Câu '+expected+'. ” và nội dung câu hỏi.');
+  if(lines.some(s=>/^Câu\s*\d/iu.test(s)))return fail('Mỗi ô chỉ chứa một câu. Hãy tách câu trong file Word.');
+  if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(text))return fail('Có ký tự điều khiển. Hãy nhập lại bằng văn bản thường.');
+  const rows=ctx?.records.filter(r=>r.target===index)||[];
+  const pieces=[original?.solution,...rows.map(r=>r.explanation?r.value:r.solution)].filter(Boolean);
+  const inlineSolution=lines.findIndex(s=>/^Giải thích\s*:/iu.test(s));
+  if(inlineSolution>=0){
+    const rest=lines.splice(inlineSolution).join('\n').replace(/^Giải thích\s*:/iu,'').trim();
+    if(!rest || !ctx&&rest.includes('\n'))return fail('Kiểm tra dòng giải thích ở cuối câu.');
+    pieces.unshift(rest);
+  }
+  const keyRows=rows.filter(r=>!r.explanation);
+  const split=lines.findIndex(s=>/^(?:\*?\s*[A-D]\.|[a-d]\)|Đáp án\s*:)/iu.test(s));
+  const prompt=[header[2],...lines.splice(0,split<0?lines.length:split)].join('\n').trim();
   const item={prompt};
-  if(/^Giải thích\s*:/iu.test(lines.at(-1)||'')){
-    item.solution=lines.pop().replace(/^Giải thích\s*:/iu,'').trim();
-    if(!item.solution||item.solution.length>4000) return fail('Nhập lời giải từ 1 đến 4.000 ký tự hoặc bỏ dòng giải thích.');
-  }
-  if(/^Đáp án\s*:/iu.test(lines[0]||'')){
-    if(lines.length!==1) return fail('Câu ngắn chỉ có một dòng “Đáp án” và có thể thêm một dòng “Giải thích”.');
-    const answer=lines[0].split(':').slice(1).join(':').trim();
-    if(answer.length>64 || !/^[+\-−]?\d+(?:[.,]\d+|\/\d+)?$/.test(answer) || /\/0+$/.test(answer))
-      return fail('Nhập một số, ví dụ 2,5 hoặc 1/2. Mẫu số phải khác 0.');
-    return {item:{...item,type:'short',correct:[answer]}};
-  }
-  if(!lines.length) return fail('Thiếu phương án A–D, bốn ý a)–d) hoặc dòng “Đáp án”.');
-  const tf=/^[a-d]\)/.test(lines[0]);
-  if(lines.length!==4) return fail('Cần đúng bốn dòng '+(tf?'a)–d)':'A.–D.')+'. Kiểm tra phương án bị thiếu hoặc dòng thừa.');
-  let key='';
-  const parts=[];
-  for(const [i,line] of lines.entries()){
-    const match=tf ? /^([a-d])\)\s*\[(Đ|S)\]\s*(.+)$/u.exec(line) : /^(\*?)\s*([A-D])\.\s*(.+)$/.exec(line);
-    if(tf){
-      if(!match||match[1]!=='abcd'[i]) return fail('Ý '+ 'abcd'[i]+') cần ghi [Đ] hoặc [S] trước nội dung, theo thứ tự a)–d).');
-      key+=match[2]==='Đ'?'1':'0';
-    }else{
-      if(!match||match[2]!=='ABCD'[i]) return fail('Kiểm tra dòng '+'ABCD'[i]+'. Ghi A. đến D. theo thứ tự, mỗi phương án một dòng.');
-      if(match[1]) key+=i;
+  if(pieces.length)item.solution=pieces.join('\n');
+  const valid=(value,max)=>value.trim() && encodeWord(value).length<=max && format(value)!==null;
+  if(!valid(prompt,4000))return fail('Kiểm tra nội dung, cặp thẻ và giới hạn 4.000 ký tự của câu hỏi.');
+  if(item.solution&&!valid(item.solution,4000))return fail('Kiểm tra các thẻ trong lời giải và giới hạn 4.000 ký tự.');
+  const candidates=[];
+  const add=(source,value)=>candidates.push({source,value,parsed:keyOf(value)});
+  if(!lines.length||/^Đáp án\s*:/iu.test(lines[0])){
+    item.type='short';
+    if(lines.length>1)return fail('Câu ngắn chỉ có một dòng “Đáp án”.');
+    if(lines.length){
+      const raw=lines[0].replace(/^Đáp án\s*:/iu,'').trim();
+      if(!shortNumber(raw))return fail('Nhập một số, ví dụ 2,5 hoặc 1/2. Mẫu số phải khác 0.');
+      add('Trong câu',raw);
     }
-    const value=match[3].trim();
-    if(!value||value.length>1500||/^\*/.test(value)) return fail('Mỗi ý cần 1–1.500 ký tự. Dấu * phải đứng trước chữ cái của phương án đúng.');
-    parts.push(value);
+  }else{
+    const tf=/^[a-d]\)/.test(lines[0]);
+    item.type=tf?'tf':'mcq';
+    const parts=[],bits=[];
+    for(const line of lines){
+      const m=tf?/^([a-d])\)\s*(?:\[(Đ|S)\]\s*)?(.*)$/u.exec(line):/^(\*?)\s*([A-D])\.\s*(.*)$/.exec(line);
+      if(!m&&line.startsWith('<table>')&&parts.length){parts[parts.length-1]+='\n'+line;continue;}
+      if(!m || parts.length===4 || (tf?m[1]:m[2])!==(tf?'abcd':'ABCD')[parts.length])
+        return fail('Kiểm tra thứ tự '+(tf?'a)–d)':'A.–D.')+' và các dòng thừa.');
+      const value=m[3].trim();
+      if(!value||/^\*/.test(value))return fail('Ý bị trống hoặc dấu * đặt sai chỗ.');
+      if(tf)bits.push(m[2]||'');
+      else if(m[1])add('Dấu *',m[2]);
+      parts.push(value);
+    }
+    if(parts.length!==4)return fail('Cần đủ bốn dòng '+(tf?'a)–d).':'A.–D.'));
+    if(parts.some(v=>!valid(v,1500)))return fail('Kiểm tra cặp thẻ và giới hạn 1.500 ký tự của từng ý.');
+    if(tf&&bits.some(Boolean)){
+      if(!bits.every(Boolean))return fail('Ghi đủ [Đ] hoặc [S] cho cả bốn ý, hoặc dùng bảng đáp án.');
+      add('Trong câu',bits.join(' '));
+    }
+    item[tf?'statements':'options']=parts;
   }
-  if(!tf && key.length!==1) return fail(key?'Có nhiều đáp án đúng. Chỉ đánh * trước một phương án.':'Chưa đánh dấu đáp án đúng. Ví dụ *B. Nội dung đáp án.');
-  return {item:{...item,type:tf?'tf':'mcq',[tf?'statements':'options']:parts,correct:key}};
+  const inline=candidates.length;
+  keyRows.forEach((r,i)=>add('Bảng đáp án'+(keyRows.length>1?' '+(i+1):''),r.value));
+  const compatible=c=>c.parsed?.type===item.type;
+  const unique=new Set(candidates.filter(compatible).map(c=>String(c.parsed.correct)));
+  let error='';
+  if(inline>1||keyRows.length>1)error='Trùng đáp án. Hãy chọn lại một đáp án.';
+  else if(candidates.some(c=>!c.value))error='Thiếu đáp án trong bảng. Hãy bổ sung hoặc chọn đáp án.';
+  else if(candidates.some(c=>!compatible(c)))error='Đáp án sai dạng. Hãy chọn lại.';
+  else if(unique.size>1)error='Đáp án trong câu khác bảng. Hãy chọn đáp án cần dùng.';
+  else if(!unique.size||ctx?.hasKey&&!keyRows.length)error='Thiếu đáp án'+(ctx?.hasKey?' trong bảng':'')+'. Hãy bổ sung hoặc chọn đáp án.';
+  const claims=[...(original?.claims||[]),...rows.map(r=>r.claim).filter(Boolean)];
+  if(claims.some(letter=>item.type!=='mcq'||!unique.has(String('ABCD'.indexOf(letter.toUpperCase())))))
+    error='Đáp án trong lời giải khác bảng. Hãy kiểm tra lại.';
+  if(original?.choice){
+    const selected=keyOf(original.choice);
+    if(selected?.type===item.type){
+      item.correct=selected.correct;
+      return {item,candidates,manual:true};
+    }
+  }
+  if(error)return {item,error,candidates,needsChoice:true};
+  item.correct=candidates[0].parsed.correct;
+  return {item,candidates};
 }

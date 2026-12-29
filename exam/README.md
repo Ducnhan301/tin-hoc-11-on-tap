@@ -32,10 +32,10 @@ Trang riêng ở đường dẫn exam/. Nút **Tạo đề kiểm tra** nằm tr
 
 ## Đề riêng từ Word
 
-Trong **Tạo đề kiểm tra**, đăng nhập, chọn **Từ file Word** và tải [file mẫu](de-mau.docx). Sau khi đồng ý điều khoản, chọn hoặc kéo một file .docx tối đa 2 MB vào trang. Trình duyệt đọc file bằng bản zip.js 2.30.0 trong vendor/. Tệp gốc và tên tệp không được gửi đi. Bản đang sửa chỉ nằm trong bộ nhớ của trang.
+Trong **Tạo đề kiểm tra**, đăng nhập, chọn **Từ file Word** và tải [mẫu đánh dấu ngay trong câu](de-mau.docx) hoặc [mẫu bảng đáp án cuối đề](de-mau-bang-dap-an.docx). Sau khi đồng ý điều khoản, chọn hoặc kéo một file .docx tối đa 2 MB vào trang. Trình duyệt đọc file bằng bản zip.js 2.30.0 trong vendor/. Tệp gốc và tên tệp không được gửi đi. Bản đang sửa chỉ nằm trong bộ nhớ của trang.
 
 - Có thể dùng một đoạn đầu kiểu **Title** của Word để đặt tên đề. Nếu bỏ qua, nhập tên lúc xem trước. Chọn môn trước khi lưu.
-- Gõ số câu liên tục từ 1. Mỗi câu hỏi, phương án, ý, đáp án ngắn và lời giải nằm trên dòng riêng. Không dùng danh sách đánh số tự động. Word tự xuống dòng theo chiều rộng trang vẫn được.
+- Gõ **Câu 1.** hoặc dùng danh sách đánh số tự động của Word. Đặt từng câu hỏi, phương án và ý trên dòng riêng. Có thể dùng phím Tab để tách các phương án trên cùng một dòng. Khi đánh số lại, ghi PHẦN I, PHẦN II, PHẦN III ở cả đề và đáp án.
 - Đánh dấu đúng một phương án trắc nghiệm bằng dấu * trước chữ cái. Với đúng/sai, ghi [Đ] hoặc [S] cho từng ý. Với câu ngắn, ghi một số nguyên, thập phân hoặc phân số. Có thể thêm một dòng giải thích ở cuối mỗi câu.
 
 ```text
@@ -56,7 +56,26 @@ Câu 3. Nửa giờ bằng bao nhiêu phút?
 Giải thích: Một giờ có 60 phút.
 ```
 
-Bản này nhận văn bản thuần. Cần bỏ hình, bảng, công thức Word, trường tự động và các đối tượng đặc biệt trước khi nhập. Nội dung thẻ HTML được hiển thị như chữ. Chọn từng số câu để sửa trực tiếp. Mỗi đề tối đa 200 câu. Tên đề tối đa 100 ký tự, mỗi câu hỏi hoặc lời giải tối đa 4.000 ký tự, mỗi ý 1.500 ký tự, đáp số tối đa 64 ký tự.
+### Dùng bảng đáp án
+
+Cuối file, đặt **ĐÁP ÁN** hoặc **BẢNG ĐÁP ÁN** trên một dòng riêng. Có thể dùng bảng ngang với dòng Câu và dòng Đáp án, bảng dọc với cột Câu và cột Đáp án, hoặc các dòng như dưới đây.
+
+```text
+ĐÁP ÁN
+1A 2C 3.D
+61: Đ S Đ S
+66: 2,5
+```
+
+Nếu mỗi phần bắt đầu lại từ câu 1, lặp tiêu đề phần ngay trên nhóm đáp án tương ứng hoặc thêm cột **Phần** như file mẫu. Mỗi đáp án ghép theo số câu trong phần đó. Khi chưa rõ phần, chọn nơi ghép cho từng dòng. Hãy kiểm tra mọi dòng thừa trước khi xác nhận bỏ. Câu thiếu, trùng hoặc có đáp án mâu thuẫn sẽ được tô đỏ. Chọn đáp án và bấm **Xác nhận đáp án** để sửa. Có thể thay đổi đáp án ở từng câu trong bản xem trước.
+
+### Xem trước và lưu
+
+Trang báo khi bỏ qua đầu hoặc chân trang. Chỉ số trên, chỉ số dưới và bảng trong câu hỏi được giữ lại. Cuộn ngang bên trong bảng rộng. Bảng có ô gộp trong câu hỏi được tách ô và có thông báo. Tách ô gộp trong bảng đáp án bằng Word trước khi tải lên. Hình ảnh, công thức Word, bảng lồng và trường nhúng sẽ chặn nhập file, kèm vị trí cần sửa. Phần có tiêu đề **PHẦN IV. TỰ LUẬN** chỉ hiển thị để kiểm tra và cần xác nhận loại khỏi bản lưu.
+
+Chữ trong file được xử lý như văn bản. Khi sửa trong ô nội dung, giữ cặp thẻ `sub`, `sup`, `table`, `tr`, `td`, `th` không thuộc tính. Bản xem trước, phần ôn riêng và link cùng dùng một bộ hiển thị. Đề văn bản thuần đã lưu vẫn hiện như cũ. Tính năng này dùng các trường văn bản sẵn có, không cần chạy lại SQL.
+
+Chọn từng số câu để sửa trực tiếp. Mỗi đề tối đa 200 câu. Tên đề tối đa 100 ký tự, mỗi câu hỏi hoặc lời giải tối đa 4.000 ký tự, mỗi ý 1.500 ký tự, đáp số tối đa 64 ký tự.
 
 Trong **Đề của tôi**, chọn **Ôn riêng** để làm thử không giới hạn thời gian và chấm bằng hàm của chế độ kiểm tra. Kết quả chỉ hiển thị trong lần ôn. **Tạo link** dùng lại thời hạn, bảo vệ lượt thi, chấm điểm và thời điểm mở lời giải của chế độ kiểm tra. **Xóa** chỉ xóa bản trong thư viện. Để ngừng nhận bài, cần đóng các link đã tạo. Bài nộp và bản đề gắn với từng link vẫn được giữ.
 

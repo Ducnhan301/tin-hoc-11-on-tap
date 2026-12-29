@@ -41,7 +41,7 @@ test('Word · khóa phiên bản, hiển thị văn bản thuần, tệp mẫu �
   assert.ok(fs.existsSync(path.resolve(__dirname,'../vendor/zipjs-2.30.0/LICENSE')));
   assert.equal(read('exam/de-mau.docx').slice(0,2),'PK');
   assert.match(read('.github/workflows/deploy-pages.yml'),/cp exam\/\{upload.js,word-reader.js,upload.css,de-mau.docx\}/);
-  assert.match(read('exam/exam.js'),/q\.plain===true\?esc\(text\):rich\(text\)/);
+  assert.match(read('exam/exam.js'),/q\.plain===true\?displayWord\(text\):rich\(text\)/);
   assert.doesNotMatch(read('exam/word-reader.js'),/innerHTML|fetch\(|localStorage|XMLHttpRequest/);
 });
 test('Word · rà cấu trúc riêng tư, giới hạn và hàm chấm trong SQL bằng văn bản',()=>{

@@ -36,7 +36,6 @@
 #help .guide h2{display:none}
 #preview{gap:.6rem}
 #preview .choice-line{display:flex;gap:.75rem;padding:.7rem .9rem;border-radius:.65rem;background:var(--bg)}
-#preview .choice-line span{flex:1}
 #preview .correct{font-weight:700;color:var(--good);border:1px solid var(--good);padding:.7rem .9rem;border-radius:.65rem}
 #preview .hint{padding:.4rem .1rem}
 .paper-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;border:1px solid var(--edge);padding:1rem;border-radius:1rem}
@@ -64,4 +63,37 @@
   #inspect{scroll-margin:.6rem}
   .timerbar:has(#exitPractice) button{font-size:.8rem;padding:.4rem}
   .timerbar:has(#exitPractice) .clock{font-size:1.25rem}
+}
+.samples{display:grid;grid-template-columns:1fr 1.25fr;gap:.5rem}
+.samples .btn{padding:.55rem .28rem}
+#fileError{white-space:pre-line}
+#importInfo{gap:.55rem}
+.notice-word,.review-copy,.exceptions{background:var(--bg);border-radius:.75rem;padding:.75rem 1rem;font-size:.9rem}
+.review-copy{max-height:18rem;overflow:auto}
+.exceptions{border:2px solid var(--red);color:var(--red)}
+.exceptions.resolved,.exceptions .resolved{border-color:var(--good);color:var(--good)}
+.exceptions summary{color:inherit}
+.exceptions .review-copy,.exceptions select,.exceptions input{color:var(--ink)}
+.exceptions .consent{margin-top:.6rem}
+#preview .choice-line>.copy{flex:1}
+#preview .choice-line>b{flex:none}
+#preview .choice-line{align-items:baseline}
+.word-table{display:block;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;margin:.75rem 0;background:var(--paper);color:var(--ink);font-weight:500;white-space:pre-line}
+.word-table table{width:100%;border-collapse:collapse;font-size:.94rem}
+.word-table :is(th,td){white-space:pre-line;min-width:5.5rem;padding:.6rem;vertical-align:top;overflow-wrap:anywhere}
+.word-table tr:first-child{background:var(--tint);font-weight:700}
+.word-table:focus-visible{outline-offset:-3px}
+.copy sub,.copy sup{font-size:.78em;line-height:0}
+#inspect #number{font-size:1.55rem}
+#keyDecision{gap:.55rem}
+#keyDecision.resolved{background:var(--tint);border:0;padding:0 .75rem;color:var(--blue)}
+#keyDecision.resolved:has([aria-expanded=true]){padding-bottom:.8rem}
+#editKey{justify-content:flex-start;text-align:left;color:inherit}
+#keyDecision label,.match-key{display:grid;gap:.35rem}
+#keyDecision span{white-space:pre-wrap}
+#keyDecision input,#keyDecision select,.match-key select{font-size:1rem}
+#formatHelp{margin-top:-.4rem}
+@media(max-width:48rem){
+  .samples .btn{font-size:.82rem}
+  #preview .choice-line{gap:.45rem;padding:.65rem}
 }

@@ -1,3 +1,4 @@
+import {displayWord} from './word-format.js';
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -16,7 +17,7 @@
   const listen = (id,fn) => { if($(id)) $(id).onclick=fn; };
   const validId = id => /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id);
   const base = new URL('./',location.href).href;
-  const questionText=(q,text)=>q.plain===true?esc(text):rich(text);
+  const questionText=(q,text)=>q.plain===true?displayWord(text):rich(text);
   const link = id => base+'?id='+encodeURIComponent(id);
   const returnKey='on-tap-11.exam.return';
   const errors={
@@ -293,7 +294,7 @@
   }
   function stem(q){
     const prompt=q.plain===true?q.prompt:q.prompt.replace(/^\s*(?:<b>)?(?:Câu|Question)\s+\d+[.:](?:<\/b>)?\s*/iu,'');
-    const title='<p class="stem copy">'+questionText(q,prompt)+'</p>';
+    const title='<div class="stem copy">'+questionText(q,prompt)+'</div>';
     const blocks=context(q);
     return ['Tiếng Anh','Tin học'].includes(room.subject)?blocks+title:title+blocks;
   }
@@ -369,9 +370,9 @@
     const header='<div class="spread"><span class="chip">'+typeName[q.type]+'</span>'+btn('mark','Đánh dấu')+'</div><h2>Câu '+(index+1)+' / '+room.count+'</h2>';
     let html='';
     if(q.type==='mcq'){
-      html=q.options.map((o,k)=>'<button class="pick" data-choice="'+k+'"><strong>'+'ABCD'[k]+'</strong><span class="copy">'+questionText(q,o)+'</span></button>').join('');
+      html=q.options.map((o,k)=>'<button class="pick" data-choice="'+k+'"><strong>'+'ABCD'[k]+'</strong><div class="copy">'+questionText(q,o)+'</div></button>').join('');
     }else if(q.type==='tf'){
-      html=q.statements.map((s,k)=>'<div class="tf"><p class="copy"><b>'+'abcd'[k]+')</b> '+questionText(q,s)+'</p><div class="row" role="group" aria-label="Ý '+'abcd'[k]+'">'+
+      html=q.statements.map((s,k)=>'<div class="tf"><div class="copy"><b>'+'abcd'[k]+')</b> '+questionText(q,s)+'</div><div class="row" role="group" aria-label="Ý '+'abcd'[k]+'">'+
         '<button data-part="'+k+'" data-choice="1">Đúng</button><button data-part="'+k+'" data-choice="0">Sai</button></div></div>').join('');
     }else{
       const hint=q.formula?'Nhập công thức. Dùng dấu chấm để nối các phần.':q.requireReduced?'Nhập phân số tối giản dạng a/b.':

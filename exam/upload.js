@@ -1,3 +1,5 @@
+import {format,encodeItem} from './word-format.js';
+import {reviewImport,reviewChoice} from './word-review.js';
 import {readWord,parseQuestion,types} from './word-reader.js';
 
 const $=id=>document.getElementById(id);
@@ -29,18 +31,24 @@ export async function mount(ctx){
     '<div class="drop" id="drop">'+fileIcon+'<strong id="dropText">Kéo tệp vào đây</strong><small>1 file .docx · Tối đa 2 MB · 200 câu</small>'+
     '<input id="docx" type="file" accept=".docx" hidden disabled><button type="button" class="primary" id="choose" disabled>Chọn file Word</button></div>'+
     '<p role="alert" id="fileError" class="error" hidden></p>'+
-    '<p class="hint">Chưa nhận hình, bảng, công thức Word và danh sách đánh số tự động. Vui lòng gõ trực tiếp số câu và chữ cái.</p></section>'+
-    '<aside class="panel stack guide"><h2>Cách soạn đề</h2><p>Mỗi câu bắt đầu bằng <b>Câu 1.</b> và đánh số liên tiếp. Mỗi ý viết trên một dòng.</p>'+
-    '<div><h3>01 &nbsp; Trắc nghiệm</h3>Viết đủ A. đến D. và đặt dấu * trước một đáp án đúng.<code>*B. Hà Nội</code></div>'+
-    '<div><h3>02 &nbsp; Đúng / Sai</h3>Ghi [Đ] hoặc [S] ở cả bốn ý a) đến d).<code>a) [Đ] Số 2 là số chẵn.<br>b) [S] Số 3 là số chẵn.</code></div>'+
+    '<p class="hint">Nhận bảng, chỉ số và đánh số tự động. Bỏ qua đầu và chân trang. Chưa nhận hình hoặc công thức Word.</p></section>'+
+    '<aside class="panel stack guide"><h2>Cách soạn đề</h2><p>Mỗi câu bắt đầu bằng <b>Câu 1.</b> hoặc số tự động. Nếu đánh số lại, hãy ghi cùng tên phần ở đề và ở đáp án.</p>'+
+    '<div><h3>01 &nbsp; Trắc nghiệm</h3>Viết đủ A. đến D. Dùng * hoặc bảng đáp án cuối file.<code>*B. Hà Nội</code></div>'+
+    '<div><h3>02 &nbsp; Đúng / Sai</h3>Khi không có bảng đáp án, ghi [Đ] hoặc [S] ở cả bốn ý a) đến d).<code>a) [Đ] Số 2 là số chẵn.<br>b) [S] Số 3 là số chẵn.</code></div>'+
     '<div><h3>03 &nbsp; Trả lời ngắn</h3>Ghi một số nguyên, số thập phân hoặc phân số.<code>Đáp án: 2,5</code></div>'+
+    '<div><h3>04 &nbsp; Đáp án cuối file</h3>Đặt tiêu đề ĐÁP ÁN rồi ghi bảng ngang, bảng dọc hoặc từng dòng.<code>1A 2C<br>61: Đ S Đ S<br>66: 2,5</code></div>'+
     '<p class="hint">Có thể thêm một dòng <b>Giải thích:</b> cuối mỗi câu.</p></aside></div>';
   const zone=$('drop'), input=$('docx'), pick=$('choose'), consent=$('terms'), error=$('fileError');
   const guide=pane.querySelector('.guide');
   const download=document.createElement('a');
   download.href='de-mau.docx'; download.download='de-mau.docx';download.className='btn sample';
-  download.textContent='↓  Tải file mẫu Word';
-  pane.querySelector('.word-start section').insertBefore(download,consent.parentElement);
+  const samples=document.createElement('div');
+  samples.className='samples';
+  const second=download.cloneNode();
+  second.href=second.download='de-mau-bang-dap-an.docx';
+  download.textContent='↓ Mẫu dấu *';second.textContent='↓ Mẫu bảng đáp án';
+  samples.append(download,second);
+  pane.querySelector('.word-start section').insertBefore(samples,consent.parentElement);
   let reading=false;
   function controls(){
     pick.disabled=input.disabled=reading||!consent.checked;
@@ -79,25 +87,28 @@ export async function mount(ctx){
   }
 }
 
-function editor(ctx,{blocks,title},guide){
+function editor(ctx,doc,guide){
+  const {blocks,title,meta}=doc;
   const {pane,subjects,esc,show,ask,toast,rpc,active,setGuard}=ctx;
   pane.innerHTML='<section class="panel stack edit-head"><div class="spread"><h2>Xem trước đề</h2><button class="link" id="replaceFile">Đổi file</button></div>'+
     '<div class="meta-grid"><label>Tên đề<input id="docTitle" placeholder="Nhập tên đề" required maxlength="100"></label>'+
     '<label>Môn học<select id="docSubject" required><option value="">Chọn môn</option></select></label></div>'+
-    '<p id="titleError" class="hint" role="status"></p></section>'+
+    '<p id="titleError" class="hint" role="status"></p><div id="importInfo" class="stack"></div></section>'+
     '<div class="edit-grid"><aside class="panel stack scan"><div class="spread"><h2>Phiếu câu hỏi</h2><span class="chip" id="total"></span></div>'+
     '<button id="findIssue" class="error" hidden></button><div class="navgrid" id="docNav"></div>'+
     '<small>Chọn số để xem và sửa câu. Dấu ! chỉ câu cần sửa.</small><button id="store" class="primary" disabled>Lưu vào Đề của tôi</button>'+
     '<p role="alert" class="error" hidden id="storeIssue"></p></aside>'+
     '<section id="inspect" class="panel stack" tabindex="-1"><div class="spread"><h2 id="number"></h2><span id="kind" class="chip"></span></div>'+
-    '<p id="lineIssue" role="alert" class="error" hidden></p><div id="preview" class="stack"></div>'+
-    '<label for="source">Sửa nội dung và đáp án</label><textarea id="source" spellcheck="false" rows="7" aria-describedby="lineIssue"></textarea>'+
+    '<p id="lineIssue" role="alert" class="error" hidden></p><div id="keyDecision" class="exceptions stack" hidden></div><div id="preview" class="stack"></div>'+
+    '<label for="source">Sửa nội dung câu hỏi</label><textarea id="source" spellcheck="false" rows="7" aria-describedby="lineIssue"></textarea>'+
+    '<small id="formatHelp" hidden>Giữ nguyên các cặp thẻ khi sửa chỉ số hoặc bảng. Nếu sửa câu, hãy kiểm tra lại đáp án.</small>'+
     '<details id="help"><summary>Xem quy tắc soạn đề</summary></details>'+
     '<div class="pair"><button id="before">Câu trước</button><button id="after">Câu sau</button></div></section></div>';
   $('help').append(guide);
   $('docTitle').value=title;
   for(const subject of [...subjects,'Khác']) $('docSubject').add(new Option(subject,subject));
-  const checks=blocks.map(parseQuestion);
+  const check=i=>parseQuestion(blocks[i],i,doc);
+  const checks=blocks.map((_,i)=>check(i));
   let current=0,busy=false;
   window.scrollTo({top:0,behavior:'instant'});
   const uploadOnly=()=>active()&&$('docNav');
@@ -117,36 +128,45 @@ function editor(ctx,{blocks,title},guide){
     $('docNav').append(key);
     return key;
   });
+  const pending=reviewImport(doc,()=>{
+    checks.forEach((_,i)=>{checks[i]=check(i);keyState(i);});
+    preview();
+  });
   function validate(){
     const count=checks.filter(c=>c.error).length;
     const title=$('docTitle').value.trim();
     const missing=!title||title.length>100||!$('docSubject').value;
     $('findIssue').hidden=!count;
     $('findIssue').textContent='!  '+count+' câu cần sửa · Xem lỗi';
-    $('titleError').textContent=missing?'Nhập tên đề (tối đa 100 ký tự) và chọn môn để lưu.':$('docSubject').value==='Toán'?'Câu trả lời ngắn môn Toán tính 0,5 điểm trước khi quy về thang 10.':'Câu trả lời ngắn tính 0,25 điểm trước khi quy về thang 10.';
-    $('store').disabled=busy||!!count||missing;
+    $('titleError').textContent=missing?'Nhập tên đề và chọn môn để lưu. Nếu thiếu môn, chọn Khác và ghi môn vào tên đề.':$('docSubject').value==='Toán'?'Câu trả lời ngắn môn Toán tính 0,5 điểm trước khi quy về thang 10.':'Câu trả lời ngắn tính 0,25 điểm trước khi quy về thang 10.';
+    $('store').disabled=busy||!!count||missing||!!pending();
   }
   function keyState(i){
     const key=keys[i],bad=!!checks[i].error;
     key.textContent=(i+1)+(bad?'!':'');
     key.classList.toggle('bad',bad);
-    key.setAttribute('aria-label','Câu '+(i+1)+(bad?', cần sửa':''));
+    key.title=meta[i].label;
+    key.setAttribute('aria-label',meta[i].label+(bad?', cần sửa':''));
     key.setAttribute('aria-current',String(i===current));
   }
   function preview(){
     const {item,error}=checks[current];
     $('lineIssue').hidden=!error;$('lineIssue').textContent=error||'';
     $('source').setAttribute('aria-invalid',String(!!error));
+    $('formatHelp').hidden=!/<(?:table|sub|sup)>/.test(blocks[current]);
     $('kind').textContent=error?'Cần sửa':types[item.type];
     $('inspect').classList.toggle('invalid',!!error);
-    $('preview').hidden=!!error;
+    reviewChoice(checks[current],value=>{
+      meta[current].choice=value;checks[current]=check(current);preview();$('editKey')?.focus();
+    });
+    $('preview').hidden=!item;
     $('preview').replaceChildren();
     if(item){
-      let html='<p class="stem copy">'+esc(item.prompt)+'</p>';
-      if(item.options) html+=item.options.map((v,i)=>'<div class="choice-line'+(item.correct===String(i)?' correct':'')+'"><b>'+'ABCD'[i]+'.</b><span>'+esc(v)+'</span>'+(item.correct===String(i)?'<b>Đúng</b>':'')+'</div>').join('');
-      if(item.statements) html+=item.statements.map((v,i)=>'<div class="choice-line"><b>'+'abcd'[i]+')</b><span>'+esc(v)+'</span><b>'+(item.correct[i]==='1'?'Đúng':'Sai')+'</b></div>').join('');
-      if(item.type==='short') html+='<p class="correct">Đáp án · '+esc(item.correct[0])+'</p>';
-      if(item.solution) html+='<p class="hint">Giải thích · '+esc(item.solution)+'</p>';
+      let html='<div class="stem copy">'+format(item.prompt)+'</div>';
+      if(item.options) html+=item.options.map((v,i)=>'<div class="choice-line'+(item.correct===String(i)?' correct':'')+'"><b>'+'ABCD'[i]+'.</b><div class="copy">'+format(v)+'</div>'+(item.correct===String(i)?'<b>Đúng</b>':'')+'</div>').join('');
+      if(item.statements) html+=item.statements.map((v,i)=>'<div class="choice-line"><b>'+'abcd'[i]+')</b><div class="copy">'+format(v)+'</div><b>'+(item.correct?(item.correct[i]==='1'?'Đúng':'Sai'):'?')+'</b></div>').join('');
+      if(item.type==='short'&&item.correct) html+='<p class="correct">Đáp án · '+esc(item.correct[0])+'</p>';
+      if(item.solution) html+='<div class="hint copy">Giải thích · '+format(item.solution)+'</div>';
       $('preview').innerHTML=html;
     }
     keyState(current);
@@ -157,7 +177,7 @@ function editor(ctx,{blocks,title},guide){
     keys[current].setAttribute('aria-current','false');current=i;
     const nav=$('docNav'),cell=keys[i],y=cell.getBoundingClientRect().top-nav.getBoundingClientRect().top;
     if(y<0||y+cell.offsetHeight>nav.clientHeight)nav.scrollTop+=y-nav.clientHeight/2;
-    $('number').textContent='Câu '+(i+1)+' / '+blocks.length;
+    $('number').textContent=meta[i].part?meta[i].label:meta[i].label+' / '+blocks.length;
     $('source').value=blocks[i];
     $('before').disabled=i===0;
     $('after').textContent=i===blocks.length-1?'Kiểm tra lại':'Câu sau →';
@@ -173,7 +193,15 @@ function editor(ctx,{blocks,title},guide){
   $('source').oninput=()=>{
     const top=$('source').getBoundingClientRect().top;
     blocks[current]=$('source').value;
-    checks[current]=parseQuestion(blocks[current],current);
+    const previous=meta[current].choice,old=checks[current];
+    delete meta[current].choice;
+    checks[current]=check(current);
+    const updated=checks[current];
+    // A spelling edit must not restore a key the author already corrected.
+    if(previous&&updated.item?.type===old.item.type&&JSON.stringify(old.candidates)===JSON.stringify(updated.candidates)){
+      meta[current].choice=previous;
+      checks[current]=check(current);
+    }
     preview();
     const shift=$('source').getBoundingClientRect().top-top;
     if(shift) window.scrollBy({top:shift,behavior:'instant'});
@@ -183,7 +211,7 @@ function editor(ctx,{blocks,title},guide){
   select(Math.max(0,checks.findIndex(c=>c.error)),false);
   $('store').onclick=async()=>{
     validate();if($('store').disabled)return;
-    const payload={title:$('docTitle').value.trim(),subject:$('docSubject').value,consent:true,items:checks.map(c=>c.item)};
+    const payload={title:$('docTitle').value.trim(),subject:$('docSubject').value,consent:true,items:checks.map(c=>encodeItem(c.item))};
     busy=true;validate();pane.inert=true;$('store').textContent='Đang lưu…';$('storeIssue').hidden=true;
     try{
       const saved=await rpc('save',payload);
