@@ -1251,3 +1251,919 @@ window.examData.push({
     }
   ]
 });
+window.examData.push({
+  "id": "tieng-anh-hk1-02",
+  "subject": "Tiếng Anh",
+  "semester": 1,
+  "title": "Đề 2",
+  "updatedAt": "2026-12-30",
+  "questions": [
+    {
+      "type": "mcq",
+      "topic": "PHẦN I. SẮP XẾP CÂU THÀNH ĐOẠN VĂN",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful text in each of the following questions.</b></i>"
+        }
+      ],
+      "prompt": "<b>Question 1.</b>\na. In addition, getting enough sleep helps the body recover and improves concentration during the day.\nb. Maintaining a healthy lifestyle is essential for people who want to live a long and happy life.\nc. Finally, people should avoid harmful habits such as smoking, drinking too much alcohol, and eating excessive fast food.\nd. First, eating a balanced diet with plenty of fruit and vegetables provides the body with necessary nutrients.\ne. Regular physical activity is also important because it strengthens the heart, builds muscles, and reduces stress.",
+      "options": [
+        "b – d – e – a – c",
+        "d – b – e – c – a",
+        "b – e – d – c – a",
+        "d – e – b – a – c"
+      ],
+      "answer": 0,
+      "fixedOptions": true,
+      "solution": "<b>Câu 1: Đáp án A</b> — Mạch đoạn văn: câu chủ đề về lối sống lành mạnh (b) -&gt; chế độ ăn cân đối “First” (d) -&gt; vận động thể chất “also important” (e) -&gt; ngủ đủ giấc “In addition” (a) -&gt; tránh thói quen có hại “Finally” (c).",
+      "id": "tieng-anh-hk1-02-01"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN I. SẮP XẾP CÂU THÀNH ĐOẠN VĂN",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful text in each of the following questions.</b></i>"
+        }
+      ],
+      "prompt": "<b>Question 2.</b>\na. For example, teenagers may prefer using social media, while their grandparents often enjoy traditional activities.\nb. However, these differences can sometimes lead to misunderstandings and arguments within families.\nc. The generation gap refers to differences in opinions, lifestyles, and values between younger and older people.\nd. To reduce these conflicts, family members should listen to one another and respect different viewpoints.\ne. Although each generation has its own characteristics, they can learn valuable lessons from one another.",
+      "options": [
+        "c – a – b – d – e",
+        "a – c – b – e – d",
+        "c – b – a – e – d",
+        "c – a – d – b – e"
+      ],
+      "answer": 0,
+      "fixedOptions": true,
+      "solution": "<b>Câu 2: Đáp án A</b> — Mạch đoạn văn: định nghĩa khoảng cách thế hệ (c) -&gt; ví dụ minh họa “For example” (a) -&gt; hệ quả gây hiểu lầm “However, these differences...” (b) -&gt; giải pháp “To reduce these conflicts” (d) -&gt; câu kết tích cực (e).",
+      "id": "tieng-anh-hk1-02-02"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN I. SẮP XẾP CÂU THÀNH ĐOẠN VĂN",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful text in each of the following questions.</b></i>"
+        }
+      ],
+      "prompt": "<b>Question 3.</b>\na. As a result, residents will be able to travel more easily and enjoy a cleaner environment.\nb. Cities of the future are expected to become smarter, greener, and more comfortable places to live.\nc. Moreover, renewable energy sources such as solar and wind power will help reduce pollution.\nd. One important development will be the use of advanced technology to manage traffic, buildings, and public services.\ne. These improvements will make urban life more convenient while protecting the environment for future generations.",
+      "options": [
+        "b – c – d – a – e",
+        "d – b – c – e – a",
+        "b – d – c – a – e",
+        "b – d – a – e – c"
+      ],
+      "answer": 2,
+      "fixedOptions": true,
+      "solution": "<b>Câu 3: Đáp án C</b> — Mạch đoạn văn: câu mở đầu về đô thị tương lai (b) -&gt; ứng dụng công nghệ cao “One important development” (d) -&gt; năng lượng tái tạo “Moreover” (c) -&gt; kết quả cho cư dân “As a result” (a) -&gt; câu tổng kết “These improvements” (e).",
+      "id": "tieng-anh-hk1-02-03"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN I. SẮP XẾP CÂU THÀNH ĐOẠN VĂN",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful text in each of the following questions.</b></i>"
+        }
+      ],
+      "prompt": "<b>Question 4.</b>\na. This cooperation also creates opportunities for students to participate in educational and cultural exchange programmes.\nb. ASEAN is an important regional organisation that promotes cooperation among Southeast Asian countries.\nc. Since joining ASEAN in 1995, Viet Nam has become an active member and contributed to regional development.\nd. Through these activities, young people can learn more about different cultures and develop international friendships.\ne. In addition, ASEAN members work together in areas such as education, trade, tourism, and environmental protection.",
+      "options": [
+        "b – c – e – a – d",
+        "c – b – a – e – d",
+        "b – e – c – d – a",
+        "b – c – a – d – e"
+      ],
+      "answer": 0,
+      "fixedOptions": true,
+      "solution": "<b>Câu 4: Đáp án A</b> — Mạch đoạn văn: giới thiệu ASEAN (b) -&gt; Việt Nam gia nhập năm 1995 (c) -&gt; các lĩnh vực hợp tác “In addition” (e) -&gt; cơ hội trao đổi cho học sinh “This cooperation” (a) -&gt; lợi ích qua các hoạt động đó “Through these activities” (d).",
+      "id": "tieng-anh-hk1-02-04"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN I. SẮP XẾP CÂU THÀNH ĐOẠN VĂN",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful text in each of the following questions.</b></i>"
+        }
+      ],
+      "prompt": "<b>Question 5.</b>\na. These activities release large amounts of greenhouse gases into the atmosphere, causing the Earth's temperature to rise.\nb. Global warming has become one of the most serious environmental problems facing the world today.\nc. If people do not take action, future generations may face even more serious environmental challenges.\nd. To address this problem, governments and individuals should use renewable energy and reduce unnecessary energy consumption.\ne. Human activities such as burning fossil fuels, cutting down forests, and using private vehicles contribute significantly to this problem.",
+      "options": [
+        "b – e – a – d – c",
+        "e – b – a – c – d",
+        "b – a – e – d – c",
+        "b – e – d – a – c"
+      ],
+      "answer": 0,
+      "fixedOptions": true,
+      "solution": "<b>Câu 5: Đáp án A</b> — Mạch đoạn văn: nêu vấn đề nóng lên toàn cầu (b) -&gt; nguyên nhân do con người (e) -&gt; cơ chế phát thải khí nhà kính “These activities” (a) -&gt; biện pháp khắc phục “To address this problem” (d) -&gt; cảnh báo nếu không hành động (c).",
+      "id": "tieng-anh-hk1-02-05"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN I. SẮP XẾP CÂU THÀNH ĐOẠN VĂN",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful text in each of the following questions.</b></i>"
+        }
+      ],
+      "prompt": "<b>Question 6.</b>\na. These activities allow young people to understand the history and traditions of their communities.\nb. Cultural heritage plays an important role in preserving a country's identity and traditions.\nc. In addition, local authorities should invest in restoring historical buildings and protecting traditional festivals.\nd. Therefore, protecting cultural heritage is not only the responsibility of the government but also of every citizen.\ne. One effective way to preserve it is to organise educational activities and encourage young people to visit historical sites.",
+      "options": [
+        "b – c – e – a – d",
+        "e – b – a – c – d",
+        "b – e – a – c – d",
+        "b – e – c – d – a"
+      ],
+      "answer": 2,
+      "fixedOptions": true,
+      "solution": "<b>Câu 6: Đáp án C</b> — Mạch đoạn văn: vai trò của di sản văn hóa (b) -&gt; cách bảo tồn hiệu quả qua hoạt động giáo dục (e) -&gt; tác dụng của các hoạt động này “These activities” (a) -&gt; trách nhiệm đầu tư của chính quyền “In addition” (c) -&gt; kết luận “Therefore” (d).",
+      "id": "tieng-anh-hk1-02-06"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN I. SẮP XẾP CÂU THÀNH ĐOẠN VĂN",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D to indicate the best arrangement of sentences to make a meaningful text in each of the following questions.</b></i>"
+        }
+      ],
+      "prompt": "<b>Question 7.</b>\na. Teenagers may have different opinions about fashion, technology, and entertainment compared with their parents.\nb. The differences between generations can sometimes create tension and misunderstandings among family members.\nc. The generation gap exists in many families because people of different ages often have different experiences, values, and ways of thinking.\nd. Parents and teenagers can build stronger relationships by sharing their thoughts and trying to understand each other's feelings.\ne. Open communication and mutual respect help family members accept their differences and maintain a harmonious relationship.",
+      "options": [
+        "c – a – b – d – e",
+        "a – c – b – e – d",
+        "c – b – d – a – e",
+        "c – a – d – b – e"
+      ],
+      "answer": 0,
+      "fixedOptions": true,
+      "solution": "<b>Câu 7: Đáp án A</b> — Mạch đoạn văn: nguyên nhân tồn tại khoảng cách thế hệ (c) -&gt; biểu hiện khác biệt giữa thanh thiếu niên và cha mẹ (a) -&gt; hệ quả gây căng thẳng (b) -&gt; cách gắn kết tình cảm gia đình (d) -&gt; câu kết về giao tiếp cởi mở và tôn trọng lẫn nhau (e).",
+      "id": "tieng-anh-hk1-02-07"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "The family dynamic evolves as a teen matures, and can test the parent-teen relationship. With both sides feeling mixed emotions, this time can be challenging."
+        },
+        {
+          "type": "text",
+          "text": "Puberty brings lots of emotions for teens, and is a time of readjustment for the whole family. Parents have a huge influence on a young child’s values and interests, and so it can often feel hard for them to separate from their teen, who wants to develop their own identity and to have new freedoms. <b><u>This</u></b> may lead to conflict, as both parents and teens need time to figure out how to adapt the relationship."
+        },
+        {
+          "type": "text",
+          "text": "As teens get older, it is important for them to take on responsibilities. This highlights the valuable contribution each family member makes to a home, and teaches teens about what it’s like to be an adult. Setting clear rules about routine and home life helps teens to know what’s expected of them—even if they do complain or resist. Expectations go both ways, however, and so constant communication and flexibility when necessary will help avoid conflict."
+        },
+        {
+          "type": "text",
+          "text": "It is important for parents and teens to overcome life’s many distractions in order to spend quality time together. For parents, maintaining a close relationship with a teen who is preprogrammed to separate from them can be tricky, but it helps to be present and <b><u>willing</u></b>. Talking about the things that are going well is as helpful as discussing areas of conflict."
+        }
+      ],
+      "prompt": "<b>Question 1:</b> What is the main idea of the passage?",
+      "options": [
+        "Puberty of teenagers",
+        "Teens’ romantic relationship",
+        "Parent-teen relationship",
+        "Teens’ responsibilities"
+      ],
+      "answer": 2,
+      "fixedOptions": true,
+      "solution": "<b>Câu 1: Đáp án C</b> — Toàn bài xoay quanh sự thay đổi và cách thích ứng trong mối quan hệ giữa cha mẹ và con tuổi vị thành niên (“parent-teen relationship”).",
+      "id": "tieng-anh-hk1-02-08"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "The family dynamic evolves as a teen matures, and can test the parent-teen relationship. With both sides feeling mixed emotions, this time can be challenging."
+        },
+        {
+          "type": "text",
+          "text": "Puberty brings lots of emotions for teens, and is a time of readjustment for the whole family. Parents have a huge influence on a young child’s values and interests, and so it can often feel hard for them to separate from their teen, who wants to develop their own identity and to have new freedoms. <b><u>This</u></b> may lead to conflict, as both parents and teens need time to figure out how to adapt the relationship."
+        },
+        {
+          "type": "text",
+          "text": "As teens get older, it is important for them to take on responsibilities. This highlights the valuable contribution each family member makes to a home, and teaches teens about what it’s like to be an adult. Setting clear rules about routine and home life helps teens to know what’s expected of them—even if they do complain or resist. Expectations go both ways, however, and so constant communication and flexibility when necessary will help avoid conflict."
+        },
+        {
+          "type": "text",
+          "text": "It is important for parents and teens to overcome life’s many distractions in order to spend quality time together. For parents, maintaining a close relationship with a teen who is preprogrammed to separate from them can be tricky, but it helps to be present and <b><u>willing</u></b>. Talking about the things that are going well is as helpful as discussing areas of conflict."
+        }
+      ],
+      "prompt": "<b>Question 2:</b> The word “this” in paragraph 2 refers to:",
+      "options": [
+        "Puberty brings lots of emotions for teens",
+        "Parents have a huge influence on a young child’s values and interests",
+        "Both parents and teens need time to adapt the relationship",
+        "Parents cannot separate from their teens who want to be free"
+      ],
+      "answer": 3,
+      "fixedOptions": true,
+      "solution": "<b>Câu 2: Đáp án D</b> — Câu trước nêu: cha mẹ khó tách khỏi con trong khi tuổi teen muốn phát triển bản sắc riêng và tự do mới; đại từ “This” chỉ chính mâu thuẫn này.",
+      "id": "tieng-anh-hk1-02-09"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "The family dynamic evolves as a teen matures, and can test the parent-teen relationship. With both sides feeling mixed emotions, this time can be challenging."
+        },
+        {
+          "type": "text",
+          "text": "Puberty brings lots of emotions for teens, and is a time of readjustment for the whole family. Parents have a huge influence on a young child’s values and interests, and so it can often feel hard for them to separate from their teen, who wants to develop their own identity and to have new freedoms. <b><u>This</u></b> may lead to conflict, as both parents and teens need time to figure out how to adapt the relationship."
+        },
+        {
+          "type": "text",
+          "text": "As teens get older, it is important for them to take on responsibilities. This highlights the valuable contribution each family member makes to a home, and teaches teens about what it’s like to be an adult. Setting clear rules about routine and home life helps teens to know what’s expected of them—even if they do complain or resist. Expectations go both ways, however, and so constant communication and flexibility when necessary will help avoid conflict."
+        },
+        {
+          "type": "text",
+          "text": "It is important for parents and teens to overcome life’s many distractions in order to spend quality time together. For parents, maintaining a close relationship with a teen who is preprogrammed to separate from them can be tricky, but it helps to be present and <b><u>willing</u></b>. Talking about the things that are going well is as helpful as discussing areas of conflict."
+        }
+      ],
+      "prompt": "<b>Question 3:</b> The word “willing” is CLOSEST in meaning to",
+      "options": [
+        "shocked",
+        "ready",
+        "strict",
+        "sympathetic"
+      ],
+      "answer": 1,
+      "fixedOptions": true,
+      "solution": "<b>Câu 3: Đáp án B</b> — “willing” (sẵn lòng, thiện chí) gần nghĩa nhất với “ready” (sẵn sàng).",
+      "id": "tieng-anh-hk1-02-10"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "The family dynamic evolves as a teen matures, and can test the parent-teen relationship. With both sides feeling mixed emotions, this time can be challenging."
+        },
+        {
+          "type": "text",
+          "text": "Puberty brings lots of emotions for teens, and is a time of readjustment for the whole family. Parents have a huge influence on a young child’s values and interests, and so it can often feel hard for them to separate from their teen, who wants to develop their own identity and to have new freedoms. <b><u>This</u></b> may lead to conflict, as both parents and teens need time to figure out how to adapt the relationship."
+        },
+        {
+          "type": "text",
+          "text": "As teens get older, it is important for them to take on responsibilities. This highlights the valuable contribution each family member makes to a home, and teaches teens about what it’s like to be an adult. Setting clear rules about routine and home life helps teens to know what’s expected of them—even if they do complain or resist. Expectations go both ways, however, and so constant communication and flexibility when necessary will help avoid conflict."
+        },
+        {
+          "type": "text",
+          "text": "It is important for parents and teens to overcome life’s many distractions in order to spend quality time together. For parents, maintaining a close relationship with a teen who is preprogrammed to separate from them can be tricky, but it helps to be present and <b><u>willing</u></b>. Talking about the things that are going well is as helpful as discussing areas of conflict."
+        }
+      ],
+      "prompt": "<b>Question 4:</b> Which of the following is NOT TRUE about the solution as teens get older?",
+      "options": [
+        "Complain and resist",
+        "Communicate constantly",
+        "Set rules about routine and home life",
+        "Ask teens to take on responsibilities"
+      ],
+      "answer": 0,
+      "fixedOptions": true,
+      "solution": "<b>Câu 4: Đáp án A</b> — Đoạn 3 nêu các giải pháp là giao trách nhiệm (D), đặt quy tắc sinh hoạt rõ ràng (C) và giao tiếp thường xuyên (B); “complain or resist” là phản ứng của trẻ chứ không phải giải pháp.",
+      "id": "tieng-anh-hk1-02-11"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "The 22nd Southeast Asian Games were held in Vietnam from the 5th to 13th December, 2003. Although it was the first time Vietnam hosted such a big sports event, the Games were a great success. The Games really became a festival that impressed sports enthusiasts with its spirit: solidarity, co-operation for peace and development."
+        },
+        {
+          "type": "text",
+          "text": "Athletes from 11 participating countries competed in 32 sports, and 444 gold medals were won. Some teams such as table tennis, badminton, karate, volleyball, basketball and wrestling were composed of top competitors in the region. Many Games records were close to international levels. Vietnam won 158 gold medals to finish at the top of the Southeast Asian Games medal standings. Thailand ranked second with 90 golds, and Indonesia was third with only 55 golds. Singapore and Vietnam were the two nations which had participants who were presented with the Most Outstanding Athlete titles in the Swimming and Shooting events. The Vietnamese Women's Football team successfully defended the SEA Games <b><u>title.</u></b> Vietnam and Thailand played in the Men's Football Final. The Thai Team won the gold medal. In other sports such as karate, athletics, bodybuilding and wushu, the young and energetic Vietnamese athletes performed excellently and won a lot of gold medals."
+        },
+        {
+          "type": "text",
+          "text": "Vietnam's first place finish was not surprising. Firstly, to prepare for the 22nd SEA Games, Vietnam carried out an <b><u>intensive</u></b> programme for its athletes, which included training in facilities, both home and abroad. Secondly, with the strong support of their countrymen, the Vietnamese athletes competed in high spirits. The country's success has proved that Vietnam can organise sporting events on an international level. A plan has been proposed for Vietnam to host the Asia Sports Games at some point in the future."
+        }
+      ],
+      "prompt": "<b>Question 5:</b> It can be inferred from the passage that.........",
+      "options": [
+        "Vietnam can organise sporting events better than other countries",
+        "Vietnam had already planned for the next SEA Games in the future",
+        "Vietnam prepared its athletes well for the 22nd SEA Games",
+        "Vietnam protected its first place in SEA Games competition"
+      ],
+      "answer": 2,
+      "fixedOptions": true,
+      "solution": "<b>Câu 5: Đáp án C</b> — Đoạn 3 nêu rõ: “to prepare for the 22nd SEA Games, Vietnam carried out an intensive programme for its athletes, which included training in facilities, both home and abroad.”",
+      "id": "tieng-anh-hk1-02-12"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "The 22nd Southeast Asian Games were held in Vietnam from the 5th to 13th December, 2003. Although it was the first time Vietnam hosted such a big sports event, the Games were a great success. The Games really became a festival that impressed sports enthusiasts with its spirit: solidarity, co-operation for peace and development."
+        },
+        {
+          "type": "text",
+          "text": "Athletes from 11 participating countries competed in 32 sports, and 444 gold medals were won. Some teams such as table tennis, badminton, karate, volleyball, basketball and wrestling were composed of top competitors in the region. Many Games records were close to international levels. Vietnam won 158 gold medals to finish at the top of the Southeast Asian Games medal standings. Thailand ranked second with 90 golds, and Indonesia was third with only 55 golds. Singapore and Vietnam were the two nations which had participants who were presented with the Most Outstanding Athlete titles in the Swimming and Shooting events. The Vietnamese Women's Football team successfully defended the SEA Games <b><u>title.</u></b> Vietnam and Thailand played in the Men's Football Final. The Thai Team won the gold medal. In other sports such as karate, athletics, bodybuilding and wushu, the young and energetic Vietnamese athletes performed excellently and won a lot of gold medals."
+        },
+        {
+          "type": "text",
+          "text": "Vietnam's first place finish was not surprising. Firstly, to prepare for the 22nd SEA Games, Vietnam carried out an <b><u>intensive</u></b> programme for its athletes, which included training in facilities, both home and abroad. Secondly, with the strong support of their countrymen, the Vietnamese athletes competed in high spirits. The country's success has proved that Vietnam can organise sporting events on an international level. A plan has been proposed for Vietnam to host the Asia Sports Games at some point in the future."
+        }
+      ],
+      "prompt": "<b>Question 6:</b> The word “title” in paragraph 2 is closest in meaning to.........",
+      "options": [
+        "power",
+        "label",
+        "headline",
+        "trophy"
+      ],
+      "answer": 3,
+      "fixedOptions": true,
+      "solution": "<b>Câu 6: Đáp án D</b> — Trong thể thao, “defended the SEA Games title” (bảo vệ danh hiệu vô địch/cúp vô địch SEA Games) gần nghĩa nhất với “trophy”.",
+      "id": "tieng-anh-hk1-02-13"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "The 22nd Southeast Asian Games were held in Vietnam from the 5th to 13th December, 2003. Although it was the first time Vietnam hosted such a big sports event, the Games were a great success. The Games really became a festival that impressed sports enthusiasts with its spirit: solidarity, co-operation for peace and development."
+        },
+        {
+          "type": "text",
+          "text": "Athletes from 11 participating countries competed in 32 sports, and 444 gold medals were won. Some teams such as table tennis, badminton, karate, volleyball, basketball and wrestling were composed of top competitors in the region. Many Games records were close to international levels. Vietnam won 158 gold medals to finish at the top of the Southeast Asian Games medal standings. Thailand ranked second with 90 golds, and Indonesia was third with only 55 golds. Singapore and Vietnam were the two nations which had participants who were presented with the Most Outstanding Athlete titles in the Swimming and Shooting events. The Vietnamese Women's Football team successfully defended the SEA Games <b><u>title.</u></b> Vietnam and Thailand played in the Men's Football Final. The Thai Team won the gold medal. In other sports such as karate, athletics, bodybuilding and wushu, the young and energetic Vietnamese athletes performed excellently and won a lot of gold medals."
+        },
+        {
+          "type": "text",
+          "text": "Vietnam's first place finish was not surprising. Firstly, to prepare for the 22nd SEA Games, Vietnam carried out an <b><u>intensive</u></b> programme for its athletes, which included training in facilities, both home and abroad. Secondly, with the strong support of their countrymen, the Vietnamese athletes competed in high spirits. The country's success has proved that Vietnam can organise sporting events on an international level. A plan has been proposed for Vietnam to host the Asia Sports Games at some point in the future."
+        }
+      ],
+      "prompt": "<b>Question 7:</b> According to the passage, what is NOT true about the 22nd Southeast Asian Games?",
+      "options": [
+        "There were 11 countries participating in.",
+        "Many athletes had broken the world records.",
+        "Indonesia ranked higher than Singapore.",
+        "Vietnamese Women's Football team won gold medal."
+      ],
+      "answer": 1,
+      "fixedOptions": true,
+      "solution": "<b>Câu 7: Đáp án B</b> — Đoạn 2 chỉ nêu “Many Games records were close to international levels” (nhiều kỷ lục đại hội tiệm cận trình độ quốc tế), không phải phá kỷ lục thế giới.",
+      "id": "tieng-anh-hk1-02-14"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the questions.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "The 22nd Southeast Asian Games were held in Vietnam from the 5th to 13th December, 2003. Although it was the first time Vietnam hosted such a big sports event, the Games were a great success. The Games really became a festival that impressed sports enthusiasts with its spirit: solidarity, co-operation for peace and development."
+        },
+        {
+          "type": "text",
+          "text": "Athletes from 11 participating countries competed in 32 sports, and 444 gold medals were won. Some teams such as table tennis, badminton, karate, volleyball, basketball and wrestling were composed of top competitors in the region. Many Games records were close to international levels. Vietnam won 158 gold medals to finish at the top of the Southeast Asian Games medal standings. Thailand ranked second with 90 golds, and Indonesia was third with only 55 golds. Singapore and Vietnam were the two nations which had participants who were presented with the Most Outstanding Athlete titles in the Swimming and Shooting events. The Vietnamese Women's Football team successfully defended the SEA Games <b><u>title.</u></b> Vietnam and Thailand played in the Men's Football Final. The Thai Team won the gold medal. In other sports such as karate, athletics, bodybuilding and wushu, the young and energetic Vietnamese athletes performed excellently and won a lot of gold medals."
+        },
+        {
+          "type": "text",
+          "text": "Vietnam's first place finish was not surprising. Firstly, to prepare for the 22nd SEA Games, Vietnam carried out an <b><u>intensive</u></b> programme for its athletes, which included training in facilities, both home and abroad. Secondly, with the strong support of their countrymen, the Vietnamese athletes competed in high spirits. The country's success has proved that Vietnam can organise sporting events on an international level. A plan has been proposed for Vietnam to host the Asia Sports Games at some point in the future."
+        }
+      ],
+      "prompt": "<b>Question 8:</b> What is the writer's main purpose in writing this passage?",
+      "options": [
+        "To explain the reasons why 22nd SEA Games was organised in Vietnam.",
+        "To express the writer's love and how much he is proud of the country's success.",
+        "To introduce top competitors in the region and their ranking in the Games.",
+        "To show Vietnamese's ability in organising international sporting events."
+      ],
+      "answer": 3,
+      "fixedOptions": true,
+      "solution": "<b>Câu 8: Đáp án D</b> — Mục đích chính của bài được đúc kết ở đoạn cuối: “The country's success has proved that Vietnam can organise sporting events on an international level.”",
+      "id": "tieng-anh-hk1-02-15"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "<b>Green & Smart Urban Living Exhibition</b>"
+        },
+        {
+          "type": "text",
+          "text": "Are you curious about how cities will work in 2040? You (9) __________ visit our City Innovation Exhibition this Saturday at the Youth Cultural Hall. Visitors will learn practical ways to save energy at home and get (10) __________ tips on using smart public transport. Experts believe clean electric buses are (11) __________ noisy, polluting vehicles for busy urban streets. (12) __________ ticket prices are free for students, seats are limited, so please register early!"
+        }
+      ],
+      "prompt": "<b>Question 9:</b>",
+      "options": [
+        "must",
+        "can",
+        "ought",
+        "need"
+      ],
+      "answer": 1,
+      "fixedOptions": true,
+      "solution": "<b>Câu 9: Đáp án B</b> — Động từ khuyết thiếu “can + V” diễn tả lời mời/khả năng ghé thăm triển lãm (“ought” thiếu “to”, “must/need” không hợp sắc thái quảng bá sự kiện).",
+      "id": "tieng-anh-hk1-02-16"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "<b>Green & Smart Urban Living Exhibition</b>"
+        },
+        {
+          "type": "text",
+          "text": "Are you curious about how cities will work in 2040? You (9) __________ visit our City Innovation Exhibition this Saturday at the Youth Cultural Hall. Visitors will learn practical ways to save energy at home and get (10) __________ tips on using smart public transport. Experts believe clean electric buses are (11) __________ noisy, polluting vehicles for busy urban streets. (12) __________ ticket prices are free for students, seats are limited, so please register early!"
+        }
+      ],
+      "prompt": "<b>Question 10:</b>",
+      "options": [
+        "use",
+        "useful",
+        "usefully",
+        "usefulness"
+      ],
+      "answer": 1,
+      "fixedOptions": true,
+      "solution": "<b>Câu 10: Đáp án B</b> — Trước danh từ “tips” cần một tính từ bổ nghĩa -&gt; “useful” (những mẹo hữu ích).",
+      "id": "tieng-anh-hk1-02-17"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "<b>Green & Smart Urban Living Exhibition</b>"
+        },
+        {
+          "type": "text",
+          "text": "Are you curious about how cities will work in 2040? You (9) __________ visit our City Innovation Exhibition this Saturday at the Youth Cultural Hall. Visitors will learn practical ways to save energy at home and get (10) __________ tips on using smart public transport. Experts believe clean electric buses are (11) __________ noisy, polluting vehicles for busy urban streets. (12) __________ ticket prices are free for students, seats are limited, so please register early!"
+        }
+      ],
+      "prompt": "<b>Question 11:</b>",
+      "options": [
+        "cleaner than",
+        "more cleaner than",
+        "as clean than",
+        "cleaner as"
+      ],
+      "answer": 0,
+      "fixedOptions": true,
+      "solution": "<b>Câu 11: Đáp án A</b> — So sánh hơn của tính từ ngắn “clean” giữa hai đối tượng (“clean electric buses” và “noisy, polluting vehicles”) -&gt; “cleaner than”.",
+      "id": "tieng-anh-hk1-02-18"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.</b></i>"
+        },
+        {
+          "type": "text",
+          "text": "<b>Green & Smart Urban Living Exhibition</b>"
+        },
+        {
+          "type": "text",
+          "text": "Are you curious about how cities will work in 2040? You (9) __________ visit our City Innovation Exhibition this Saturday at the Youth Cultural Hall. Visitors will learn practical ways to save energy at home and get (10) __________ tips on using smart public transport. Experts believe clean electric buses are (11) __________ noisy, polluting vehicles for busy urban streets. (12) __________ ticket prices are free for students, seats are limited, so please register early!"
+        }
+      ],
+      "prompt": "<b>Question 12:</b>",
+      "options": [
+        "Although",
+        "Because",
+        "Despite",
+        "However"
+      ],
+      "answer": 0,
+      "fixedOptions": true,
+      "solution": "<b>Câu 12: Đáp án A</b> — Liên từ “Although” đứng đầu mệnh đề chỉ sự nhượng bộ (“Mặc dù vé miễn phí cho học sinh, số chỗ có hạn...”).",
+      "id": "tieng-anh-hk1-02-19"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions.</b></i>"
+        }
+      ],
+      "prompt": "<b>Question 13.</b>\nDear Minh,\na. Finally, let me know if you are free this Sunday afternoon so we can visit the new green park and try the city bike-sharing system together.\nb. Firstly, the neighborhood now has wide solar-powered streetlights and smart bins that sort recyclable waste automatically.\nc. I am writing to share what I saw when I visited the new eco-urban area near our town yesterday.\nd. Moreover, there are many trees and car-free walkways, which makes the air feel much fresher and safer for pedestrians.\ne. Secondly, electric shuttle buses run quietly every fifteen minutes, helping residents travel without heavy traffic noise.\nWarmly,",
+      "options": [
+        "c-b-e-d-a",
+        "b-c-e-d-a",
+        "c-e-d-b-a",
+        "e-d-c-a-b"
+      ],
+      "answer": 0,
+      "fixedOptions": true,
+      "solution": "<b>Câu 13: Đáp án A</b> — Trình tự lá thư: lý do viết thư kể chuyến thăm khu đô thị sinh thái (c) -&gt; điểm thứ nhất “Firstly” (b) -&gt; điểm thứ hai “Secondly” (e) -&gt; bổ sung “Moreover” (d) -&gt; lời rủ cuối thư “Finally” (a).",
+      "id": "tieng-anh-hk1-02-20"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Mark the letter A, B, C, or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a meaningful exchange or text in each of the following questions.</b></i>"
+        }
+      ],
+      "prompt": "<b>Question 14.</b>\na. Finally, youth cooperation plays a vital role in building a united, peaceful, and forward-looking ASEAN community.\nb. Moreover, joint volunteer campaigns on clean water and climate action allow young people to support disadvantaged communities.\nc. ASEAN offers many opportunities for young people to connect, learn, and contribute to regional development.\nd. Secondly, regional scholarships and exchange programs encourage students to explore new cultures and build cross-border friendships.\ne. Leadership camps and skill workshops help teenagers develop teamwork, problem-solving, and communication abilities.",
+      "options": [
+        "c-e-d-b-a",
+        "e-d-c-b-a",
+        "c-b-e-d-a",
+        "d-c-e-b-a"
+      ],
+      "answer": 0,
+      "fixedOptions": true,
+      "solution": "<b>Câu 14: Đáp án A</b> — Trình tự đoạn văn: câu chủ đề về cơ hội ASEAN dành cho giới trẻ (c) -&gt; trại lãnh đạo và hội thảo kỹ năng (e) -&gt; học bổng và trao đổi “Secondly” (d) -&gt; chiến dịch tình nguyện “Moreover” (b) -&gt; kết luận “Finally” (a).",
+      "id": "tieng-anh-hk1-02-21"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "Living a healthy lifestyle is essential for maintaining both physical and mental well-being. (15) __________. Eating fresh fruits, vegetables, and foods containing vitamins and minerals helps the body stay strong and fight diseases."
+        },
+        {
+          "type": "text",
+          "text": "People (16) __________. In addition to eating well, exercising regularly is another important habit. Activities such as jogging, playing sports, and dancing can improve physical fitness, (17) __________. Moreover, spending time with family and friends can reduce stress and bring happiness. In conclusion, (18) __________. By making healthy choices every day, everyone can enjoy a better quality of life."
+        }
+      ],
+      "prompt": "<b>Question 15:</b>",
+      "options": [
+        "Spending too much time watching television is necessary for good health.",
+        "Developing healthy eating habits plays an important role in preventing illnesses.",
+        "Eating large amounts of processed food helps people become healthier.",
+        "Avoiding all kinds of physical activity is beneficial to the human body."
+      ],
+      "answer": 1,
+      "fixedOptions": true,
+      "solution": "<b>Câu 15: Đáp án B</b> — Câu sau nói về ăn trái cây tươi, rau củ giàu vitamin giúp cơ thể chống bệnh tật -&gt; câu mở ý phù hợp nhất là phát triển thói quen ăn uống lành mạnh giúp phòng bệnh (B).",
+      "id": "tieng-anh-hk1-02-22"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "Living a healthy lifestyle is essential for maintaining both physical and mental well-being. (15) __________. Eating fresh fruits, vegetables, and foods containing vitamins and minerals helps the body stay strong and fight diseases."
+        },
+        {
+          "type": "text",
+          "text": "People (16) __________. In addition to eating well, exercising regularly is another important habit. Activities such as jogging, playing sports, and dancing can improve physical fitness, (17) __________. Moreover, spending time with family and friends can reduce stress and bring happiness. In conclusion, (18) __________. By making healthy choices every day, everyone can enjoy a better quality of life."
+        }
+      ],
+      "prompt": "<b>Question 16:</b>",
+      "options": [
+        "which get enough sleep often feel more energetic during the day",
+        "whom get enough sleep often feel more energetic during the day",
+        "who get enough sleep often feel more energetic during the day",
+        "whose get enough sleep often feel more energetic during the day"
+      ],
+      "answer": 2,
+      "fixedOptions": true,
+      "solution": "<b>Câu 16: Đáp án C</b> — Đại từ quan hệ “who” làm chủ ngữ thay thế cho danh từ chỉ người “People” (“People who get enough sleep...”).",
+      "id": "tieng-anh-hk1-02-23"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "Living a healthy lifestyle is essential for maintaining both physical and mental well-being. (15) __________. Eating fresh fruits, vegetables, and foods containing vitamins and minerals helps the body stay strong and fight diseases."
+        },
+        {
+          "type": "text",
+          "text": "People (16) __________. In addition to eating well, exercising regularly is another important habit. Activities such as jogging, playing sports, and dancing can improve physical fitness, (17) __________. Moreover, spending time with family and friends can reduce stress and bring happiness. In conclusion, (18) __________. By making healthy choices every day, everyone can enjoy a better quality of life."
+        }
+      ],
+      "prompt": "<b>Question 17:</b>",
+      "options": [
+        "but they also help people maintain a healthy weight",
+        "so they also help people maintain a healthy weight",
+        "yet they also help people maintain a healthy weight",
+        "or they also help people maintain a healthy weight"
+      ],
+      "answer": 1,
+      "fixedOptions": true,
+      "solution": "<b>Câu 17: Đáp án B</b> — Mệnh đề kết quả bổ sung lợi ích của vận động thể chất (“improve physical fitness, so they also help people maintain a healthy weight”).",
+      "id": "tieng-anh-hk1-02-24"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN II. TRẮC NGHIỆM",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "Living a healthy lifestyle is essential for maintaining both physical and mental well-being. (15) __________. Eating fresh fruits, vegetables, and foods containing vitamins and minerals helps the body stay strong and fight diseases."
+        },
+        {
+          "type": "text",
+          "text": "People (16) __________. In addition to eating well, exercising regularly is another important habit. Activities such as jogging, playing sports, and dancing can improve physical fitness, (17) __________. Moreover, spending time with family and friends can reduce stress and bring happiness. In conclusion, (18) __________. By making healthy choices every day, everyone can enjoy a better quality of life."
+        }
+      ],
+      "prompt": "<b>Question 18:</b>",
+      "options": [
+        "maintain a healthy lifestyle require making wise choices every day",
+        "maintaining a healthy lifestyle require making wise choices every day",
+        "maintain a healthy lifestyle requires making wise choices every day",
+        "maintaining a healthy lifestyle requires making wise choices every day"
+      ],
+      "answer": 3,
+      "fixedOptions": true,
+      "solution": "<b>Câu 18: Đáp án D</b> — Cụm danh động từ “maintaining a healthy lifestyle” làm chủ ngữ số ít nên động từ chia số ít “requires”.",
+      "id": "tieng-anh-hk1-02-25"
+    },
+    {
+      "type": "essay",
+      "topic": "PHẦN III. VIẾT LẠI CÂU",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Rewrite the following sentences using gerunds without changing their meanings.</b></i>"
+        }
+      ],
+      "prompt": "<b>Câu 1.</b> My sister would rather prepare healthy meals at home than eat fast food at restaurants.\n→ My sister prefers __________________________________________________________.",
+      "answerParts": [
+        "My sister prefers ",
+        {
+          "blank": "preparing healthy meals at home"
+        },
+        " ",
+        {
+          "blank": "to"
+        },
+        " ",
+        {
+          "blank": "eating fast food at restaurants"
+        },
+        "."
+      ],
+      "notes": "Cấu trúc tương đương dùng danh động từ: <b>would rather + V + than + V</b> = <b>prefer + V-ing + to + V-ing</b> (thích làm việc gì hơn làm việc gì).",
+      "review": "Kiểm tra đủ hai danh động từ <b>preparing</b> và <b>eating</b> nối bằng giới từ <b>to</b> (không dùng than sau prefer V-ing).",
+      "id": "tieng-anh-hk1-02-26"
+    },
+    {
+      "type": "essay",
+      "topic": "PHẦN III. VIẾT LẠI CÂU",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Rewrite the following sentences using gerunds without changing their meanings.</b></i>"
+        }
+      ],
+      "prompt": "<b>Câu 2.</b> People are not allowed to park their cars in front of the emergency exit.\n→ People __________________________________________________________________.",
+      "answerParts": [
+        "People ",
+        {
+          "blank": "are prohibited from"
+        },
+        " ",
+        {
+          "blank": "parking"
+        },
+        " their cars in front of the emergency exit."
+      ],
+      "notes": "Cấu trúc bị động cấm đoán dùng danh động từ: <b>be not allowed to + V</b> = <b>be prohibited from + V-ing</b> (bị cấm làm gì).",
+      "review": "Nhớ chia đúng động từ to be số nhiều <b>are prohibited from</b> và chuyển <b>park</b> sang danh động từ <b>parking</b>.",
+      "id": "tieng-anh-hk1-02-27"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN IV. NGHE",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Listen to the conversation twice and mark the letter A, B, C, or D to indicate the best answer for each of the following questions.</b></i>"
+        }
+      ],
+      "prompt": "<b>Question 19:</b> What are Chloe and Liam preparing for?",
+      "options": [
+        "A science experiment",
+        "An English group presentation",
+        "A history quiz",
+        "A school debate"
+      ],
+      "answer": 1,
+      "fixedOptions": true,
+      "solution": "<b>Câu 19: Đáp án B*</b> — Theo bảng đáp án đề gốc: “An English group presentation” (Bài thuyết trình nhóm môn Tiếng Anh).\n<i>* Phần nghe chưa được xác minh vì không có bản ghi âm. Câu 19 là đáp án dự đoán; câu 20 dựa theo dấu khoanh trong ảnh; phần điền từ dựa vào ngữ cảnh và chữ viết tay.</i>",
+      "id": "tieng-anh-hk1-02-28"
+    },
+    {
+      "type": "mcq",
+      "topic": "PHẦN IV. NGHE",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Listen to the conversation twice and mark the letter A, B, C, or D to indicate the best answer for each of the following questions.</b></i>"
+        }
+      ],
+      "prompt": "<b>Question 20:</b> According to Liam, what type of energy will future cities rely entirely on?",
+      "options": [
+        "Coal and gas",
+        "Nuclear power",
+        "Renewable energy",
+        "Oil and electricity"
+      ],
+      "answer": 2,
+      "fixedOptions": true,
+      "solution": "<b>Câu 20: Đáp án C*</b> — Theo bảng đáp án đề gốc: “Renewable energy” (Các thành phố tương lai sẽ dựa hoàn toàn vào năng lượng tái tạo).\n<i>* Phần nghe chưa được xác minh vì không có bản ghi âm. Câu 19 là đáp án dự đoán; câu 20 dựa theo dấu khoanh trong ảnh; phần điền từ dựa vào ngữ cảnh và chữ viết tay.</i>",
+      "id": "tieng-anh-hk1-02-29"
+    },
+    {
+      "type": "essay",
+      "topic": "PHẦN IV. NGHE",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Listen to the recording and complete each sentence with ONE WORD.</b></i>"
+        }
+      ],
+      "prompt": "<b>Câu 1.</b> Cities of the future will become smarter, greener, and more __________ places to live.",
+      "answerParts": [
+        "Cities of the future will become smarter, greener, and more ",
+        {
+          "blank": "comfortable"
+        },
+        " places to live."
+      ],
+      "notes": "Từ cần điền (1 từ): <b>comfortable</b> — Tính từ dài <b>comfortable</b> (thoải mái, dễ chịu) đi sau “more”, song song với “smarter, greener”.\n<i>* Phần nghe chưa được xác minh vì không có bản ghi âm. Câu 19 là đáp án dự đoán; câu 20 dựa theo dấu khoanh trong ảnh; phần điền từ dựa vào ngữ cảnh và chữ viết tay.</i>",
+      "review": "Sau “more” và trước danh từ “places” cần một tính từ dài mô tả chất lượng sống đô thị: <b>comfortable</b>.",
+      "id": "tieng-anh-hk1-02-30"
+    },
+    {
+      "type": "essay",
+      "topic": "PHẦN IV. NGHE",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Listen to the recording and complete each sentence with ONE WORD.</b></i>"
+        }
+      ],
+      "prompt": "<b>Câu 2.</b> Artificial intelligence will help control traffic lights and reduce traffic __________.",
+      "answerParts": [
+        "Artificial intelligence will help control traffic lights and reduce traffic ",
+        {
+          "blank": "jams"
+        },
+        "."
+      ],
+      "notes": "Từ cần điền (1 từ): <b>jams</b> — Cụm danh từ cố định <b>traffic jams</b> (ùn tắc giao thông).\n<i>* Phần nghe chưa được xác minh vì không có bản ghi âm. Câu 19 là đáp án dự đoán; câu 20 dựa theo dấu khoanh trong ảnh; phần điền từ dựa vào ngữ cảnh và chữ viết tay.</i>",
+      "review": "Cụm danh từ chủ đề giao thông đô thị: <b>traffic jams</b> (tắc nghẽn giao thông).",
+      "id": "tieng-anh-hk1-02-31"
+    },
+    {
+      "type": "essay",
+      "topic": "PHẦN IV. NGHE",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Listen to the recording and complete each sentence with ONE WORD.</b></i>"
+        }
+      ],
+      "prompt": "<b>Câu 3.</b> People may use self-driving cars, electric buses, and high-speed __________ to travel around the city.",
+      "answerParts": [
+        "People may use self-driving cars, electric buses, and high-speed ",
+        {
+          "blank": "trains"
+        },
+        " to travel around the city."
+      ],
+      "notes": "Từ cần điền (1 từ): <b>trains</b> — Danh từ số nhiều <b>trains</b> trong cụm <b>high-speed trains</b> (tàu cao tốc), song song với “cars, buses”.\n<i>* Phần nghe chưa được xác minh vì không có bản ghi âm. Câu 19 là đáp án dự đoán; câu 20 dựa theo dấu khoanh trong ảnh; phần điền từ dựa vào ngữ cảnh và chữ viết tay.</i>",
+      "review": "Chú ý dạng số nhiều <b>trains</b> để đồng bộ với “self-driving cars, electric buses”.",
+      "id": "tieng-anh-hk1-02-32"
+    },
+    {
+      "type": "essay",
+      "topic": "PHẦN IV. NGHE",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Listen to the recording and complete each sentence with ONE WORD.</b></i>"
+        }
+      ],
+      "prompt": "<b>Câu 4.</b> Solar panels and wind turbines will provide __________ energy for homes and offices.",
+      "answerParts": [
+        "Solar panels and wind turbines will provide ",
+        {
+          "blank": "clean"
+        },
+        " energy for homes and offices."
+      ],
+      "notes": "Từ cần điền (1 từ): <b>clean</b> — Tính từ <b>clean</b> trong cụm <b>clean energy</b> (năng lượng sạch từ pin mặt trời và tua-bin gió).\n<i>* Phần nghe chưa được xác minh vì không có bản ghi âm. Câu 19 là đáp án dự đoán; câu 20 dựa theo dấu khoanh trong ảnh; phần điền từ dựa vào ngữ cảnh và chữ viết tay.</i>",
+      "review": "Cụm từ chủ đề môi trường và đô thị xanh: <b>clean energy</b> (năng lượng sạch).",
+      "id": "tieng-anh-hk1-02-33"
+    },
+    {
+      "type": "essay",
+      "topic": "PHẦN IV. NGHE",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Listen to the recording and complete each sentence with ONE WORD.</b></i>"
+        }
+      ],
+      "prompt": "<b>Câu 5.</b> Smart systems will help people save water and manage __________ more effectively.",
+      "answerParts": [
+        "Smart systems will help people save water and manage ",
+        {
+          "blank": "waste"
+        },
+        " more effectively."
+      ],
+      "notes": "Từ cần điền (1 từ): <b>waste</b> — Danh từ không đếm được <b>waste</b> trong cụm <b>manage waste</b> (quản lý rác thải).\n<i>* Phần nghe chưa được xác minh vì không có bản ghi âm. Câu 19 là đáp án dự đoán; câu 20 dựa theo dấu khoanh trong ảnh; phần điền từ dựa vào ngữ cảnh và chữ viết tay.</i>",
+      "review": "Cụm động từ – danh từ chủ đề Cities of the Future: <b>manage waste</b> (quản lý rác thải).",
+      "id": "tieng-anh-hk1-02-34"
+    },
+    {
+      "type": "essay",
+      "topic": "PHẦN IV. NGHE",
+      "contextBlocks": [
+        {
+          "type": "text",
+          "text": "<i><b>Listen to the recording and complete each sentence with ONE WORD.</b></i>"
+        }
+      ],
+      "prompt": "<b>Câu 6.</b> Overpopulation, high living costs, and __________ could become serious problems in future cities.",
+      "answerParts": [
+        "Overpopulation, high living costs, and ",
+        {
+          "blank": "cybercrime"
+        },
+        " could become serious problems in future cities."
+      ],
+      "notes": "Từ cần điền (1 từ): <b>cybercrime</b> — Danh từ <b>cybercrime</b> (tội phạm mạng — thách thức an ninh mạng ở đô thị thông minh).\n<i>* Phần nghe chưa được xác minh vì không có bản ghi âm. Câu 19 là đáp án dự đoán; câu 20 dựa theo dấu khoanh trong ảnh; phần điền từ dựa vào ngữ cảnh và chữ viết tay.</i>",
+      "review": "Từ vựng chủ đề mặt trái công nghệ ở đô thị tương lai (viết liền một từ): <b>cybercrime</b>.",
+      "id": "tieng-anh-hk1-02-35"
+    }
+  ]
+});

@@ -22,7 +22,7 @@ test('Link chỉ có mã trận, không lưu mã đăng nhập, bộ câu hay đ
 });
 
 test('Mỗi đề giữ thứ tự câu, đáp án và phiên bản phương án. Tự luận vẫn có trong đề ôn', async () => {
-  assert.equal(exams.length,26);
+  assert.equal(exams.length,27);
   let counted=0, essays=0;
   for (const e of exams) {
     const list = round.automatic(e);
@@ -33,8 +33,8 @@ test('Mỗi đề giữ thứ tự câu, đáp án và phiên bản phương án
     counted += list.length;
     essays += e.questions.filter(q=>q.type==='essay').length;
   }
-  assert.equal(counted,849);
-  assert.equal(essays,31);
+  assert.equal(counted,876);
+  assert.equal(essays,39);
   const list = round.automatic(exams[0]);
   const copy = structuredClone(list);
   copy[0].options.reverse();
@@ -46,6 +46,11 @@ test('Trận từ lượt tuần đọc đúng phiên bản ngân hàng của c�
   for (const [subject,ids] of Object.entries(roster)) {
     const list = ids.map(id=>byId.get(id));
     assert.equal(await round.version(list),bank.get('weekly/'+subject).version);
+    assert(list.every(q=>q && q.type!=='essay'));
+  }
+  for (const subject of ['lich-su','tieng-anh']) {
+    const list = weekly.pool(subject,'2027-01-04',roster).map(id=>byId.get(id));
+    assert.equal(await round.version(list),bank.get('weekly/'+subject+'-v2').version);
     assert(list.every(q=>q && q.type!=='essay'));
   }
 });

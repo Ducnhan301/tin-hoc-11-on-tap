@@ -9,12 +9,12 @@ const read = f=>readFileSync(file(f),'utf8');
 const bank = JSON.parse(JSON.stringify(require('../scripts/exam-mode.cjs')));
 const {exams,key} = require('../scripts/exam-keys.cjs')(read('index.html'),read);
 const sql = read('supabase/exam-mode.sql');
-test('Kiểm tra · giữ đủ 26 đề, tách lựa chọn khỏi khóa và lời giải',()=>{
+test('Kiểm tra · giữ đủ 27 đề, tách lựa chọn khỏi khóa và lời giải',()=>{
   execFileSync(process.execPath,[file('scripts/exam-mode.cjs')]);
-  assert.equal(bank.length,26);
+  assert.equal(bank.length,27);
   assert.equal(new Set(bank.map(e=>e.subject)).size,9);
   assert.equal(bank.find(e=>e.subject==='Sinh học').questions.length,104);
-  assert.equal(bank.flatMap(e=>e.questions).length,849);
+  assert.equal(bank.flatMap(e=>e.questions).length,876);
   for(const b of bank) {
     const source=exams.find(e=>e.id===b.id).questions.filter(q=>q.type!=='essay');
     assert.equal(b.questions.length,source.length);
@@ -78,4 +78,18 @@ test('Vật lý HK1 · mã 1113 giữ đúng ba phần và khóa trong Word, b�
   ]);
   assert.ok(exam.answers.every(a=>a.solution));
   assert.match(read('supabase/upload-exam.sql'),/course not in \([^)]*'Vật lý'/);
+});
+
+test('Tiếng Anh HK1 · Đề 2 giữ đúng 27 câu trắc nghiệm chấm tự động và 8 câu tự luận trong đề ôn',()=>{
+  const exam = bank.find(b=>b.id==='tieng-anh-hk1-02');
+  const full = exams.find(e=>e.id==='tieng-anh-hk1-02');
+  assert.equal(exam.subject,'Tiếng Anh');
+  assert.equal(exam.semester,1);
+  assert.equal(full.questions.length,35);
+  assert.equal(full.questions.filter(q=>q.type==='essay').length,8);
+  assert.equal(exam.questions.length,27);
+  assert.ok(exam.questions.every(q=>q.type==='mcq'));
+  assert.deepEqual(exam.answers.map(a=>a.correct),
+    Array.from('AACAACA'+'CDBACDBDBBAAAABCBDBC',letter=>String('ABCD'.indexOf(letter))));
+  assert.ok(exam.answers.every(a=>a.solution));
 });

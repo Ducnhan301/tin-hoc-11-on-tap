@@ -54,6 +54,13 @@ const pool=require('../weekly/core.js').pool('lich-su','2027-01-04',frozen);
 assert.deepEqual(pool,frozen['lich-su'].concat(extra.map(([id])=>id)));
 assert.equal(new Set(pool).size,90);
 console.log('Lịch sử từ 04/01/2027',pool.length);
+const english = exams.find(e=>e.id==='tieng-anh-hk1-02').questions.filter(q=>q.type!=='essay');
+const extraTa = JSON.parse(sql.match(/\$ta2\$(.*?)\$ta2\$/)[1]);
+assert.deepEqual(extraTa,Array.from(english,q=>[q.id,key(q)]));
+const taPool=require('../weekly/core.js').pool('tieng-anh','2027-01-04',frozen);
+assert.deepEqual(taPool,frozen['tieng-anh'].concat(extraTa.map(([id])=>id)));
+assert.equal(new Set(taPool).size,63);
+console.log('Tiếng Anh từ 04/01/2027',taPool.length);
 if (init) {
   assert(!sql.includes('$keys$'), 'V1 đã đóng băng');
   writeFileSync(path('weekly/roster.js'), js);

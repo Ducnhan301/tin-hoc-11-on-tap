@@ -28,6 +28,8 @@ for (const [subject, ids] of Object.entries(roster)) {
 }
 const expanded = require('../weekly/core.js').pool('lich-su','2027-01-04',roster);
 entry('weekly/lich-su-v2', {subject:'lich-su',version:version(expanded.map(id=>questions.get(id)))});
+const taExpanded = require('../weekly/core.js').pool('tieng-anh','2027-01-04',roster);
+entry('weekly/tieng-anh-v2', {subject:'tieng-anh',version:version(taExpanded.map(id=>questions.get(id)))});
 const file = 'supabase/matches.sql', sql = read(file);
 const begin = '    -- BEGIN MATCH V1\n', end = '    -- END MATCH V1';
 assert(sql.includes(begin) && sql.includes(end));

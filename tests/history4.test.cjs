@@ -35,7 +35,7 @@ test('Bản nâng cấp và cài mới giữ nguyên khóa, CSP đúng với scr
   for(const script of ['csp','practice-bank']) execFileSync(process.execPath,[join(root,'scripts',script+'.cjs')]);
   const patch=read('supabase/fix-audit.sql');
   for(const file of ['matches','weekly']) {
-    const rows=read('supabase/'+file+'.sql').split('\n').filter(s=>s.includes('$bank$')||s.includes('$cd4$')||s.includes('lich-su-hk1-02-04'));
+    const rows=read('supabase/'+file+'.sql').split('\n').filter(s=>s.includes('$bank$')||s.includes('$cd4$')||s.includes('$ta2$')||s.includes('lich-su-hk1-02-04'));
     assert.ok(rows.length && rows.every(line=>patch.includes(line)));
   }
 });
