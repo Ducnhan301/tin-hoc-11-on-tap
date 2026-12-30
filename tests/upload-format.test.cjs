@@ -88,9 +88,9 @@ test('Bảng và chỉ số giữ nguyên trong bản xem trước, bản lưu v
 test('Đề có lời giải, phần tự luận và lỗi theo vị trí',()=>{
   const doc=read('PHẦN I',...mcq(1),'PHẦN IV. TỰ LUẬN','Câu 1. Viết bài','ĐÁP ÁN VÀ HƯỚNG DẪN GIẢI','Phần I',
     '1B','Hướng dẫn giải','Câu 1 – B: Giải','Dòng tiếp','Phần IV. Tự luận','Câu 1. Gợi ý');
-  assert.equal(doc.essayCount,1);
-  assert.equal(doc.blocks.length,1);
-  assert.ok(doc.excluded.includes('Câu 1. Gợi ý'));
+  assert.equal(doc.blocks.length,2);
+  assert.equal(check(doc)[1].item.type,'essay');
+  assert.equal(check(doc)[1].item.correct,'Gợi ý');
   assert.equal(check(doc)[0].item.solution,'Câu 1 – B: Giải\nDòng tiếp');
   assert.throws(()=>read('PHẦN II',{text:'Câu 3. X',faults:['hình ảnh']},{text:'Câu 4. Y',faults:['công thức Word']}),/Phần II · Câu 3 · hình ảnh\nPhần II · Câu 4 · công thức Word/);
 });

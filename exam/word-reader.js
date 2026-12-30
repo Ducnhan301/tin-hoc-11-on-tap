@@ -1,10 +1,10 @@
 import {format,encodeWord} from './word-format.js';
-import {assemble,keyOf,shortNumber} from './word-keys.js';
+import {assemble,keyOf,shortNumber,uncertain,stripFlag} from './word-keys.js';
 import {wordNodes} from './word-xml.js';
 // The document never leaves this browser. Only the reviewed question model can be saved.
 export const maxBytes = 2 * 1024 * 1024;
 export const maxQuestions = 200;
-export const types = {mcq:'Trắc nghiệm',tf:'Đúng / Sai',short:'Trả lời ngắn'};
+export const types = {mcq:'Trắc nghiệm',tf:'Đúng / Sai',short:'Trả lời ngắn',word:'Điền một từ',essay:'Tự luận'};
 class WordIssue extends Error {}
 function reject(message) { throw new WordIssue(message); }
 const invalid = 'Tệp không phải tài liệu Word .docx hợp lệ hoặc đã bị hỏng. Hãy lưu lại bằng Word.';
@@ -118,7 +118,13 @@ export function parseQuestion(text,index,context){
     pieces.unshift(rest);
   }
   const keyRows=rows.filter(r=>!r.explanation);
-  const split=lines.findIndex(s=>/^(?:\*?\s*[A-D]\.|[a-d]\)|Đáp án\s*:)/iu.test(s));
+  // Lowercase a–e in ordering exercises is part of the stem, even when written a).
+  const option=lines.findIndex(s=>/^\*?\s*[A-D]\./.test(s));
+  const pick=original?.override;
+  const forced=pick||(!original?.kind&&original?.listening?'word':original?.kind);
+  const answerTag=/^(?:Đáp án|Answer|Bài mẫu|Gợi ý)\s*:/iu;
+  const split=lines.findIndex((s,i)=>answerTag.test(s)||
+    (pick!=='essay'&&pick!=='word'&&(option>=0?i===option:forced!=='essay'&&/^[a-d]\)/.test(s))));
   const prompt=[header[2],...lines.splice(0,split<0?lines.length:split)].join('\n').trim();
   const item={prompt};
   if(pieces.length)item.solution=pieces.join('\n');
@@ -126,13 +132,26 @@ export function parseQuestion(text,index,context){
   if(!valid(prompt,4000))return fail('Kiểm tra nội dung, cặp thẻ và giới hạn 4.000 ký tự của câu hỏi.');
   if(item.solution&&!valid(item.solution,4000))return fail('Kiểm tra các thẻ trong lời giải và giới hạn 4.000 ký tự.');
   const candidates=[];
-  const add=(source,value)=>candidates.push({source,value,parsed:keyOf(value)});
-  if(!lines.length||/^Đáp án\s*:/iu.test(lines[0])){
+  let predicted=original?.predicted||rows.some(r=>r.predicted)||pieces.some(v=>uncertain.test(v));
+  const add=(source,value)=>{
+    if(uncertain.test(value)){
+      predicted=true;
+      value=stripFlag(value);
+    }
+    candidates.push({source,value,parsed:keyOf(value,item.type)});
+  };
+  if((!lines.length||answerTag.test(lines[0]))&&['word','essay'].includes(forced)){
+    item.type=forced;
+    if(lines.length){
+      if(lines.slice(1).some(s=>answerTag.test(s)))return fail('Có nhiều dòng đáp án. Hãy kiểm tra lại.');
+      add('Trong câu',lines.join('\n').replace(answerTag,'').trim());
+    }
+  }else if(!lines.length||answerTag.test(lines[0])){
     item.type='short';
     if(lines.length>1)return fail('Câu ngắn chỉ có một dòng “Đáp án”.');
     if(lines.length){
-      const raw=lines[0].replace(/^Đáp án\s*:/iu,'').trim();
-      if(!shortNumber(raw))return fail('Nhập một số, ví dụ 2,5 hoặc 1/2. Mẫu số phải khác 0.');
+      const raw=lines[0].replace(answerTag,'').trim();
+      if(!shortNumber(stripFlag(raw)))return fail('Nhập một số, ví dụ 2,5 hoặc 1/2. Mẫu số phải khác 0.');
       add('Trong câu',raw);
     }
   }else{
@@ -147,7 +166,10 @@ export function parseQuestion(text,index,context){
       const value=m[3].trim();
       if(!value||/^\*/.test(value))return fail('Ý bị trống hoặc dấu * đặt sai chỗ.');
       if(tf)bits.push(m[2]||'');
-      else if(m[1])add('Dấu *',m[2]);
+      else if(m[1]){
+        if(uncertain.test(value))predicted=true;
+        add('Dấu *',m[2]);
+      }
       parts.push(value);
     }
     if(parts.length!==4)return fail('Cần đủ bốn dòng '+(tf?'a)–d).':'A.–D.'));
@@ -160,7 +182,7 @@ export function parseQuestion(text,index,context){
   }
   const inline=candidates.length;
   keyRows.forEach((r,i)=>add('Bảng đáp án'+(keyRows.length>1?' '+(i+1):''),r.value));
-  const compatible=c=>c.parsed?.type===item.type;
+  const compatible=c=>c.parsed?.type===item.type&&(item.type!=='essay'||valid(c.parsed.correct,8000));
   const unique=new Set(candidates.filter(compatible).map(c=>String(c.parsed.correct)));
   let error='';
   if(inline>1||keyRows.length>1)error='Trùng đáp án. Hãy chọn lại một đáp án.';
@@ -171,14 +193,16 @@ export function parseQuestion(text,index,context){
   const claims=[...(original?.claims||[]),...rows.map(r=>r.claim).filter(Boolean)];
   if(claims.some(letter=>item.type!=='mcq'||!unique.has(String('ABCD'.indexOf(letter.toUpperCase())))))
     error='Đáp án trong lời giải khác bảng. Hãy kiểm tra lại.';
+  const needsConfirmation=!error&&predicted;
+  if(needsConfirmation)error='Đáp án chưa được xác minh. Hãy kiểm tra và xác nhận trước khi lưu.';
   if(original?.choice){
-    const selected=keyOf(original.choice);
-    if(selected?.type===item.type){
+    const selected=keyOf(original.choice,item.type);
+    if(compatible({parsed:selected})){
       item.correct=selected.correct;
       return {item,candidates,manual:true};
     }
   }
-  if(error)return {item,error,candidates,needsChoice:true};
+  if(error)return {item,error,candidates,needsChoice:true,needsConfirmation};
   item.correct=candidates[0].parsed.correct;
   return {item,candidates};
 }

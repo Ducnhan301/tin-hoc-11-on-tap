@@ -318,20 +318,33 @@ import {displayWord} from './word-format.js';
     root.innerHTML='<h2>Đáp án và lời giải</h2>';
     data.questions.forEach((q,i)=>{
       const item=document.createElement('details'), answer=data.review[i], mine=data.mine?.draft.answers?.[i];
-      item.innerHTML='<summary>Câu '+(i+1)+' · '+esc(readable(q,answer.correct))+'</summary>';
+      const essay=q.type==='essay';
+      item.innerHTML='<summary>Câu '+(i+1)+' · '+(essay?'Tự luận · Xem bài mẫu':esc(readable(q,answer.correct)))+'</summary>';
       item.ontoggle=()=>{
         if(!item.open||item.querySelector('.question')) return;
         const options=(q.options||q.statements||q.fields||[]).map((text,k)=>'<div class="copy">'+(q.fields?'':(q.options?'ABCD':'abcd')[k]+'. ')+questionText(q,text)+'</div>').join('');
         item.insertAdjacentHTML('beforeend','<div class="question stack">'+stem(q)+options+
-          (data.mine?'<p>Bạn chọn · '+esc(readable(q,mine))+'</p>':'')+
-          '<p><b>Đáp án · '+esc(readable(q,answer.correct))+'</b></p>'+
+          (data.mine?'<div class="copy">'+(essay?'Bài của bạn':'Bạn chọn')+' · '+esc(readable(q,mine))+'</div>':'')+
+          (essay?'<div class="copy"><b>Bài mẫu</b>\n'+questionText(q,answer.correct)+'</div>':
+            '<p><b>Đáp án · '+esc(readable(q,answer.correct))+'</b></p>')+
           (answer.solution?'<div class="copy">'+questionText(q,answer.solution)+'</div>':'')+'</div>');
+        if(essay&&data.mine){
+          const box=document.createElement('div');
+          box.className='stack';
+          box.innerHTML='<small>Tự đánh giá · Không tính điểm, chỉ hiện trong lần xem này</small>'+
+            '<div class="pair" role="group" aria-label="Tự đánh giá"><button aria-pressed="false">Đã nhớ</button><button aria-pressed="false">Cần ôn lại</button></div>';
+          const buttons=box.querySelectorAll('button');
+          for(const button of buttons)button.onclick=()=>{
+            for(const other of buttons)other.setAttribute('aria-pressed',String(other===button));
+          };
+          item.append(box);
+        }
         fitFormulas(item);
       };
       root.append(item);
     });
   }
-  const typeName={mcq:'Trắc nghiệm',tf:'Đúng / Sai',short:'Trả lời ngắn'};
+  const typeName={mcq:'Trắc nghiệm',tf:'Đúng / Sai',short:'Trả lời ngắn',word:'Điền một từ',essay:'Tự luận'};
   function completeness(q,v){
     if(!v||!v.replace(/[;\s]/g,'')) return '';
     if(q.type==='tf') return v==='----'?'':v.includes('-')?'partial':'done';
@@ -379,6 +392,12 @@ import {displayWord} from './word-format.js';
     }else if(q.type==='tf'){
       html=q.statements.map((s,k)=>'<div class="tf"><div class="copy"><b>'+'abcd'[k]+')</b> '+questionText(q,s)+'</div><div class="row" role="group" aria-label="Ý '+'abcd'[k]+'">'+
         '<button data-part="'+k+'" data-choice="1">Đúng</button><button data-part="'+k+'" data-choice="0">Sai</button></div></div>').join('');
+    }else if(q.type==='essay'){
+      html='<label>Bài viết của bạn<textarea rows="7" maxlength="4000" autocomplete="off">'+esc(v)+'</textarea></label>'+
+        '<small>Tự đánh giá theo bài mẫu '+(practiceId?'sau khi nộp bài':'khi link đóng')+'. Câu này không tính điểm.</small>';
+    }else if(q.type==='word'){
+      html='<label>Điền một từ<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" value="'+esc(v)+'"></label>'+
+        '<small>Không phân biệt chữ hoa, chữ thường. Bỏ qua khoảng trắng thừa.</small>';
     }else{
       const hint=q.formula?'Nhập công thức. Dùng dấu chấm để nối các phần.':q.requireReduced?'Nhập phân số tối giản dạng a/b.':
         q.power?'Nhập số thập phân hoặc dạng 10^n.':q.fields?'Điền đủ từng ô.':q.fraction?'Nhập phân số a/b hoặc số thập phân chính xác.':'Dùng dấu phẩy hoặc dấu chấm cho số thập phân.';
@@ -408,7 +427,7 @@ import {displayWord} from './word-format.js';
     });
     listen('clear',()=>{
       if(locked) return;
-      draft.answers[index]='';el.querySelectorAll('input').forEach(x=>x.value='');paint();changed();
+      draft.answers[index]='';el.querySelectorAll('input,textarea').forEach(x=>x.value='');paint();changed();
     });
     el.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
       if(locked) return;
@@ -419,8 +438,12 @@ import {displayWord} from './word-format.js';
       }else draft.answers[index]=b.dataset.choice;
       paint();changed();
     });
-    el.querySelectorAll('input').forEach(input=>input.oninput=()=>{
+    el.querySelectorAll('input,textarea').forEach(input=>input.oninput=()=>{
       if(locked) return;
+      if(q.type==='essay'||q.type==='word'){
+        draft.answers[index]=input.value;
+        paint();changed(450);return;
+      }
       input.value=input.value.replaceAll(';','');
       draft.answers[index]=Array.from(el.querySelectorAll('input'),x=>x.value.trim()).join(';');
       paint();changed(450);
@@ -573,7 +596,7 @@ import {displayWord} from './word-format.js';
         const result=await wordRPC('grade',{id:practiceId,answers:draft.answers});
         stop();
         screen('Kết quả ôn riêng','<section class="panel stack"><h2>'+esc(room.title)+'</h2>'+
-          '<div class="score">'+points(result.score)+' / 10</div><div class="pair">'+btn('again','Ôn lại','primary')+
+          '<div class="score">'+(result.score==null?'Tự đánh giá':points(result.score)+' / 10')+'</div><div class="pair">'+btn('again','Ôn lại','primary')+
           '<a class="btn" href="./#library" id="backLibrary">Đề của tôi</a></div></section><section id="review" class="stack history"></section>');
         review({...room,review:result.review,mine:{draft}});
         listen('again',()=>startPractice(room));

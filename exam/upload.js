@@ -7,6 +7,7 @@ const messages={
   word_limit:'Bạn đã lưu 20 đề. Hãy xóa bớt một đề trước khi lưu.',
   word_missing:'Đề này không còn trong thư viện của bạn.',
   word_invalid:'Đề chưa đúng mẫu. Hãy kiểm tra nội dung và đáp án.',
+  word_ungraded:'Link có điểm cần ít nhất một câu chấm tự động. Bạn vẫn có thể ôn riêng đề tự luận.',
   word_size:'Nội dung văn bản quá lớn. Hãy chia đề thành các tệp nhỏ hơn.',
   PGRST202:'Chưa cài phần lưu đề Word trên máy chủ. Đề có sẵn vẫn dùng được.'
 };
@@ -37,6 +38,8 @@ export async function mount(ctx){
     '<div><h3>02 &nbsp; Đúng / Sai</h3>Khi không có bảng đáp án, ghi [Đ] hoặc [S] ở cả bốn ý a) đến d).<code>a) [Đ] Số 2 là số chẵn.<br>b) [S] Số 3 là số chẵn.</code></div>'+
     '<div><h3>03 &nbsp; Trả lời ngắn</h3>Ghi một số nguyên, số thập phân hoặc phân số.<code>Đáp án: 2,5</code></div>'+
     '<div><h3>04 &nbsp; Đáp án cuối file</h3>Đặt tiêu đề ĐÁP ÁN rồi ghi bảng ngang, bảng dọc hoặc từng dòng.<code>1A 2C<br>61: Đ S Đ S<br>66: 2,5</code></div>'+
+    '<div><h3>05 &nbsp; Nghe và điền một từ</h3>Ghi tiêu đề phần nghe. Với câu điền từ, thêm các cách viết được chấp nhận khi xem trước.<code>Phần I. Listening<br>Question 1. The sky is ____.<br>Đáp án: blue</code></div>'+
+    '<div><h3>06 &nbsp; Viết lại câu và đoạn văn</h3>Đặt tiêu đề Tự luận hoặc Writing, đánh số câu và ghi bài mẫu ở phần đáp án. Người làm tự đánh giá, không cộng điểm.</div>'+
     '<p class="hint">Có thể thêm một dòng <b>Giải thích:</b> cuối mỗi câu.</p></aside></div>';
   const zone=$('drop'), input=$('docx'), pick=$('choose'), consent=$('terms'), error=$('fileError');
   const guide=pane.querySelector('.guide');
@@ -117,6 +120,7 @@ function editor(ctx,doc,guide,fileName){
     '<p role="alert" class="error" hidden id="storeIssue"></p></aside>'+
     '<section id="inspect" class="panel stack" tabindex="-1"><div class="spread"><h2 id="number"></h2><span id="kind" class="chip"></span></div>'+
     '<p id="lineIssue" role="alert" class="error" hidden></p><div id="keyDecision" class="exceptions stack" hidden></div><div id="preview" class="stack"></div>'+
+    '<label>Dạng câu<select id="docType"><option value="">Nhận dạng từ đề</option><option value="word">Điền một từ</option><option value="essay">Tự luận</option><option value="short">Trả lời ngắn bằng số</option></select></label>'+
     '<label for="source">Sửa nội dung câu hỏi</label><textarea id="source" spellcheck="false" rows="7" aria-describedby="lineIssue"></textarea>'+
     '<small id="formatHelp" hidden>Giữ nguyên các cặp thẻ khi sửa chỉ số hoặc bảng. Nếu sửa câu, hãy kiểm tra lại đáp án.</small>'+
     '<details id="help"><summary>Xem quy tắc soạn đề</summary></details>'+
@@ -153,37 +157,56 @@ function editor(ctx,doc,guide,fileName){
     $('docNav').append(key);
     return key;
   });
+  const included=(_,i)=>doc.audio!=='omit'||!meta[i].listening;
+  const problem=(c,i)=>included(c,i)&&c.error;
   const pending=reviewImport(doc,()=>{
     checks.forEach((_,i)=>{checks[i]=check(i);keyState(i);});
     preview();
   });
   function validate(){
-    const count=checks.filter(c=>c.error).length;
+    const count=checks.filter(problem).length;
+    const selected=checks.filter(included);
+    const kept=selected.length;
+    $('total').textContent=kept===blocks.length?kept+' câu':'Lưu '+kept+' / '+blocks.length;
     const title=$('docTitle').value.trim();
     const missing=!title||title.length>100||!$('docSubject').value;
     $('findIssue').hidden=!count;
-    $('findIssue').textContent='!  '+count+' câu cần sửa · Xem lỗi';
-    $('titleError').textContent=missing?'Nhập tên đề và chọn môn để lưu. Nếu thiếu môn, chọn Khác và ghi môn vào tên đề.':$('docSubject').value==='Toán'?'Câu trả lời ngắn môn Toán tính 0,5 điểm trước khi quy về thang 10.':'Câu trả lời ngắn tính 0,25 điểm trước khi quy về thang 10.';
-    $('store').disabled=busy||!!count||missing||!!pending();
+    const confirmOnly=selected.every(c=>!c.error||c.needsConfirmation);
+    $('findIssue').textContent=count+(confirmOnly?' đáp án cần xác nhận':' câu cần kiểm tra')+' · Xem';
+    const tips=[];
+    if(!kept)tips.push('Không còn câu nào để lưu. Hãy giữ phần nghe.');
+    if(missing)tips.push('Nhập tên đề và chọn môn để lưu. Nếu thiếu môn, chọn Khác và ghi môn vào tên đề.');
+    const kinds=new Set(selected.map(c=>c.item?.type));
+    if(kinds.has('word'))tips.push('Điền một từ tính 0,25 điểm.');
+    if(kinds.has('essay'))tips.push(kinds.size===1?'Đề chỉ có tự luận dùng để ôn riêng.':'Tự luận không tính điểm.');
+    if(kinds.has('short')&&!missing)tips.push('Trả lời ngắn tính '+($('docSubject').value==='Toán'?'0,5':'0,25')+' điểm trước khi quy về thang 10.');
+    $('titleError').textContent=tips.join(' ');
+    $('titleError').hidden=!tips.length;
+    $('store').disabled=busy||!kept||!!count||missing||!!pending();
   }
   function keyState(i){
-    const key=keys[i],bad=!!checks[i].error;
+    const key=keys[i],bad=!!problem(checks[i],i);
+    key.classList.toggle('omitted',!included(null,i));
     key.textContent=(i+1)+(bad?'!':'');
     key.classList.toggle('bad',bad);
-    key.title=meta[i].label;
-    key.setAttribute('aria-label',meta[i].label+(bad?', cần sửa':''));
+    key.title=meta[i].label+(included(null,i)?'':' · Không lưu');
+    key.setAttribute('aria-label',key.title+(bad?(checks[i].needsConfirmation?', cần xác nhận':', cần sửa'):''));
     key.setAttribute('aria-current',String(i===current));
   }
   function preview(){
-    const {item,error}=checks[current];
-    $('lineIssue').hidden=!error;$('lineIssue').textContent=error||'';
-    $('source').setAttribute('aria-invalid',String(!!error));
+    const {item,error,needsConfirmation}=checks[current];
+    const omitted=!included(null,current);
+    $('lineIssue').hidden=!error||omitted;$('lineIssue').textContent=error||'';
+    $('source').setAttribute('aria-invalid',String(!!error&&!needsConfirmation&&!omitted));
     $('formatHelp').hidden=!/<(?:table|sub|sup)>/.test(blocks[current]);
-    $('kind').textContent=error?'Cần sửa':types[item.type];
-    $('inspect').classList.toggle('invalid',!!error);
+    $('docType').value=meta[current].override||'';
+    $('docType').parentElement.hidden=!meta[current].override&&['mcq','tf'].includes(item?.type);
+    $('kind').textContent=omitted?'Không lưu':needsConfirmation?'Cần xác nhận':error?'Cần sửa':types[item.type];
+    $('inspect').classList.toggle('invalid',!!error&&!omitted);
     reviewChoice(checks[current],value=>{
       meta[current].choice=value;checks[current]=check(current);preview();$('editKey')?.focus();
     });
+    $('keyDecision').hidden=omitted||!item;
     $('preview').hidden=!item;
     $('preview').replaceChildren();
     if(item){
@@ -191,6 +214,8 @@ function editor(ctx,doc,guide,fileName){
       if(item.options) html+=item.options.map((v,i)=>'<div class="choice-line'+(item.correct===String(i)?' correct':'')+'"><b>'+'ABCD'[i]+'.</b><div class="copy">'+format(v)+'</div>'+(item.correct===String(i)?'<b>Đúng</b>':'')+'</div>').join('');
       if(item.statements) html+=item.statements.map((v,i)=>'<div class="choice-line"><b>'+'abcd'[i]+')</b><div class="copy">'+format(v)+'</div><b>'+(item.correct?(item.correct[i]==='1'?'Đúng':'Sai'):'?')+'</b></div>').join('');
       if(item.type==='short'&&item.correct) html+='<p class="correct">Đáp án · '+esc(item.correct[0])+'</p>';
+      if(item.type==='word'&&item.correct)html+='<p class="correct">Chấp nhận · '+esc(item.correct.join(' / '))+'</p>';
+      if(item.type==='essay'&&item.correct)html+='<div class="copy"><b>Bài mẫu · Không tính điểm</b>\n'+format(item.correct)+'</div>';
       if(item.solution) html+='<div class="hint copy">Giải thích · '+format(item.solution)+'</div>';
       $('preview').innerHTML=html;
     }
@@ -214,7 +239,13 @@ function editor(ctx,doc,guide,fileName){
   }
   $('before').onclick=()=>select(current-1,true);
   $('after').onclick=()=>current===blocks.length-1?$('store').scrollIntoView({block:'center'}):select(current+1,true);
-  $('findIssue').onclick=()=>select(checks.findIndex(c=>c.error),true);
+  $('findIssue').onclick=()=>select(checks.findIndex(problem),true);
+  $('docType').onchange=()=>{
+    meta[current].override=$('docType').value;
+    delete meta[current].choice;
+    checks[current]=check(current);
+    preview();
+  };
   $('source').oninput=()=>{
     const top=$('source').getBoundingClientRect().top;
     blocks[current]=$('source').value;
@@ -233,10 +264,10 @@ function editor(ctx,doc,guide,fileName){
   };
   $('docTitle').oninput=$('docSubject').onchange=validate;
   keys.forEach((_,i)=>keyState(i));
-  select(Math.max(0,checks.findIndex(c=>c.error)),false);
+  select(Math.max(0,checks.findIndex(problem)),false);
   $('store').onclick=async()=>{
     validate();if($('store').disabled)return;
-    const payload={title:$('docTitle').value.trim(),subject:$('docSubject').value,consent:true,items:checks.map(c=>encodeItem(c.item))};
+    const payload={title:$('docTitle').value.trim(),subject:$('docSubject').value,consent:true,items:checks.filter(included).map(c=>encodeItem(c.item))};
     busy=true;validate();pane.inert=true;$('store').textContent='Đang lưu…';$('storeIssue').hidden=true;
     try{
       const saved=await rpc('save',payload);
@@ -245,7 +276,10 @@ function editor(ctx,doc,guide,fileName){
       release();toast('Đã lưu đề riêng tư.');pane.inert=false;show('library');
     }catch(e){
       busy=false;pane.inert=false;
-      $('storeIssue').textContent=issue(e,ctx);$('storeIssue').hidden=false;
+      const extended=payload.items.some(q=>q.type==='essay'||q.type==='word');
+      $('storeIssue').textContent=extended&&(e.message==='word_invalid'||e.code==='PGRST202')?
+        'Máy chủ chưa nhận dạng đề này. Kiểm tra bản cập nhật word-full.sql. Bản nháp vẫn ở đây.':issue(e,ctx);
+      $('storeIssue').hidden=false;
       $('store').textContent='Lưu vào Đề của tôi';validate();
     }
   };

@@ -42,6 +42,7 @@ export function encodeWord(text){
 export function encodeItem(item){
   const out={...item,prompt:encodeWord(item.prompt)};
   for(const key of ['statements','options'])if(item[key])out[key]=item[key].map(encodeWord);
+  if(item.type==='essay')out.correct=encodeWord(item.correct);
   if(item.solution)out.solution=encodeWord(item.solution);
   return out;
 }

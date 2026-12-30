@@ -14,7 +14,7 @@ Trang riêng ở đường dẫn exam/. Nút **Tạo đề kiểm tra** nằm tr
 ## Quy tắc thực tế
 
 - Link hết hạn sau 72 giờ kể từ lúc tạo. Mỗi lượt kết thúc theo mốc đến trước giữa thời gian cá nhân, hạn link và thời điểm người tạo đóng link. Thời gian theo máy chủ. Khóa dòng link khi nhận lượt. Cặp mã link và tài khoản là khóa chính. Tải lại tiếp tục lượt hiện có. Không mở lượt thứ hai.
-- Điểm tính từ đáp án của phiên bản đề lúc tạo link. Mỗi câu trắc nghiệm 0,25 điểm. Đúng 0/1/2/3/4 ý được 0/0,1/0,25/0,5/1 điểm. Câu ngắn Toán 0,5 điểm, các môn khác 0,25. Tổng điểm đạt được chia tổng tối đa, nhân 10 và làm tròn hai chữ số thập phân. Không dùng thưởng chuỗi hoặc tự luận.
+- Điểm tính từ đáp án của phiên bản đề lúc tạo link. Mỗi câu trắc nghiệm 0,25 điểm. Đúng 0/1/2/3/4 ý được 0/0,1/0,25/0,5/1 điểm. Câu ngắn Toán 0,5 điểm, các môn khác 0,25. Tổng điểm đạt được chia tổng tối đa, nhân 10 và làm tròn hai chữ số thập phân. Điền một từ tính 0,25 điểm. Bài viết và viết lại câu được giữ để tự đánh giá, không nằm trong tổng điểm tối đa. Không dùng thưởng chuỗi.
 - Trước khi đóng, RPC chỉ trả câu hỏi cho người đang thi, giữ khóa và lời giải ở máy chủ. Người nộp xem điểm và hạng. Người tạo xem danh sách, thời gian và số lần rời. Sau khi đóng, chủ và người đã vào thi xem đáp án kèm lời giải nếu có trong nguồn. Các đề ôn gốc vẫn công khai trên web và GitHub nên không dùng làm đề thi bí mật.
 - Hãy để tab mở khi đồng bộ. Nếu mất mạng, trình duyệt lưu tạm bản nháp theo tài khoản và link. Khi kết nối lại trước hạn, gửi phần chưa đồng bộ. Tải lại cần mạng. Quá hạn chỉ chấm phần đã tới máy chủ, tránh nhận bài muộn. Khi có xung đột giữa các tab, ưu tiên phiên bản máy chủ.
 - Rời trang được nhận biết qua visibilitychange và pagehide. Cùng một sự kiện gửi lại có cùng mã. Tải lại có thể bị tính một lần. Trình duyệt bị tắt đột ngột, mất mạng hoặc chặn sự kiện có thể làm thiếu lần rời. Đây là cơ chế cảnh báo, không thay thế giám sát thi.
@@ -69,11 +69,18 @@ Cuối file, đặt **ĐÁP ÁN** hoặc **BẢNG ĐÁP ÁN** trên một dòng 
 
 Nếu mỗi phần bắt đầu lại từ câu 1, lặp tiêu đề phần ngay trên nhóm đáp án tương ứng hoặc thêm cột **Phần** như file mẫu. Mỗi đáp án ghép theo số câu trong phần đó. Khi chưa rõ phần, chọn nơi ghép cho từng dòng. Hãy kiểm tra mọi dòng thừa trước khi xác nhận bỏ. Câu thiếu, trùng hoặc có đáp án mâu thuẫn sẽ được tô đỏ. Chọn đáp án và bấm **Xác nhận đáp án** để sửa. Có thể thay đổi đáp án ở từng câu trong bản xem trước.
 
+### Nghe, đọc và viết
+
+- Đặt tiêu đề phần như **Phần I. Listening**, **Phần II. Reading**, **Phần III. Writing**. Lặp lại các tiêu đề ở cuối đề để ghép đáp án. Dùng **Question 1.** hoặc **Câu 1.**. Với bài sắp xếp, để các câu a–e trước bốn phương án A–D.
+- Web không kèm tệp âm thanh. Khi có phần nghe, chọn giữ các câu để phát âm thanh bên ngoài hoặc bỏ chúng khỏi bản lưu. Có thể đổi quyết định cho đến khi lưu.
+- Khi xem trước, chọn **Thay đổi** để nhập các từ chấp nhận, mỗi dòng một cách viết. Tối đa 20 cách, mỗi cách tối đa 100 ký tự. Chấm theo từ đầy đủ, bỏ khoảng trắng thừa và không phân biệt hoa thường. Câu có đáp án ghi dự đoán hoặc dự kiến cần được xác nhận riêng. Trong bảng ba cột **Phần, Câu, Đáp án**, có thể ghi **Điền từ 1** trong cột Câu. Dấu * sau đáp án trong bảng được hiểu là chú thích cần xác nhận. Dấu * trước phương án trong đề vẫn dùng để đánh dấu phương án đúng.
+- Đặt bài mẫu ở phần đáp án, theo số của câu viết lại hoặc đoạn văn. Nếu bảng chỉ ghi “Bài văn mẫu bên dưới bảng.”, hãy ghi tiêu đề “Bài văn mẫu – Phần V” ngay trước bài viết và dùng đúng số phần. Có thể sửa bài mẫu khi xem trước. Bài mẫu tối đa 8.000 ký tự, phần người làm nhập tối đa 4.000 ký tự. Khi ôn riêng, xem mẫu sau khi nộp. Khi thi qua link, chỉ xem sau khi link đóng. Tự đánh giá có hiệu lực trong lần xem đó. Đề chỉ có tự luận vẫn ôn riêng được. Link có bảng điểm cần ít nhất một câu chấm tự động.
+
 ### Xem trước và lưu
 
-Trang báo khi bỏ qua đầu hoặc chân trang. Chỉ số trên, chỉ số dưới và bảng trong câu hỏi được giữ lại. Cuộn ngang bên trong bảng rộng. Bảng có ô gộp trong câu hỏi được tách ô và có thông báo. Tách ô gộp trong bảng đáp án bằng Word trước khi tải lên. Hình ảnh, công thức Word, bảng lồng và trường nhúng sẽ chặn nhập file, kèm vị trí cần sửa. Phần có tiêu đề **PHẦN IV. TỰ LUẬN** chỉ hiển thị để kiểm tra và cần xác nhận loại khỏi bản lưu.
+Trang báo khi bỏ qua đầu hoặc chân trang. Chỉ số trên, chỉ số dưới và bảng trong câu hỏi được giữ lại. Cuộn ngang bên trong bảng rộng. Bảng có ô gộp trong câu hỏi được tách ô và có thông báo. Tách ô gộp trong bảng đáp án bằng Word trước khi tải lên. Hình ảnh, công thức Word, bảng lồng và trường nhúng sẽ chặn nhập file, kèm vị trí cần sửa.
 
-Chữ trong file được xử lý như văn bản. Khi sửa trong ô nội dung, giữ cặp thẻ `sub`, `sup`, `table`, `tr`, `td`, `th` không thuộc tính. Bản xem trước, phần ôn riêng và link cùng dùng một bộ hiển thị. Đề văn bản thuần đã lưu vẫn hiện như cũ. Tính năng này dùng các trường văn bản sẵn có, không cần chạy lại SQL.
+Chữ trong file được xử lý như văn bản. Khi sửa trong ô nội dung, giữ cặp thẻ `sub`, `sup`, `table`, `tr`, `td`, `th` không thuộc tính. Bản xem trước, phần ôn riêng và link cùng dùng một bộ hiển thị. Đề văn bản thuần đã lưu vẫn hiện như cũ.
 
 Chọn từng số câu để sửa trực tiếp. Mỗi đề tối đa 200 câu. Tên đề tối đa 100 ký tự, mỗi câu hỏi hoặc lời giải tối đa 4.000 ký tự, mỗi ý 1.500 ký tự, đáp số tối đa 64 ký tự.
 
@@ -81,7 +88,7 @@ Trong **Đề của tôi**, chọn **Ôn riêng** để làm thử không giới
 
 ### Cài đặt và kiểm tra trên dự án thử
 
-1. Sao lưu dự án trước khi thay đổi. Cần cài exam-mode trước và giữ schema quiz_exam ngoài Exposed schemas. Sau khi được duyệt, chủ dự án chạy riêng [upload-exam.sql](../supabase/upload-exam.sql) trong SQL Editor. Không cần cài lại đề có sẵn. Nếu sau này chạy lại exam-mode.sql thì chạy upload-exam.sql sau cùng để cấp lại quyền gọi hàm riêng.
+1. Sao lưu dự án trước khi thay đổi. Cần cài exam-mode trước và giữ schema quiz_exam ngoài Exposed schemas. Sau khi được duyệt, chủ dự án chạy riêng [upload-exam.sql](../supabase/upload-exam.sql) trong SQL Editor. Không cần cài lại đề có sẵn. Với dự án đã có cả hai hàm tạo link và lưu Word, chỉ cần sao lưu rồi chạy [word-full.sql](../supabase/word-full.sql) để hỗ trợ bài viết và điền một từ. Nếu cài lại từ đầu, dùng thứ tự exam-mode.sql, upload-exam.sql, word-full.sql. Khi máy chủ chưa cập nhật, vẫn dùng được đề cũ. Nếu lưu dạng mới bị từ chối, giữ nguyên tab có bản nháp và thử lưu lại sau khi cập nhật.
 2. Bảng word_papers bật RLS, thu hồi quyền truy cập bảng và chỉ cho phép gọi RPC quiz_word_exam với phiên hợp lệ. Máy chủ kiểm tra chủ sở hữu, chặn tài khoản ẩn danh, giới hạn 20 ô lưu mỗi người. Tạo link sẽ chụp bản cố định ngoài danh mục công khai. Người nhận chỉ dùng RPC quiz_exam_link cũ.
 3. Dùng hai tài khoản trên hai trình duyệt. A lưu đề mẫu. B không thấy đề riêng và không thể đọc, chấm, tạo link hay xóa bằng mã đề của A. A tạo link, B đăng nhập và nộp. Kiểm tra phản hồi lúc thi không có khóa và lời giải. Đóng link rồi kiểm tra phần xem lại. Xóa bản thư viện và kiểm tra bài đã nộp vẫn còn.
 4. Thử lưu đề thứ 21 và lưu đồng thời ở ô cuối. Kiểm tra cả hai tài khoản vẫn sử dụng được đề có sẵn. Tệp SQL và kiểm thử phải nằm ngoài gói Pages.
