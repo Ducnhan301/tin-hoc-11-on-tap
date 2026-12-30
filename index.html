@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-rMJ7iDJJbeH4XPCMZe6kSnRDLyeRDQAiQICeDi6Xonc=' 'sha256-QSjAPY/nREbJIweQamcNMo/QhAovBbNpo3nReLDVGPA=' 'sha256-NpxtErPkJSF1OU3s/f7abQ+ysSz/kxKAIl0efTYIzNA='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-VtEl/EeuRYkWCfHGeqJqbrrvFUrcM4jp5AWr1ZKxxAs=' 'sha256-QSjAPY/nREbJIweQamcNMo/QhAovBbNpo3nReLDVGPA=' 'sha256-wuIxDCzV4Vc+FRVdhlkBjjCcqJWYyAZ7SxP4wa7a4dM='">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color">
   <meta property="og:type" content="website">
@@ -263,17 +263,17 @@
     body:is([data-subject="Tiếng Anh"], [data-subject="Hóa học"], [data-subject="Lịch sử"], [data-subject="Địa lí"], [data-subject="GDKT&PL"], [data-subject="Sinh học"], [data-subject="Vật lý"]) :is(#currentQuestion, .result-detail-prompt, .question-context p) {
       white-space: pre-line; line-height: 1.72;
     }
-    body[data-subject="Địa lí"] .question-context table { min-width: max-content; }
-    body[data-subject="Địa lí"] .question-context :is(td, th) { white-space: nowrap; padding: .45rem .65rem; }
-    body[data-subject="Địa lí"] .question-context th:not(:first-child) { text-align: center; }
-    body[data-subject="Địa lí"] .question-context td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+    :is(body[data-subject="Địa lí"] :where(main), ol[data-subject="Địa lí"]) .question-context table { min-width: max-content; }
+    :is(body[data-subject="Địa lí"] :where(main), ol[data-subject="Địa lí"]) .question-context :is(td, th) { white-space: nowrap; padding: .45rem .65rem; }
+    :is(body[data-subject="Địa lí"] :where(main), ol[data-subject="Địa lí"]) .question-context th:not(:first-child) { text-align: center; }
+    :is(body[data-subject="Địa lí"] :where(main), ol[data-subject="Địa lí"]) .question-context td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
     body[data-subject="Tiếng Anh"] #currentQuestion { font-size: 1.1rem; }
-    body[data-subject="Tiếng Anh"] .question-context { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
-    body[data-subject="Hóa học"] .question-context table { table-layout: fixed; font-size: clamp(.8rem, 2vw, .95rem); }
-    body[data-subject="Hóa học"] .question-context th:nth-child(2) { width: 26%; }
-    body[data-subject="Hóa học"] .question-context th:last-child { width: 38%; }
-    body[data-subject="Hóa học"] .question-context table :is(td, th) { overflow-wrap: anywhere; padding: .35rem; }
-    body[data-subject="Hóa học"] :is(sub, sup) { line-height: 0; }
+    :is(body[data-subject="Tiếng Anh"] :where(main), ol[data-subject="Tiếng Anh"]) .question-context { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+    :is(body[data-subject="Hóa học"] :where(main), ol[data-subject="Hóa học"]) .question-context table { table-layout: fixed; font-size: clamp(.8rem, 2vw, .95rem); }
+    :is(body[data-subject="Hóa học"] :where(main), ol[data-subject="Hóa học"]) .question-context th:nth-child(2) { width: 26%; }
+    :is(body[data-subject="Hóa học"] :where(main), ol[data-subject="Hóa học"]) .question-context th:last-child { width: 38%; }
+    :is(body[data-subject="Hóa học"] :where(main), ol[data-subject="Hóa học"]) .question-context table :is(td, th) { overflow-wrap: anywhere; padding: .35rem; }
+    :is(body[data-subject="Hóa học"] :where(main), ol[data-subject="Hóa học"]) :is(sub, sup) { line-height: 0; }
 
     /* Danh mục đề */
     .exam-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.25rem); }
@@ -376,10 +376,10 @@
     .topic-tag, .essay-help, .tf-instruction { color: var(--muted); }
     code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
     code { font-size: .98em; }
-    body[data-subject="Lịch sử"] .question-context table { min-width: 33rem; white-space: normal; }
-    body[data-subject="Lịch sử"] .question-context td { white-space: normal; vertical-align: top; }
-    body[data-subject="Lịch sử"] .question-context td:first-child { min-width: 8rem; }
-    body[data-subject="Lịch sử"] .question-context td:last-child { text-align:left; }
+    :is(body[data-subject="Lịch sử"] :where(main), ol[data-subject="Lịch sử"]) .question-context table { min-width: 33rem; white-space: normal; }
+    :is(body[data-subject="Lịch sử"] :where(main), ol[data-subject="Lịch sử"]) .question-context td { white-space: normal; vertical-align: top; }
+    :is(body[data-subject="Lịch sử"] :where(main), ol[data-subject="Lịch sử"]) .question-context td:first-child { min-width: 8rem; }
+    :is(body[data-subject="Lịch sử"] :where(main), ol[data-subject="Lịch sử"]) .question-context td:last-child { text-align:left; }
     .question-context { margin-block: 1rem; }
     .question-context a {
       display: block; width: fit-content; max-width: 100%; margin: 1rem auto;
@@ -1417,6 +1417,28 @@
     .attempt-top strong { overflow-wrap: anywhere; }
     .attempt-top b { font-size: 1.05rem; color: var(--sky-text); }
     .attempt-part { display: block; font-size: .9rem; margin-block: .25rem; }
+    .attempt-link { display:block; width:100%; text-align:left; min-height:44px; border-radius:.6rem; }
+    .attempt-link .attempt-meta::after { content:""; width:.5rem; height:.5rem; border:solid var(--accent); border-width:2px 2px 0 0; transform:rotate(45deg); margin-right:.3rem; }
+    .attempt-link .attempt-meta span { margin-left:auto; }
+    .attempt-link:hover strong, .attempt-link:focus-visible strong { color:var(--accent); }
+    #myAccount[data-view="detail"] { width:min(49rem,100% - 1.25rem); padding-top:0; }
+    #myAccount[data-view="detail"] .guide-head { padding-top:.85rem; }
+    #detailSummary { overflow-wrap:anywhere; font-weight:700; margin:.4rem 0; text-wrap:balance; }
+    #detailMeta { color:var(--muted); font-size:.86rem; margin-bottom:.5rem; }
+    .detail-tools { display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; position:sticky; top:0; z-index:2; background:var(--surface); padding-block:.4rem; border-bottom:1px solid var(--line); }
+    #myAccount .detail-tools button { min-height:44px; margin:0; font-size:.86rem; }
+    #detailWrong { padding:.5rem .8rem; }
+    #detailWrong[aria-pressed="true"] { background:var(--ink); color:var(--surface); }
+    #detailWrong[aria-pressed="true"]::before { content:"✓ "; }
+    #detailMessage:not(:empty) { padding-top:1rem; color:var(--muted); }
+    #historyResults { margin-bottom:0; }
+    #historyResults:empty { margin-top:0; }
+    #historyResults :is(.result-detail-prompt,.question-context p) { white-space:pre-line; }
+    #historyResults .result-detail-head { flex-wrap:wrap; gap:.4rem; }
+    #historyResults .solution summary { min-height:44px; }
+    #historyResults .history-options { padding-left:1.75rem; margin:.7rem 0; }
+    #historyResults .history-options li::marker { font-weight:700; color:var(--muted); }
+    #historyResults .history-options li + li { margin-top:.35rem; }
     #historyNotice:not(:empty) { padding-block: .8rem; color: var(--muted); }
     #saveRow { margin-top: .75rem; color: var(--muted); font-size: .93rem; }
     #saveRow .quiet-button { min-height: 44px; padding: 0; font-size: inherit; }
@@ -2197,13 +2219,26 @@
       <p id="historyNotice" role="status"></p>
       <button class="secondary-button full-width" id="moreAttempts" type="button" hidden>Xem thêm</button>
     </section>
+    <section id="attemptDetail" aria-label="Chi tiết lượt ôn" hidden>
+      <p id="detailSummary"></p>
+      <p id="detailMeta"></p>
+      <div class="detail-tools">
+        <button class="back" type="button" id="detailBack"><svg aria-hidden="true" class="icon"><use href="#next"/></svg>Lịch sử</button>
+        <button class="secondary-button" id="detailWrong" type="button" aria-controls="historyResults" aria-pressed="false" hidden>Chỉ câu sai</button>
+      </div>
+      <p id="detailMessage" role="status"></p>
+      <button id="detailRetry" class="secondary-button" type="button" hidden>Thử lại</button>
+      <ol id="historyResults" class="result-detail-list"></ol>
+    </section>
     <button id="retryProfile" class="quiet-button" type="button" hidden>Thử lại</button>
   </dialog>
   <template id="attemptTemplate">
     <li class="saved-attempt">
-      <div class="attempt-top"><strong></strong><b></b></div>
-      <span class="attempt-part"></span>
-      <div class="attempt-meta"><time></time><span></span></div>
+      <button class="attempt-link" type="button">
+        <span class="attempt-top"><strong></strong><b></b></span>
+        <span class="attempt-part"></span>
+        <span class="attempt-meta"><time></time><span></span></span>
+      </button>
     </li>
   </template>
 
@@ -2237,6 +2272,7 @@
       </div>
       <h3>Lưu kết quả</h3>
       <p>Bạn có thể ôn ngay mà không cần tài khoản. Để lưu kết quả, đăng nhập với Google ở trang chọn môn và đặt biệt danh. Nhấn ảnh đại diện ở góc trên để xem lịch sử trong <b>Hồ sơ</b>, đổi biệt danh trong <b>Cài đặt</b> hoặc đăng xuất.</p>
+      <p>Trong <b>Lịch sử của tôi</b>, chọn một lượt để xem lại từng câu hoặc lọc câu sai. Với tự luận, lịch sử chỉ lưu lựa chọn Đã nhớ hoặc Cần ôn lại. Ghi chú của bạn ở lại trên thiết bị.</p>
       <h3>Bảng xếp hạng</h3>
       <p>Khi bạn làm trọn một đề sau khi đăng nhập, những người đã đăng nhập khác có thể xem biệt danh và thành tích của bạn. Bảng tổng chỉ cộng lượt tốt nhất của mỗi đề. Đề ngẫu nhiên và lượt ôn từng phần chỉ lưu vào lịch sử cá nhân.</p>
       <p>Chọn một đề để xem <b>Điểm cao nhất</b> hoặc <b>Nhanh nhất</b>. Bảng tốc độ lấy lượt nhanh nhất đạt từ 80% số câu trắc nghiệm đúng.</p>
@@ -2543,6 +2579,7 @@
       mathFrame = requestAnimationFrame(() => {
         const screen = document.querySelector('#quizScreen.active, #resultScreen.active');
         if (screen) fitMath(screen);
+        if ($('myAccount').open && !$('attemptDetail').hidden) fitMath($('historyResults'));
       });
     }
     // Thanh địa chỉ và bàn phím điện thoại thường chỉ làm thay đổi chiều cao.
@@ -2562,7 +2599,7 @@
       refreshMath();
     });
 
-    function renderQuestionContext(question) {
+    function renderQuestionContext(question, subject = activeExam?.subject) {
       const blocks = question.contextBlocks || [];
       if (!blocks.length) return '';
       const html = blocks.map(block => {
@@ -2577,7 +2614,7 @@
           rowIndex === 0 ? '<th scope="col">' + safePromptHTML(cell) + '</th>' : '<td>' + safePromptHTML(cell) + '</td>'
         ).join('') + '</tr>').join('');
         const columns = block.rows[0]?.length;
-        const layout = activeExam.subject === 'Toán' && columns > 2
+        const layout = subject === 'Toán' && columns > 2
           ? ' class="grouped-data" style="--columns:' + columns + '"' : '';
         return '<div class="table-scroll"><table' + layout + '><tbody>' + rows + '</tbody></table></div>';
       }).join('');
@@ -2587,15 +2624,15 @@
     function displayPrompt(question) {
       return question.prompt.replace(/^\s*(?:<b>(?:Câu|Question)\s+\d+[.:]<\/b>|(?:Câu|Question)\s+\d+[.:])\s*/iu, '');
     }
-    function questionBody(question, inResults = false) {
-      const context = question.fields && !inResults ? '' : renderQuestionContext(question);
+    function questionBody(question, inResults = false, subject = activeExam?.subject) {
+      const context = question.fields && !inResults ? '' : renderQuestionContext(question, subject);
       const text = displayPrompt(question);
       const prompt = safePromptHTML(question.type === 'tf' ? text.replace(/ Tích các nhận định đúng\.$/i, '') : text);
       if (!prompt) return context;
       const title = inResults
         ? '<p class="result-detail-prompt">' + prompt + '</p>'
         : '<h2 id="currentQuestion">' + prompt + '</h2>';
-      return ['Toán', 'Hóa học', 'Lịch sử', 'Địa lí', 'GDKT&PL', 'Sinh học', 'Vật lý'].includes(activeExam.subject) ? title + context : context + title;
+      return ['Toán', 'Hóa học', 'Lịch sử', 'Địa lí', 'GDKT&PL', 'Sinh học', 'Vật lý'].includes(subject) ? title + context : context + title;
     }
     function warnQuizExit(event) {
       event.preventDefault();
@@ -3188,12 +3225,14 @@
       next.addEventListener('click', goNext, { once: true });
       if (result.correct && state.autoDelay > 0) state.timer = setTimeout(goNext, state.autoDelay);
     }
-    function renderResultItem(result, index) {
+    function renderResultItem(result, index, results = state.results, historySubject) {
       const { question, type, choice, correct, timedOut } = result;
       const status = good => '<span class="result-status ' + (good ? 'correct' : 'incorrect') + '">' + tfLabel(good) + '</span>';
       let answers = '';
       if (type === 'mcq') {
-        answers = '<p class="result-detail-meta"><b>Bạn chọn:</b> ' + optionHTML(question, choice) + '</p>' +
+        const options = !historySubject ? '' : '<ol class="history-options" type="A">' +
+          question.options.map(o => '<li>' + safePromptHTML(o.text) + '</li>').join('') + '</ol>';
+        answers = options + '<p class="result-detail-meta"><b>Bạn chọn:</b> ' + optionHTML(question, choice) + '</p>' +
           '<p class="result-detail-meta answer-key"><b>Đáp án đúng:</b> ' + correctOptionsHTML(question) + '</p>';
       } else if (type === 'short') {
         const response = timedOut ? 'Chưa nộp' + (result.draft ? ' (đã nhập ' + escapeHTML(result.draft) + ')' : '') : escapeHTML(choice);
@@ -3213,8 +3252,8 @@
           (correct ? '' : '<div class="review-panel show"><h3>Nội dung ôn</h3><p>' + safePromptHTML(question.review) + '</p></div>');
       }
       return '<li class="result-detail-item"><div class="result-detail-head"><span class="result-detail-title">Câu ' +
-        (index + 1) + '/' + state.results.length + ' · ' + TYPE_LABEL[type] + (timedOut ? ' · Hết giờ' : '') + '</span>' + status(correct) + '</div>' +
-        questionBody(question, true) + answers + solutionHTML(question) + '</li>';
+        (index + 1) + '/' + results.length + ' · ' + TYPE_LABEL[type] + (timedOut ? ' · Hết giờ' : '') + '</span>' + status(correct) + '</div>' +
+        questionBody(question, true, historySubject) + answers + solutionHTML(question) + '</li>';
     }
     function toggleResults(open) {
       const button = $('resultDetailsToggle');
@@ -3905,6 +3944,74 @@
     })();
   </script>
   <script>
+    // Lịch sử chỉ lưu lựa chọn. Nội dung và khóa luôn lấy từ đúng phiên bản đề công khai.
+    const attemptReview = (() => {
+      const ratings = ['Cần ôn lại', 'Đã nhớ'];
+      function pack(results) {
+        const origins = new Map();
+        for (const exam of examSets) for (const q of exam.questions) origins.set(q.id,exam);
+        const versions = {};
+        const items = results.map(({ question, type, choice, correct, timedOut }) => {
+          const source = origins.get(question.id);
+          versions[source.id] = source.updatedAt;
+          const item = { id: question.id, type, choice, correct, timedOut };
+          if (type === 'mcq') item.order = question.options.map(o => o.index);
+          if (type === 'tf') item.choice = choice.map(v => v ?? null);
+          if (type === 'essay') item.choice = timedOut ? null : ratings[Number(choice)];
+          return item;
+        });
+        const answers = { schema: 1, versions, items };
+        // Còn kiểm tra kích thước JSONB thực tế tại PostgreSQL.
+        return new TextEncoder().encode(JSON.stringify(answers)).length <= 65536 ? answers : null;
+      }
+      function check(valid, changed = false) {
+        if (!valid) throw new Error(changed ? 'exam_changed' : 'invalid_history');
+      }
+      function unpack(row, data) {
+        const { items, versions } = data;
+        check(data.schema === 1 && Array.isArray(items) && items.length > 0 && items.length === row.total_count);
+        check(versions && typeof versions === 'object' && !Array.isArray(versions) && Object.keys(versions).length);
+        const pool = examSets.filter(e => e.subject === row.subject && e.semester === row.semester);
+        const random = row.exam_id.endsWith('-random');
+        if (random) check(pool.length && createRandomExam(pool,[]).id === row.exam_id,true);
+        const bank = new Map();
+        for (const [id,version] of Object.entries(versions)) {
+          const exam = pool.find(e => e.id === id);
+          check(exam && (random || row.exam_id === id) && exam.updatedAt === version,true);
+          for (const q of exam.questions) bank.set(q.id,q);
+        }
+        const seen = new Set();
+        const results = items.map(({id,type,choice,correct,timedOut,order}) => {
+          const q = bank.get(id);
+          check(q && q.type === type,true);
+          check(!seen.has(id) && (row.section === 'all' || row.section === type));
+          seen.add(id);
+          check(typeof correct === 'boolean' && typeof timedOut === 'boolean' && !(correct && timedOut));
+          if (type === 'mcq') {
+            const n = q.options.length;
+            const index = i => Number.isInteger(i) && i >= 0 && i < n;
+            check(Array.isArray(order) && order.length === n && new Set(order).size === n);
+            check(order.every((v,i) => index(v) && (!q.fixedOptions || i === v)));
+            check(timedOut ? choice === null : index(choice));
+          } else if (type === 'tf') {
+            check(Array.isArray(choice) && choice.length === q.statements.length &&
+              choice.every(v => typeof v === 'boolean' || (timedOut && v === null)));
+          } else if (type === 'short') {
+            check(timedOut ? choice === null : typeof choice === 'string');
+          } else {
+            check(type === 'essay' && (timedOut ? choice === null : ratings.includes(choice)));
+            if (!timedOut) choice = choice === ratings[1];
+          }
+          const question = sessionQuestion(q,false,order);
+          if (!question.solution && question.explain) question.solution = question.explain;
+          return { question, type, choice, correct, timedOut };
+        });
+        check(results.filter(r => r.correct).length === row.correct_count);
+        return results;
+      }
+      return { pack, unpack };
+    })();
+
     // Chỉ hai giá trị công khai của dự án Supabase được dùng trên trình duyệt.
     const studyHistory = (() => {
       const projectUrl = 'https://nbuwolquqmylzrawamqr.supabase.co';
@@ -4002,6 +4109,7 @@
         practiceSave.account(checking ? null : 'guest');
         authRevision++;
         historyRevision++;
+        clearDetail();
         clearTimeout(user?.retrySync);
         user = checkingUser = null;
         closeMenu();
@@ -4083,7 +4191,9 @@
               const path = new URL(url).pathname;
               const keepalive = options?.method === 'POST' &&
                 (path === '/auth/v1/logout' || path === '/rest/v1/quiz_attempts');
-              return fetch(url, { ...options, keepalive });
+              // Fetch giới hạn chung 64 KiB cho các yêu cầu keepalive.
+              const small = keepalive && (!options.body || new TextEncoder().encode(options.body).length < 60000);
+              return fetch(url, { ...options, keepalive: small });
             }
           }
         });
@@ -4247,6 +4357,7 @@
       }
       function openAccount(view = 'history') {
         if (!user) return;
+        clearDetail();
         dialog.dataset.view = view;
         if (!dialog.open) dialog.showModal();
         dialog.scrollTop = 0;
@@ -4309,6 +4420,93 @@
       const dateFormat = new Intl.DateTimeFormat('vi-VN', {
         day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
       });
+      let detailRequest = 0, openedFrom, scrollBeforeDetail;
+      function clearDetail() {
+        ++detailRequest;
+        $('attemptDetail').hidden = true;
+        $('historyResults').replaceChildren();
+        $('detailSummary').textContent = $('detailMeta').textContent = $('detailMessage').textContent = '';
+        delete $('historyResults').dataset.subject;
+        $('detailRetry').onclick = null;
+        openedFrom = null;
+      }
+      function returnToHistory() {
+        const target = openedFrom;
+        clearDetail();
+        dialog.dataset.view = 'history';
+        $('accountTitle').textContent = 'Lịch sử của tôi';
+        $('attemptsPanel').hidden = false;
+        dialog.scrollTop = scrollBeforeDetail;
+        target?.focus({preventScroll:true});
+      }
+      $('detailBack').onclick = returnToHistory;
+      dialog.addEventListener('cancel', event => {
+        if (!$('attemptDetail').hidden) {
+          event.preventDefault();
+          returnToHistory();
+        }
+      });
+      dialog.addEventListener('close',clearDetail);
+      function filterDetail(onlyWrong) {
+        $('detailWrong').setAttribute('aria-pressed',String(onlyWrong));
+        for (const item of $('historyResults').children) item.hidden = onlyWrong && item.dataset.correct === 'true';
+        dialog.scrollTop = 0;
+        fitMath($('historyResults'));
+      }
+      $('detailWrong').onclick = () => filterDetail($('detailWrong').getAttribute('aria-pressed') !== 'true');
+
+      async function viewAttempt(row, button) {
+        if (!user || !dialog.open) return;
+        const owner = user, request = ++detailRequest;
+        if (!openedFrom) scrollBeforeDetail = dialog.scrollTop;
+        openedFrom = button;
+        dialog.dataset.view = 'detail';
+        $('accountTitle').textContent = 'Chi tiết lượt ôn';
+        $('attemptsPanel').hidden = true;
+        $('attemptDetail').hidden = false;
+        $('detailSummary').textContent = row.subject + ' · ' + row.exam_title + ' · ' + (TYPE_LABEL[row.section] || 'Trọn bộ');
+        $('detailMeta').textContent = dateFormat.format(new Date(row.completed_at)) + ' · ' +
+          row.score.toLocaleString('vi-VN') + ' điểm · Đúng ' + row.correct_count + '/' + row.total_count;
+        const notice = $('detailMessage'), list = $('historyResults');
+        list.replaceChildren();
+        list.dataset.subject = row.subject;
+        $('detailRetry').hidden = $('detailWrong').hidden = true;
+        notice.textContent = 'Đang tải chi tiết…';
+        dialog.scrollTop = 0;
+        $('detailBack').focus({preventScroll:true});
+        const current = () => owner === user && request === detailRequest && dialog.open;
+        try {
+          const {data,error} = await client.from('quiz_attempts').select('answers')
+            .eq('user_id',owner.id).eq('attempt_id',row.attempt_id).maybeSingle();
+          if (!current()) return;
+          if (error && !missingAnswers(error)) throw error;
+          if (error || !data?.answers) {
+            notice.textContent = 'Chưa lưu chi tiết';
+            return;
+          }
+          let results;
+          try {
+            results = attemptReview.unpack(row,data.answers);
+          } catch (cause) {
+            notice.textContent = cause.message === 'exam_changed'
+              ? 'Đề đã thay đổi. Không thể hiển thị đúng nội dung của lượt này.'
+              : 'Chi tiết không khớp với lượt ôn đã lưu.';
+            return;
+          }
+          // Chỉ nội dung từ kho đề đi qua safePromptHTML. Chữ người dùng được escape trong renderResultItem.
+          list.innerHTML = results.map((r,i) => renderResultItem(r,i,results,row.subject)).join('');
+          results.forEach((result,i) => { list.children[i].dataset.correct = String(result.correct); });
+          notice.textContent = '';
+          $('detailWrong').hidden = row.correct_count === row.total_count;
+          filterDetail(false);
+        } catch {
+          if (!current()) return;
+          notice.textContent = 'Chưa tải được chi tiết. Kiểm tra kết nối và thử lại.';
+          $('detailRetry').onclick = () => viewAttempt(row,button);
+          $('detailRetry').hidden = false;
+        }
+      }
+
       function renderAttempt(row) {
         const item = $('attemptTemplate').content.firstElementChild.cloneNode(true);
         item.querySelector('strong').textContent = row.subject + ' · ' + row.exam_title;
@@ -4322,6 +4520,8 @@
         const seconds = row.duration_seconds;
         item.querySelector('.attempt-meta span').textContent =
           (seconds >= 60 ? Math.floor(seconds / 60) + ' phút ' : '') + seconds % 60 + ' giây';
+        const button = item.querySelector('.attempt-link');
+        button.addEventListener('click', () => viewAttempt(row,button));
         return item;
       }
       async function loadAttempts(reset) {
@@ -4334,7 +4534,7 @@
         const size = 10;
         $('historyNotice').textContent = 'Đang tải lịch sử…';
         const { data, error } = await client.from('quiz_attempts')
-          .select('subject,semester,exam_title,section,score,correct_count,total_count,duration_seconds,completed_at')
+          .select('attempt_id,exam_id,subject,semester,exam_title,section,score,correct_count,total_count,duration_seconds,completed_at')
           .eq('user_id', user.id).order('completed_at', { ascending: false })
           .order('attempt_id', { ascending: false }).range(start, start + size);
         if (revision !== historyRevision) return;
@@ -4353,6 +4553,23 @@
 
       // Chỉ giữ các lượt chưa đồng bộ trong thẻ này, tách theo tài khoản.
       const pendingKey = owner => 'on-tap-11.pending.' + owner.id;
+      function missingAnswers(error) {
+        return ['PGRST204','42703'].includes(error.code) && /\banswers\b/i.test(error.message || '');
+      }
+      async function sendAttempt(owner,row) {
+        const upsert = payload => client.from('quiz_attempts').upsert(payload, {
+          onConflict: 'user_id,attempt_id', ignoreDuplicates: true
+        });
+        const {answers,...summary} = row;
+        const {error} = await upsert(answers ? row : summary);
+        if (owner === user && answers && error && (missingAnswers(error) ||
+            (error.code === '23514' && /quiz_attempts_answers_size/.test(error.message)))) {
+          // Chỉ lùi về bản cũ khi chính cột answers bị từ chối. Giữ responses để máy chủ chấm.
+          const retry = await upsert(summary);
+          return {error:retry.error, summaryOnly:true};
+        }
+        return {error, summaryOnly:!answers};
+      }
       function cachePending(owner) {
         try {
           if (owner.pending.length) sessionStorage.setItem(pendingKey(owner), JSON.stringify(owner.pending));
@@ -4373,15 +4590,13 @@
         $('saveNotice').classList.remove('error');
         $('saveNotice').textContent = 'Đang lưu kết quả…';
         try {
-          let invalid = false, unranked = false;
+          let invalid = false, unranked = false, noDetail = false;
           // Lượt bị DB từ chối vẫn nằm trong thẻ, không chặn các lượt hợp lệ kế tiếp.
           while (owner === user) {
             const index = owner.pending.findIndex(row => !row.rejected);
             if (index < 0) break;
             // Khóa của mỗi lượt giữ nguyên khi thử lại sau khi mất kết nối.
-            const { error } = await client.from('quiz_attempts').upsert(owner.pending[index], {
-              onConflict: 'user_id,attempt_id', ignoreDuplicates: true
-            });
+            const { error, summaryOnly } = await sendAttempt(owner, owner.pending[index]);
             if (owner !== user) return;
             if (error?.code === 'PT429' && error.message === 'quiz_attempt_limit') {
               // Giữ nguyên mã lượt và hàng đợi. Một lần thử lại cho cả tài khoản trong tab này.
@@ -4397,6 +4612,7 @@
               invalid = true;
             } else {
               if (error) throw error;
+              if (summaryOnly) noDetail = true;
               const row = owner.pending[index];
               if (row.section === 'all' && !row.verified && !row.exam_id.endsWith('-random')) unranked = true;
               owner.pending.splice(index, 1);
@@ -4409,6 +4625,7 @@
             ? 'Có lượt không được lưu vì quá nhanh hoặc kết quả không hợp lệ.'
             : unranked ? 'Đã lưu vào lịch sử. Không xếp hạng vì thiếu giờ bắt đầu từ máy chủ.' : 'Đã lưu vào lịch sử';
           refreshLeaderboard();
+          if (noDetail && !invalid) $('saveNotice').textContent += ' · Chưa lưu chi tiết';
           if (dialog.open && !$('attemptsPanel').hidden) loadAttempts(true);
         } catch {
           if (owner !== user) return;
@@ -4460,6 +4677,7 @@
         const mcqPct = mcq.length ? 100 * mcq.filter(result => result.correct).length / mcq.length : null;
         owner.pending.push({
           mcq_pct: mcqPct,
+          answers: attemptReview.pack(state.results),
           user_id: owner.id, attempt_id: id, verified: !!timed,
           responses: state.results.map(r => [r.question.id, r.type === 'essay'
             ? (r.choice === true ? '1' : '0') : Weekly.encode(r,normalizeNumber)]),
