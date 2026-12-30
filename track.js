@@ -21,6 +21,8 @@ window.trackUI = (() => {
     if (playing) {
       notice('Rời lượt đang làm?',activeExam.match ?
         'Trận này chỉ có một lượt. Bạn sẽ không thể làm lại nếu rời bây giờ.' :
+        !activeExam.weekly && window.practiceSave?.save() ?
+        'Bài ôn được lưu trên thiết bị này. Bạn có thể làm tiếp trong 7 ngày.' :
         'Bài chưa hoàn thành sẽ không được lưu.', 'Rời lượt', () => {
           if (!screens.quiz.classList.contains('active')) return;
           weeklyRace.leave();
@@ -107,5 +109,8 @@ window.trackUI = (() => {
   $('brand').onclick = () => go('home');
   $('guestLink').onclick = () => go('login');
   screen(document.body.dataset.screen);
-  return {screen,progress};
+  function forgetPractice() {
+    if (report && !report.weekly && !report.match) report = null;
+  }
+  return {screen,progress,forgetPractice};
 })();

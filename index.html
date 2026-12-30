@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-0EQv9mk8oqYUiXDEFRrf5OZiFnpMcxq6PD/taJw0qTg=' 'sha256-/fz6nHinTyz0RpchFEV6t4uegEYkc7KvQ51F7La7wjA='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-rMJ7iDJJbeH4XPCMZe6kSnRDLyeRDQAiQICeDi6Xonc=' 'sha256-QSjAPY/nREbJIweQamcNMo/QhAovBbNpo3nReLDVGPA=' 'sha256-NpxtErPkJSF1OU3s/f7abQ+ysSz/kxKAIl0efTYIzNA='">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color">
   <meta property="og:type" content="website">
@@ -1484,6 +1484,18 @@
   <link rel="stylesheet" href="matches/play.css?v=history04">
   <style>
     .team7 { --team: #ffafca; --crest: #401d3d; }
+    #resumeEntry { margin-bottom: 1rem; }
+    #resumeDialog { max-width: 27rem; }
+    #resumeDialog .resume-label { padding-right:2rem; display:flex; align-items:center; gap:.5rem; color:var(--accent); font-size:.87rem; font-weight:700; }
+    #resumeDismiss { position:absolute; right:.6rem; top:.55rem; display:grid; place-items:center; width:44px; color:var(--muted); border-radius:50%; }
+    #resumeDismiss:hover { background:var(--surface-raised); }
+    #resumeHeading { text-wrap:balance; font: italic 800 2rem/1.1 var(--display); text-transform: uppercase; margin: .9rem 0 .6rem; }
+    #resumeProgress { width:100%; margin:.85rem 0; height:.55rem; display:block; border:0; border-radius:1rem; overflow:hidden; background:var(--surface-raised); accent-color:var(--accent); }
+    #resumeProgress::-webkit-progress-bar { background:var(--surface-raised); }
+    #resumeProgress::-webkit-progress-value { background:var(--accent); border-radius:1rem; }
+    #resumeHint { color:var(--muted); font-size:.88rem; }
+    #resumeDialog .resume-actions { display:grid; grid-template-columns: 1fr 1.7fr; gap:.65rem; margin-top:1.35rem; }
+    #resumeDialog button { margin:0; min-height:46px; padding-inline:.6rem; }
     .team8 { --team: #ffab68; --crest: #39213d; }
     @media (min-width: 56.01rem) {
       .team-grid .team-card { grid-column: span 4; }
@@ -1662,6 +1674,7 @@
 
   <main class="shell">
     <section class="screen active" id="homeScreen" aria-labelledby="homeTitle">
+      <button id="resumeEntry" class="secondary-button full-width" type="button" hidden></button>
       <button id="openWeekly" type="button" class="race-banner race-blue">
         <span class="race-copy">
           <span class="race-label"><svg class="icon" aria-hidden="true"><use href="#t-trophy"/></svg><span id="weekLabel">20 câu mỗi môn</span></span>
@@ -2194,6 +2207,19 @@
     </li>
   </template>
 
+  <dialog id="resumeDialog" aria-labelledby="resumeHeading" aria-describedby="resumeInfo resumeHint">
+    <div class="resume-label"><svg class="icon" aria-hidden="true"><use href="#t-grid"/></svg><span id="resumeLabel">Bài ôn đã lưu</span></div>
+    <button type="button" id="resumeDismiss" aria-label="Đóng và giữ bản lưu"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="resumeHeading"></h2>
+    <p id="resumeInfo"></p>
+    <progress id="resumeProgress" aria-label="Số câu đã nộp"></progress>
+    <p id="resumeHint"></p>
+    <div class="resume-actions">
+      <button class="secondary-button" id="resumeDrop" type="button">Bỏ</button>
+      <button class="primary-button" id="resumeGo" type="button" autofocus>Làm tiếp <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+  </dialog>
+
   <dialog id="trackNotice" aria-labelledby="noticeHeading">
     <h2 id="noticeHeading"></h2>
     <p id="noticeCopy"></p>
@@ -2254,7 +2280,7 @@
       leaderboard: document.getElementById('leaderboardScreen')
     };
     const state = {
-      list: [], index: 0, score: 0, streak: 0, bestStreak: 0, correct: 0,
+      startedAt: 0, practiceOwner: null, list: [], index: 0, score: 0, streak: 0, bestStreak: 0, correct: 0,
       results: [], tfAnswers: new Map(), answered: false, sound: false,
       autoDelay: 0, timer: null, seconds: 0, clock: null, deadline: 0
     };
@@ -2315,19 +2341,24 @@
       });
       showScreen('start');
     }
-    function createRandomExam(exams) {
-      // renderExamList truyền đúng nhóm của một môn và một học kỳ.
+    function randomCounts(exams, source) {
       const first = exams[0];
-      const source = exams.flatMap(exam => exam.questions);
       const standard = countQuestionTypes(first.questions);
       // Sử trộn trọn bộ, Toán thêm một câu tự luận từ kho HK1.
       if (first.subject === 'Toán' && !standard.essay && source.some(q => q.type === 'essay')) standard.essay = 1;
-      const questions = first.subject === 'Lịch sử' ? source : TYPES.flatMap(type =>
+      return first.subject === 'Lịch sử' ? countQuestionTypes(source) : standard;
+    }
+    function createRandomExam(exams, restoredQuestions) {
+      // renderExamList truyền đúng nhóm của một môn và một học kỳ.
+      const first = exams[0];
+      const source = exams.flatMap(exam => exam.questions);
+      const standard = randomCounts(exams,source);
+      const questions = restoredQuestions || (first.subject === 'Lịch sử' ? source : TYPES.flatMap(type =>
         shuffle(source.filter(question => question.type === type)).slice(0, standard[type])
-      );
+      ));
       return {
         id: first.id + (['Toán','Lịch sử'].includes(first.subject) ? '-v2-random' : '-random'), subject: first.subject, semester: first.semester,
-        title: 'Ngẫu nhiên', updatedAt: latestExamDate(exams), questions: shuffle(questions)
+        title: 'Ngẫu nhiên', updatedAt: latestExamDate(exams), questions: restoredQuestions || shuffle(questions)
       };
     }
     function addExamCard(list, exam, onSelect) {
@@ -2573,12 +2604,16 @@
     function showScreen(name) {
       if (name === 'quiz') window.addEventListener('beforeunload', warnQuizExit);
       else window.removeEventListener('beforeunload', warnQuizExit);
-      if (name !== 'quiz') stopTimers();
+      if (name !== 'quiz') {
+        window.practiceSave?.leave();
+        stopTimers();
+      }
       setSubjectChrome(name);
       Object.values(screens).forEach(screen => screen.classList.remove('active'));
       screens[name].classList.add('active');
       document.body.dataset.screen = name;
       window.trackUI?.screen(name);
+      if (name === 'home') window.practiceSave?.home();
       $('topHud').hidden = name !== 'quiz';
       window.scrollTo(0, 0);
     }
@@ -2617,11 +2652,11 @@
       state.timer = state.clock = null;
       state.deadline = 0;
     }
-    function startClock(question) {
+    function startClock(question, deadline) {
       const clock = $('timeLeft');
       clock.hidden = !state.seconds;
       if (!state.seconds) return;
-      state.deadline = Date.now() + state.seconds * 1000;
+      state.deadline = deadline || Date.now() + state.seconds * 1000;
       function tick() {
         if (state.answered || state.list[state.index] !== question) return;
         const left = Math.ceil((state.deadline - Date.now()) / 1000);
@@ -2637,10 +2672,21 @@
     function getBasePoints() {
       return Math.min(state.streak, 5) * 10 + 100;
     }
-    function startSession() {
+    function sessionQuestion(question, mix, order) {
+      const copy = { ...question };
+      if (question.type === 'mcq') {
+        const keys = Array.isArray(question.answer) ? question.answer : [question.answer];
+        const options = question.options.map((text, index) => ({ text, index, correct: keys.includes(index) }));
+        copy.options = order ? order.map(i => options[i]) : mix && !question.fixedOptions ? shuffle(options) : options;
+      }
+      return copy;
+    }
+    function startSession(saved) {
       if (!activeExam) return;
       // Cả hai luồng thi dùng thứ tự gốc, không lấy thiết lập đảo của đề ôn.
       const fixedSet = !!(activeExam.weekly || activeExam.match);
+      if (!fixedSet && !saved && practiceSave.askBeforeStart()) return;
+      state.practiceOwner = fixedSet ? null : studyHistory.weeklyUser()?.id || 'guest';
       $('weeklyClock').hidden = !fixedSet;
       const range = fixedSet ? 'all' : $('rangeSelect').value;
       stopTimers();
@@ -2651,18 +2697,18 @@
       $('soundButton').setAttribute('aria-label', state.sound ? 'Tắt âm thanh' : 'Bật âm thanh');
       const filtered = activeExam.questions.filter(question => range === 'all' || question.type === range);
       if (!filtered.length) return;
-      const source = !fixedSet && $('shuffleQuestions').checked ? shuffle(filtered) : filtered;
-      state.list = source.map(question => {
-        const copy = { ...question };
-        if (question.type === 'mcq') {
-          const keys = Array.isArray(question.answer) ? question.answer : [question.answer];
-          const options = question.options.map((text, index) => ({ text, index, correct: keys.includes(index) }));
-          copy.options = !fixedSet && $('shuffleOptions').checked && !question.fixedOptions ? shuffle(options) : options;
-        }
-        return copy;
-      });
-      state.index = 0; state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0;
-      state.results = []; state.answered = false;
+      if (saved) {
+        const { data, list, results } = saved;
+        Object.assign(state, { list, results, index: data.currentQuestionIndex, score: data.score,
+          correct: data.correct, streak: data.streak, bestStreak: data.bestStreak, startedAt: data.startedAt });
+      } else {
+        const source = !fixedSet && $('shuffleQuestions').checked ? shuffle(filtered) : filtered;
+        state.list = source.map(q => sessionQuestion(q, !fixedSet && $('shuffleOptions').checked));
+        state.startedAt = Date.now();
+        state.index = 0; state.score = 0; state.streak = 0; state.bestStreak = 0; state.correct = 0;
+        state.results = [];
+      }
+      state.answered = false;
       $('resultDetails').replaceChildren();
       toggleResults(false);
       $('sheet').open = matchMedia('(min-width: 62.01rem)').matches;
@@ -2670,8 +2716,12 @@
       $('jumpList').replaceChildren();
       $('sideBest').textContent = '0';
       showScreen('quiz');
-      if (!fixedSet) studyHistory.start(activeExam, range);
-      renderQuestion();
+      if (!fixedSet) {
+        if (saved) studyHistory.resume(activeExam, range, saved.data.ticket);
+        else studyHistory.start(activeExam, range);
+        practiceSave.begin(saved);
+      }
+      renderQuestion(saved?.data);
     }
     function updateHUD() {
       // Đánh dấu trên phiếu theo kết quả đã ghi nhận.
@@ -2696,7 +2746,7 @@
         $(type + 'MeterText').textContent = done[type] + '/' + count;
       });
     }
-    function renderQuestion() {
+    function renderQuestion(saved) {
       stopTimers();
       if (state.index >= state.list.length) { finishSession(); return; }
       state.answered = false;
@@ -2723,7 +2773,20 @@
       fitMath(card);
       card.focus({ preventScroll: true });
       window.scrollTo(0, 0);
-      startClock(question);
+      if (saved) {
+        practiceSave.fill(question, saved.answers[question.id]);
+        const result = state.results[state.index];
+        if (result) {
+          state.answered = true;
+          $('timeLeft').hidden = !result.timedOut;
+          lockAnswer(result);
+          showFeedback(result);
+          afterAnswer(result);
+          return;
+        }
+      }
+      startClock(question, saved?.deadline);
+      if (!activeExam.weekly && !activeExam.match) practiceSave.save();
     }
     function renderMCQ(question, base) {
       const options = question.options.map((option, index) =>
@@ -2873,16 +2936,20 @@
             submitAnswer(question, null, true);
             return;
           }
-          const index = Number(button.dataset.index);
-          state.tfAnswers.set(index, button.dataset.value === 'true');
-          button.parentElement.querySelectorAll('.tf-choice').forEach(choice => {
-            choice.setAttribute('aria-pressed', String(choice === button));
-          });
-          button.closest('.tf-item').querySelector('.tf-status').textContent = 'Đã chọn: ' + (button.dataset.value === 'true' ? 'Đúng' : 'Sai');
-          $('submitTF').disabled = !question.statements.every((_, itemIndex) => state.tfAnswers.has(itemIndex));
+          markTF(button);
+          practiceSave.save();
         });
       });
       $('submitTF').addEventListener('click', () => submitAnswer(question));
+    }
+    function markTF(button) {
+      const index = Number(button.dataset.index);
+      state.tfAnswers.set(index, button.dataset.value === 'true');
+      button.parentElement.querySelectorAll('.tf-choice').forEach(choice => {
+        choice.setAttribute('aria-pressed', String(choice === button));
+      });
+      button.closest('.tf-item').querySelector('.tf-status').textContent = 'Đã chọn: ' + (button.dataset.value === 'true' ? 'Đúng' : 'Sai');
+      $('submitTF').disabled = !state.list[state.index].statements.every((_, itemIndex) => state.tfAnswers.has(itemIndex));
     }
     function essayAnswer(question, includeKeywords = false) {
       const keywords = includeKeywords ? (question.answerParts || []).map(part =>
@@ -2944,11 +3011,35 @@
       if (timedOut && type !== 'tf') choice = null;
       state.answered = true;
       stopTimers();
-      if (timedOut) $('timeLeft').textContent = 'Hết giờ';
-
       const result = { question, type, choice, timedOut, correct: false, units: 0, points: 0 };
       if (type === 'mcq') {
         result.correct = !timedOut && question.options[choice].correct;
+      } else if (type === 'tf') {
+        result.units = question.statements.filter((item,i) => choice[i] === item.correct).length;
+        result.correct = !timedOut && result.units === question.statements.length;
+      } else if (type === 'short') {
+        result.correct = !timedOut && normalizeNumber(choice, question) === normalizeNumber(question.answer, question);
+        if (timedOut) result.draft = readShortAnswer();
+      } else if (type === 'essay') {
+        result.correct = choice === true;
+        result.notes = $('essayNotes').value;
+      }
+      lockAnswer(result);
+      recordResult(result);
+      if (!activeExam.weekly && !activeExam.match) practiceSave.save();
+      if (state.results.length === state.list.length) {
+        if (activeExam.weekly) weeklyRace.submit();
+        if (activeExam.match) matches.submit();
+      }
+      showFeedback(result);
+      afterAnswer(result);
+    }
+
+    // Dựng trạng thái khóa độc lập với chấm điểm, kể cả sau khi mở lại trang.
+    function lockAnswer(result) {
+      const { question, type, choice, timedOut } = result;
+      if (timedOut) $('timeLeft').textContent = 'Hết giờ';
+      if (type === 'mcq') {
         $('questionCard').querySelectorAll('.option-card').forEach((button, i) => {
           button.disabled = true;
           button.classList.add(question.options[i].correct ? 'correct' : i === choice ? 'incorrect' : 'dim');
@@ -2958,20 +3049,14 @@
         $('questionCard').querySelectorAll('.tf-item').forEach((item, i) => {
           const expected = question.statements[i].correct;
           const matches = choice[i] === expected;
-          if (matches) result.units++;
           item.querySelectorAll('.tf-choice').forEach(button => { button.disabled = true; });
           item.classList.add(matches ? 'correct' : 'incorrect');
           item.querySelector('.tf-status').textContent = tfDetail(choice[i], expected);
         });
-        result.correct = !timedOut && result.units === question.statements.length;
       } else if (type === 'short') {
-        result.correct = !timedOut && normalizeNumber(choice, question) === normalizeNumber(question.answer, question);
-        if (timedOut) result.draft = readShortAnswer();
         $('shortForm').querySelectorAll('input').forEach(clearShortError);
         $('shortForm').querySelectorAll('input, button').forEach(el => { el.disabled = true; });
       } else if (type === 'essay') {
-        result.correct = choice === true;
-        result.notes = $('essayNotes').value;
         $('essayNotes').readOnly = true;
         $('questionCard').querySelectorAll('.blank-button').forEach(revealBlank);
         $('answerPanel').classList.add('show');
@@ -2980,15 +3065,7 @@
         fitMath($('answerPanel'));
         if (!result.correct) fitMath($('reviewPanel'));
       }
-      recordResult(result);
-      if (state.results.length === state.list.length) {
-        if (activeExam.weekly) weeklyRace.submit();
-        if (activeExam.match) matches.submit();
-      }
-      showFeedback(result);
-      afterAnswer(result);
     }
-
     function recordResult(result) {
       if (!result.timedOut && result.type === 'tf') {
         const partialPoints = [0, 10, 25, 50, 100][result.units];
@@ -3182,6 +3259,8 @@
       $('progressPercent').textContent = '100%';
       $('progressCaption').textContent = 'Hoàn thành';
       const total = state.list.length;
+      const practice = !activeExam.weekly && !activeExam.match;
+      if (practice) practiceSave.finish();
       const accuracy = total ? Math.round(state.correct / total * 100) : 0;
       $('finalScore').textContent = activeExam.match ? '—' : state.score.toLocaleString('vi-VN');
       $('finalCorrect').textContent = state.correct + '/' + total;
@@ -3191,6 +3270,8 @@
       $('resultMessage').textContent = state.correct === total
         ? 'Bạn đã trả lời đúng tất cả các câu trong lượt ôn này.'
         : 'Mở “Xem kết quả” để đối chiếu đáp án' + (state.correct ? ' hoặc chỉ xem những câu sai.' : '.');
+      if (practice) $('resultMessage').textContent += ' Thời gian làm bài: ' +
+        formatDuration(Math.max(0, Math.round((Date.now() - state.startedAt) / 1000))) + '.';
       toggleResults(false);
       showScreen('result');
       $('weeklyResult').hidden = !activeExam.weekly;
@@ -3491,6 +3572,7 @@
       state.sound = !state.sound;
       $('soundButton').setAttribute('aria-pressed', String(state.sound));
       $('soundButton').setAttribute('aria-label', state.sound ? 'Tắt âm thanh' : 'Bật âm thanh');
+      practiceSave.save();
       toast(state.sound ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
     });
     $('restartButton').addEventListener('click', () => {
@@ -3508,6 +3590,319 @@
       if (question.type === 'mcq' && /^[a-d]$/i.test(event.key)) submitAnswer(question, event.key.toUpperCase().charCodeAt(0) - 65);
     });
     showScreen('home');
+  </script>
+  <script>
+    // Lượt ôn thường trên thiết bị này. Không lưu đối tượng câu hỏi hoặc phiên Auth.
+    window.practiceSave = (() => {
+      'use strict';
+      const key = id => 'on-tap-11.practice.' + id;
+      const week = 7 * 86400000;
+      const modal = $('resumeDialog'), entry = $('resumeEntry');
+      const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+      const ids = questions => questions.map(q => q.id);
+      const sources = exam => examSets.filter(e => e.subject === exam.subject && e.semester === exam.semester);
+      const versions = exams => exams.map(e => [e.id,e.updatedAt]);
+      const text = v => typeof v === 'string';
+      const bool = v => typeof v === 'boolean';
+      const int = v => Number.isSafeInteger(v) && v >= 0;
+      const vector = (v,n,check) => Array.isArray(v) && v.length === n && v.every(check);
+      let owner, draft, lastRaw, pending, debounce, warned = false, offer = false;
+
+      function check(valid, reason = 'Bản lưu bị hỏng') {
+        if (!valid) throw new Error(reason);
+      }
+      function checkAnswer(q, answer, result) {
+        const { value, submitted } = answer;
+        check(submitted === !!result);
+        const chosen = submitted && !result.timedOut;
+        if (q.type === 'mcq') check(chosen ? int(value) && value < q.options.length : value === null);
+        if (q.type === 'tf') check(vector(value, q.statements.length, v => bool(v) || (!chosen && v === null)));
+        if (q.type === 'short') check(vector(value, q.fields?.length || 1, v => text(v) && (!chosen || !!v.trim())));
+        if (q.type === 'essay') {
+          const count = (q.answerParts || []).filter(p => !text(p)).length;
+          check((chosen ? bool(value) : value === null) && text(answer.notes) &&
+            vector(answer.revealed, count, bool) && bool(answer.open));
+        }
+      }
+      function readResult(question, answer, row) {
+        const { id, correct, points, units, timedOut } = row;
+        check(id === question.id && bool(correct) && bool(timedOut) && !(correct && timedOut));
+        check(int(points) && points <= 150 && int(units) && units <= 4 && (!timedOut || !points));
+        const result = { question, type: question.type, correct, points, units, timedOut, choice: answer.value };
+        if (question.type === 'essay') result.notes = answer.notes;
+        if (question.type === 'short') {
+          const parts = answer.value.map(v => v.trim());
+          const joined = parts.some(Boolean) ? parts.join('; ') : '';
+          result.choice = timedOut ? null : joined;
+          if (timedOut) result.draft = joined;
+        }
+        return result;
+      }
+      // Kiểm tra toàn bộ trước khi đổi màn. Dựng lại từ mã câu và chỉ số phương án gốc.
+      function decode(data, userId) {
+        check(data.schema === 1 && data.mode === 'practice' && data.userId === userId);
+        const { startedAt, lastSavedAt, settings, currentQuestionIndex: index, results, answers, ticket } = data;
+        check(int(startedAt) && startedAt > 0 && int(lastSavedAt) && lastSavedAt >= startedAt && lastSavedAt <= Date.now() + 60000);
+        check(Date.now() - lastSavedAt <= week, 'Bản lưu đã quá 7 ngày');
+        check(userId === 'guest' ? ticket === null : Weekly.uuid(ticket.id) && bool(ticket.timed));
+        check(bool(settings.random) && bool(settings.mix) && bool(settings.options) && bool(settings.sound));
+        check(['all', ...TYPES].includes(settings.range) && ['manual','slow','steady','fast'].includes(settings.speed));
+        check(['0','15','30','60','120','300'].includes(settings.time));
+        const base = examSets.find(e => e.id === data.quizId);
+        const changed = 'Đề ôn đã thay đổi';
+        check(base && base.updatedAt === data.quizVersion, changed);
+        let exam = base;
+        if (settings.random) {
+          const exams = sources(base);
+          check(exams[0] === base && same(versions(exams),data.versions), changed);
+          const pool = new Map(exams.flatMap(e => e.questions.map(q => [q.id,q])));
+          const order = data.randomOrder;
+          check(Array.isArray(order) && new Set(order).size === order.length && order.every(id => pool.has(id)), changed);
+          const questions = order.map(id => pool.get(id));
+          const counts = countQuestionTypes(questions);
+          const shape = randomCounts(exams,[...pool.values()]);
+          check(TYPES.every(type => counts[type] === shape[type]), changed);
+          exam = createRandomExam(exams, questions);
+        }
+        const filtered = exam.questions.filter(q => settings.range === 'all' || settings.range === q.type);
+        const byId = new Map(filtered.map(q => [q.id,q]));
+        const order = data.questionOrder;
+        check(vector(order,filtered.length,id => byId.has(id)) && new Set(order).size === filtered.length, changed);
+        check(settings.mix || same(order,ids(filtered)));
+        check(int(index) && index < order.length && Array.isArray(results) && [index,index+1].includes(results.length));
+        check(Object.keys(answers).length === index+1 && Object.keys(data.optionOrder).length === filtered.filter(q=>q.type==='mcq').length);
+        const list = order.map(id => {
+          const q = byId.get(id);
+          if (q.type !== 'mcq') return sessionQuestion(q,false);
+          const permutation = data.optionOrder[id];
+          const size = q.options.length;
+          check(vector(permutation,size,(v,i) => int(v) && v<size && (v===i || (settings.options && !q.fixedOptions))));
+          check(new Set(permutation).size === size);
+          return sessionQuestion(q,false,permutation);
+        });
+        const running = results.length === index && settings.time !== '0';
+        check(int(data.deadline) && (running ? data.deadline >= startedAt && data.deadline <= lastSavedAt + Number(settings.time)*1000 : !data.deadline));
+        for (let i=0;i<=index;i++) checkAnswer(list[i], answers[order[i]], results[i]);
+        const history = results.map((row,i) => readResult(list[i],answers[order[i]],row));
+        let streak = 0, best = 0;
+        for (const r of history) {
+          streak = r.correct ? streak+1 : 0;
+          best = Math.max(best,streak);
+        }
+        check(data.streak === streak && data.bestStreak === best && data.correct === history.filter(r=>r.correct).length);
+        check(data.score === history.reduce((n,r)=>n+r.points,0));
+        return { data, list, exam, results: history };
+      }
+
+      function begin(saved) {
+        lastRaw = saved?.raw ?? null;
+        warned = false;
+        if (saved) { draft = saved.data; return; }
+        const random = activeExam.id.endsWith('-random');
+        const exams = random ? sources(activeExam) : [activeExam];
+        draft = {
+          schema: 1, userId: state.practiceOwner, mode: 'practice',
+          quizId: exams[0].id, quizVersion: exams[0].updatedAt,
+          versions: random ? versions(exams) : undefined, randomOrder: random ? ids(activeExam.questions) : undefined,
+          settings: { random, range: $('rangeSelect').value, speed: $('speedSelect').value,
+            time: $('timeSelect').value, mix: $('shuffleQuestions').checked, options: $('shuffleOptions').checked },
+          questionOrder: ids(state.list), optionOrder: Object.fromEntries(state.list.filter(q => q.type === 'mcq')
+            .map(q => [q.id,q.options.map(o => o.index)])),
+          startedAt: state.startedAt, answers: {}
+        };
+      }
+      function capture(q) {
+        const result = state.results[state.index];
+        const answer = { submitted: !!result, value: result?.choice ?? null };
+        if (q.type === 'tf') answer.value = q.statements.map((_,i) => state.tfAnswers.get(i) ?? null);
+        if (q.type === 'short') answer.value = Array.from($('shortForm').querySelectorAll('input'), el => el.value);
+        if (q.type === 'essay') {
+          answer.notes = $('essayNotes').value;
+          answer.open = $('showAllBlanks').hidden;
+          answer.revealed = Array.from($('questionCard').querySelectorAll('#recallAnswer .revealed, #recallAnswer .blank-button'),
+            el => el.classList.contains('revealed'));
+        }
+        return answer;
+      }
+      function fill(q, answer) {
+        if (q.type === 'tf') answer.value.forEach((value,i) => {
+          if (value !== null) markTF($('questionCard').querySelector('.tf-choice[data-index="'+i+'"][data-value="'+value+'"]'));
+        });
+        if (q.type === 'short') $('shortForm').querySelectorAll('input').forEach((el,i) => { el.value = answer.value[i]; });
+        if (q.type === 'essay') {
+          $('essayNotes').value = answer.notes;
+          $('questionCard').querySelectorAll('.blank-button').forEach((button,i) => {
+            if (answer.revealed[i]) revealBlank(button);
+          });
+          if (answer.open) {
+            $('answerPanel').classList.add('show');
+            $('showAllBlanks').hidden = true;
+            fitMath($('answerPanel'));
+          }
+        }
+      }
+      function save() {
+        clearTimeout(debounce);
+        if (!draft || !screens.quiz.classList.contains('active') || activeExam.weekly || activeExam.match) return false;
+        const q = state.list[state.index];
+        if (!q) return false;
+        draft.answers[q.id] = capture(q);
+        draft.settings.sound = state.sound;
+        const { index, score, streak, bestStreak, correct, deadline } = state;
+        Object.assign(draft, { currentQuestionIndex: index, score, streak, bestStreak, correct, deadline,
+          ticket: studyHistory.ticket(), lastSavedAt: Date.now(),
+          results: state.results.map(r => ({id:r.question.id, correct:r.correct, points:r.points, units:r.units, timedOut:r.timedOut})) });
+        try {
+          const slot = key(draft.userId);
+          // Không ghi đè bài đã sửa, đã bỏ hoặc đã hoàn thành ở tab khác.
+          if (localStorage.getItem(slot) !== lastRaw) {
+            if (!warned) toast('Bản lưu đã thay đổi ở tab khác. Tab này sẽ không ghi đè.');
+            warned = true;
+            return false;
+          }
+          const raw = JSON.stringify(draft);
+          localStorage.setItem(slot,raw);
+          lastRaw = raw;
+          return true;
+        } catch {
+          if (!warned) toast('Không thể tự lưu trên thiết bị này. Bạn vẫn có thể ôn bài.');
+          warned = true;
+          return false;
+        }
+      }
+      function remove(id, raw) {
+        try {
+          if (localStorage.getItem(key(id)) !== raw) return false;
+          localStorage.removeItem(key(id));
+          return true;
+        } catch { toast('Không thể xóa bản lưu trên thiết bị này.'); }
+      }
+      function leave() {
+        if (draft) save();
+        draft = null;
+        clearTimeout(debounce);
+      }
+      function finish() {
+        if (draft) remove(draft.userId,lastRaw);
+        draft = null;
+        clearTimeout(debounce);
+      }
+      function read() {
+        if (!owner) return;
+        let raw;
+        try { raw = localStorage.getItem(key(owner)); } catch { return; }
+        if (raw === null) return;
+        try { return { ...decode(JSON.parse(raw),owner), raw }; }
+        catch (error) {
+          remove(owner,raw);
+          const reason = ['Đề ôn đã thay đổi','Bản lưu đã quá 7 ngày'].includes(error.message) ? error.message : 'Bản lưu bị hỏng';
+          toast(reason + '. Đã bỏ bản lưu.');
+        }
+      }
+      function describe(saved, compact = false) {
+        const { exam, data } = saved;
+        const range = !compact && TYPE_LABEL[data.settings.range];
+        return exam.subject + ' · ' + exam.title + (range ? ' · ' + range : '');
+      }
+      function ask(saved, replacing) {
+        if (!saved || modal.open) return false;
+        pending = { raw: saved.raw, replacing };
+        const { data, list } = saved, number = data.currentQuestionIndex + 1;
+        $('resumeHeading').textContent = describe(saved,true);
+        const section = TYPE_LABEL[data.settings.range];
+        $('resumeLabel').textContent = section ? 'Bài đã lưu · ' + section : 'Bài ôn đã lưu';
+        $('resumeInfo').textContent = 'Câu ' + number + '/' + list.length +
+          (data.results.length === number ? ' · Đã nộp' : ' · Đang làm') + ' · ' + data.score.toLocaleString('vi-VN') + ' điểm';
+        $('resumeProgress').max = list.length;
+        $('resumeProgress').value = data.results.length;
+        $('resumeHint').textContent = replacing ? 'Bỏ lượt đã lưu để bắt đầu bài mới, hoặc làm tiếp bài này.' :
+          'Thời gian làm bài vẫn tính cả lúc bạn đóng trang. Chọn Bỏ để xóa lượt này.';
+        modal.showModal();
+        return true;
+      }
+      function home() {
+        if (!owner || document.readyState === 'loading' || !screens.home.classList.contains('active')) return;
+        const saved = read();
+        entry.hidden = !saved;
+        if (!saved) { offer = false; return; }
+        entry.textContent = 'Làm tiếp · ' + describe(saved);
+        if (offer && !document.querySelector('dialog[open]')) {
+          offer = false;
+          ask(saved,false);
+        }
+      }
+      function account(id) {
+        if (owner === id) return;
+        owner = null;
+        if (state.practiceOwner && state.practiceOwner !== id) {
+          leave();
+          window.trackUI?.forgetPractice();
+          for (const node of ['questionCard','quickReview','resultDetails','jumpList']) $(node).replaceChildren();
+          state.practiceOwner = null;
+          state.list = []; state.results = []; state.tfAnswers.clear();
+          if (screens.quiz.classList.contains('active') || screens.result.classList.contains('active')) showScreen('home');
+        }
+        owner = id;
+        offer = !!id;
+        entry.hidden = true;
+        entry.textContent = '';
+        pending = null;
+        modal.close();
+        if (id === 'guest') queueMicrotask(home);
+      }
+      entry.onclick = () => ask(read(),false);
+      $('resumeDismiss').onclick = () => { pending = null; modal.close(); };
+      modal.oncancel = () => { pending = null; };
+      $('resumeDrop').onclick = () => {
+        if (!pending) return;
+        const { raw, replacing } = pending;
+        modal.close();
+        pending = null;
+        const dropped = remove(owner,raw);
+        entry.hidden = dropped;
+        if (replacing && dropped) startSession();
+        else if (!dropped) home();
+      };
+      $('resumeGo').onclick = () => {
+        if (!pending) return;
+        const { raw, replacing } = pending;
+        modal.close();
+        pending = null;
+        const saved = read();
+        if (!saved) { entry.hidden = true; return; }
+        if (saved.raw !== raw) { ask(saved,replacing); return; }
+        const { data, exam } = saved, settings = data.settings;
+        entry.hidden = true;
+        selectedSubject = exam.subject;
+        prepareExamSettings(exam);
+        $('rangeSelect').value = settings.range;
+        $('speedSelect').value = settings.speed;
+        $('timeSelect').value = settings.time;
+        $('shuffleQuestions').checked = settings.mix;
+        $('shuffleOptions').checked = settings.options;
+        $('soundSetting').checked = settings.sound;
+        startSession(saved);
+      };
+      $('questionCard').addEventListener('input', () => {
+        if (!draft || state.answered) return;
+        clearTimeout(debounce);
+        debounce = setTimeout(save,500);
+      });
+      $('questionCard').addEventListener('click', event => {
+        if (draft && event.target.closest('.blank-button, #showAllBlanks')) save();
+      });
+      window.addEventListener('pagehide',save);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+      document.addEventListener('DOMContentLoaded',home);
+      $('myAccount').addEventListener('close',home);
+      window.addEventListener('storage', event => {
+        if (owner && event.key === key(owner) && !draft) {
+          if (modal.open && !event.newValue) { pending = null; modal.close(); }
+          home();
+        }
+      });
+      return { begin, fill, save, finish, leave, account, home, askBeforeStart: () => ask(read(),true) };
+    })();
   </script>
   <script>
     // Chỉ hai giá trị công khai của dự án Supabase được dùng trên trình duyệt.
@@ -3603,7 +3998,8 @@
         if (event.target === label && !button.disabled) label.style.width = '';
       });
 
-      function resetAccount() {
+      function resetAccount(checking = false) {
+        practiceSave.account(checking ? null : 'guest');
         authRevision++;
         historyRevision++;
         clearTimeout(user?.retrySync);
@@ -3634,7 +4030,7 @@
       async function acceptSession(session) {
         // Lúc tải lại, SDK có thể báo cả SIGNED_IN và INITIAL_SESSION cho cùng một phiên.
         if (user?.id === session.user.id || checkingUser === session.user.id) return;
-        resetAccount();
+        resetAccount(true);
         const revision = authRevision;
         checkingUser = session.user.id;
         loginState('busy', 'Đang kiểm tra tài khoản…');
@@ -3643,10 +4039,12 @@
         if (revision !== authRevision) return;
         checkingUser = null;
         if (error || data.user?.id !== session.user.id) {
+          practiceSave.account('guest');
           loginState('error', 'Không xác nhận được phiên đăng nhập. Hãy thử lại.');
           return;
         }
         const owner = user = { id: data.user.id, nickname: '', pending: [], saving: false };
+        practiceSave.account(owner.id);
         loginState('ok');
         loadAvatar(owner, data.user);
         restorePending(owner);
@@ -3658,6 +4056,7 @@
         menu.hidden = false;
         refreshLeaderboard();
         if (!owner.nickname && screens.home.classList.contains('active') && !$('guide').open) openAccount('settings');
+        practiceSave.home();
       }
 
       function availableStorage() {
@@ -3704,6 +4103,7 @@
           queueMicrotask(() => acceptSession(session).catch(() => {
             if (!user) {
               checkingUser = null;
+              practiceSave.account('guest');
               loginState('error', cancelled);
             }
           }));
@@ -3748,6 +4148,7 @@
         } catch {
           client = null;
         }
+        practiceSave.account('guest');
         loginState('error', sdk
           ? 'Chưa khởi tạo được đăng nhập. Hãy tải lại trang hoặc thử bằng trình duyệt đã cập nhật.'
           : 'Chưa tải được thư viện đăng nhập. Kiểm tra mạng rồi bấm lại nút Google.');
@@ -4025,15 +4426,23 @@
         $('saveRow').hidden = true;
         run = null;
         if (!user) return;
-        const attempt = { owner: user, exam, section, started: Date.now(), id: crypto.randomUUID() };
+        const attempt = { owner: user, exam, section, started: state.startedAt, id: crypto.randomUUID() };
         run = attempt;
         // Không chặn câu đầu tiên khi mất mạng. Thiếu vé chỉ lưu lịch sử cá nhân.
         client.rpc('quiz_practice_start', { p_exam:exam.id }).then(({data,error}) => {
           if (!error && run === attempt && Weekly.uuid(data)) {
             attempt.id = data;
             attempt.timed = true;
+            practiceSave.save();
           }
         }, () => {});
+      }
+      function ticket() {
+        return run ? { id: run.id, timed: !!run.timed } : null;
+      }
+      function resume(exam, section, saved) {
+        $('saveRow').hidden = true;
+        run = user && saved ? { owner: user, exam, section, started: state.startedAt, id: saved.id, timed: saved.timed } : null;
       }
       function finish(score, correct, total) {
         if (!run) return;
@@ -4093,7 +4502,7 @@
         if (error || !data) throw error || new Error('match_unavailable');
         return data;
       }
-      return { start, finish, leaderboardRows, weeklyRPC, matchRPC,
+      return { start, resume, ticket, finish, leaderboardRows, weeklyRPC, matchRPC,
         callback: !!(code || failed), login, matchLogin: id => googleSignIn(true,id),
         ready: () => !!user?.id || !button.disabled,
         weeklyUser: () => user && { id: user.id, named: !!user.nickname }, openAccount };
@@ -4104,7 +4513,7 @@
   <script src="weekly/challenge.js?v=history04"></script>
   <script src="matches/round.js"></script>
   <script src="matches/play.js?v=history04"></script>
-  <script src="track.js?v=auth2"></script>
+  <script src="track.js?v=practice1"></script>
   <script src="acrux-photo.js?v=attachments1"></script>
   <script src="acrux.js?v=history04"></script>
   <script src="motion.js"></script>
