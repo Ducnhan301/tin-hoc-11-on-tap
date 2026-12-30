@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-VtEl/EeuRYkWCfHGeqJqbrrvFUrcM4jp5AWr1ZKxxAs=' 'sha256-QSjAPY/nREbJIweQamcNMo/QhAovBbNpo3nReLDVGPA=' 'sha256-wuIxDCzV4Vc+FRVdhlkBjjCcqJWYyAZ7SxP4wa7a4dM='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-9O3I3RuIl7/zY2BArWWwYjjnvay17z6xsoP12t8X3+Q=' 'sha256-QSjAPY/nREbJIweQamcNMo/QhAovBbNpo3nReLDVGPA=' 'sha256-XsZx0qTdxzoraqfO0vkoQ+OVneLeaiHaUQtwmAZIHns='">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color">
   <meta property="og:type" content="website">
@@ -1502,7 +1502,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Noto+Sans+Math&amp;family=Roboto:wght@500&amp;display=swap">
   <link rel="stylesheet" href="acrux.css?v=attachments1">
   <link rel="stylesheet" href="weekly/challenge.css">
-  <link rel="stylesheet" href="track.css">
+  <link rel="stylesheet" href="track.css?v=days1">
   <link rel="stylesheet" href="matches/play.css?v=history04">
   <style>
     .team7 { --team: #ffafca; --crest: #401d3d; }
@@ -1705,6 +1705,15 @@
         </span>
         <img src="weekly/runner.svg" width="360" height="256" alt="">
       </button>
+      <section id="dayCard" aria-label="Chuỗi ngày học" hidden>
+        <div class="day-stats">
+          <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M5 3h30l3 25-18 13L2 28z" fill="var(--race-blue)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 7 10 23h9l-2 11 13-18h-9z" fill="var(--race-lime)"/></svg>
+          <div><div class="day-totals"><strong>Chuỗi ngày: <b id="dayCurrent"></b></strong><span>Kỷ lục: <b id="dayBest"></b></span></div>
+            <p id="dayStatus"></p>
+          </div>
+        </div>
+        <ol id="dayWeek" aria-label="Bảy ngày gần nhất, theo giờ Việt Nam"></ol>
+      </section>
       <div class="track-section">
         <h1 class="headline" id="homeTitle">Chọn môn</h1>
         <span>Học kỳ 1</span>
@@ -2208,6 +2217,11 @@
       <input id="nickname" type="text" autocomplete="nickname" placeholder="Ví dụ: Minh An" maxlength="24" required aria-describedby="nicknameHint" dir="auto">
       <p id="nicknameHint">Tối đa 24 ký tự. Biệt danh này sẽ hiện trên bảng xếp hạng.</p>
       <button type="submit" id="saveNickname" class="primary-button full-width">Lưu biệt danh</button>
+      <div id="dayPrivacy" hidden>
+        <label><input type="checkbox" id="dayHide" aria-describedby="dayHint">Ẩn chuỗi của tôi</label>
+        <p id="dayHint">Áp dụng ngay trên bảng hạng đề thường, tuần và link kiểm tra. Chỉ bạn xem được kỷ lục và ngày học.</p>
+        <p id="dayNotice" role="status"></p>
+      </div>
     </form>
     <section id="attemptsPanel" aria-label="Các lượt ôn đã lưu" hidden>
       <div class="profile-strip">
@@ -2273,6 +2287,9 @@
       <h3>Lưu kết quả</h3>
       <p>Bạn có thể ôn ngay mà không cần tài khoản. Để lưu kết quả, đăng nhập với Google ở trang chọn môn và đặt biệt danh. Nhấn ảnh đại diện ở góc trên để xem lịch sử trong <b>Hồ sơ</b>, đổi biệt danh trong <b>Cài đặt</b> hoặc đăng xuất.</p>
       <p>Trong <b>Lịch sử của tôi</b>, chọn một lượt để xem lại từng câu hoặc lọc câu sai. Với tự luận, lịch sử chỉ lưu lựa chọn Đã nhớ hoặc Cần ôn lại. Ghi chú của bạn ở lại trên thiết bị.</p>
+      <h3>Chuỗi ngày học</h3>
+      <p>Khi đã đăng nhập, nộp 3 câu khác nhau trong chế độ ôn thường, kể cả đề ngẫu nhiên, trước 0 giờ Việt Nam. Câu sai vẫn tính. Câu tự hết giờ và câu lặp lại trong ngày không tính. Cần kết nối mạng để ghi nhận.</p>
+      <p>Trang chủ hiển thị 7 ngày gần nhất. Mỗi ngày đạt mục tiêu sẽ nối tiếp chuỗi hôm qua. Nếu bỏ lỡ một ngày, bạn bắt đầu lại từ 1 khi đủ 3 câu. Chuỗi không ảnh hưởng thứ hạng. Vào Cài đặt để ẩn chuỗi.</p>
       <h3>Bảng xếp hạng</h3>
       <p>Khi bạn làm trọn một đề sau khi đăng nhập, những người đã đăng nhập khác có thể xem biệt danh và thành tích của bạn. Bảng tổng chỉ cộng lượt tốt nhất của mỗi đề. Đề ngẫu nhiên và lượt ôn từng phần chỉ lưu vào lịch sử cá nhân.</p>
       <p>Chọn một đề để xem <b>Điểm cao nhất</b> hoặc <b>Nhanh nhất</b>. Bảng tốc độ lấy lượt nhanh nhất đạt từ 80% số câu trắc nghiệm đúng.</p>
@@ -3063,7 +3080,10 @@
       }
       lockAnswer(result);
       recordResult(result);
-      if (!activeExam.weekly && !activeExam.match) practiceSave.save();
+      if (!activeExam.weekly && !activeExam.match) {
+        practiceSave.save();
+        if (!timedOut) studyHistory.noteSubmission(question.id);
+      }
       if (state.results.length === state.list.length) {
         if (activeExam.weekly) weeklyRace.submit();
         if (activeExam.match) matches.submit();
@@ -3397,7 +3417,7 @@
             : '<span>' + formatDuration(row.timeSec) + '</span>';
         return '<article class="lb-sheet lb-sheet-rank-' + (idx+1) + (row.isYou ? ' is-you' : '') + '" aria-label="Hạng ' + rank + ': ' + escapeHTML(row.name) + '">' +
           '<svg class="lb-medal" viewBox="0 0 64 76" aria-hidden="true"><use href="#medal-' + rank + '"/></svg>' +
-          '<div class="lb-sheet-name">' + escapeHTML(row.name) + '</div>' +
+          '<div class="lb-sheet-name">' + escapeHTML(row.name) + dayBadge(row.dayStreak) + '</div>' +
           (row.isYou ? '<span class="lb-sheet-you-pill">Bạn</span>' : '') +
           '<div class="lb-sheet-score-wrap"><strong class="lb-sheet-score">' + primary + '</strong>' +
             '<svg class="lb-sheet-swoosh" aria-hidden="true"><use href="#swoosh"/></svg></div>' +
@@ -3548,7 +3568,7 @@
         const sub = isAll ? '<span class="lb-name-sub">' + row.examsDone + '/' + row.totalExams + ' đề</span>' : '';
         return '<li class="lb-row' + (row.isYou ? ' is-you' : '') + '" style="--ratio:' + ratio + '%">' +
           '<span class="lb-rank">' + rank + '</span>' +
-          '<span class="lb-name"><span class="lb-name-main"><span class="lb-name-text">' + escapeHTML(row.name) + '</span>' +
+          '<span class="lb-name"><span class="lb-name-main"><span class="lb-name-text">' + escapeHTML(row.name) + '</span>' + dayBadge(row.dayStreak) +
             (row.isYou ? '<span class="lb-row-you-pill">Bạn</span>' : '') + '</span>' + sub + '</span>' +
           '<span class="lb-score">' + row.score.toLocaleString('vi-VN') + '</span>' +
           '<span class="lb-time">' + formatDuration(row.timeSec) + '</span></li>';
@@ -4012,6 +4032,129 @@
       return { pack, unpack };
     })();
 
+    // Ngày học và chuỗi câu đúng là hai bộ đếm độc lập.
+    function dayBadge(value) {
+      return Number.isSafeInteger(value) && value > 0
+        ? '<span class="day-badge" title="Chuỗi ngày học">' + value + ' ngày</span>' : '';
+    }
+    function createDayStreak(ownerNow, rpc) {
+      const card = $('dayCard'), privacy = $('dayPrivacy'), toggle = $('dayHide');
+      let snapshot, deadline, timer, channel, missing = false;
+      const labels = ['CN','T2','T3','T4','T5','T6','T7'];
+      function reset() {
+        clearTimeout(timer);
+        snapshot = null;
+        card.hidden = privacy.hidden = true;
+        toggle.disabled = toggle.checked = false;
+        $('dayNotice').textContent = $('dayStatus').textContent = '';
+        $('dayCurrent').textContent = $('dayBest').textContent = '';
+        $('dayWeek').replaceChildren();
+      }
+      function refreshBoards() {
+        if (screens.leaderboard.classList.contains('active')) renderLeaderboard();
+        document.dispatchEvent(new Event('day-change'));
+      }
+      function tick() {
+        clearTimeout(timer);
+        if (!snapshot) return;
+        const left = deadline - Date.now();
+        if (left <= 0) {
+          card.hidden = true;
+          snapshot = null;
+          refreshBoards();
+          read();
+          return;
+        }
+        const minutes = Math.ceil(left / 60000);
+        const time = (minutes >= 60 ? Math.floor(minutes / 60) + ' giờ ' : '') +
+          (minutes % 60 ? minutes % 60 + ' phút' : '');
+        const remaining = 3 - snapshot.count;
+        $('dayStatus').textContent = remaining
+          ? 'Còn ' + remaining + ' câu khác nhau · ' + time.trim() + ' nữa'
+          : 'Đã đủ 3 câu hôm nay';
+        timer = setTimeout(tick, remaining ? (left % 60000 || 60000) : left);
+      }
+      function display(data) {
+        if (!data || ![data.count,data.current,data.best].every(x => Number.isSafeInteger(x) && x>=0) ||
+            data.count>3 || typeof data.hidden!=='boolean' || !Number.isFinite(data.serverMs) ||
+            !Number.isFinite(data.resetMs) || data.resetMs<=data.serverMs ||
+            !Array.isArray(data.week) || data.week.length!==7 ||
+            !data.week.every(n=>Number.isInteger(n) && n>=0 && n<=3)) return false;
+        if (snapshot && data.serverMs < snapshot.serverMs) return true;
+        const prev = snapshot;
+        snapshot = data;
+        deadline = Date.now() + (data.resetMs - data.serverMs);
+        $('dayCurrent').textContent = data.current;
+        $('dayBest').textContent = data.best;
+        if (!toggle.disabled) toggle.checked = data.hidden;
+        card.hidden = privacy.hidden = false;
+        const days = data.week.map((count,i) => {
+          // Một mili giây trước nửa đêm là ngày hiện tại ở Việt Nam.
+          const d = new Date(data.resetMs + 7*3600000 - 1 - (6-i)*86400000);
+          const item = document.createElement('li');
+          const description = d.getUTCDate() + '/' + (d.getUTCMonth()+1) + ' · ' + count + '/3 câu';
+          item.title = description;
+          item.setAttribute('aria-label',description);
+          if (i===6) item.setAttribute('aria-current','date');
+          item.dataset.count = count;
+          item.textContent = labels[d.getUTCDay()];
+          return item;
+        });
+        $('dayWeek').replaceChildren(...days);
+        tick();
+        if (prev && prev.hidden!==data.hidden && !toggle.disabled) $('dayNotice').textContent = '';
+        if (prev && (prev.current!==data.current || prev.hidden!==data.hidden)) refreshBoards();
+        return true;
+      }
+      async function request(owner,args) {
+        if (!owner || owner!==ownerNow() || missing) return false;
+        try {
+          const {data,error} = await rpc(args);
+          if (owner!==ownerNow()) return false;
+          if (error?.code==='PGRST202' || error?.code==='42883') {
+            missing=true;
+            reset();
+          }
+          if (error || !display(data)) return false;
+          if (args.p_question || args.p_hidden!==undefined) channel?.postMessage('refresh');
+          return true;
+        } catch { return false; } // Không cản ôn tập khi mất kết nối.
+      }
+      function read() { return request(ownerNow(),{}); }
+      async function submit(attempt,id) {
+        if (!attempt || missing || attempt.owner!==ownerNow()) return;
+        // Gần 0 giờ vẫn hỏi máy chủ để tránh bỏ qua câu đầu ngày mới vì độ trễ mạng.
+        if (snapshot?.count===3 && deadline-Date.now()>15000) return;
+        const ticket = attempt.timed ? attempt.id : await attempt.ticketReady;
+        if (ticket) await request(attempt.owner,{p_ticket:ticket,p_question:id});
+      }
+      toggle.onchange = async () => {
+        const owner = ownerNow(), hidden = toggle.checked;
+        toggle.disabled = true;
+        $('dayNotice').textContent = 'Đang lưu…';
+        const saved = await request(owner,{p_hidden:hidden});
+        if (!owner || owner!==ownerNow()) return;
+        toggle.disabled = false;
+        toggle.checked = !!snapshot?.hidden;
+        $('dayNotice').textContent = !saved ? 'Chưa lưu được. Hãy thử lại.' :
+          toggle.checked ? 'Đã ẩn trên cả ba bảng hạng.' : 'Đã bật hiển thị trên bảng hạng.';
+      };
+      // Không gửi mã tài khoản, số ngày hay tiến độ qua các tab.
+      try {
+        channel = new BroadcastChannel('on-tap-11.day');
+        channel.onmessage = () => read();
+      } catch { /* Trình duyệt hạn chế lưu trữ vẫn đồng bộ khi quay lại. */ }
+      window.addEventListener('online',read);
+      window.addEventListener('pageshow',e => { if (e.persisted) read(); });
+      document.addEventListener('visibilitychange',() => {
+        if (!document.hidden) {
+          if (snapshot && Date.now()>=deadline) tick();
+          else read();
+        }
+      });
+      return { reset, read, submit };
+    }
+
     // Chỉ hai giá trị công khai của dự án Supabase được dùng trên trình duyệt.
     const studyHistory = (() => {
       const projectUrl = 'https://nbuwolquqmylzrawamqr.supabase.co';
@@ -4026,6 +4169,8 @@
       const items = [...menu.querySelectorAll('[role="menuitem"]')];
       const cancelled = 'Đăng nhập chưa hoàn tất. Bạn có thể thử lại.';
       let client, user, run, checkingUser, authReady, authStorage;
+      const days = createDayStreak(() => user?.anonymous ? null : user, args =>
+        client.rpc('quiz_day_streak',args).abortSignal(AbortSignal.timeout(10000)));
       let openingGoogle = false;
       let authRevision = 0;
       let historyRevision = 0;
@@ -4106,6 +4251,7 @@
       });
 
       function resetAccount(checking = false) {
+        days.reset();
         practiceSave.account(checking ? null : 'guest');
         authRevision++;
         historyRevision++;
@@ -4151,7 +4297,8 @@
           loginState('error', 'Không xác nhận được phiên đăng nhập. Hãy thử lại.');
           return;
         }
-        const owner = user = { id: data.user.id, nickname: '', pending: [], saving: false };
+        const owner = user = { anonymous: !!data.user.is_anonymous, id: data.user.id, nickname: '', pending: [], saving: false };
+        days.read();
         practiceSave.account(owner.id);
         loginState('ok');
         loadAvatar(owner, data.user);
@@ -4185,12 +4332,12 @@
         client = sdk.createClient(projectUrl, publishableKey, {
           auth: { flowType: 'pkce', detectSessionInUrl: false, storage: authStorage,
             persistSession: !!authStorage, autoRefreshToken: true },
-          // Cho phép gửi nốt hai yêu cầu nhỏ này nếu người dùng tải lại hoặc đóng trang ngay.
+          // Cho phép gửi nốt các yêu cầu nhỏ này nếu người dùng tải lại hoặc đóng trang ngay.
           global: {
             fetch(url, options) {
               const path = new URL(url).pathname;
               const keepalive = options?.method === 'POST' &&
-                (path === '/auth/v1/logout' || path === '/rest/v1/quiz_attempts');
+                (path === '/auth/v1/logout' || path === '/rest/v1/quiz_attempts' || path === '/rest/v1/rpc/quiz_day_streak');
               // Fetch giới hạn chung 64 KiB cho các yêu cầu keepalive.
               const small = keepalive && (!options.body || new TextEncoder().encode(options.body).length < 60000);
               return fetch(url, { ...options, keepalive: small });
@@ -4351,7 +4498,9 @@
       function showNickname() {
         $('attemptsPanel').hidden = true;
         $('nicknameForm').hidden = false;
-        $('accountTitle').textContent = user.nickname ? 'Đổi biệt danh' : 'Chọn biệt danh';
+        $('accountTitle').textContent = user.nickname ? 'Cài đặt' : 'Chọn biệt danh';
+        $('dayNotice').textContent = '';
+        days.read();
         $('nickname').value = user.nickname;
         $('nickname').focus();
       }
@@ -4646,13 +4795,14 @@
         const attempt = { owner: user, exam, section, started: state.startedAt, id: crypto.randomUUID() };
         run = attempt;
         // Không chặn câu đầu tiên khi mất mạng. Thiếu vé chỉ lưu lịch sử cá nhân.
-        client.rpc('quiz_practice_start', { p_exam:exam.id }).then(({data,error}) => {
+        attempt.ticketReady = client.rpc('quiz_practice_start', { p_exam:exam.id }).then(({data,error}) => {
           if (!error && run === attempt && Weekly.uuid(data)) {
             attempt.id = data;
             attempt.timed = true;
             practiceSave.save();
           }
-        }, () => {});
+          return !error && Weekly.uuid(data) ? data : null;
+        }, () => null);
       }
       function ticket() {
         return run ? { id: run.id, timed: !!run.timed } : null;
@@ -4721,6 +4871,7 @@
         return data;
       }
       return { start, resume, ticket, finish, leaderboardRows, weeklyRPC, matchRPC,
+        noteSubmission: id => days.submit(run,id),
         callback: !!(code || failed), login, matchLogin: id => googleSignIn(true,id),
         ready: () => !!user?.id || !button.disabled,
         weeklyUser: () => user && { id: user.id, named: !!user.nickname }, openAccount };
@@ -4728,7 +4879,7 @@
   </script>
   <script src="weekly/roster.js?v=physics01"></script>
   <script src="weekly/core.js?v=physics01"></script>
-  <script src="weekly/challenge.js?v=history04"></script>
+  <script src="weekly/challenge.js?v=days1"></script>
   <script src="matches/round.js"></script>
   <script src="matches/play.js?v=history04"></script>
   <script src="track.js?v=practice1"></script>

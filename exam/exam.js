@@ -201,8 +201,10 @@ import {displayWord} from './word-format.js';
     return '<div class="scroll"><table class="board"><thead><tr><th>#</th><th>Biệt danh</th><th>Điểm</th><th>Thời gian</th>'+(data.owner?'<th>Rời</th>':'')+
       '</tr></thead><tbody>'+data.board.map((r,i)=>{
         const prev=data.board[i-1];
+        const badge=Number.isSafeInteger(r.dayStreak)&&r.dayStreak>0
+          ? '<span class="day-badge" title="Chuỗi ngày học">'+r.dayStreak+' ngày</span>' : '';
         if(prev&&(prev.score!==r.score||prev.ms!==r.ms)) rank=i+1;
-        return '<tr'+(r.me?' class="me"':'')+'><td>'+(r.score==null?'–':rank)+'</td><td>'+esc(r.name)+(r.me?' (bạn)':'')+'</td><td>'+
+        return '<tr'+(r.me?' class="me"':'')+'><td>'+(r.score==null?'–':rank)+'</td><td>'+esc(r.name)+badge+(r.me?' (bạn)':'')+'</td><td>'+
           (r.score==null?'Đang làm':points(r.score))+'</td><td>'+time(r.ms)+'</td>'+(data.owner?'<td>'+r.away+'</td>':'')+'</tr>';
       }).join('')+'</tbody></table></div>';
   }

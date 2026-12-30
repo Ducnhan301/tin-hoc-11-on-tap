@@ -29,6 +29,13 @@ Khi trả lời sai, tiêu điểm chuyển tới **Tiếp tục** để có th�
 3. [weekly.sql](supabase/weekly.sql) cài ngân hàng và thử thách tuần.
 4. [matches.sql](supabase/matches.sql) cài thách đấu theo đề và theo tuần. `CREATE TABLE IF NOT EXISTS` không thay thế khóa ngoại của bảng cũ.
 
+**Chuỗi ngày học.** Sau khi sao lưu, mở SQL Editor và chạy toàn bộ [supabase/day-streak.sql](supabase/day-streak.sql) một lần. Cần bộ cài trên và [exam-mode.sql](supabase/exam-mode.sql). Không phụ thuộc vào cột lịch sử chi tiết. Nếu cài lại hàm bảng hạng thường, tuần hoặc link kiểm tra, chạy lại tệp chuỗi ngày cuối cùng. Nếu giao dịch báo định nghĩa hàm không khớp, đối chiếu hàm đang dùng với bản trong kho trước khi tiếp tục.
+
+- Đăng nhập và nộp 3 câu khác mã trong ngày theo giờ Việt Nam. Câu sai, tự đánh giá và câu từ đề ngẫu nhiên đều tính. Đúng/sai gồm 4 ý chỉ tính một câu. Câu tự hết giờ, câu khôi phục đã nộp, thi tuần, thách đấu và kiểm tra qua link không tính.
+- Cần vé ôn hợp lệ của tài khoản và kết nối với máy chủ khi nộp. Việc đồng bộ bù điểm không ghi bù chuỗi. Bắt đầu từ khi cài tính năng, không suy ra ngày học từ lịch sử các bài trước.
+- Trong **Cài đặt**, chọn **Ẩn chuỗi của tôi** để bỏ huy hiệu ở cả ba bảng hạng. Kỷ lục và hoạt động 7 ngày gần nhất chỉ hiện cho chủ tài khoản. Chuỗi không tham gia tính điểm hoặc phân hạng.
+- Trên bản thử, dùng hai tài khoản để kiểm tra. Mở hai tab cùng tài khoản, nộp cùng một mã câu và hai câu khác. Làm mới ba bảng hạng từ tài khoản thứ hai trước và sau khi bật ẩn. Khi ẩn, dữ liệu của dòng đó phải không có trường `dayStreak`. Kiểm tra chuỗi và kỷ lục trên trang chủ vẫn giữ nguyên.
+
 **Chi tiết lượt ôn.** Với dự án đã có bộ lọc điểm, sao lưu rồi chạy riêng [history-detail.sql](supabase/history-detail.sql) trong SQL Editor. Khi cài mới, chạy tệp này sau bốn bước trên. Tệp bổ sung cột `quiz_attempts.answers` tối đa 64 KiB, giữ nguyên các lượt cũ và quyền đọc riêng từng tài khoản. Có thể chạy lại. Không cần cài lại các tệp khác cho tính năng này.
 
 Mở **Hồ sơ → Lịch sử của tôi** rồi chọn một lượt. Chỉ khi mở mới tải lựa chọn và thứ tự câu. Nội dung, đáp án chuẩn và lời giải lấy từ đúng phiên bản đề trên web. Khi sửa đề, luôn đổi `updatedAt` và giữ mã câu ổn định. Mỗi lượt ngẫu nhiên ghi phiên bản các đề đã dùng. Ghi chú tự luận chỉ dùng trên thiết bị. Lượt cũ, lượt quá giới hạn dung lượng và lượt đồng bộ trước khi có cột mới vẫn có điểm nhưng không có chi tiết. Hàng đợi mất mạng dùng bộ nhớ của tab như trước, hãy giữ tab đến khi đồng bộ xong.

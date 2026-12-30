@@ -66,6 +66,7 @@ const weeklyRace = (() => {
       rank.dataset.place = place;
       const name = document.createElement('span');
       name.textContent = row.name;
+      name.insertAdjacentHTML('beforeend',dayBadge(row.dayStreak));
       if (row.isYou) {
         const tag = document.createElement('small');
         tag.textContent = 'Bạn';
@@ -165,6 +166,7 @@ const weeklyRace = (() => {
     refresh();
   };
   $('refreshWeekly').onclick = refresh;
+  document.addEventListener('day-change',refresh);
   $('weeklySignIn').onclick = () => {
     try {
       sessionStorage.setItem(returnKey, JSON.stringify({ key, previous, time: Date.now() }));

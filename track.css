@@ -363,3 +363,54 @@ select, textarea, .short-answer-input, #nickname { border-color:var(--line); }
   .lb-podium .lb-sheet { padding-inline:.3rem; }
   #acruxGreeting { font-size:1.65rem; }
 }
+
+/* Chuỗi ngày học. Mỗi vạch ứng với một câu khác nhau, ngày gần nhất ở bên phải. */
+#homeScreen:has(#dayCard:not([hidden])) #openWeekly { margin-bottom:1rem; }
+#dayCard {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
+  box-shadow:0 3px var(--line); padding:1rem 1.35rem; margin-bottom:1.8rem;
+}
+.day-stats,.day-totals { display:flex; align-items:center; gap:.8rem; }
+.day-stats svg { width:2.7rem; flex:none; }
+.day-totals { flex-wrap:wrap; font-weight:700; gap:.1rem 1rem; }
+.day-totals strong { font-weight:800; font-size:1.16rem; }
+.day-totals span,#dayStatus,#dayHint { color:var(--muted); font-size:.875rem; }
+#dayCurrent { color:var(--accent); }
+#dayStatus { margin-top:.15rem; }
+#dayWeek { display:grid; grid-template-columns:repeat(7,1fr); width:min(100%,22rem); gap:.45rem; list-style:none; margin:0; padding:0; }
+#dayWeek li {
+  display:grid; align-content:center; gap:.24rem; border:1px solid var(--line);
+  color:var(--muted); font-weight:700; font-size:.76rem; text-align:center; height:2.9rem; border-radius:.68rem;
+}
+#dayWeek li::after { content:''; justify-self:center; width:5px; height:4px; border-radius:1px; background:var(--line); box-shadow:-7px 0 var(--first,var(--line)),7px 0 var(--line); }
+#dayWeek [data-count="1"],#dayWeek [data-count="2"] { --first:var(--accent); }
+#dayWeek [data-count="2"]::after { background:var(--accent); }
+#dayWeek [data-count="3"] { color:var(--on-accent); background:var(--accent); border-color:transparent; }
+#dayWeek [data-count="3"]::after { background:currentColor; box-shadow:-7px 0,7px 0; }
+#dayWeek [aria-current] { outline:2px solid var(--accent); outline-offset:2px; }
+#dayPrivacy { margin-top:1.25rem; padding-top:.65rem; border-top:1px solid var(--line); }
+#dayPrivacy label { display:flex; align-items:center; gap:.6rem; font-weight:700; min-height:44px; cursor:pointer; }
+#dayHide { accent-color:var(--accent); width:1.25rem; height:1.25rem; }
+#dayNotice:not(:empty) { margin-top:.5rem; font-size:.875rem; color:var(--ink); }
+.day-badge {
+  display:inline-flex; align-items:center; gap:.21rem; vertical-align:middle; white-space:nowrap;
+  font-size:.72rem; font-weight:800; letter-spacing:0; line-height:1.45; padding:.1rem .38rem;
+  border-radius:.4rem; color:var(--accent); background:var(--surface-raised); margin-inline-start:.3rem;
+}
+.day-badge::before { content:''; background:currentColor; width:.56rem; height:.78rem; clip-path:polygon(46% 0,100% 0,66% 38%,100% 38%,16% 100%,36% 57%,0 57%); }
+.lb-sheet-rank-1 .day-badge { color:var(--race-navy); background:var(--race-lime); }
+.lb-name-main:has(.day-badge) { flex-wrap:wrap; gap:.25rem; }
+.lb-name-main .day-badge { margin:0; }
+.lb-name-main:has(.day-badge) .lb-name-text { white-space:normal; overflow-wrap:anywhere; }
+@media(max-width:44rem) {
+  #dayCard { gap:.85rem; padding:.85rem; margin-bottom:1.45rem; }
+  .day-stats { gap:.55rem; }
+  .day-stats svg { width:2.15rem; }
+  .day-totals { column-gap:.75rem; }
+  .day-totals strong { font-size:1rem; }
+  #dayStatus { font-size:.8rem; }
+  #dayWeek { width:100%; }
+  #dayWeek li { height:2.55rem; border-radius:.54rem; }
+  .lb-sheet-name .day-badge { display:flex; width:fit-content; margin:.28rem auto 0; }
+}

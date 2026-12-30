@@ -136,3 +136,8 @@ dialog:has(#full){width:fit-content;max-width:98vw;padding:.5rem;overflow:auto}
 .math-flow.split{white-space:normal}
 .math-flow.pan{border-bottom:2px dotted var(--blue)}
 #notice{margin:.55rem 0;font-size:.93rem}
+
+.board td:nth-child(2){overflow-wrap:anywhere}
+.board td:nth-child(4){white-space:nowrap}
+.day-badge{display:inline-flex;align-items:center;vertical-align:middle;gap:.21rem;white-space:nowrap;font-size:.72rem;font-weight:800;padding:.1rem .38rem;border-radius:.4rem;background:var(--tint);color:var(--blue);margin-inline-start:.3rem}
+.day-badge::before{content:'';background:currentColor;width:.56rem;height:.78rem;clip-path:polygon(46% 0,100% 0,66% 38%,100% 38%,16% 100%,36% 57%,0 57%)}
