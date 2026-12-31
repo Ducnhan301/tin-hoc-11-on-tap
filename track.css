@@ -516,3 +516,43 @@ select, textarea, .short-answer-input, #nickname { border-color:var(--line); }
 @media(prefers-reduced-motion:reduce){
   #homeHighlights #highlightRail:not(.dragging) { transition:none; }
 }
+
+/* Môn học có hai đích độc lập. Giữ nút mở môn và liên kết đóng góp cùng một ô. */
+.subject-tile {
+  grid-column:span 4; min-width:0; display:flex; flex-direction:column;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
+  box-shadow:0 3px var(--line);
+}
+.subject-tile:focus-within { border-color:var(--accent); }
+.team-grid .subject-tile .team-card {
+  width:100%; flex:1; border:0; background:transparent; box-shadow:none;
+  min-height:104px; padding-block:.9rem;
+}
+.contribute-link, #communityTools a, .home-exit {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  text-decoration:none; gap:.46rem; font-size:.89rem; font-weight:700; color:var(--accent);
+}
+.contribute-link { border-top:1px solid var(--line); border-radius:0 0 var(--radius-lg) var(--radius-lg); }
+.contribute-link .icon, #communityTools .icon, .home-exit .icon { width:1.14rem; height:1.14rem; }
+.contribute-link:is(:hover,:focus-visible), #communityTools a:hover { background:var(--surface-raised); }
+#communityTools { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:.5rem; margin-top:.62rem; }
+#communityTools a { padding:0 .8rem; border-radius:.75rem; }
+#communityTools [hidden] { display:none; }
+#moderateEntry, .home-exit { background:var(--surface-raised); }
+.home-exit { padding:.5rem .92rem; margin:1rem 0; border-radius:.84rem; }
+.return-row { display:flex; align-items:center; gap:1.2rem; }
+#quizScreen > .arena-top { padding-top:.3rem; }
+@media(max-width:56rem) {
+  .subject-tile { grid-column:span 1; }
+  .subject-tile:last-child { grid-column:span 2; }
+}
+@media(max-width:40rem) {
+  .subject-tile { border-radius:15px; }
+  .team-grid .subject-tile .team-card { min-height:116px; padding:12px; gap:.4rem; }
+  .team-grid .subject-tile:last-child .team-card { flex-direction:row; align-items:center; min-height:78px; gap:.8rem; }
+  .subject-tile:last-child .team-card .icon { position:static; }
+  .contribute-link { font-size:.8rem; gap:.32rem; }
+  .contribute-link .icon { width:1rem; }
+  .home-exit { margin:.67rem 0; }
+  #communityTools { justify-content:center; }
+}

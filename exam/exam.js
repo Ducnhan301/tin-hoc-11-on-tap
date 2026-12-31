@@ -20,7 +20,9 @@ import {displayWord} from './word-format.js';
   const questionText=(q,text)=>q.plain===true?displayWord(text):rich(text);
   const link = id => base+'?id='+encodeURIComponent(id);
   const returnKey='on-tap-11.exam.return';
-  const dashboardHash=hash=>['#word','#library'].includes(hash)?hash:'';
+  const sharedPage=hash=>typeof hash==='string' &&
+    /^#(?:contribute(?:\/(?:[a-zA-Z]|%[0-9A-Fa-f]{2}){1,64})?|submissions|moderation)$/.test(hash);
+  const dashboardHash=hash=>['#word','#library'].includes(hash)||sharedPage(hash)?hash:'';
   const errors={
     exam_full:'Đề này đã đủ người làm.',exam_missing:'Không tìm thấy đề kiểm tra. Hãy kiểm tra lại link.',
     exam_login:'Phiên đăng nhập đã hết. Hãy đăng nhập lại.',exam_forbidden:'Chỉ người tạo được đóng link.',
@@ -29,7 +31,18 @@ import {displayWord} from './word-format.js';
     '23505':'Biệt danh này đã có người dùng. Hãy chọn tên khác.'
   };
   const errorText=e=>errors[e?.message]||errors[e?.code]||'Chưa kết nối được máy chủ. Kiểm tra mạng và thử lại.';
-  let practiceId=null;
+  let practiceId=null, guardExit=null;
+  function goHome(){location.assign('../');}
+  listen('exitHome',()=>{
+    if(running){
+      const warning=practiceId?'Lựa chọn trong lần ôn riêng này sẽ không được lưu.':
+        'Đồng hồ vẫn chạy khi bạn rời trang. Hệ thống ghi nhận một lần rời và tự nộp ở lần thứ 4. Chỉ phần đã lưu kịp mới được chấm.';
+      ask('Về trang chủ?',warning,'Về trang chủ',()=>{
+        if(!practiceId && running) away();
+        goHome();
+      });
+    }else if(!guardExit?.('home')) goHome();
+  });
   let id, client, uid, room, pollTimer, toastTimer, clockTimer;
   let draft,revision,events=[],queued=false,saving=false,dirty=false,delay,submit=false;
   let running=false, locked=false, hidden=false, lastTime, remaining, cacheKey, pendingRevision;
@@ -75,8 +88,9 @@ import {displayWord} from './word-format.js';
   }
   const wordRPC=(action,input)=>rpc(action,input,'quiz_word_exam');
   function login(message=''){
-    screen('Kiểm tra','<div class="layout">'+poster('Ôn tập 11',id?'Lời mời':'Phòng thi',id?'Kiểm tra qua link':'Tạo và quản lý đề')+
-      '<section class="panel stack"><h2>Đăng nhập</h2><p>'+(id?'Đăng nhập để xem luật và thời gian làm bài. Đồng hồ chỉ chạy sau khi bạn bấm bắt đầu.':'Dùng tài khoản Google để tạo link, theo dõi lượt làm và xem kết quả.')+'</p>'+
+    const sharing=!id && sharedPage(location.hash);
+    screen(sharing?'Đóng góp đề':'Kiểm tra','<div class="layout">'+poster('Ôn tập 11',sharing?'Gửi đề':id?'Lời mời':'Phòng thi',sharing?'File Word gốc · Tối đa 2 MB':id?'Kiểm tra qua link':'Tạo và quản lý đề')+
+      '<section class="panel stack"><h2>Đăng nhập</h2><p>'+(sharing?'Đăng nhập để gửi tài liệu và theo dõi trạng thái duyệt.':id?'Đăng nhập để xem luật và thời gian làm bài. Đồng hồ chỉ chạy sau khi bạn bấm bắt đầu.':'Dùng tài khoản Google để tạo link, theo dõi lượt làm và xem kết quả.')+'</p>'+
       btn('google','Tiếp tục với Google','primary')+'<p class="error" id="note" role="alert">'+esc(message)+'</p></section></div>');
     listen('google',async()=>{
       $('google').disabled=true;
@@ -113,7 +127,14 @@ import {displayWord} from './word-format.js';
     if(!store) return blocked('Hãy cho phép lưu dữ liệu trình duyệt để đăng nhập.');
     client=window.supabase.createClient('https://nbuwolquqmylzrawamqr.supabase.co','sb_publishable_qVaOK13Y4k7etDdUOdpKyg_Bx8-4_so',{
       auth:{flowType:'pkce',detectSessionInUrl:false,storage:store},
-      global:{fetch:(url,options)=>fetch(url,{...options,keepalive:options?.method==='POST' && String(options?.body||'').length<16000})}
+      global:{fetch:(url,options)=>{
+        // A multipart upload may exceed the browser's 64 KiB keepalive budget.
+        if(String(url).includes('/storage/v1/object/quiz-docx-private/')) {
+          return fetch(url,{...options,keepalive:false,cache:'no-store',
+            signal:options?.signal??AbortSignal.timeout?.(120000)});
+        }
+        return fetch(url,{...options,keepalive:options?.method==='POST' && typeof options.body==='string' && options.body.length<16000});
+      }}
     });
     if(url.searchParams.has('error')) return login('Bạn đã hủy hoặc chưa hoàn tất đăng nhập.');
     if(url.searchParams.has('code')){
@@ -129,6 +150,14 @@ import {displayWord} from './word-format.js';
         stop(); location.reload();
       }
     });
+    if(!id && sharedPage(location.hash)){
+      // Opening a different contribution tab by URL must recheck its permissions.
+      window.addEventListener('hashchange',()=>location.reload());
+      window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+      const {mount}=await import('./contribute.js');
+      return mount({screen,openDialog,modal,toast,client,
+        rpc:(action,input={})=>rpc(action,input,'quiz_contribute')});
+    }
     if(!id) return dashboard(await rpc('list'));
     cacheKey='on-tap-11.exam.'+uid+'.'+id;
     const data=await rpc('open',{id});
@@ -146,10 +175,11 @@ import {displayWord} from './word-format.js';
       '<p class="hint">Từ 5 đến 180 phút. Chỉ lấy câu chấm tự động.</p><button id="make" class="primary">Tạo link kiểm tra</button><p id="note" role="alert" hidden></p></form></div>'+
       '</div><section class="stack history" id="linkHistory"><h2>Link kiểm tra</h2><div class="list" id="links"></div></section>');
     const tabs=['stock','word','library'];
-    let view=0,leave=null;
+    let view=0;
     async function switchTab(tab,force=false){
-      if(!force && (leave?.(tab)||$('wordPane').inert)) return;
-      leave=null;
+      if(!force && (guardExit?.(tab)||$('wordPane').inert)) return;
+      guardExit=null;
+      if(tab==='home') return goHome();
       const turn=++view;
       const pane=$('wordPane');
       if(force) window.scrollTo({top:0,behavior:'instant'});
@@ -165,7 +195,7 @@ import {displayWord} from './word-format.js';
         if(turn!==view) return;
         await mount({pane,tab,rpc:wordRPC,ask,toast,esc,link,openDialog,modal,
           startPractice,errorText,subjects:[...new Set(catalog.map(e=>e.subject))],
-          active:()=>turn===view && pane.isConnected,setGuard:fn=>{leave=fn;},
+          active:()=>turn===view && pane.isConnected,setGuard:fn=>{guardExit=fn;},
           show:next=>switchTab(next,true)});
       }catch(e){if(turn===view) pane.textContent=errorText(e);}
     }

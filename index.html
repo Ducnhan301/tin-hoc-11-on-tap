@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-9O3I3RuIl7/zY2BArWWwYjjnvay17z6xsoP12t8X3+Q=' 'sha256-QSjAPY/nREbJIweQamcNMo/QhAovBbNpo3nReLDVGPA=' 'sha256-CJ5GJfrzpj1Cu/TRZXLuUVvoT3HXOQEz/4TukVrakRE='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-9O3I3RuIl7/zY2BArWWwYjjnvay17z6xsoP12t8X3+Q=' 'sha256-QSjAPY/nREbJIweQamcNMo/QhAovBbNpo3nReLDVGPA=' 'sha256-dbI5ISAVR/6JKZBgil7p+Tv1e08032hH98ndRIFzJgQ='">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color">
   <meta property="og:type" content="website">
@@ -1502,7 +1502,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Noto+Sans+Math&amp;family=Roboto:wght@500&amp;display=swap">
   <link rel="stylesheet" href="acrux.css?v=attachments1">
   <link rel="stylesheet" href="weekly/challenge.css">
-  <link rel="stylesheet" href="track.css?v=swipe1">
+  <link rel="stylesheet" href="track.css?v=contrib1">
   <link rel="stylesheet" href="matches/play.css?v=history04">
   <style>
     .team7 { --team: #ffafca; --crest: #401d3d; }
@@ -1542,6 +1542,8 @@
       <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
       <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2m0 3h.01"/></symbol>
       <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="go-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+      <symbol id="contribute-icon" viewBox="0 0 24 24"><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6M8 9h4m-4 5h6m4-12v8m-4-4h8"/></symbol>
       <symbol id="papers" viewBox="0 0 24 24"><path d="M8 2h9l4 4v12H8zm-5 4v16h13M12 9h5m-5 4h4"/></symbol>
       <symbol id="sound-on" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
       <symbol id="sound-off" viewBox="0 0 24 24"><path d="M2 9h4l5-5v16l-5-5H2zm14 0 6 6m0-6-6 6"/></symbol>
@@ -1789,43 +1791,74 @@
         <span>Học kỳ 1</span>
       </div>
       <div class="team-grid">
-        <button type="button" class="team-card team0" id="toanSubject">
-          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#geometry"/></svg>
-          <span><b>Toán</b><small id="toanCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
-        </button>
-        <button type="button" class="team-card team1" id="tinHocSubject">
-          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#computer"/></svg>
-          <span><b>Tin học</b><small id="tinHocCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
-        </button>
-        <button type="button" class="team-card team2" id="lichSuSubject">
-          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#archive"/></svg>
-          <span><b>Lịch sử</b><small id="lichSuCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
-        </button>
-        <button type="button" class="team-card team3" id="hoaHocSubject">
-          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#lab-flask"/></svg>
-          <span><b>Hóa học</b><small id="hoaHocCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
-        </button>
-        <button type="button" class="team-card team4" id="tiengAnhSubject">
-          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#speech"/></svg>
-          <span><b>Tiếng Anh</b><small id="tiengAnhCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
-        </button>
-        <button type="button" class="team-card team5" id="diaLiSubject">
-          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#globe"/></svg>
-          <span><b>Địa lí</b><small id="diaLiCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
-        </button>
-        <button type="button" class="team-card team6" id="gdktplSubject">
-          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#scales"/></svg>
-          <span><b>GDKT&amp;PL</b><small id="gdktplCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
-        </button>
-        <button type="button" class="team-card team7" id="sinhHocSubject">
-          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#biology"/></svg>
-          <span><b>Sinh học</b><small id="sinhHocCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
-        </button>
-        <button type="button" class="team-card team8" id="vatLySubject">
-          <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#physics"/></svg>
-          <span><b>Vật lý</b><small id="vatLyCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
-        </button>
+        <div class="subject-tile">
+          <button type="button" class="team-card team0" id="toanSubject">
+            <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#geometry"/></svg>
+            <span><b>Toán</b><small id="toanCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+          </button>
+          <a class="contribute-link" href="exam/#contribute/To%C3%A1n" aria-label="Đóng góp đề Toán"><svg class="icon" aria-hidden="true"><use href="#contribute-icon"/></svg>Đóng góp đề</a>
+        </div>
+        <div class="subject-tile">
+          <button type="button" class="team-card team1" id="tinHocSubject">
+            <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#computer"/></svg>
+            <span><b>Tin học</b><small id="tinHocCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+          </button>
+          <a class="contribute-link" href="exam/#contribute/Tin%20h%E1%BB%8Dc" aria-label="Đóng góp đề Tin học"><svg class="icon" aria-hidden="true"><use href="#contribute-icon"/></svg>Đóng góp đề</a>
+        </div>
+        <div class="subject-tile">
+          <button type="button" class="team-card team2" id="lichSuSubject">
+            <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#archive"/></svg>
+            <span><b>Lịch sử</b><small id="lichSuCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+          </button>
+          <a class="contribute-link" href="exam/#contribute/L%E1%BB%8Bch%20s%E1%BB%AD" aria-label="Đóng góp đề Lịch sử"><svg class="icon" aria-hidden="true"><use href="#contribute-icon"/></svg>Đóng góp đề</a>
+        </div>
+        <div class="subject-tile">
+          <button type="button" class="team-card team3" id="hoaHocSubject">
+            <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#lab-flask"/></svg>
+            <span><b>Hóa học</b><small id="hoaHocCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+          </button>
+          <a class="contribute-link" href="exam/#contribute/H%C3%B3a%20h%E1%BB%8Dc" aria-label="Đóng góp đề Hóa học"><svg class="icon" aria-hidden="true"><use href="#contribute-icon"/></svg>Đóng góp đề</a>
+        </div>
+        <div class="subject-tile">
+          <button type="button" class="team-card team4" id="tiengAnhSubject">
+            <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#speech"/></svg>
+            <span><b>Tiếng Anh</b><small id="tiengAnhCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+          </button>
+          <a class="contribute-link" href="exam/#contribute/Ti%E1%BA%BFng%20Anh" aria-label="Đóng góp đề Tiếng Anh"><svg class="icon" aria-hidden="true"><use href="#contribute-icon"/></svg>Đóng góp đề</a>
+        </div>
+        <div class="subject-tile">
+          <button type="button" class="team-card team5" id="diaLiSubject">
+            <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#globe"/></svg>
+            <span><b>Địa lí</b><small id="diaLiCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+          </button>
+          <a class="contribute-link" href="exam/#contribute/%C4%90%E1%BB%8Ba%20l%C3%AD" aria-label="Đóng góp đề Địa lí"><svg class="icon" aria-hidden="true"><use href="#contribute-icon"/></svg>Đóng góp đề</a>
+        </div>
+        <div class="subject-tile">
+          <button type="button" class="team-card team6" id="gdktplSubject">
+            <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#scales"/></svg>
+            <span><b>GDKT&amp;PL</b><small id="gdktplCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+          </button>
+          <a class="contribute-link" href="exam/#contribute/GDKT%26PL" aria-label="Đóng góp đề GDKT&amp;PL"><svg class="icon" aria-hidden="true"><use href="#contribute-icon"/></svg>Đóng góp đề</a>
+        </div>
+        <div class="subject-tile">
+          <button type="button" class="team-card team7" id="sinhHocSubject">
+            <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#biology"/></svg>
+            <span><b>Sinh học</b><small id="sinhHocCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+          </button>
+          <a class="contribute-link" href="exam/#contribute/Sinh%20h%E1%BB%8Dc" aria-label="Đóng góp đề Sinh học"><svg class="icon" aria-hidden="true"><use href="#contribute-icon"/></svg>Đóng góp đề</a>
+        </div>
+        <div class="subject-tile">
+          <button type="button" class="team-card team8" id="vatLySubject">
+            <svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use href="#physics"/></svg>
+            <span><b>Vật lý</b><small id="vatLyCount"></small></span><svg class="icon" aria-hidden="true"><use href="#t-up"/></svg>
+          </button>
+          <a class="contribute-link" href="exam/#contribute/V%E1%BA%ADt%20l%C3%BD" aria-label="Đóng góp đề Vật lý"><svg class="icon" aria-hidden="true"><use href="#contribute-icon"/></svg>Đóng góp đề</a>
+        </div>
       </div>
+      <nav id="communityTools" aria-label="Quản lý đóng góp">
+        <a href="exam/#submissions"><svg aria-hidden="true" class="icon"><use href="#papers"/></svg>Đề đã gửi</a>
+        <a href="exam/#moderation" id="moderateEntry" hidden><svg aria-hidden="true" class="icon"><use href="#t-check"/></svg>Duyệt đề</a>
+      </nav>
       <div class="home-games">
         <button type="button" id="newMatch"><svg class="icon" aria-hidden="true"><use href="#t-peers"/></svg>Thách đấu</button>
         <button type="button" id="myMatches"><svg class="icon" aria-hidden="true"><use href="#t-flag"/></svg>Trận của tôi</button>
@@ -1860,7 +1893,7 @@
     </section>
 
     <section class="screen" id="examScreen" aria-labelledby="examTitle">
-      <button class="back" id="backToHome" type="button"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn môn</button>
+      <button class="home-exit" id="backToHome" type="button"><svg class="icon" aria-hidden="true"><use href="#go-home"/></svg>Trang chủ</button>
       <div class="exam-title"><svg class="team-art" aria-hidden="true" viewBox="0 0 84 90"><use id="examCrest"/></svg><h1 class="headline" id="examTitle">Chọn đề <span class="underlined"><span id="subjectTitle"></span><svg aria-hidden="true"><use href="#swoosh"/></svg></span></h1>
       </div>
       <button class="race-link" type="button" id="weeklySubjectEntry">Thử thách tuần · 20 câu <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
@@ -1875,7 +1908,9 @@
     </section>
 
     <section class="screen" id="startScreen" aria-labelledby="pageTitle">
-      <button class="back" id="backToExamList" type="button"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn đề</button>
+      <div class="return-row"><button type="button" class="home-exit" data-go-home><svg aria-hidden="true" class="icon"><use href="#go-home"/></svg>Trang chủ</button>
+        <button class="back" id="backToExamList" type="button"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn đề</button>
+      </div>
       <div class="welcome-grid">
         <div class="welcome-copy">
           <div class="booklet">
@@ -1934,6 +1969,7 @@
     </section>
 
     <section class="screen" id="quizScreen" aria-label="Phần làm bài">
+      <button type="button" class="home-exit" data-go-home><svg aria-hidden="true" class="icon"><use href="#go-home"/></svg>Trang chủ</button>
       <div class="arena-top">
         <div class="quiz-title">
           <div><h1 id="brandName">Ôn tập</h1><small id="brandSub">Lớp 11</small></div>
@@ -1978,7 +2014,9 @@
 
 
     <section class="screen" id="resultScreen" aria-labelledby="resultTitle">
-      <button class="back" id="chooseAnother" type="button"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn đề</button>
+      <div class="return-row"><button type="button" class="home-exit" data-go-home><svg aria-hidden="true" class="icon"><use href="#go-home"/></svg>Trang chủ</button>
+        <button class="back" id="chooseAnother" type="button"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn đề</button>
+      </div>
       <div class="track-section"><h1 class="headline" id="resultTitle">Kết quả</h1>
         <span id="resultSubject"></span>
       </div>
@@ -2038,7 +2076,7 @@
     </section>
 
     <section class="screen" id="matchScreen" aria-labelledby="matchTitle">
-      <button class="back" type="button" id="matchBack"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn môn</button>
+      <button class="home-exit" type="button" id="matchBack"><svg class="icon" aria-hidden="true"><use href="#go-home"/></svg>Trang chủ</button>
       <div class="race-title">
         <h1 id="matchTitle" tabindex="-1">Thách đấu</h1>
         <div class="race-tabs" role="group" aria-label="Thách đấu">
@@ -2062,7 +2100,7 @@
     </section>
 
     <section class="screen" id="weeklyScreen" aria-labelledby="weeklyTitle">
-      <button type="button" class="back" id="backFromWeekly"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn môn</button>
+      <button type="button" class="home-exit" id="backFromWeekly"><svg class="icon" aria-hidden="true"><use href="#go-home"/></svg>Trang chủ</button>
       <div class="race-title">
         <h1 id="weeklyTitle">Thử thách tuần</h1>
         <div class="race-tabs" role="group" aria-label="Chọn tuần">
@@ -2115,7 +2153,7 @@
     </section>
 
     <section class="screen" id="leaderboardScreen" aria-labelledby="leaderboardTitle">
-      <button class="back" id="backFromLeaderboard" type="button"><svg class="icon" aria-hidden="true"><use href="#next"/></svg>Chọn môn</button>
+      <button class="home-exit" id="backFromLeaderboard" type="button"><svg class="icon" aria-hidden="true"><use href="#go-home"/></svg>Trang chủ</button>
       <div class="lb-head">
         <h1 class="headline" id="leaderboardTitle">Bảng <span class="underlined">xếp hạng<svg aria-hidden="true"><use href="#swoosh"/></svg></span></h1>
         <button class="race-link" type="button" id="weeklyLeaderboardEntry">Xếp hạng tuần <svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
@@ -5039,6 +5077,15 @@
         syncPending(owner);
       }
 
+      async function canReview() {
+        const owner = user;
+        if (!owner || owner.anonymous || !client) return false;
+        try {
+          const {data,error} = await client.rpc('quiz_contribute',{p_action:'state',p_input:{}})
+            .abortSignal(AbortSignal.timeout(10000));
+          return !error && user === owner && data?.admin === true;
+        } catch { return false; }
+      }
       async function leaderboardRows(subject, examId, fastest) {
         if (!user) return null;
         const examIds = examSets.filter(exam => exam.subject === subject).map(exam => exam.id);
@@ -5070,7 +5117,7 @@
         if (error || !data) throw error || new Error('match_unavailable');
         return data;
       }
-      return { start, resume, ticket, finish, leaderboardRows, weeklyRPC, matchRPC,
+      return { start, resume, ticket, finish, leaderboardRows, weeklyRPC, matchRPC, canReview,
         noteSubmission: id => days.submit(run,id),
         callback: !!(code || failed), login, matchLogin: id => googleSignIn(true,id),
         ready: () => !!user?.id || !button.disabled,
@@ -5082,7 +5129,7 @@
   <script src="weekly/challenge.js?v=days1"></script>
   <script src="matches/round.js"></script>
   <script src="matches/play.js?v=history04"></script>
-  <script src="track.js?v=swipe1"></script>
+  <script src="track.js?v=contrib1"></script>
   <script src="acrux-photo.js?v=attachments1"></script>
   <script src="acrux.js?v=history04"></script>
   <script src="motion.js"></script>

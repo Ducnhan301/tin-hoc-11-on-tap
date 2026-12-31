@@ -22,8 +22,9 @@ window.trackUI = (() => {
       notice('Rời lượt đang làm?',activeExam.match ?
         'Trận này chỉ có một lượt. Bạn sẽ không thể làm lại nếu rời bây giờ.' :
         !activeExam.weekly && window.practiceSave?.save() ?
-        'Bài ôn được lưu trên thiết bị này. Bạn có thể làm tiếp trong 7 ngày.' :
-        'Bài chưa hoàn thành sẽ không được lưu.', 'Rời lượt', () => {
+        'Bài ôn đã tự lưu trên thiết bị này. Bạn có thể làm tiếp trong 7 ngày.' :
+        activeExam.weekly ? 'Lượt thử thách tuần đang làm sẽ không được lưu. Bạn vẫn muốn rời?' :
+        'Không thể tự lưu trên thiết bị này. Nếu rời đi, bạn có thể mất tiến độ.', 'Rời lượt', () => {
           if (!screens.quiz.classList.contains('active')) return;
           weeklyRace.leave();
           matches.leave();
@@ -107,6 +108,7 @@ window.trackUI = (() => {
   }
   nav.forEach(el => el.onclick = () => go(el.dataset.destination));
   $('brand').onclick = () => go('home');
+  for (const button of document.querySelectorAll('[data-go-home]')) button.onclick = () => go('home');
   $('guestLink').onclick = () => go('login');
   screen(document.body.dataset.screen);
   function forgetPractice() {
@@ -193,4 +195,20 @@ window.trackUI = (() => {
     distance+=e.deltaX*(e.deltaMode===1?16:1);
     if (Math.abs(distance)>48) select(distance>0 ? 1 : 0);
   },{passive:false});
+})();
+
+
+// Administrative links only appear after a fresh server check for this account.
+(() => {
+  const link=$('moderateEntry');
+  let turn=0;
+  async function refresh() {
+    const request=++turn;
+    link.hidden=true;
+    if (!document.hidden && await studyHistory.canReview() && request===turn) link.hidden=false;
+  }
+  document.addEventListener('study-account',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  window.addEventListener('online',refresh);
+  refresh();
 })();

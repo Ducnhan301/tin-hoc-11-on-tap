@@ -6,6 +6,7 @@ Web có 9 môn, 27 đề học kỳ 1 và hai cách chơi cùng bạn bè. Mở 
 - **[Thử thách tuần](weekly/README.md)** — mỗi môn có chung 20 câu, đổi lúc 0 giờ thứ Hai ở Việt Nam. Bảng hạng lấy lượt tốt nhất.
 - **[Thách đấu](matches/README.md)** — chọn đề, làm bài và gửi link có hạn 7 ngày. Mỗi tài khoản chơi một lượt mỗi trận. Xem lại kết quả trong **Trận của tôi**.
 - **[Tạo đề kiểm tra](exam/README.md)** — tạo link có giới hạn thời gian và số người, theo dõi bài nộp và mở đáp án khi đóng link. Cần cài riêng SQL và URL chuyển hướng đăng nhập.
+- **[Đóng góp đề](supabase/CONTRIBUTE.md)** — gửi tệp Word gốc qua từng môn, theo dõi trạng thái và duyệt riêng.
 
 ## Cài đặt
 

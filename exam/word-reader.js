@@ -1,7 +1,7 @@
 import {format,encodeWord} from './word-format.js';
 import {assemble,keyOf,shortNumber,uncertain,stripFlag} from './word-keys.js';
 import {wordNodes} from './word-xml.js';
-// The document never leaves this browser. Only the reviewed question model can be saved.
+// Private exam imports stay local. The separate contribution form checks the package only.
 export const maxBytes = 2 * 1024 * 1024;
 export const maxQuestions = 200;
 export const types = {mcq:'Trắc nghiệm',tf:'Đúng / Sai',short:'Trả lời ngắn',word:'Điền một từ',essay:'Tự luận'};
@@ -11,7 +11,7 @@ const invalid = 'Tệp không phải tài liệu Word .docx hợp lệ hoặc đ
 const wordNS = ['http://schemas.openxmlformats.org/wordprocessingml/2006/main','http://purl.oclc.org/ooxml/wordprocessingml/main'];
 const all = (node,name) => Array.from(node.getElementsByTagNameNS('*',name));
 
-async function readPackage(file) {
+async function readPackage(file, packageOnly) {
   const {ZipReader,BlobReader} = await import('../vendor/zipjs-2.30.0/index.min.js');
   const archive = new ZipReader(new BlobReader(file),{useWebWorkers:false});
   const entries = new Map();
@@ -51,6 +51,8 @@ async function readPackage(file) {
     const doc=await xml('word/document.xml',8*1024*1024);
     const ns=doc.documentElement.namespaceURI;
     if(!wordNS.includes(ns)||doc.documentElement.localName!=='document'||all(doc,'body').length!==1) reject(invalid);
+    // Check only the Word envelope. A contribution never goes through question parsing.
+    if(packageOnly) return;
     const body=doc.getElementsByTagNameNS(ns,'body')[0];
     if(!body || body.getElementsByTagName('*').length>160000) reject('Tài liệu quá phức tạp. Hãy dùng tệp mẫu.');
     const notices=[];
@@ -64,14 +66,17 @@ async function readPackage(file) {
   } finally { await archive.close(); }
 }
 
-export async function readWord(file) {
+export function readWord(file) { return checkWord(file,false); }
+export function checkContribution(file) { return checkWord(file,true); }
+
+async function checkWord(file,packageOnly) {
   if(!/\.docx$/i.test(file.name)) reject('Chỉ nhận tệp Word có đuôi .docx.');
   if(file.size>maxBytes) reject('Tệp vượt quá 2 MB. Hãy giảm dung lượng hoặc tách đề.');
   if(!file.size) reject('Tệp Word đang trống.');
   try {
     const head=new Uint8Array(await file.slice(0,4).arrayBuffer());
     if(head.join(',')!=='80,75,3,4') reject(invalid);
-    return await readPackage(file);
+    return await readPackage(file,packageOnly);
   } catch(e) {
     if(e instanceof WordIssue) throw e;
     throw new WordIssue(invalid);
