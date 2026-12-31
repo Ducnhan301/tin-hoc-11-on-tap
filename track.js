@@ -114,3 +114,83 @@ window.trackUI = (() => {
   }
   return {screen,progress,forgetPractice};
 })();
+
+// Two home banners, switched only by the visitor. The inactive one cannot
+// receive focus, taps or replay events while it is outside the viewport.
+(() => {
+  const root = $('homeHighlights');
+  const frame = $('highlightWindow'), rail = $('highlightRail');
+  const weekly = $('openWeekly'), day = $('dayPanel');
+  const picker = $('highlightSwitch'), buttons = [...picker.children];
+  let current = 0, drag = null, blockClick = false;
+
+  function select(index) {
+    if (current === index) return;
+    current = index;
+    root.toggleAttribute('data-day', index === 1);
+    weekly.inert = index !== 0;
+    day.inert = index !== 1;
+    buttons.forEach((btn,i) => btn.setAttribute('aria-pressed', String(i === index)));
+    day.dispatchEvent(new Event('highlight-change'));
+  }
+  buttons.forEach((btn,i) => btn.addEventListener('click',()=>select(i)));
+  root.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    select(e.key === 'ArrowRight' ? 1 : 0);
+    buttons[current].focus({preventScroll:true});
+  });
+
+  // Lock only after a horizontal movement, leaving taps and vertical scroll alone.
+  function cancel() {
+    rail.classList.remove('dragging');
+    rail.style.removeProperty('--drag');
+    drag = null;
+  }
+  frame.addEventListener('pointerdown',e=>{
+    blockClick = false;
+    if (!e.isPrimary || e.button !== 0) return;
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, time:e.timeStamp, moved:false};
+  });
+  window.addEventListener('pointermove',e=>{
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+    if (!drag.moved) {
+      if (Math.max(Math.abs(dx),Math.abs(dy)) < 8) return;
+      if (Math.abs(dx) <= Math.abs(dy)) return cancel();
+      drag.moved = blockClick = true;
+      frame.setPointerCapture(e.pointerId);
+      rail.classList.add('dragging');
+    }
+    const width = frame.clientWidth;
+    const offset = current ? Math.min(width,Math.max(0,dx)) : Math.max(-width,Math.min(0,dx));
+    rail.style.setProperty('--drag',offset+'px');
+  });
+  window.addEventListener('pointerup',e=>{
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = e.clientX-drag.x, dt = e.timeStamp-drag.time;
+    if (drag.moved && (Math.abs(dx) >= Math.min(86,frame.clientWidth*.17) ||
+        (dt < 260 && Math.abs(dx) >= 28))) select(dx < 0 ? 1 : 0);
+    cancel();
+  });
+  window.addEventListener('pointercancel',e=>{ if (drag?.id === e.pointerId) cancel(); });
+  window.addEventListener('blur',cancel);
+  frame.addEventListener('click',e=>{
+    if (!blockClick || !e.detail) return;
+    blockClick = false;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  },true);
+
+  // Trackpad horizontal scroll. Momentum in the same direction is idempotent.
+  let distance=0, lastWheel=0;
+  frame.addEventListener('wheel',e=>{
+    if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if (e.timeStamp-lastWheel > 180 || e.deltaX*distance < 0) distance=0;
+    lastWheel=e.timeStamp;
+    distance+=e.deltaX*(e.deltaMode===1?16:1);
+    if (Math.abs(distance)>48) select(distance>0 ? 1 : 0);
+  },{passive:false});
+})();

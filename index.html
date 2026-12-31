@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-9O3I3RuIl7/zY2BArWWwYjjnvay17z6xsoP12t8X3+Q=' 'sha256-QSjAPY/nREbJIweQamcNMo/QhAovBbNpo3nReLDVGPA=' 'sha256-XsZx0qTdxzoraqfO0vkoQ+OVneLeaiHaUQtwmAZIHns='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-9O3I3RuIl7/zY2BArWWwYjjnvay17z6xsoP12t8X3+Q=' 'sha256-QSjAPY/nREbJIweQamcNMo/QhAovBbNpo3nReLDVGPA=' 'sha256-CJ5GJfrzpj1Cu/TRZXLuUVvoT3HXOQEz/4TukVrakRE='">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color">
   <meta property="og:type" content="website">
@@ -1502,7 +1502,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Noto+Sans+Math&amp;family=Roboto:wght@500&amp;display=swap">
   <link rel="stylesheet" href="acrux.css?v=attachments1">
   <link rel="stylesheet" href="weekly/challenge.css">
-  <link rel="stylesheet" href="track.css?v=days1">
+  <link rel="stylesheet" href="track.css?v=swipe1">
   <link rel="stylesheet" href="matches/play.css?v=history04">
   <style>
     .team7 { --team: #ffafca; --crest: #401d3d; }
@@ -1697,23 +1697,93 @@
   <main class="shell">
     <section class="screen active" id="homeScreen" aria-labelledby="homeTitle">
       <button id="resumeEntry" class="secondary-button full-width" type="button" hidden></button>
-      <button id="openWeekly" type="button" class="race-banner race-blue">
-        <span class="race-copy">
-          <span class="race-label"><svg class="icon" aria-hidden="true"><use href="#t-trophy"/></svg><span id="weekLabel">20 câu mỗi môn</span></span>
-          <strong>Thử thách <em>tuần</em></strong>
-          <span class="race-go">Vào đường đua <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
-        </span>
-        <img src="weekly/runner.svg" width="360" height="256" alt="">
-      </button>
-      <section id="dayCard" aria-label="Chuỗi ngày học" hidden>
-        <div class="day-stats">
-          <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M5 3h30l3 25-18 13L2 28z" fill="var(--race-blue)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 7 10 23h9l-2 11 13-18h-9z" fill="var(--race-lime)"/></svg>
-          <div><div class="day-totals"><strong>Chuỗi ngày: <b id="dayCurrent"></b></strong><span>Kỷ lục: <b id="dayBest"></b></span></div>
-            <p id="dayStatus"></p>
+      <div id="homeHighlights" role="region" aria-label="Thử thách tuần và chuỗi ngày">
+        <div id="highlightWindow">
+          <div id="highlightRail">
+            <button id="openWeekly" type="button" class="race-banner race-blue">
+              <span class="race-copy">
+                <span class="race-label"><svg class="icon" aria-hidden="true"><use href="#t-trophy"/></svg><span id="weekLabel">20 câu mỗi môn</span></span>
+                <strong>Thử thách <em>tuần</em></strong>
+                <span class="race-go">Vào đường đua <svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+              </span>
+              <img src="weekly/runner.svg" width="360" height="256" alt="">
+            </button>
+            <section id="dayPanel" data-state="pending" inert aria-label="Chuỗi ngày học">
+              <div class="day-stats">
+                <div class="day-scene">
+                  <button id="dayReplay" type="button" title="Phát lại hiệu ứng chuỗi ngày" aria-label="Phát lại hiệu ứng chuỗi ngày">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v6h6M4 11a8 8 0 1 1 2.2 7"/></svg>
+                  </button>
+                  <svg aria-hidden="true" class="field" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" preserveAspectRatio="none">
+                  <defs>
+                    <pattern id="streak-seats" width="15" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)"><circle r="2.4" cx="3.5" cy="3.5" fill="#fff"/><circle r="2.4" cx="11" cy="10.5" fill="#fff"/></pattern>
+                    <g id="streak-stands">
+                      <path d="M-4 214 Q75 268 198 281L198 317H-4Z" fill="var(--back)"/>
+                      <path d="M-4 214 Q75 268 198 281L198 317H-4Z" fill="url(#streak-seats)" opacity=".44"/>
+                      <path d="M-4 208 Q75 262 198 275" stroke="var(--cloud)" stroke-width="7" fill="none"/>
+                      <path d="M-4 218 Q75 272 198 285M-4 259Q62 291 190 299" stroke="var(--mid)" opacity=".68" stroke-width="6" fill="none"/>
+                      <path d="M33 229v-57m60 85v-48m43 58v-31" stroke="var(--mid)" stroke-width="3.6"/>
+                      <path style="transition:fill var(--change,.5s) var(--delay,0s)" d="M34 171l41 14-41 12ZM94 208l31 10-31 10ZM137 235l20 7-20 7Z" fill="var(--flag)"/>
+                    </g>
+                    <path id="streak-puff" d="M0 0v-44h38c3-24 36-26 41-1 10-1 24 2 26 17h16c17 0 22 13 23 18H0Z"/>
+                    <path id="streak-glint" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12Z"/>
+                  </defs>
+                  <path fill="var(--horizon)" d="M0 282Q225 118 480 250V420H0Z"/>
+                  <g class="celebrate" fill="var(--rays)" opacity=".4">
+                    <path opacity=".38" d="M240 253L-10 147V80ZM240 253L42 0h81ZM240 253L211 0h59ZM240 253L369 0h83ZM240 253L480 88v62Z"/>
+                    <circle fill="var(--sun)" cx="240" cy="231" r="143" opacity=".63"/>
+                  </g>
+                  <g class="clouds" fill="var(--cloud)">
+                    <use href="#streak-puff" transform="translate(-12 117) scale(1 .92)"/><use href="#streak-puff" transform="translate(512 160) scale(-1.28 1)"/>
+                    <path d="M0 126h73m14 0h10m285 39h62M378 60h58M15 154h20" stroke="var(--cloud)" stroke-width="6" stroke-linecap="round"/>
+                  </g>
+                  <g class="cold">
+                    <path fill="#7c91b2" d="M0 0H480V75Q440 84 420 63Q376 82 348 53Q293 75 280 42Q242 51 216 41Q184 80 148 54Q123 88 71 65Q49 90 0 83Z"/>
+                    <g class="drizzle" opacity=".72" stroke="white" stroke-width="4" stroke-linecap="round">
+                    <path d="M58 118l-7 13M166 105l-9 17M100 155l-9 16M335 142l-9 17M401 110l-7 14M445 196l-5 13M154 183l-6 13M294 87l-7 12M234 133l-7 14M369 189l-6 13"/>
+                    </g>
+                  </g>
+                  <path fill="var(--bank)" d="M0 227l61-29 54 45 45-26 80 37 44-14 63-42 44 31 47-42 42 9v138H0Z"/>
+                  <path fill="var(--back)" d="M104 277Q240 300 376 277V312H104Z"/><use href="#streak-stands"/><use href="#streak-stands" transform="translate(480 1) scale(-1 1)"/>
+                  <path d="M0 276Q240 319 480 276V420H0Z" fill="var(--mid)"/>
+                  <path d="M0 299Q240 325 480 299V420H0Z" fill="var(--road)"/>
+                  <g fill="none" stroke="var(--lane)" stroke-width="4"><path d="M-3 311Q240 331 483 311M-3 330Q240 342 483 330M-3 377Q240 366 483 377M-3 420Q240 391 483 420"/></g>
+                  <g fill="var(--lane)"><path d="M13 395H62L96 382H59ZM330 392h35l34 19h-45ZM0 345l25 1-25 6ZM396 346h22l18 7h-25Z"/></g>
+                  <g class="warm" fill="white">
+                  <use href="#streak-glint" x="117" y="88"/><use href="#streak-glint" transform="translate(358 99) scale(.63)"/><use href="#streak-glint" transform="translate(94 167) scale(.52)"/><use href="#streak-glint" transform="translate(376 183) scale(.87)"/>
+                  </g>
+                  </svg>
+                  <div id="dayArt"></div>
+                </div>
+                <div id="dayIntro">
+                  <div class="day-totals"><strong>Chuỗi ngày</strong></div>
+                  <p id="dayHint">Ôn 3 câu khác nhau mỗi ngày để giữ chuỗi.</p>
+                </div>
+                <div id="dayCard" hidden><div class="day-totals"><strong>Chuỗi ngày: <b id="dayCurrent"></b></strong><span>Kỷ lục: <b id="dayBest"></b></span></div>
+                  <p id="dayStatus"></p>
+                  <div id="dayProgress" aria-hidden="true"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <button type="button" id="daySound" aria-label="Âm thanh chuỗi ngày" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9v6h4l5 4V5L7 9H3Z"/><path class="sound-on" d="M16 8q3 4 0 8M19 5q6 7 0 14"/><path class="sound-off" d="M16 10l5 5m0-5-5 5"/>
+                </svg>
+              </button>
+              <button type="button" id="dayJoin">Đăng nhập để theo dõi</button>
+              <div class="day-recovery"><button type="button" id="dayRestore" hidden>Khôi phục chuỗi</button><p id="dayRestoreNotice" role="status" aria-live="polite"></p></div>
+              <ol id="dayWeek" aria-label="Bảy ngày gần nhất, theo giờ Việt Nam"></ol>
+            </section>
           </div>
         </div>
-        <ol id="dayWeek" aria-label="Bảy ngày gần nhất, theo giờ Việt Nam"></ol>
-      </section>
+        <div id="highlightSwitch" role="group" aria-label="Chọn banner">
+          <button type="button" aria-controls="openWeekly" aria-pressed="true">
+            <svg class="icon" aria-hidden="true"><use href="#t-trophy"/></svg>Thử thách tuần
+          </button>
+          <button type="button" aria-controls="dayPanel" aria-pressed="false">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11.6 22C6.8 22 4.2 18.8 4.2 14.6 4.2 9.4 8.8 4.6 15.2 2c-.8 2.6-.7 4.5 0 5.8 1.3-.6 2.6-1.4 3.6-2.4 1 2.4 1.4 5.2 1.2 8.2-.3 5-3.6 8.4-8.4 8.4Z"/><path d="m8.5 14.3 2.6 2.7 5.2-6.5"/></svg>Chuỗi ngày
+          </button>
+        </div>
+      </div>
       <div class="track-section">
         <h1 class="headline" id="homeTitle">Chọn môn</h1>
         <span>Học kỳ 1</span>
@@ -2307,6 +2377,8 @@
     </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="weekly/day-flame.js"></script>
+  <script src="weekly/day-audio.js"></script>
   <script src="data/tin-hoc.js"></script>
   <script src="data/toan.js"></script>
   <script src="data/lich-su.js?v=history04-50"></script>
@@ -4037,13 +4109,85 @@
       return Number.isSafeInteger(value) && value > 0
         ? '<span class="day-badge" title="Chuỗi ngày học">' + value + ' ngày</span>' : '';
     }
-    function createDayStreak(ownerNow, rpc) {
+    function createDayStreak(ownerNow, rpc, restoreRpc) {
       const card = $('dayCard'), privacy = $('dayPrivacy'), toggle = $('dayHide');
-      let snapshot, deadline, timer, channel, missing = false;
+      let snapshot, deadline, timer, channel, missing = false, restoring = false;
+      const restoreButton = $('dayRestore'), restoreNotice = $('dayRestoreNotice');
+      const panel = $('dayPanel'), art = $('dayArt'), intro = $('dayIntro'), join = $('dayJoin');
+      const flame = window.createDayFlame?.(art);
+      const sound = window.createDayAudio?.($('daySound'));
+      function playScene(name) {
+        if (!name || panel.inert || document.hidden) return;
+        flame?.play(name);
+        sound?.play(name);
+      }
+      $('dayReplay').onclick = () => playScene(scene);
+      $('daySound').onclick = () => { if (sound?.toggle()) playScene(scene); };
+      let scene = 'pending', pendingScene = scene, onScreen = false;
+      flame?.play(scene,false);
+      // Guests see the rules only. A missing RPC must never look like a streak of zero.
+      function introduction(status) {
+        const guest = status === 'guest';
+        $('dayHint').textContent = guest ? 'Ôn 3 câu khác nhau mỗi ngày để giữ chuỗi.' :
+          status === 'loading' ? 'Đang tải chuỗi ngày…' :
+          status === 'missing' ? 'Chuỗi ngày chưa được bật trên máy chủ. Bạn vẫn có thể ôn bài.' :
+          'Chưa tải được chuỗi ngày. Hãy kiểm tra kết nối.';
+        intro.hidden = false;
+        join.hidden = status === 'loading' || status === 'missing';
+        join.textContent = guest ? 'Đăng nhập để theo dõi' : 'Thử lại';
+      }
+      join.onclick = () => ownerNow() ? read() : studyHistory.login();
+      // The third question is usually submitted while the home screen is hidden.
+      // Save its celebration for when the student can actually see the card.
+      function revealScene() {
+        if (!onScreen || panel.inert || document.hidden) return;
+        if (pendingScene) {
+          playScene(pendingScene);
+          pendingScene = '';
+        }
+      }
+      if (flame && window.IntersectionObserver) {
+        new IntersectionObserver(([entry]) => {
+          onScreen = entry.isIntersecting && entry.intersectionRatio >= .35;
+          if (!onScreen) sound?.stop();
+          revealScene();
+        }, {threshold:.35}).observe(art);
+      } else onScreen = true;
+      panel.addEventListener?.('highlight-change', () => {
+        if (panel.inert) sound?.stop();
+        else {
+          sound?.unlock();
+          revealScene();
+        }
+      });
+      function showFlame(data, restored) {
+        if (!flame) return;
+        const next = restored ? 'restored' : data.count === 3 ? 'complete' :
+          data.canRestore && data.current === 0 ? 'lost' :
+          scene === 'restored' && data.current > 0 && snapshot?.resetMs === data.resetMs ? 'restored' : 'pending';
+        if (next === scene) return;
+        scene = next;
+        panel.dataset.state = scene;
+        if (onScreen && !panel.inert && !document.hidden) {
+          pendingScene = '';
+          playScene(scene);
+        } else {
+          pendingScene = scene;
+          flame.play(scene,false);
+        }
+      }
       const labels = ['CN','T2','T3','T4','T5','T6','T7'];
-      function reset() {
+      function reset(status = 'guest') {
         clearTimeout(timer);
         snapshot = null;
+        scene = pendingScene = 'pending';
+        panel.dataset.state = scene;
+        flame?.play(scene,false);
+        introduction(status);
+        sound?.stop();
+        restoring = false;
+        restoreButton.hidden = true;
+        restoreNotice.textContent = '';
         card.hidden = privacy.hidden = true;
         toggle.disabled = toggle.checked = false;
         $('dayNotice').textContent = $('dayStatus').textContent = '';
@@ -4059,8 +4203,7 @@
         if (!snapshot) return;
         const left = deadline - Date.now();
         if (left <= 0) {
-          card.hidden = true;
-          snapshot = null;
+          reset('loading');
           refreshBoards();
           read();
           return;
@@ -4070,11 +4213,11 @@
           (minutes % 60 ? minutes % 60 + ' phút' : '');
         const remaining = 3 - snapshot.count;
         $('dayStatus').textContent = remaining
-          ? 'Còn ' + remaining + ' câu khác nhau · ' + time.trim() + ' nữa'
+          ? 'Còn ' + remaining + ' câu mới · ' + time.trim() + ' nữa'
           : 'Đã đủ 3 câu hôm nay';
         timer = setTimeout(tick, remaining ? (left % 60000 || 60000) : left);
       }
-      function display(data) {
+      function display(data, restored = false) {
         if (!data || ![data.count,data.current,data.best].every(x => Number.isSafeInteger(x) && x>=0) ||
             data.count>3 || typeof data.hidden!=='boolean' || !Number.isFinite(data.serverMs) ||
             !Number.isFinite(data.resetMs) || data.resetMs<=data.serverMs ||
@@ -4082,12 +4225,26 @@
             !data.week.every(n=>Number.isInteger(n) && n>=0 && n<=3)) return false;
         if (snapshot && data.serverMs < snapshot.serverMs) return true;
         const prev = snapshot;
+        if (prev && (prev.resetMs !== data.resetMs ||
+            (prev.count < 3 && data.count === 3) || (prev.canRestore && !data.canRestore))) {
+          restoreNotice.textContent = '';
+        }
+        intro.hidden = join.hidden = true;
+        card.hidden = privacy.hidden = false;
+        if (!prev) sound?.preload();
+        showFlame(data,restored);
+        card.dataset.progress = data.count;
         snapshot = data;
         deadline = Date.now() + (data.resetMs - data.serverMs);
+        restoreButton.hidden = !restoreRpc || !data.canRestore || !(data.restoresLeft > 0);
+        restoreButton.disabled = restoring;
+        restoreButton.textContent = 'Khôi phục chuỗi · ' + (data.restoresLeft ?? 0) + '/3 lượt';
+        if (!restoring && data.canRestore && data.restoresLeft === 0) {
+          restoreNotice.textContent = 'Đã hết 3 lượt khôi phục tháng này.';
+        }
         $('dayCurrent').textContent = data.current;
         $('dayBest').textContent = data.best;
         if (!toggle.disabled) toggle.checked = data.hidden;
-        card.hidden = privacy.hidden = false;
         const days = data.week.map((count,i) => {
           // Một mili giây trước nửa đêm là ngày hiện tại ở Việt Nam.
           const d = new Date(data.resetMs + 7*3600000 - 1 - (6-i)*86400000);
@@ -4113,14 +4270,25 @@
           if (owner!==ownerNow()) return false;
           if (error?.code==='PGRST202' || error?.code==='42883') {
             missing=true;
-            reset();
+            reset('missing');
           }
           if (error || !display(data)) return false;
           if (args.p_question || args.p_hidden!==undefined) channel?.postMessage('refresh');
           return true;
         } catch { return false; } // Không cản ôn tập khi mất kết nối.
       }
-      function read() { return request(ownerNow(),{}); }
+      async function read() {
+        const owner = ownerNow();
+        if (!owner) return false;
+        if (missing) {
+          introduction('missing');
+          return false;
+        }
+        if (!snapshot) introduction('loading');
+        const ok = await request(owner,{});
+        if (owner === ownerNow() && !ok && !snapshot && !missing) introduction('offline');
+        return ok;
+      }
       async function submit(attempt,id) {
         if (!attempt || missing || attempt.owner!==ownerNow()) return;
         // Gần 0 giờ vẫn hỏi máy chủ để tránh bỏ qua câu đầu ngày mới vì độ trễ mạng.
@@ -4139,6 +4307,31 @@
         $('dayNotice').textContent = !saved ? 'Chưa lưu được. Hãy thử lại.' :
           toggle.checked ? 'Đã ẩn trên cả ba bảng hạng.' : 'Đã bật hiển thị trên bảng hạng.';
       };
+      restoreButton.onclick = async () => {
+        if (restoring || !snapshot?.canRestore || !(snapshot.restoresLeft > 0)) return;
+        const owner = ownerNow();
+        if (!owner) return;
+        sound?.unlock();
+        const prevCurrent = snapshot.current;
+        restoring = true;
+        restoreButton.disabled = true;
+        restoreNotice.textContent = 'Đang khôi phục…';
+        try {
+          const {data,error} = await restoreRpc();
+          if (owner !== ownerNow()) return;
+          if (error || !data?.current || data.canRestore || !display(data,true)) {
+            restoreNotice.textContent = error?.code === 'PT429' ? 'Bạn đã dùng hết 3 lượt tháng này.' : 'Chưa khôi phục được. Hãy thử lại.';
+          } else {
+            restoreNotice.textContent = 'Đã khôi phục chuỗi. Còn ' + data.restoresLeft + '/3 lượt tháng này.';
+            if (prevCurrent === data.current) refreshBoards();
+            channel?.postMessage('refresh');
+          }
+        } catch {
+          if (owner === ownerNow()) restoreNotice.textContent = 'Chưa khôi phục được. Hãy thử lại.';
+        } finally {
+          if (owner === ownerNow()) { restoring = false; restoreButton.disabled = false; }
+        }
+      };
       // Không gửi mã tài khoản, số ngày hay tiến độ qua các tab.
       try {
         channel = new BroadcastChannel('on-tap-11.day');
@@ -4149,7 +4342,10 @@
       document.addEventListener('visibilitychange',() => {
         if (!document.hidden) {
           if (snapshot && Date.now()>=deadline) tick();
-          else read();
+          else {
+            revealScene();
+            read();
+          }
         }
       });
       return { reset, read, submit };
@@ -4170,7 +4366,8 @@
       const cancelled = 'Đăng nhập chưa hoàn tất. Bạn có thể thử lại.';
       let client, user, run, checkingUser, authReady, authStorage;
       const days = createDayStreak(() => user?.anonymous ? null : user, args =>
-        client.rpc('quiz_day_streak',args).abortSignal(AbortSignal.timeout(10000)));
+        client.rpc('quiz_day_streak',args).abortSignal(AbortSignal.timeout(10000)),
+        () => client.rpc('quiz_restore_day').abortSignal(AbortSignal.timeout(10000)));
       let openingGoogle = false;
       let authRevision = 0;
       let historyRevision = 0;
@@ -4251,7 +4448,7 @@
       });
 
       function resetAccount(checking = false) {
-        days.reset();
+        days.reset(checking ? 'loading' : 'guest');
         practiceSave.account(checking ? null : 'guest');
         authRevision++;
         historyRevision++;
@@ -4293,12 +4490,14 @@
         if (revision !== authRevision) return;
         checkingUser = null;
         if (error || data.user?.id !== session.user.id) {
+          days.reset();
           practiceSave.account('guest');
           loginState('error', 'Không xác nhận được phiên đăng nhập. Hãy thử lại.');
           return;
         }
         const owner = user = { anonymous: !!data.user.is_anonymous, id: data.user.id, nickname: '', pending: [], saving: false };
-        days.read();
+        if (owner.anonymous) days.reset();
+        else days.read();
         practiceSave.account(owner.id);
         loginState('ok');
         loadAvatar(owner, data.user);
@@ -4360,6 +4559,7 @@
           queueMicrotask(() => acceptSession(session).catch(() => {
             if (!user) {
               checkingUser = null;
+              days.reset();
               practiceSave.account('guest');
               loginState('error', cancelled);
             }
@@ -4882,7 +5082,7 @@
   <script src="weekly/challenge.js?v=days1"></script>
   <script src="matches/round.js"></script>
   <script src="matches/play.js?v=history04"></script>
-  <script src="track.js?v=practice1"></script>
+  <script src="track.js?v=swipe1"></script>
   <script src="acrux-photo.js?v=attachments1"></script>
   <script src="acrux.js?v=history04"></script>
   <script src="motion.js"></script>

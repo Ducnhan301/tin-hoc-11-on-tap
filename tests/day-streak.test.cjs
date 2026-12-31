@@ -31,9 +31,50 @@ function makePage() {
       return {data:{serverMs:now,resetMs,count,current,best,hidden,week:[0,0,0,0,3,3,count]}};
     }
   };
-  page.api=ui.createDayStreak(()=>owner,args=>{calls.push({...args});return page.reply(args);});
+  page.api=ui.createDayStreak(()=>owner,args=>{calls.push({...args});return page.reply(args);},()=>page.restore());
   return page;
 }
+
+test('Khôi phục chỉ gọi một lần, chờ kết quả máy chủ và không giữ dữ liệu sau đăng xuất', async()=>{
+  const p=makePage();
+  p.reply=()=>({data:{...p.response(0,0).data,canRestore:true,restoresLeft:3}});
+  let finish, requests=0;
+  p.restore=()=>new Promise(resolve=>{requests++;finish=resolve;});
+  await p.api.read();
+  const button=p.$('dayRestore');
+  assert.equal(button.hidden,false);
+  const pending=button.onclick();
+  await button.onclick();
+  assert.equal(requests,1);
+  assert.equal(button.disabled,true);
+  assert.equal(p.$('dayCurrent').textContent,0);
+  finish({data:{...p.response(0,8).data,canRestore:false,restoresLeft:2}});
+  await pending;
+  assert.equal(p.$('dayCurrent').textContent,8);
+  assert.match(p.$('dayRestoreNotice').textContent,/2\/3/);
+  assert.equal(button.hidden,true);
+  p.change();
+  assert.equal(p.$('dayCurrent').textContent,'');
+  assert.equal(p.$('dayRestoreNotice').textContent,'');
+  assert.equal(p.$('dayIntro').hidden,false);
+});
+
+test('Ẩn khôi phục khi máy chủ cũ, hết lượt hoặc thiếu dữ liệu', async()=>{
+  const p=makePage();
+  p.reply=()=>p.response(1,0);
+  await p.api.read();
+  assert.equal(p.$('dayRestore').hidden,true);
+  p.reply=()=>({data:{...p.response(1,0).data,canRestore:true,restoresLeft:0}});
+  await p.api.read();
+  assert.equal(p.$('dayRestore').hidden,true);
+  assert.match(p.$('dayRestoreNotice').textContent,/hết 3 lượt/);
+  p.reply=()=>({error:{code:'PGRST202'}});
+  await p.api.read();
+  assert.equal(p.$('dayIntro').hidden,false);
+  assert.equal(p.$('dayJoin').hidden,true);
+  assert.equal(p.$('dayCard').hidden,true);
+  assert.equal(p.$('dayWeek').items.length,0);
+});
 
 test('Đúng 0h Việt Nam, tải lại chuỗi từ máy chủ và cập nhật số câu còn thiếu',async()=>{
   const p=makePage();

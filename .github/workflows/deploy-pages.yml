@@ -36,7 +36,7 @@ jobs:
           cp data/*.js _site/data/
           cp -R data/img _site/data/
           cp matches/{play.css,play.js,round.js,thach-dau.png} _site/matches/
-          cp weekly/*.{js,css,svg,woff2,txt} _site/weekly/
+          cp weekly/*.{js,css,svg,woff2,txt} weekly/day-*.mp3 _site/weekly/
           cp -R vendor _site/
           mkdir _site/exam
           cp exam/{index.html,exam.css,exam.js,theme.js} _site/exam/

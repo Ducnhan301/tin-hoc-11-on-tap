@@ -29,8 +29,10 @@ Khi trả lời sai, tiêu điểm chuyển tới **Tiếp tục** để có th�
 3. [weekly.sql](supabase/weekly.sql) cài ngân hàng và thử thách tuần.
 4. [matches.sql](supabase/matches.sql) cài thách đấu theo đề và theo tuần. `CREATE TABLE IF NOT EXISTS` không thay thế khóa ngoại của bảng cũ.
 
-**Chuỗi ngày học.** Sau khi sao lưu, mở SQL Editor và chạy toàn bộ [supabase/day-streak.sql](supabase/day-streak.sql) một lần. Cần bộ cài trên và [exam-mode.sql](supabase/exam-mode.sql). Không phụ thuộc vào cột lịch sử chi tiết. Nếu cài lại hàm bảng hạng thường, tuần hoặc link kiểm tra, chạy lại tệp chuỗi ngày cuối cùng. Nếu giao dịch báo định nghĩa hàm không khớp, đối chiếu hàm đang dùng với bản trong kho trước khi tiếp tục.
+**Chuỗi ngày học.** Cần bộ cài trên và [exam-mode.sql](supabase/exam-mode.sql). Sau khi sao lưu, chạy toàn bộ [day-streak.sql](supabase/day-streak.sql) trong SQL Editor. Khi thành công, chạy tiếp [day-streak-restore.sql](supabase/day-streak-restore.sql) để bật khôi phục. Nếu cài lại hàm bảng hạng thường, tuần hoặc link kiểm tra, chạy lại cả hai tệp theo đúng thứ tự này. Nếu giao dịch báo định nghĩa hàm không khớp, đối chiếu hàm đang dùng với bản trong kho trước khi tiếp tục.
 
+- Trang chủ mở ở **Thử thách tuần**. Vuốt sang trái, kéo chuột hoặc chọn **Chuỗi ngày** để xem. Bấm hình để phát lại hiệu ứng, bấm loa để bật hoặc tắt âm thanh trên thiết bị.
+- Nếu bỏ lỡ hôm qua, có thể khôi phục chuỗi trong hôm nay, tối đa 3 lượt mỗi tháng theo giờ Việt Nam. Ngày được bù nối chuỗi nhưng không tăng số ngày học. Khi chưa đăng nhập hoặc chưa cài SQL, trang không hiện số ngày cá nhân.
 - Đăng nhập và nộp 3 câu khác mã trong ngày theo giờ Việt Nam. Câu sai, tự đánh giá và câu từ đề ngẫu nhiên đều tính. Đúng/sai gồm 4 ý chỉ tính một câu. Câu tự hết giờ, câu khôi phục đã nộp, thi tuần, thách đấu và kiểm tra qua link không tính.
 - Cần vé ôn hợp lệ của tài khoản và kết nối với máy chủ khi nộp. Việc đồng bộ bù điểm không ghi bù chuỗi. Bắt đầu từ khi cài tính năng, không suy ra ngày học từ lịch sử các bài trước.
 - Trong **Cài đặt**, chọn **Ẩn chuỗi của tôi** để bỏ huy hiệu ở cả ba bảng hạng. Kỷ lục và hoạt động 7 ngày gần nhất chỉ hiện cho chủ tài khoản. Chuỗi không tham gia tính điểm hoặc phân hạng.
