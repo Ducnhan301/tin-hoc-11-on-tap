@@ -204,11 +204,10 @@ begin
       select 1 from jsonb_array_elements(b.questions) as qlist(q) where q->>'type'='essay'
     ) then raise exception 'exam_invalid'; end if;
     incoming:=p_input->'draft';$b$),
-    ($a$jsonb_array_elements(incoming->'answers') x
-              where jsonb_typeof(x)<>'string' or length(x#>>'{}')>512$a$,
-     $b$jsonb_array_elements(incoming->'answers') with ordinality as sub(x,idx)
-              where jsonb_typeof(x)<>'string' or length(x#>>'{}')>
-                case when b.questions->(idx::int-1)->>'type'='essay' then 4000 else 512 end$b$)
+    ($a$jsonb_array_elements(incoming->'answers') x$a$,
+     $b$jsonb_array_elements(incoming->'answers') with ordinality as sub(x,idx)$b$),
+    ($a$where jsonb_typeof(x)<>'string' or length(x#>>'{}')>512$a$,
+     $b$where jsonb_typeof(x)<>'string' or length(x#>>'{}')>case when b.questions->(idx::int-1)->>'type'='essay' then 4000 else 512 end$b$)
   ) as changes(anchor,replacement)
   loop
     if strpos(source,spec.replacement)>0 then continue; end if;
