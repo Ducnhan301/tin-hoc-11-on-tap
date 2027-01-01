@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-9O3I3RuIl7/zY2BArWWwYjjnvay17z6xsoP12t8X3+Q=' 'sha256-QSjAPY/nREbJIweQamcNMo/QhAovBbNpo3nReLDVGPA=' 'sha256-dbI5ISAVR/6JKZBgil7p+Tv1e08032hH98ndRIFzJgQ='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src https://challenges.cloudflare.com; form-action 'self'; img-src 'self' blob: data: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' blob: https://nbuwolquqmylzrawamqr.supabase.co wss://nbuwolquqmylzrawamqr.supabase.co https://acrux-proxy-secure.nhanbui369092.workers.dev https://challenges.cloudflare.com; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js 'sha256-pRzSHiSKXshSVoKTP08Wzpf1cx/Q5yB/1JFIgKhb9zM=' 'sha256-xx1D8hoPXc9bpIWT4yPV1uDeiue0Ol61UNfj76CVDjA=' 'sha256-zJYvopSHnS9M7ywPF0ZoWQ4omiuWuhXVzBErgpLITR0=' 'sha256-rWF0vZoYb6960DJShJK936oRDZbIzwciwEBALmpwpds='">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color">
   <meta property="og:type" content="website">
@@ -1502,7 +1502,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&amp;family=Noto+Sans+Math&amp;family=Roboto:wght@500&amp;display=swap">
   <link rel="stylesheet" href="acrux.css?v=attachments1">
   <link rel="stylesheet" href="weekly/challenge.css">
-  <link rel="stylesheet" href="track.css?v=contrib1">
+  <link rel="stylesheet" href="track.css?v=notebook1">
   <link rel="stylesheet" href="matches/play.css?v=history04">
   <style>
     .team7 { --team: #ffafca; --crest: #401d3d; }
@@ -1786,6 +1786,22 @@
           </button>
         </div>
       </div>
+      <button id="notebookEntry" type="button" hidden>
+        <svg class="book-art" aria-hidden="true" viewBox="0 0 78 74" fill="none" stroke="var(--race-navy)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <g transform="rotate(-9 37 38)">
+            <rect x="16" y="10" width="47" height="57" rx="6" fill="var(--race-blue)"/>
+            <rect x="13" y="6" width="47" height="56" rx="5" fill="var(--race-lime)"/>
+            <path d="M22 7v54M7 17h9M7 29h9M7 41h9M7 53h9"/>
+            <path d="M29 17h24v18H29z" fill="white"/>
+            <path d="M35 24h12m-12 5h7" stroke-width="2.5"/>
+          </g>
+          <circle cx="57" cy="51" r="15" fill="white"/>
+          <path d="m50 51 5 5 10-11" stroke="var(--race-blue)" stroke-width="4"/>
+        </svg>
+        <span class="book-copy"><span>Sổ câu sai</span><strong>Ôn hôm nay: <b id="notebookCount"></b> câu</strong></span>
+        <span class="book-plan" aria-hidden="true">Lịch ôn <b>1 ngày</b><svg class="icon"><use href="#next"/></svg><b>3 ngày</b><svg class="icon"><use href="#next"/></svg><b>7 ngày</b></span>
+        <span class="book-arrow"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></span>
+      </button>
       <div class="track-section">
         <h1 class="headline" id="homeTitle">Chọn môn</h1>
         <span>Học kỳ 1</span>
@@ -1974,6 +1990,7 @@
         <div class="quiz-title">
           <div><h1 id="brandName">Ôn tập</h1><small id="brandSub">Lớp 11</small></div>
           <div class="top-hud" id="topHud" hidden>
+      <span id="notebookStep" hidden></span>
       <span class="hud-pill streak">Chuỗi <strong id="hudStreak"></strong></span>
       <span class="hud-pill score"><svg class="icon" aria-hidden="true"><use href="#t-bolt"/></svg><strong id="hudScore"></strong> điểm</span>
       <button class="icon-button" id="soundButton" type="button" aria-label="Bật âm thanh"><svg class="icon on" aria-hidden="true"><use href="#sound-on"/></svg><svg class="icon off" aria-hidden="true"><use href="#sound-off"/></svg></button>
@@ -2025,7 +2042,7 @@
           <div class="report">
           <div class="report-body">
             <div class="track-score race-blue">
-              <span>Điểm của bạn</span><strong id="finalScore"></strong>
+              <span id="scoreCaption">Điểm của bạn</span><strong id="finalScore"></strong>
               <img src="weekly/cup.svg" alt="">
             </div>
             <div class="report-stats">
@@ -2395,6 +2412,9 @@
       <h3>Lưu kết quả</h3>
       <p>Bạn có thể ôn ngay mà không cần tài khoản. Để lưu kết quả, đăng nhập với Google ở trang chọn môn và đặt biệt danh. Nhấn ảnh đại diện ở góc trên để xem lịch sử trong <b>Hồ sơ</b>, đổi biệt danh trong <b>Cài đặt</b> hoặc đăng xuất.</p>
       <p>Trong <b>Lịch sử của tôi</b>, chọn một lượt để xem lại từng câu hoặc lọc câu sai. Với tự luận, lịch sử chỉ lưu lựa chọn Đã nhớ hoặc Cần ôn lại. Ghi chú của bạn ở lại trên thiết bị.</p>
+      <h3>Sổ câu sai</h3>
+      <p>Khi bạn đăng nhập, câu sai trong bài ôn thường được hẹn lại vào ngày mai. Trên trang chủ, bấm <b>Ôn hôm nay</b> để ôn tối đa 10 câu đến hạn, từ cũ đến mới.</p>
+      <p>Ôn đúng lần đầu, bạn sẽ gặp lại câu đó sau 3 ngày. Đúng lần hai, ôn lại sau 7 ngày. Đúng lần ba, câu đó ra khỏi sổ. Nếu sai, bạn bắt đầu lại vào ngày mai theo giờ Việt Nam. Ôn trong sổ không tính xếp hạng hay chuỗi ngày.</p>
       <h3>Chuỗi ngày học</h3>
       <p>Khi đã đăng nhập, nộp 3 câu khác nhau trong chế độ ôn thường, kể cả đề ngẫu nhiên, trước 0 giờ Việt Nam. Câu sai vẫn tính. Câu tự hết giờ và câu lặp lại trong ngày không tính. Cần kết nối mạng để ghi nhận.</p>
       <p>Trang chủ hiển thị 7 ngày gần nhất. Mỗi ngày đạt mục tiêu sẽ nối tiếp chuỗi hôm qua. Nếu bỏ lỡ một ngày, bạn bắt đầu lại từ 1 khi đủ 3 câu. Chuỗi không ảnh hưởng thứ hạng. Vào Cài đặt để ẩn chuỗi.</p>
@@ -2595,6 +2615,11 @@
       if (screen === 'match') document.title = 'Thách đấu · Ôn tập 11';
       if (screen === 'weekly') document.title = 'Thử thách tuần · Ôn tập 11';
       document.body.dataset.subject = isHome ? '' : isLeaderboard ? lbState.subject : selectedSubject;
+      if (screen === 'result' && activeExam?.notebook) {
+        document.title = 'Kết quả · Sổ câu sai';
+        // Bật nút tăng cỡ công thức cả khi Toán không phải câu đầu tiên.
+        if (state.list.some(q=>q.book.subject==='Toán')) document.body.dataset.subject = 'Toán';
+      }
       $('brandName').textContent = quiz ? selectedSubject : 'Ôn tập';
       $('brandSub').textContent = quiz && activeExam.match ? 'Thách đấu · ' + activeExam.title : quiz ? subtitle : 'Lớp 11';
       $('openGuide').hidden = quiz;
@@ -2726,7 +2751,7 @@
       refreshMath();
     });
 
-    function renderQuestionContext(question, subject = activeExam?.subject) {
+    function renderQuestionContext(question, subject = question.book?.subject || activeExam?.subject) {
       const blocks = question.contextBlocks || [];
       if (!blocks.length) return '';
       const html = blocks.map(block => {
@@ -2751,7 +2776,7 @@
     function displayPrompt(question) {
       return question.prompt.replace(/^\s*(?:<b>(?:Câu|Question)\s+\d+[.:]<\/b>|(?:Câu|Question)\s+\d+[.:])\s*/iu, '');
     }
-    function questionBody(question, inResults = false, subject = activeExam?.subject) {
+    function questionBody(question, inResults = false, subject = question.book?.subject || activeExam?.subject) {
       const context = question.fields && !inResults ? '' : renderQuestionContext(question, subject);
       const text = displayPrompt(question);
       const prompt = safePromptHTML(question.type === 'tf' ? text.replace(/ Tích các nhận định đúng\.$/i, '') : text);
@@ -2777,7 +2802,10 @@
       screens[name].classList.add('active');
       document.body.dataset.screen = name;
       window.trackUI?.screen(name);
-      if (name === 'home') window.practiceSave?.home();
+      if (name === 'home') {
+        window.practiceSave?.home();
+        document.dispatchEvent(new Event('study-home'));
+      }
       $('topHud').hidden = name !== 'quiz';
       window.scrollTo(0, 0);
     }
@@ -2847,14 +2875,19 @@
     }
     function startSession(saved) {
       if (!activeExam) return;
-      // Cả hai luồng thi dùng thứ tự gốc, không lấy thiết lập đảo của đề ôn.
-      const fixedSet = !!(activeExam.weekly || activeExam.match);
+      // Sổ ưu tiên câu hẹn cũ nhất. Không xáo lại, tạo vé ôn hoặc ghi đè bài đang lưu.
+      const racing = !!(activeExam.weekly || activeExam.match);
+      const notebook = !!activeExam.notebook;
+      const fixedSet = racing || notebook;
       if (!fixedSet && !saved && practiceSave.askBeforeStart()) return;
-      state.practiceOwner = fixedSet ? null : studyHistory.weeklyUser()?.id || 'guest';
-      $('weeklyClock').hidden = !fixedSet;
+      state.practiceOwner = racing ? null : studyHistory.weeklyUser()?.id || 'guest';
+      $('weeklyClock').hidden = !racing;
+      screens.quiz.toggleAttribute('data-notebook',notebook);
+      $('notebookStep').hidden = !notebook;
+      if (notebook) $('saveRow').hidden = true;
       const range = fixedSet ? 'all' : $('rangeSelect').value;
       stopTimers();
-      state.autoDelay = fixedSet ? 800 : { fast: 800, steady: 1500, slow: 2500, manual: 0 }[$('speedSelect').value];
+      state.autoDelay = notebook ? 0 : fixedSet ? 800 : { fast: 800, steady: 1500, slow: 2500, manual: 0 }[$('speedSelect').value];
       state.seconds = fixedSet ? 0 : Number($('timeSelect').value);
       state.sound = $('soundSetting').checked;
       $('soundButton').setAttribute('aria-pressed', String(state.sound));
@@ -2923,7 +2956,15 @@
       $('progressCaption').textContent = 'Câu ' + (state.index + 1) + ' trên ' + total;
       $('progressPercent').textContent = donePercent + '%';
       const card = $('questionCard');
-      card.classList.toggle('has-math', activeExam.subject === 'Toán');
+      const book = question.book;
+      if (book) {
+        document.body.dataset.subject = book.subject;
+        document.title = 'Sổ câu sai · ' + book.subject + ' · ' + book.title;
+        $('brandName').textContent = 'Sổ câu sai';
+        $('brandSub').textContent = book.subject + ' · ' + book.title + ' · Câu ' + book.number;
+        $('notebookStep').textContent = 'Lần ôn ' + (book.stage+1) + '/3';
+      }
+      card.classList.toggle('has-math', (book?.subject || activeExam.subject) === 'Toán');
       const base = '<div class="question-meta"><strong id="questionNumber" class="question-number">Câu ' + (state.index + 1) + '<small> / ' + total + '</small></strong><span class="type-tag">' + TYPE_LABEL[question.type] + '</span><span class="topic-tag">' + escapeHTML(question.topic) + '</span></div>' +
         questionBody(question);
       if (question.type === 'mcq') renderMCQ(question, base);
@@ -2950,7 +2991,7 @@
         }
       }
       startClock(question, saved?.deadline);
-      if (!activeExam.weekly && !activeExam.match) practiceSave.save();
+      if (!activeExam.weekly && !activeExam.match && !activeExam.notebook) practiceSave.save();
     }
     function renderMCQ(question, base) {
       const options = question.options.map((option, index) =>
@@ -3190,15 +3231,20 @@
       }
       lockAnswer(result);
       recordResult(result);
-      if (!activeExam.weekly && !activeExam.match) {
-        practiceSave.save();
-        if (!timedOut) studyHistory.noteSubmission(question.id);
-      }
-      if (state.results.length === state.list.length) {
-        if (activeExam.weekly) weeklyRace.submit();
-        if (activeExam.match) matches.submit();
+      if (!activeExam.notebook) {
+        if (!activeExam.weekly && !activeExam.match) {
+          practiceSave.save();
+          if (!timedOut) studyHistory.noteSubmission(question.id);
+        }
+        if (state.results.length === state.list.length) {
+          if (activeExam.weekly) weeklyRace.submit();
+          if (activeExam.match) matches.submit();
+        }
       }
       showFeedback(result);
+      if (activeExam.notebook || (!result.correct && !activeExam.weekly && !activeExam.match)) {
+        studyHistory.notebook.submit(result);
+      }
       afterAnswer(result);
     }
 
@@ -3294,10 +3340,11 @@
         if (!timedOut) title = correct ? 'Đã nhớ' : 'Cần ôn lại';
         if (!correct) message = 'Đọc lại đáp án tham khảo trước khi tiếp tục.';
       }
-      if (points || type === 'tf') title += ' · +' + points + ' điểm';
+      if (!question.book && (points || type === 'tf')) title += ' · +' + points + ' điểm';
       if (question.explain && (!correct || type === 'tf')) message += '<br>' + safePromptHTML(question.explain);
       feedback.innerHTML = '<span aria-hidden="true">' + (correct ? '✓' : '×') + '</span><div><strong>' +
-        title + '</strong>' + (message ? '<p>' + message + '</p>' : '') + '</div>';
+        title + '</strong>' + (message ? '<p>' + message + '</p>' : '') +
+        (question.book || !correct ? '<small id="notebookSchedule"></small>' : '') + '</div>';
     }
     function revealQuizControl(control, group = control) {
       requestAnimationFrame(() => {
@@ -3357,6 +3404,7 @@
     }
     function renderResultItem(result, index, results = state.results, historySubject) {
       const { question, type, choice, correct, timedOut } = result;
+      const origin = question.book ? escapeHTML(question.book.subject + ' · ' + question.book.title) + ' · ' : '';
       const status = good => '<span class="result-status ' + (good ? 'correct' : 'incorrect') + '">' + tfLabel(good) + '</span>';
       let answers = '';
       if (type === 'mcq') {
@@ -3381,7 +3429,7 @@
           '<div class="answer-panel">' + essayAnswer(question, true) + '</div>' +
           (correct ? '' : '<div class="review-panel show"><h3>Nội dung ôn</h3><p>' + safePromptHTML(question.review) + '</p></div>');
       }
-      return '<li class="result-detail-item"><div class="result-detail-head"><span class="result-detail-title">Câu ' +
+      return '<li class="result-detail-item"><div class="result-detail-head"><span class="result-detail-title">' + origin + 'Câu ' +
         (index + 1) + '/' + results.length + ' · ' + TYPE_LABEL[type] + (timedOut ? ' · Hết giờ' : '') + '</span>' + status(correct) + '</div>' +
         questionBody(question, true, historySubject) + answers + solutionHTML(question) + '</li>';
     }
@@ -3428,13 +3476,17 @@
       $('progressPercent').textContent = '100%';
       $('progressCaption').textContent = 'Hoàn thành';
       const total = state.list.length;
-      const practice = !activeExam.weekly && !activeExam.match;
+      const notebook = !!activeExam.notebook;
+      const practice = !activeExam.weekly && !activeExam.match && !notebook;
+      screens.result.toggleAttribute('data-notebook',notebook);
+      $('resultChallenge').hidden = $('chooseAnother').hidden = notebook;
+      $('scoreCaption').textContent = notebook ? 'Đã ôn' : 'Điểm của bạn';
       if (practice) practiceSave.finish();
       const accuracy = total ? Math.round(state.correct / total * 100) : 0;
-      $('finalScore').textContent = activeExam.match ? '—' : state.score.toLocaleString('vi-VN');
+      $('finalScore').textContent = notebook ? total + ' câu' : activeExam.match ? '—' : state.score.toLocaleString('vi-VN');
       $('finalCorrect').textContent = state.correct + '/' + total;
       $('finalAccuracy').textContent = accuracy + '%';
-      $('resultSubject').textContent = activeExam.subject + ' · ' + activeExam.title;
+      $('resultSubject').textContent = notebook ? 'Sổ câu sai' : activeExam.subject + ' · ' + activeExam.title;
       $('wrongCount').textContent = (total - state.correct) + ' câu';
       $('resultMessage').textContent = state.correct === total
         ? 'Bạn đã trả lời đúng tất cả các câu trong lượt ôn này.'
@@ -3447,8 +3499,11 @@
       $('settingsButton').textContent = activeExam.weekly ? 'Xem hạng tuần' : 'Đổi phần ôn';
       $('restartButton').textContent = activeExam.weekly ? 'Thi lại' : 'Ôn lại lượt này';
       $('matchResult').hidden = !activeExam.match;
-      $('restartButton').hidden = !!activeExam.match;
-      if (activeExam.match) {
+      $('restartButton').hidden = !!activeExam.match || notebook;
+      if (notebook) {
+        $('settingsButton').textContent = 'Về trang chủ';
+        studyHistory.notebook.summary();
+      } else if (activeExam.match) {
         $('settingsButton').textContent = 'Trận của tôi';
         matches.result();
       } else if (activeExam.weekly) weeklyRace.result();
@@ -3745,11 +3800,16 @@
       toast(state.sound ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
     });
     $('restartButton').addEventListener('click', () => {
-      if (activeExam.match) return;
+      if (activeExam.match || activeExam.notebook) return;
       if (activeExam.weekly) weeklyRace.replay();
       else startSession();
     });
-    $('settingsButton').addEventListener('click', () => activeExam.match ? matches.mine() : activeExam.weekly ? weeklyRace.returnToBoard() : showScreen('start'));
+    $('settingsButton').addEventListener('click', () => {
+      if (activeExam.notebook) showScreen('home');
+      else if (activeExam.match) matches.mine();
+      else if (activeExam.weekly) weeklyRace.returnToBoard();
+      else showScreen('start');
+    });
     document.addEventListener('keydown', event => {
       if (document.querySelector('dialog[open]')) return;
       if ($('accountMenu').classList.contains('is-open') || $('myAccount').open) return;
@@ -3912,7 +3972,7 @@
       }
       function save() {
         clearTimeout(debounce);
-        if (!draft || !screens.quiz.classList.contains('active') || activeExam.weekly || activeExam.match) return false;
+        if (!draft || !screens.quiz.classList.contains('active') || activeExam.weekly || activeExam.match || activeExam.notebook) return false;
         const q = state.list[state.index];
         if (!q) return false;
         draft.answers[q.id] = capture(q);
@@ -4008,6 +4068,7 @@
           window.trackUI?.forgetPractice();
           for (const node of ['questionCard','quickReview','resultDetails','jumpList']) $(node).replaceChildren();
           state.practiceOwner = null;
+          if (activeExam?.notebook) activeExam = null;
           state.list = []; state.results = []; state.tfAnswers.clear();
           if (screens.quiz.classList.contains('active') || screens.result.classList.contains('active')) showScreen('home');
         }
@@ -4074,6 +4135,186 @@
     })();
   </script>
   <script>
+    // Sổ chỉ tham chiếu đề có sẵn. Không dùng mã đề ngẫu nhiên hay dữ liệu từ link kiểm tra.
+    function createReviewNotebook(ownerNow, rpc) {
+      const entry = $('notebookEntry');
+      const source = new Map();
+      for (const exam of examSets) exam.questions.forEach((question,i) => {
+        source.set(question.id,{exam,question,number:i+1});
+      });
+      const pending = new Map();
+      let revision=0, midnight, channel, unavailable=false;
+      const onHome = () => screens.home.classList.contains('active') && !document.hidden;
+      const date = value => typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
+      function hide() {
+        entry.hidden=true;
+        entry.disabled=false;
+        $('notebookCount').textContent='';
+      }
+      function reset() {
+        revision++;
+        clearTimeout(midnight);
+        unavailable=false;
+        pending.clear();
+        hide();
+      }
+      async function call(owner,args) {
+        const {data,error} = await rpc({p_owner:owner.id,...args});
+        if (owner!==ownerNow()) throw Error('session_changed');
+        if (error || !data) {
+          if (['PGRST202','42883'].includes(error?.code)) unavailable=true;
+          throw error || Error('notebook_unavailable');
+        }
+        return data;
+      }
+      async function refresh(open=false) {
+        const owner=ownerNow();
+        if (!owner || unavailable || navigator.onLine===false) return hide();
+        if (!onHome() || entry.disabled) return;
+        const turn=++revision;
+        const current=()=>owner===ownerNow() && turn===revision && onHome();
+        if (open) entry.disabled=true;
+        try {
+          const questions=[], seen=new Set();
+          // Bù các câu không còn trong data. Không lấy cả kho về để lọc ngày tại máy.
+          for (let offset=0; questions.length<10; offset+=10) {
+            const {items,today,resetMs}=await call(owner,{p_action:'due',p_offset:offset});
+            if (!current()) return;
+            if (!Array.isArray(items) || items.length>10 || !date(today)) throw Error('invalid_notebook');
+            if (offset===0 && Number.isFinite(resetMs) && resetMs>0 && resetMs<=86400000) {
+              clearTimeout(midnight);
+              midnight=setTimeout(()=>refresh(),resetMs+100);
+            }
+            const before=seen.size;
+            for (const item of items) {
+              if (!item || seen.has(item.question_id)) continue;
+              seen.add(item.question_id);
+              const src=source.get(item.question_id);
+              if (!src || src.exam.id!==item.exam_id || ![0,1,2].includes(item.stage) ||
+                  !date(item.due_on) || item.due_on>today || pending.has(item.question_id)) continue;
+              const {exam,number,question}=src;
+              questions.push({...question,book:{subject:exam.subject,title:exam.title,number,
+                stage:item.stage,due:item.due_on}});
+              if (questions.length===10) break;
+            }
+            if (items.length<10 || seen.size===before) break;
+          }
+          if (!questions.length) {
+            hide();
+            if (open) toast('Không còn câu đến hạn.');
+            return;
+          }
+          $('notebookCount').textContent=questions.length;
+          entry.hidden=false;
+          if (open) {
+            const first=source.get(questions[0].id).exam;
+            selectedSubject=first.subject;
+            activeExam={notebook:true,subject:first.subject,semester:first.semester,title:'Sổ câu sai',questions};
+            hide();
+            startSession();
+          }
+        } catch {
+          if (current()) {
+            hide();
+            if (open) toast('Chưa tải được sổ. Hãy thử lại khi có mạng.');
+          }
+        } finally {
+          if (turn===revision) entry.disabled=false;
+        }
+      }
+
+      function scheduleLabel(status) {
+        if (date(status)) return 'Ôn lại ngày '+formatExamDate(status);
+        return {
+          removed:'Đã thuộc · Đã ra khỏi sổ', stale:'Lịch đã thay đổi ở lượt khác.',
+          saving:'Đang lưu lịch ôn…', offline:'Chưa lưu lịch ôn. Hãy kết nối lại.'
+        }[status] || '';
+      }
+      function summary() {
+        const count = condition => state.results.filter(condition).length;
+        const lines=[];
+        const removed=count(r=>r.bookStatus==='removed');
+        const scheduled=count(r=>date(r.bookStatus));
+        const changed=count(r=>r.bookStatus==='stale');
+        const unsaved=count(r=>r.bookStatus==='offline');
+        if (removed) lines.push(removed+' câu đã ra khỏi sổ.');
+        if (scheduled) lines.push('Đã hẹn ôn lại '+scheduled+' câu.');
+        if (changed) lines.push(changed+' câu đã đổi lịch ở lượt khác.');
+        if (unsaved) lines.push('Chưa lưu '+unsaved+' câu. Giữ tab này và kết nối lại.');
+        if (count(r=>r.bookStatus==='saving')) lines.push('Đang lưu lịch ôn…');
+        $('resultMessage').textContent=lines.join(' ');
+        $('quickReview').querySelectorAll('small').forEach((label,i) => {
+          label.textContent=scheduleLabel(state.results[i].bookStatus);
+        });
+      }
+      function display(result,status) {
+        result.bookStatus=status;
+        if (!activeExam?.notebook || !state.results.includes(result)) return;
+        if (screens.result.classList.contains('active')) summary();
+        const label=$('notebookSchedule');
+        if (label && state.results[state.index]===result) {
+          label.textContent=scheduleLabel(status);
+        }
+      }
+      async function send(task) {
+        const {owner,args,result}=task;
+        if (task.sending || owner!==ownerNow()) return;
+        task.sending=true;
+        try {
+          if (result) display(result,'saving');
+          if (navigator.onLine===false) throw Error('offline');
+          const data=await call(owner,args);
+          if (pending.get(args.p_question)!==task) return;
+          const status=data.removed ? 'removed' : data.stale ? 'stale' : data.due;
+          if (!data.removed && !data.stale && !date(status)) throw Error('invalid_schedule');
+          pending.delete(args.p_question);
+          if (result) display(result,status);
+          else if (task.label?.isConnected && date(status) && screens.quiz.classList.contains('active')) {
+            // Chỉ báo lịch sau khi máy chủ xác nhận đúng câu đang xem.
+            task.label.textContent='Sổ câu sai · '+scheduleLabel(status);
+            if (document.activeElement===$('nextNow')) revealQuizControl($('nextNow'));
+          }
+          channel?.postMessage('refresh');
+          if (onHome()) refresh();
+        } catch {
+          if (owner!==ownerNow() || pending.get(args.p_question)!==task) return;
+          if (unavailable) pending.delete(args.p_question);
+          if (result) display(result,'offline');
+        } finally { task.sending=false; }
+      }
+      function submit(result) {
+        const owner=ownerNow(), {question,correct}=result;
+        if (!owner || state.practiceOwner!==owner.id || activeExam.weekly || activeExam.match) return;
+        const src=source.get(question.id);
+        if (!src || (!question.book && (correct || unavailable))) return;
+        const args={p_exam:src.exam.id,p_question:question.id,p_action:'miss'};
+        if (question.book) Object.assign(args,{p_action:'review',p_correct:correct,
+          p_due:question.book.due,p_stage:question.book.stage});
+        const task={owner,args,result:question.book ? result : null,label:$('notebookSchedule')};
+        pending.set(question.id,task);
+        send(task);
+      }
+      function reconnect() {
+        unavailable=false;
+        for (const task of pending.values()) send(task);
+        refresh();
+      }
+      entry.onclick=()=>refresh(true);
+      document.addEventListener('study-home',()=>queueMicrotask(()=>{
+        if (!unavailable && pending.size) reconnect();
+        else refresh();
+      }));
+      document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refresh(); });
+      window.addEventListener('pageshow',e=>{ if (e.persisted) refresh(); });
+      window.addEventListener('offline',()=>{ revision++; hide(); });
+      window.addEventListener('online',reconnect);
+      try {
+        channel=new BroadcastChannel('on-tap-11.notebook');
+        channel.onmessage=()=>refresh();
+      } catch { /* Khi quay về trang chủ sẽ đọc lại từ máy chủ. */ }
+      return {refresh,reset,submit,summary};
+    }
+
     // Lịch sử chỉ lưu lựa chọn. Nội dung và khóa luôn lấy từ đúng phiên bản đề công khai.
     const attemptReview = (() => {
       const ratings = ['Cần ôn lại', 'Đã nhớ'];
@@ -4403,6 +4644,8 @@
       const items = [...menu.querySelectorAll('[role="menuitem"]')];
       const cancelled = 'Đăng nhập chưa hoàn tất. Bạn có thể thử lại.';
       let client, user, run, checkingUser, authReady, authStorage;
+      const notebook = createReviewNotebook(() => user?.anonymous ? null : user, args =>
+        client.rpc('quiz_review_notebook',args).abortSignal(AbortSignal.timeout(10000)));
       const days = createDayStreak(() => user?.anonymous ? null : user, args =>
         client.rpc('quiz_day_streak',args).abortSignal(AbortSignal.timeout(10000)),
         () => client.rpc('quiz_restore_day').abortSignal(AbortSignal.timeout(10000)));
@@ -4488,6 +4731,7 @@
       function resetAccount(checking = false) {
         days.reset(checking ? 'loading' : 'guest');
         practiceSave.account(checking ? null : 'guest');
+        notebook.reset();
         authRevision++;
         historyRevision++;
         clearDetail();
@@ -4534,6 +4778,7 @@
           return;
         }
         const owner = user = { anonymous: !!data.user.is_anonymous, id: data.user.id, nickname: '', pending: [], saving: false };
+        notebook.refresh();
         if (owner.anonymous) days.reset();
         else days.read();
         practiceSave.account(owner.id);
@@ -4574,7 +4819,8 @@
             fetch(url, options) {
               const path = new URL(url).pathname;
               const keepalive = options?.method === 'POST' &&
-                (path === '/auth/v1/logout' || path === '/rest/v1/quiz_attempts' || path === '/rest/v1/rpc/quiz_day_streak');
+                (path === '/auth/v1/logout' || path === '/rest/v1/quiz_attempts' ||
+                 path === '/rest/v1/rpc/quiz_day_streak' || path === '/rest/v1/rpc/quiz_review_notebook');
               // Fetch giới hạn chung 64 KiB cho các yêu cầu keepalive.
               const small = keepalive && (!options.body || new TextEncoder().encode(options.body).length < 60000);
               return fetch(url, { ...options, keepalive: small });
@@ -5117,7 +5363,7 @@
         if (error || !data) throw error || new Error('match_unavailable');
         return data;
       }
-      return { start, resume, ticket, finish, leaderboardRows, weeklyRPC, matchRPC, canReview,
+      return { start, resume, ticket, finish, notebook, leaderboardRows, weeklyRPC, matchRPC, canReview,
         noteSubmission: id => days.submit(run,id),
         callback: !!(code || failed), login, matchLogin: id => googleSignIn(true,id),
         ready: () => !!user?.id || !button.disabled,
@@ -5129,9 +5375,9 @@
   <script src="weekly/challenge.js?v=days1"></script>
   <script src="matches/round.js"></script>
   <script src="matches/play.js?v=history04"></script>
-  <script src="track.js?v=contrib1"></script>
+  <script src="track.js?v=notebook1"></script>
   <script src="acrux-photo.js?v=attachments1"></script>
-  <script src="acrux.js?v=history04"></script>
+  <script src="acrux.js?v=notebook1"></script>
   <script src="motion.js"></script>
 </body>
 </html>

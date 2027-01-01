@@ -51,7 +51,8 @@ window.acrux = (() => {
 
   function questionContext(result, index) {
     const { question: q, type, choice, timedOut } = result;
-    const label = activeExam.subject + ' · ' + activeExam.title + ' · Câu ' + (index + 1);
+    const source = q.book || activeExam;
+    const label = source.subject + ' · ' + source.title + ' · Câu ' + (q.book?.number || index + 1);
     const images = [], lines = [label + ' · ' + q.topic];
     const passage = [];
     for (const block of q.contextBlocks || []) {
@@ -64,7 +65,7 @@ window.acrux = (() => {
       } else passage.push(plain(block.text));
     }
     const prompt = plain(displayPrompt(q));
-    if (activeExam.subject === 'Tiếng Anh') lines.push(...passage, prompt);
+    if (source.subject === 'Tiếng Anh') lines.push(...passage, prompt);
     else lines.push(prompt, ...passage);
     let answer, selected;
     if (type === 'mcq') {

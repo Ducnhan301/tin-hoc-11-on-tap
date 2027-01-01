@@ -21,6 +21,7 @@ window.trackUI = (() => {
     if (playing) {
       notice('Rời lượt đang làm?',activeExam.match ?
         'Trận này chỉ có một lượt. Bạn sẽ không thể làm lại nếu rời bây giờ.' :
+        activeExam.notebook ? 'Các câu chưa ôn vẫn ở trong sổ. Lịch mới chỉ được lưu khi có mạng.' :
         !activeExam.weekly && window.practiceSave?.save() ?
         'Bài ôn đã tự lưu trên thiết bị này. Bạn có thể làm tiếp trong 7 ngày.' :
         activeExam.weekly ? 'Lượt thử thách tuần đang làm sẽ không được lưu. Bạn vẫn muốn rời?' :
@@ -38,11 +39,12 @@ window.trackUI = (() => {
         activeExam = report;
         selectedSubject = report.subject;
         // Nếu vừa xem thiết lập đề khác, dựng lại đúng đề và phần ôn của kết quả cũ.
-        if (!report.weekly && !report.match) {
+        if (!report.weekly && !report.match && !report.notebook) {
           prepareExamSettings(report);
           $('rangeSelect').value = reportRange;
         }
         showScreen('result');
+        if (report.notebook) studyHistory.notebook.summary();
         if (report.match) matches.result();
         if (report.weekly) weeklyRace.result();
         refreshMath();
@@ -67,6 +69,11 @@ window.trackUI = (() => {
       line.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#t-' + (r.correct?'check':'close') +
         '"/></svg><b>Câu ' + (i+1) + '</b><span>' + TYPE_LABEL[r.type] + '</span><strong>' +
         tfLabel(r.correct) + '</strong><svg class="icon" aria-hidden="true"><use href="#t-down"/></svg>';
+      if (r.question.book) {
+        const meta=line.querySelector('span');
+        meta.textContent=r.question.book.subject;
+        meta.append(document.createElement('small'));
+      }
       line.onclick = () => {
         toggleResults(true);
         $('jumpList').children[i].click();
